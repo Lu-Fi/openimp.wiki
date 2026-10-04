@@ -4,7 +4,7 @@ Collect first: `dmesg`, the streamer log (OpenIMP prints to stderr, optionally t
 
 | Symptom / log line | Meaning | What to do |
 |---|---|---|
-| `Helix run failed errno=5` / `vpu error status=100` (T23) | The Helix encoder reported an error for one picture. Seen about every few minutes on one T23 test camera; one frame is lost, the stream continues. Root cause under investigation. | Harmless if rare. After 3 consecutive failed pictures (T20/T21/T30 path) the encoder is re-created; after 2 fruitless re-creates the channel stops. Report frequency and stream set. |
+| `Helix run failed errno=5` / `vpu error status=100` (T23) | The Helix encoder reported an error for one picture. Earlier builds lost a few pictures per hour; that cause (a residual Helix interrupt, status 0x100 after a finished job, treated as an error by the bounded-wait kernel patch) is fixed in the kernel (patch in the thingino `aperto` VPU series, merged upstream). A rare single error (errno 5) is still open: one frame is lost, the stream continues. | Harmless if rare. After 3 consecutive failed pictures (T20/T21/T30 path) the encoder is re-created; after 2 fruitless re-creates the channel stops. Report frequency and stream set. |
 | `rmem peak ...` lines | Reserved video memory usage (peak vs total). | Information. See [Memory](Memory). |
 | `raise rmem by at least M KB (suggest rmem=<n>M)` | Allocation failed, rmem too small. | Raise rmem or reduce streams. |
 | `set ispmem >= N KB` | Driver switched temper/WDR off for lack of ispmem. | Raise ispmem or accept. |

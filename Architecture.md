@@ -30,8 +30,8 @@ See [Memory](Memory) for sizing and the shortfall log lines.
 
 | Engine | SoCs | Notes |
 |---|---|---|
-| Helix VPU (`/dev/soc_vpu`) | T10, T20, T21, T23, T30 | H.264 and JPEG only. T23 uses OpenIMP's native Helix path; no vendor helper is installed any more. T20/T21 may use IPU-based OSD. |
-| NVPU | T20 (statistics registers read by the OEM rate controller) | the T20 OEM rate controller needs the kernel patch that exposes the NVPU statistics registers |
+| Helix VPU (`/dev/soc_vpu`) | T21, T23, T30 | H.264 and JPEG only. T23 uses OpenIMP's native Helix path; no vendor helper is installed any more. T21 may use IPU-based OSD. |
+| NVPU (`jz_nvpu`, the pre-Helix core behind `/dev/soc_vpu`) | T10, T20 | H.264 and JPEG only. Not Helix: OpenIMP drives it with the T10 or T20 command list of the same encoder source (`src/t30/t30_helix_encoder.c`; the combined T10/T20 build detects the SoC at runtime). The OEM-style rate controllers read NVPU statistics registers and need the kernel patch that exposes them. T20 may use IPU-based OSD. |
 | AVPU (Allegro core) | T31, T40, T41 | shared AVC/HEVC backend; T31 has hardware JPEG and the vendor Allegro rate-control core ported |
 
 Rate control: the vendor controllers were ported per SoC (T31 Allegro core, T21/T23 "eprc", T10/T20 OEM controller). Which controller runs is logged per channel ("effective rate control").
