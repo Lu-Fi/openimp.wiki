@@ -6,15 +6,15 @@ The open stack is a replacement for the vendor camera media stack on Ingenic T-s
 
 | Component | Replaces | Repository |
 |---|---|---|
-| **open-tx-isp** | vendor kernel driver `tx-isp-<soc>.ko` | https://github.com/opensensor/open-tx-isp |
-| **OpenIMP** | vendor userspace `libimp.so` | https://github.com/opensensor/openimp |
-| **timps** | streamer (uses the IMP API) | part of thingino firmware |
+| **open-tx-isp** | vendor kernel driver `tx-isp-<soc>.ko` | https://github.com/Lu-Fi/open-tx-isp |
+| **OpenIMP** | vendor userspace `libimp.so` | https://github.com/Lu-Fi/openimp |
+| **timps** | streamer (uses the IMP API) | https://github.com/Lu-Fi/timps |
 
-It is used in [thingino](https://github.com/themactep/thingino-firmware) firmware, selected with `BR2_PACKAGE_THINGINO_ISP_OPEN=y`. The goal is behavioural equivalence with the vendor stack, plus fixes and extras where the vendor stack is weak (see [Beyond the Vendor](Beyond-the-Vendor)).
+It is used in [thingino](https://github.com/themactep/thingino-firmware) firmware, selected with `BR2_PACKAGE_THINGINO_ISP_OPEN=y`. The packages live in the upstream branch `aperto` (pull request #1756), pinned to commits on the `next` branches of the Lu-Fi forks; the kernel VPU/rmem patches (#1748, #1752) and the optional boot guard (#1749) are merged there too. The goal is behavioural equivalence with the vendor stack, plus fixes and extras where the vendor stack is weak (see [Beyond the Vendor](Beyond-the-Vendor)).
 
 ## Status (2026-10-04)
 
-Experimental but running: six test cameras (T10, T20, T21, T23, T31, T41) stream H.264 with the fully open stack from flashed images; H.265 on T31; hardware JPEG, second stream, OSD, motion detection and day/night work on the five older cameras; T41 is still being completed (day/night, AE/AWB quality). Image tuning is not yet vendor-equivalent on every sensor. Stability of the kernel driver comes before new features. See [Changelog](Changelog) and [Supported SoCs and Sensors](Supported-SoCs-and-Sensors).
+Experimental but running: the test cameras (T10, T20, T21, T23, T31, T41, plus two more T23) run images built from thingino `aperto` with the fully open stack and stream H.264; H.265 on T31 and T41; hardware JPEG, second stream, OSD, motion detection and day/night work on the five older SoCs; T41 is still being completed (flip, night column noise, AE/AWB quality, short IVS gaps). A 24 h soak of the current `next` state is running; the first release tag follows after it (see [Release Scheme](Release-Scheme)). Image tuning is not yet vendor-equivalent on every sensor. Stability of the kernel driver comes before new features. See [Changelog](Changelog) and [Supported SoCs and Sensors](Supported-SoCs-and-Sensors).
 
 ## Pages
 
@@ -31,10 +31,14 @@ Experimental but running: six test cameras (T10, T20, T21, T23, T31, T41) stream
 - [Changelog](Changelog) - summary of changes
 - [Release Scheme](Release-Scheme) - next, release, tags
 
+## Reporting a problem
+
+Open an issue at https://github.com/Lu-Fi/openimp/issues (library, encoder, streamer integration) or https://github.com/Lu-Fi/open-tx-isp/issues (kernel driver, ISP, memory). If unsure, use openimp. What to include: [Troubleshooting](Troubleshooting#reporting-a-problem).
+
 ## Companion wiki
 
 Kernel driver: [open-tx-isp wiki](https://github.com/Lu-Fi/open-tx-isp/wiki)
 
 ## Conventions
 
-Test cameras are anonymised as cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-E (T10) and cam-F (T41). Flash only complete OTA images.
+Test cameras are anonymised as cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-E (T10), cam-F (T41); cam-G and cam-H are further T23 cameras (other sensors). Flash only complete OTA images.

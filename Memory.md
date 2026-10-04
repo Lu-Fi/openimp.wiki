@@ -32,7 +32,7 @@ The driver logs each shortfall once, with the numbers (have/need/missing) and a 
 - T20/T10: with `isp_mmap_pool_kb=0`, free RAM with streams running rose by about 8 MB (T20 from 46.7 to 55 MB, T10 from 1.9 to about 9.7 MB).
 - T20/T10: JPEG bitstream buffer is 1 MiB (saves 328 KiB). Smaller `ispmem` values (T20 11 to 8 MB, T10 8 to 4 MB) are an idea that needs image checks first.
 - T21/T23: reference sharing saves about 1.5 MB. T23: JPEG shares the H.264 bitstream area (-1.44 MB).
-- T41: `rmem=30M` left too little for Linux with three parallel streams plus snapshots (OOM, watchdog reset); about 24 MB worked in tests. Changing the kernel command line on T41 may require an environment-partition image, see [Troubleshooting](Troubleshooting).
+- T41: `rmem=30M` left too little for Linux with three parallel streams plus snapshots (OOM, watchdog reset); about 24 MB worked in tests, 26 MB is used in the current test image. Changing the kernel command line on T41 may require an environment-partition image, see [Troubleshooting](Troubleshooting).
 - Do not allocate encoder buffers at channel creation: measured to raise the peak.
 
 ## How to change the sizes

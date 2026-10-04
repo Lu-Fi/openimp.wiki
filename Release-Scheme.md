@@ -9,11 +9,11 @@ Both repositories (OpenIMP and open-tx-isp) use the same scheme.
 | `release` | planned: fast-forward only from `next` after a clean soak |
 | tags `vYYYY.MM.DD` | planned: date tags on `release`, so thingino can pin a tag instead of a SHA on a moving branch |
 
-Status at the time of writing: `next` exists in both repositories. The `release` branch and the first date tag were planned to follow after a clean soak and were not yet present when this page was written; check the repositories.
+Status (2026-10-04): `next` exists in both repositories and is what thingino `aperto` pins (by commit SHA). The `release` branch and the first date tag do not exist yet; the first tag is planned after a 24 h soak of the current `next` state (started 2026-10-04), after which thingino will pin the tag instead of a SHA. `main` is kept equal to `next` for now. Check the repositories for the current state.
 
 ## For packagers
 
-- Pin `OPENIMP_VERSION` and `OPEN_TX_ISP_VERSION` in the thingino package files to a tag (or, until tags exist, a full commit SHA on `next`).
+- Pin `OPENIMP_VERSION` and `OPEN_TX_ISP_VERSION` in the thingino package files (`package/openimp/openimp.mk`, `package/open-tx-isp/open-tx-isp.mk`) to a tag (or, until tags exist, a full commit SHA on `next`).
 - Always pin both packages to matching revisions of the same aggregate: the driver and the library share ABI details (control IDs, ioctl layouts, rmem handling).
 - Flash complete OTA images when changing either revision.
 

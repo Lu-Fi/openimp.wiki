@@ -1,6 +1,6 @@
 # Environment variables of OpenIMP
 
-OpenIMP reads about 95 `OPENIMP_*` variables. They are read by `libimp.so` inside the streamer process, so set them in the streamer's init script or environment, not in your login shell.
+OpenIMP reads about 85 `OPENIMP_*` variables (84 distinct names in `src/` at `next`). They are read by `libimp.so` inside the streamer process, so set them in the streamer's init script or environment, not in your login shell.
 
 Class: **user-facing** means safe to set in production. **debug-only** means diagnostics or A/B rollback; do not set in production.
 
@@ -18,10 +18,10 @@ Class: **user-facing** means safe to set in production. **debug-only** means dia
 | `OPENIMP_T31_RC_CORE` | `legacy` restores the pre-Allegro rate-control core | allegro | user-facing |
 | `OPENIMP_EPRC_MBRC` | `1` enables the macroblock-level RC on T21/T23 | off | user-facing (opt-in) |
 | `OPENIMP_EPRC_QP_DOWN1` | `1`/`2` limits how fast QP may fall (T21/T23) | off | user-facing (opt-in) |
-| `OPENIMP_MOTION_V2` | motion v2: `1`/`on`/`all` all features, `shadow` all but override, number = feature mask | off | user-facing (opt-in) |
+| `OPENIMP_MOTION_V2` | motion v2 (bounding boxes, strength, false-alarm suppression): unset, `1`/`on`/`all` = all features; `0`/`off`/`vendor` = vendor algorithm; `shadow` = all but override; a number = feature mask. Fine tuning: `OPENIMP_MOTION_V2_BG`/`_SUPPRESS`/`_BLOBS`/`_OVERRIDE` (0/1) and parameters `_LEARN`, `_K`, `_MIN_DELTA`, `_SUPPRESS_MS`, `_JUMP_PCT`, `_MIN_CELLS`, `_MIN_FRAMES`, `_MIN_MOVE`. See [Beyond the Vendor](Beyond-the-Vendor) | on (since 2026-10-04) | user-facing |
 | `OPENIMP_LOG_SYSLOG` | `1` also logs to syslog | off | user-facing |
 
-Note on `OPENIMP_T10_RC` / `OPENIMP_T20_RC`: the documentation records the vendor-identical OEM controller becoming the default on T10/T20 (device-tested on T20, pending on T10), while older notes describe it as opt-in. Read the "effective rate control" log line at channel creation to see what actually runs.
+Note on `OPENIMP_T10_RC` / `OPENIMP_T20_RC`: the OEM-style controller is the default on T10/T20 in `next` (device-tested on cam-C and cam-E); it only runs for CBR and VBR, other modes use the GOP controller. Older notes that call it opt-in are outdated. Read the "effective rate control" log line at channel creation to see what actually runs. `OPENIMP_T21_EPRC=0` restores the old GOP controller on T21 (the vendor-identical eprc is the default).
 
 ## Memory
 
@@ -40,7 +40,7 @@ Note on `OPENIMP_T10_RC` / `OPENIMP_T20_RC`: the documentation records the vendo
 |---|---|---|
 | `OPENIMP_PROFILE`, `OPENIMP_PROFILE_INTERVAL` | periodic profile report; interval in completed frames | debug-only |
 | `OPENIMP_DEBUG_TRACE`, `OPENIMP_STARTUP_TRACE` | very verbose tracing | debug-only |
-| `OPENIMP_MOTION_V2_LOG` | log every vendor/v2 motion decision change | debug-only |
+| `OPENIMP_MOTION_V2_LOG` | `1` = one stderr line per change of the vendor or v2 motion decision | debug-only |
 | `OPENIMP_T31_VBR_LOOP` | `0` forces open-loop VBR on T31 | debug-only |
 | `OPENIMP_T31_AVC_LEGACY` | `1` restores the pre-fix T31 H.264 recovery path | debug-only |
 | `OPENIMP_T31_COMPANION_STAGE` | `0` skips the AVPU JPEG companion core per H.264 frame | debug-only |

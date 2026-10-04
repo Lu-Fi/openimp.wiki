@@ -48,7 +48,7 @@ Under it, capability headers (`isp_caps.h`, `enc_caps.h`) enable the extra per-S
 
 - An IVS channel already in use returns EBUSY. Handle it, do not retry blindly.
 - Real frame-difference motion detection on T20/T21/T30 (the vendor reported "no motion" always).
-- **Motion v2 (opt-in):** per-cell background model, hold-off after day/night or gain jumps, object grouping. With it off, `IMP_IVS_MoveOutput` is bit-identical to the vendor. Enable with `OPENIMP_MOTION_V2` (see [Environment Variables](Environment-Variables)) or per channel through the extension API in `openimp_ivs_move_ex.h`:
+- **Motion v2 (on by default since 2026-10-04):** per-cell background model, hold-off after day/night or gain jumps, object grouping, bounding boxes and strength. `OPENIMP_MOTION_V2=0` (or `features = 0` through the API) restores the vendor algorithm; `IMP_IVS_MoveOutput` is then bit-identical to the vendor. Configure with `OPENIMP_MOTION_V2*` (see [Environment Variables](Environment-Variables)) or per channel through the extension API in `include/imp/openimp_ivs_move_ex.h`; the box/strength result is read with `OpenIMP_IVS_MoveGetResultEx()` after `IMP_IVS_GetResult()`:
 
 ```c
 #include "openimp_ivs_move_ex.h"          /* copy the header, no other dependencies */
@@ -66,7 +66,7 @@ OpenIMP_IVS_MoveOutputEx out = { .size = sizeof out, .version = OPENIMP_IVS_MOVE
 if (OpenIMP_IVS_MoveGetResultEx && !OpenIMP_IVS_MoveGetResultEx(chn, &out)) { /* objects, suppress reasons */ }
 ```
 
-ABI rules: every struct starts with `size` and `version`; fields are only appended. Errors: -1 with `EINVAL` (bad channel/size) or `ENOENT` (no move interface on the channel). Status: device-tested on two cameras for one night, opt-in.
+ABI rules: every struct starts with `size` and `version`; fields are only appended. Errors: -1 with `EINVAL` (bad channel/size) or `ENOENT` (no move interface on the channel). Status: device-tested on two cameras (T20, T23) over one night in shadow and override mode; fewer false alarms than the vendor algorithm (blinking lights, room light, IR switch); car headlights can still form an object.
 
 ## Audio, OSD, rotation
 

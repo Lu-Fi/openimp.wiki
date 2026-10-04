@@ -4,14 +4,14 @@ The full, dated change log of the test campaign (since 2026-09-30) is kept with 
 
 ## State on 2026-10-04
 
-All six test cameras run the open kernel driver, OpenIMP and timps: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-E (T10) and cam-F (T41). Five of them were flashed with the "all-21" aggregate (open-tx-isp and OpenIMP `next`, full OTA): 30/30 snapshots and 0 oops on every camera. cam-F (T41) runs a separate image revision. No Ingenic or neo helper libraries remain on the images (T23 also needs no vendor helper process).
+All test cameras run the open kernel driver, OpenIMP and timps: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-E (T10), cam-F (T41) and cam-H (T23). Since 2026-10-04 17:39 they run full OTA images built from thingino `aperto` with open-tx-isp and OpenIMP `next`: 30/30 snapshots, 0 oops, 0 VPU errors. A 24 h soak started at 17:50; the first release tag follows after it. No Ingenic or neo helper libraries remain on the images (T23 also needs no vendor helper process).
 
 ## Highlights by area
 
 **OpenIMP**
 - Real HEVC on T31; hardware JPEG on T31; native Helix encoder on T23 without vendor code.
 - Capped rate-control modes, Allegro RC core on T31, vendor-identical OEM controllers on T10/T20, eprc on T21/T23.
-- Real motion detection on T20/T21/T30; opt-in motion v2.
+- Real motion detection on T20/T21/T30; motion v2 (bounding boxes, strength, suppression after IR/gain jumps) on by default, `OPENIMP_MOTION_V2=0` restores the vendor algorithm.
 - OSD on T20/T21 (IPU hook); real AECM echo cancellation on T31; software rotation on T31.
 - Binaries 40-50 % smaller than the vendor library; rmem peak logging and shortfall hints.
 
@@ -23,8 +23,8 @@ All six test cameras run the open kernel driver, OpenIMP and timps: cam-A (T31),
 - Sensor module pinned while the ISP is open; sensor registry under `/proc/jz/sensor`.
 
 **thingino integration**
-- ISP stack choice (`THINGINO_ISP_OPEN`), optional boot guard package, guarded `fw_setenv` for T41.
+- Packages `openimp` and `open-tx-isp` are in upstream thingino branch `aperto` (pull request #1756), pinned to the Lu-Fi forks (`next`); kernel VPU/rmem stability patches (#1748, #1752), optional boot guard (#1749) and two SC2336 flip fixes (#1750, #1751) are merged there. The guarded `fw_setenv` for T41 (#1738) is not upstream.
 
 ## Known open items
 
-T23 sporadic Helix errno=5 and rare unexplained hangs; T41 flip, day/night and AE/AWB quality, short IVS gaps; real WDR on T23; T10 image controls undocumented. See the feature matrix for the current table.
+T23 sporadic Helix errno=5 (rare; the unexplained hangs of earlier builds have a fixed cause, see the open stack changelog); T41 flip, day/night and AE/AWB quality, short IVS gaps; real WDR on T23; T10 image controls undocumented. See the feature matrix for the current table.

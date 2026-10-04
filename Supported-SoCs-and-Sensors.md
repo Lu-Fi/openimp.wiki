@@ -13,9 +13,9 @@ The open stack consists of **open-tx-isp** (kernel driver), **OpenIMP** (userspa
 | T30 | yes | yes (video only, no audio entry points) | 3.10.14 | upstream device-tested, no campaign camera |
 | T31 | yes | yes (H.264, H.265, HW JPEG) | 3.10.14 | reference SoC, fully open (cam-A) |
 | T40 | yes | yes | 4.4.94 | upstream device-tested, no campaign camera |
-| T41 | yes | yes (H.265 in progress) | 4.4.94 | fully open (cam-F); day/night, AE/AWB quality still being tested |
+| T41 | yes | yes (H.264 and H.265 on the AVPU) | 4.4.94 | fully open (cam-F); open: flip, night column noise, short IVS gaps, OOM with three parallel streams; day/night and AE/AWB quality still being tested |
 
-C100 is not covered. The thingino Kconfig gates are `BR2_PACKAGE_OPEN_TX_ISP_SUPPORTED` and `BR2_PACKAGE_OPENIMP_SUPPORTED`.
+C100 is not covered. The thingino Kconfig gates are `BR2_PACKAGE_OPEN_TX_ISP_SUPPORTED` and `BR2_PACKAGE_OPENIMP_SUPPORTED` (branch `aperto`).
 
 ## Feature overview (short)
 
@@ -24,7 +24,7 @@ Legend: yes = device-tested, partial = known gaps, no = not available.
 | Feature | T10 | T20 | T21 | T23 | T31 | T41 |
 |---|---|---|---|---|---|---|
 | H.264 | yes | yes | yes | yes | yes | yes |
-| H.265 | no hardware | no hardware | no hardware | no hardware | yes | in work |
+| H.265 | no hardware | no hardware | no hardware | no hardware | yes | yes |
 | HW JPEG / MJPEG | yes | yes | yes | yes | yes | yes |
 | Second stream, OSD | yes | yes | yes | yes | yes | partial |
 | Motion detection (IVS) | yes | yes | yes | yes | yes | yes |

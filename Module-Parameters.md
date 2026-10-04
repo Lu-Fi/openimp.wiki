@@ -1,6 +1,6 @@
 # Module parameters (open-tx-isp)
 
-Parameters are set on the module load line (thingino: `/etc/modules.d/*`, for example `tx-isp-t31 isp_clk=100000000`) or read at runtime from `/sys/module/<module>/parameters/` where the permission allows. Permission `0444` means read-only after load. Names and defaults below are taken from the driver sources at branch `next`; defaults are the initial values in the source, a thingino load line can override them.
+Parameters are set on the module load line (thingino: `/etc/modules.d/*`, for example `tx-isp-t31 isp_clk=100000000`) or read at runtime from `/sys/module/<module>/parameters/` where the permission allows. Permission `0444` means read-only after load. Names and defaults below were checked against the driver sources at branch `next`; defaults are the initial values in the source, a thingino load line can override them. Permission `0` means the parameter is not visible in sysfs and can only be given on the load line.
 
 Many diagnostic parameters exist per SoC (T23 regtrace `source_*`/`direct_*`, T40 `enable_*`, T41 `t41_*` telemetry). Only the ones that matter to users are listed; the rest are bring-up switches and read-only statistics. Do not change them in production.
 
@@ -8,11 +8,11 @@ Many diagnostic parameters exist per SoC (T23 regtrace `source_*`/`direct_*`, T4
 
 | Parameter | Type / perm | Default | Meaning |
 |---|---|---|---|
-| `isp_clk` | int, 0444 (T20: S_IRUGO) | T23: 153000000; T31: 100000000 (0x5f5e100) | ISP core clock in Hz. Leave at default unless a sensor mode needs more. |
-| `print_level` | int, 0 / read-only | 1 (T23, T31) | ISP driver log verbosity. |
+| `isp_clk` | int, 0444 on T31, otherwise not in sysfs (perm 0) | T20: 90000000 (T10 builds from the T20 SDK sources); T21: 100000000; T23: 153000000; T30: 90000000; T31: 200000000; T40: 200000000; T41: 285000000 | ISP core clock in Hz. Leave at default unless a sensor mode needs more. |
+| `print_level` | int, 0444 on T31, otherwise perm 0 | 1 (T21, T23, T30, T40, T41); `ISP_WARN_LEVEL` = 1 (T31) | ISP driver log verbosity. |
 | `qbuf_guard` | bool, 0644 | 1 | Reject frame-channel QBUF buffers that lie outside the rmem window from the kernel command line. Protects against stray DMA. `0` disables the check (debug only). T20, T21, T23, T31, T41. |
-| `isp_memopt` | int, read-only | driver default | ISP memory optimisation. T23, T31, T41. |
-| `direct_mode` | int, read-only | driver default | ISP direct mode. T23, T41. |
+| `isp_memopt` | int, read-only | 1 on T41, 0 on T23, T31, T40 | ISP memory optimisation. T23, T31, T40, T41. |
+| `direct_mode` | int, perm 0 | 0 | ISP direct mode. T23, T41. |
 
 ## T10 / T20 (shared firmware generation)
 
@@ -33,13 +33,11 @@ Many diagnostic parameters exist per SoC (T23 regtrace `source_*`/`direct_*`, T4
 |---|---|---|
 | `ae_step_shift`, `ae_hold_pct` | - | No-ops since the stock AE runs; kept for load-line compatibility. |
 | `adr_bypass` | 0 | Diagnostic: force the ADR bit in the top bypass register off. |
-| `awb_lux_hyst` | 10 (percent) | AWB hysteresis band; `0` = vendor behaviour. |
-| `awb_ir_freeze` | 10 (percent) | Freeze day gains at night (restored when day returns); `0` = vendor behaviour. |
-| `ct_event_thresh` | - | Colour-temperature change threshold before a CT event (50 K in the docs) reduces register writes. |
+| `awb_lux_hyst` | 10 (percent) | AWB lux/low-light threshold hysteresis band; `0` = vendor behaviour. |
+| `awb_ir_freeze` | 1 | Freeze AWB at night and restore the day gains on return to day; `0` = vendor behaviour. |
+| `ct_event_thresh` | 50 | Colour-temperature change (K) required before a CT event; reduces register writes. |
 | `irqoff_stat`, `irqoff_max_us` | 0 | Debug: measure the longest IRQs-off time of the ISP event thread. |
 | `free_watch` (0444) | - | Debug watch of freed buffers. |
-
-(The 10 % defaults for the two AWB parameters are stated in the project documentation; the exact initial values in the source were not re-verified.)
 
 ## T23
 
@@ -47,8 +45,8 @@ Many diagnostic parameters exist per SoC (T23 regtrace `source_*`/`direct_*`, T4
 |---|---|---|
 | `source_ae_oem` | 1 | `1` = run the AE algorithm lifted from the OEM module (emulator-identical, supports backlight compensation and highlight depress). `0` = the substitute AE (needs module reload). 0444. In earlier test images the default was 0 because a constant-1x gain report kept the streamer from switching to night; that is fixed. |
 | `ae_oem_debug` | 0 | Log exposure and gain changes of the lifted AE (0644). |
-| `source_adr_oem` | see source | Same idea for the ADR block. |
-| `isp_clka`, `isp_clk` | 416000000, 153000000 | ISP AXI clock and core clock in Hz. |
+| `source_adr_oem` | 1 | Same idea for the ADR block (lifted vendor ADR, 0444). |
+| `isp_clka`, `isp_clk` | 416000000, 153000000 | ISP AXI clock and core clock in Hz (T41: `isp_clka` 600000000). |
 | `clka_name`, `clk_name` | charp | Clock names. |
 | `isp_day_night_switch_drop_frame_num`, `isp_ch1_dequeue_delay_time`, `isp_ch0_pre_dequeue_*` | int | Frame pacing around day/night switch and channel dequeue. |
 | `ivdc_threshold_line`, `ivdc_mem_line` | int | IVDC (direct mode) line thresholds. |
