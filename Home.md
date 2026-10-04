@@ -29,7 +29,7 @@ Experimental but running: the test cameras (T10, T20, T21, T23, T31, T41, plus t
 - [Troubleshooting](Troubleshooting) - log lines and their meaning
 - [Testing](Testing) - device checks and the A/B method
 - [Changelog](Changelog) - summary of changes
-- [Release Scheme](Release-Scheme) - next, release, tags
+- [Release Scheme](Release-Scheme) - next, aperto, tags
 
 ## Reporting a problem
 
