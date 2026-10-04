@@ -27,4 +27,4 @@ All test cameras run the open kernel driver, OpenIMP and timps: cam-A (T31), cam
 
 ## Known open items
 
-T23 sporadic Helix errno=5 (rare; the unexplained hangs of earlier builds have a fixed cause, see the open stack changelog); T41 flip, day/night and AE/AWB quality, short IVS gaps; real WDR on T23; T10 image controls undocumented. See the feature matrix for the current table.
+T23 sporadic Helix errno=5 (rare; the frequent frame drops had a fixed cause, a residual interrupt in the kernel wait patch) and rare unexplained hangs of earlier builds; T41 flip, day/night and AE/AWB quality, short IVS gaps; real WDR on T23; T10 image controls undocumented. See the feature matrix for the current table.
