@@ -10,7 +10,7 @@ The open stack is a replacement for the vendor camera media stack on Ingenic T-s
 | **OpenIMP** | vendor userspace `libimp.so` | https://github.com/Lu-Fi/openimp |
 | **timps** | streamer (uses the IMP API) | https://github.com/Lu-Fi/timps |
 
-It is used in [thingino](https://github.com/themactep/thingino-firmware) firmware, selected with `BR2_PACKAGE_THINGINO_ISP_OPEN=y`. The packages live in the upstream branch `aperto` (pull request #1756), pinned to commits on the `next` branches of the Lu-Fi forks; the kernel VPU/rmem patches (#1748, #1752) and the optional boot guard (#1749) are merged there too. The goal is behavioural equivalence with the vendor stack, plus fixes and extras where the vendor stack is weak (see [Beyond the Vendor](Beyond-the-Vendor)).
+It is used in [thingino](https://github.com/themactep/thingino-firmware) firmware, selected with `BR2_PACKAGE_THINGINO_ISP_OPEN=y`. The packages live in the upstream branch `aperto` (pull request #1756), pinned to commits on the `next` branches of the Lu-Fi forks; the kernel VPU/rmem patches (#1748, #1752), the optional boot guard (#1749) and two SC2336 flip fixes (#1750, #1751) are merged there too. Note: this `aperto` is thingino's existing branch, not the fork's planned release branch (see [Release Scheme](Release-Scheme)). The goal is behavioural equivalence with the vendor stack, plus fixes and extras where the vendor stack is weak (see [Beyond the Vendor](Beyond-the-Vendor)).
 
 ## Status (2026-10-04)
 
@@ -28,6 +28,7 @@ Experimental but running: the test cameras (T10, T20, T21, T23, T31, T41, plus t
 - [Memory](Memory) - rmem, ispmem, MMAP pool, shortfall log lines
 - [Troubleshooting](Troubleshooting) - log lines and their meaning
 - [Testing](Testing) - device checks and the A/B method
+- [Performance](Performance) - open stack versus vendor stack: sizes, memory, CPU, latency, bitrate
 - [Changelog](Changelog) - summary of changes
 - [Release Scheme](Release-Scheme) - next, aperto, tags
 

@@ -19,7 +19,7 @@ All test cameras run the open kernel driver, OpenIMP and timps: cam-A (T31), cam
 - Lifecycle hardening (locking, use-after-free, STREAMOFF races, bounded tuning access) on all SoCs; module reload clean on every SoC including T41.
 - Exposure readback, tuning controls wired (T23 about 45 control IDs), unknown IDs rejected.
 - T21: stock AE and ADR lifted instruction by instruction; T23 vendor AE lifted (default on); T20 simple AE/AWB; T41 gc5603 tuning fix.
-- Modules smaller than the vendor ones on T23 and T31; 8 MB MMAP pool optional on T10/T20.
+- Modules smaller than the vendor ones on T21, T23 and T31; 8 MB MMAP pool optional on T10/T20.
 - Sensor module pinned while the ISP is open; sensor registry under `/proc/jz/sensor`.
 
 **thingino integration**

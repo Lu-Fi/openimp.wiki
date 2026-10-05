@@ -22,7 +22,7 @@ OpenIMP logs the **rmem peak** at stream start and on every new peak (peak versu
 | rmem peak line close to the total (OpenIMP) | no headroom | Add headroom before adding streams. |
 | `set ispmem >= N KB` (T10/T20 driver) | temper or WDR would be switched off because ispmem is too small | Raise `ispmem`, or accept that these blocks stay off. |
 | `set isp_mmap_pool_kb=<n>` with have/need/missing (T10/T20 driver) | the MMAP pool is smaller than needed for the requested capture mode | Raise the parameter, or use USERPTR capture (OpenIMP does). |
-| `no N KiB MMAP frame pool (dma_alloc_coherent failed); USERPTR only` (driver) | the 8 MiB pool could not be allocated on a small or fragmented heap (typical for T10) | Normal for OpenIMP. Set `isp_mmap_pool_kb=0` to skip the attempt. |
+| `no N KiB MMAP frame pool (dma_alloc_coherent failed); USERPTR only` (driver) | the 8 MiB pool could not be allocated on a small or fragmented heap (typical for T10) | Normal for OpenIMP. The pool is off by default (`isp_mmap_pool_kb=0`) since 2026-10-04; the line only appears if a non-zero pool was set explicitly, so remove that setting. |
 | a startup warning that pools plus fixed buffers exceed video memory (OpenIMP) | the stream set you asked for cannot fit | Reduce streams or resolution, or raise rmem. |
 
 The driver logs each shortfall once, with the numbers (have/need/missing) and a concrete value.

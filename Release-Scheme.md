@@ -6,7 +6,7 @@ Both repositories (OpenIMP and open-tx-isp) use the same scheme.
 |---|---|
 | `main` | default branch of the fork, not the tested stack |
 | `next` | integration branch; tracks the tested aggregate; fast-forward only |
-| `aperto` | release branch (planned): fast-forward only from `next` after a clean soak; carries the date tags, and thingino's `aperto` branch pins the tag |
+| `aperto` | the fork's release branch (planned; not thingino's existing `aperto` branch): fast-forward only from `next` after a clean soak; carries the date tags, and thingino's `aperto` branch pins the tag |
 | tags `vYYYY.MM.DD` | planned: date tags on `aperto`, so thingino can pin a tag instead of a SHA on a moving branch |
 
 Status (2026-10-04): `next` exists in both repositories and is what thingino `aperto` pins (by commit SHA). The `aperto` branch and the first date tag do not exist yet; the first tag is planned after a 24 h soak of the current `next` state (started 2026-10-04), after which thingino's `aperto` branch will pin the tag instead of a SHA. `main` is the fork's default branch and lags behind `next`; use `next`. Check the repositories for the current state.

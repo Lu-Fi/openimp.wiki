@@ -85,7 +85,7 @@ T21/T23: reference frames shared between streams, about 1.5 MB less video memory
 - QBUF buffers outside the rmem window are rejected (`qbuf_guard`).
 - Device nodes are opened with `O_CLOEXEC`, so helper processes do not hold `/dev/isp-m0`.
 - One startup warning when pools plus fixed buffers exceed video memory, see [Memory](Memory).
-- Smaller binaries: libimp about 0.5-0.6 MB instead of 1.0-1.3 MB.
+- Smaller binaries: libimp about 0.47-0.73 MB depending on the SoC (T41 465,728 B, T23 726 KB) instead of 1.0-1.3 MB.
 - Measured against the vendor stack on T20 (night scene, same streamer): streamer CPU 10.5 % instead of 25.2 %, snapshot latency 0.20 s instead of 0.45 s; free memory about 5 MB lower because the open module is larger.
 
 ## Known deviations (less than vendor)

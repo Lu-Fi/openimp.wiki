@@ -8,7 +8,7 @@ Collect first: `dmesg`, the streamer log (OpenIMP prints to stderr, optionally t
 | `rmem peak ...` lines | Reserved video memory usage (peak vs total). | Information. See [Memory](Memory). |
 | `raise rmem by at least M KB (suggest rmem=<n>M)` | Allocation failed, rmem too small. | Raise rmem or reduce streams. |
 | `set ispmem >= N KB` | Driver switched temper/WDR off for lack of ispmem. | Raise ispmem or accept. |
-| `no N KiB MMAP frame pool ... USERPTR only` | Optional V4L2 MMAP pool could not be allocated. | Normal with OpenIMP; use `isp_mmap_pool_kb=0`. |
+| `no N KiB MMAP frame pool ... USERPTR only` | Optional V4L2 MMAP pool could not be allocated. | Normal with OpenIMP. The pool is off by default (`isp_mmap_pool_kb=0`) since 2026-10-04, so the line only appears if a non-zero pool was set explicitly. |
 | `isp-guard: ... open ISP stack not loaded this boot` | The boot guard suppressed the ISP and sensor modules and the streamer. Reason follows (`isp_open=off/manual`, guard tripped, previous boot did not stay up 300 s). | `S10isp-guard status`, find the crash cause, then `S10isp-guard clear` and reboot. See [Installing and Switching](Installing-and-Switching). |
 | `isp-guard: stable after Ns, pending mark cleared` | Normal. | - |
 | The camera boot-loops with the open stack | Driver or sensor module crashes early. | Break the loop with `isp_open=manual`/`off` from U-Boot, read `dmesg`. |

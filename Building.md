@@ -19,7 +19,7 @@ BR2_PACKAGE_THINGINO_ISP_OPEN=y
 | Option | Meaning |
 |---|---|
 | `BR2_PACKAGE_THINGINO_ISP_PROPRIETARY` | Vendor driver and libimp (default on SoCs the open stack does not cover) |
-| `BR2_PACKAGE_THINGINO_ISP_OPEN` | open-tx-isp plus OpenIMP where supported (default in the `aperto` branch on supported SoCs; menu text "Open ISP stack (experimental)") |
+| `BR2_PACKAGE_THINGINO_ISP_OPEN` | open-tx-isp plus OpenIMP where supported (default in thingino's `aperto` branch on supported SoCs; menu text "Open ISP stack (experimental)") |
 | `BR2_PACKAGE_THINGINO_ISP_OPEN_VENDOR_LIBIMP` | Open kernel driver with the vendor `libimp.so` (to tell kernel problems from OpenIMP problems; keeps `IMP_AENC/ADEC` for streamers that need them) |
 | `BR2_PACKAGE_OPEN_TX_ISP`, `BR2_PACKAGE_OPENIMP` | selected automatically by the choice above |
 | `BR2_PACKAGE_THINGINO_ISP_GUARD` | optional boot guard, see [Installing and Switching](Installing-and-Switching) |
@@ -58,4 +58,4 @@ Environment: `TH` (thingino checkout), `ROOT` (a build output directory), `KDIR`
 
 ## Size
 
-The modules and libraries are stripped and use gc-sections. Typical stripped sizes (2026-10): T23 module 622 KB (vendor 857 KB), T31 module 711 KB (vendor 829 KB), libimp 0.5-0.6 MB (vendor 1.0-1.3 MB).
+The modules and libraries are stripped and use gc-sections. Typical stripped module sizes (2026-10): T10 731 KB, T20 736 KB, T21 452 KB (vendor 616 KB), T23 622 KB (vendor 857 KB), T31 711 KB (vendor 829 KB), T41 731,488 B (vendor size not measured). libimp is about 0.47-0.73 MB depending on the SoC (T41 465,728 B, T23 726 KB; vendor 1.0-1.3 MB); see the feature matrix for the per-SoC figures.

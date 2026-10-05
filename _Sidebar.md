@@ -11,5 +11,6 @@
 * [Memory](Memory)
 * [Troubleshooting](Troubleshooting)
 * [Testing](Testing)
+* [Performance](Performance)
 * [Changelog](Changelog)
 * [Release Scheme](Release-Scheme)

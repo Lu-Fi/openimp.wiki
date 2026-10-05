@@ -10,7 +10,7 @@ The open stack consists of **open-tx-isp** (kernel driver), **OpenIMP** (userspa
 | T20 | yes | yes | 3.10.14 | fully open, vendor-identical rate controller by default (cam-C) |
 | T21 | yes | yes | 3.10.14 | fully open, reference sharing on (cam-D) |
 | T23 | yes | yes (native Helix encoder, no vendor helper) | 3.10.14 | fully open (cam-B); frequent Helix frame drops fixed (residual interrupt); a rare single Helix encode error (errno 5) is still open |
-| T30 | yes | yes (video only, no audio entry points) | 3.10.14 | upstream device-tested, no campaign camera |
+| T30 | yes | yes (video only, no audio entry points) | 3.10.14 | builds for a real T30 kernel; not device-tested here, no campaign camera |
 | T31 | yes | yes (H.264, H.265, HW JPEG) | 3.10.14 | reference SoC, fully open (cam-A) |
 | T40 | yes | yes | 4.4.94 | upstream device-tested, no campaign camera |
 | T41 | yes | yes (H.264 and H.265 on the AVPU) | 4.4.94 | fully open (cam-F); open: flip, night column noise, short IVS gaps, OOM with three parallel streams; day/night and AE/AWB quality still being tested |
