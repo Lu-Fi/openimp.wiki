@@ -15,7 +15,7 @@ The table below is the RC1 state. `next` has moved on (build and host tests only
 - **T41:** seven ISP tuning calls of libimp 1.2.6 device-tested (AE/AWB converge step, CT trend offset, EV/AT list, statistics configuration, `GetHVFlip`), `GetAwbStatistics` device-tested; `WaitFrameDone` returns a constant counter; `SwitchBin`, `AutoZoom`, mask block and scaler level host-tested only. Gap count 179 to 177.
 - **T23/T31:** `GetAwbZone` device-tested with the vendor block and a freshness check; T23 gaps 15 to 14.
 - **T30:** 317 of 334 vendor exports (host tests only, no camera); gaps 54 to 19.
-- **In progress, not in `next`:** the open T40 kernel driver on the T40XP/sc830ai board delivers real frames but is not released.
+- **In progress, not in `next`:** the open T40 kernel driver on the T40XP/sc830ai board delivers real frames but is not released. State 2026-10-15 (driver branch `claude/t40-integration-1015`): test application 24/0, 10 minutes of streaming without an oops, colour cast solved with an opt-in (colour-saturation index about 8), CDNS/YSP/ADR as opt-in vendor-equivalent blocks.
 
 ## How to read it
 
