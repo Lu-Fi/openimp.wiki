@@ -13,6 +13,7 @@
 * [Memory](Memory)
 * [Troubleshooting](Troubleshooting)
 * [Testing](Testing)
+* [Test Pattern](Test-Pattern)
 * [Performance](Performance)
 * [Changelog](Changelog)
 * [Release Scheme](Release-Scheme)
