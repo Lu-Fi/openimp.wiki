@@ -45,3 +45,8 @@ Example result (T20, night scene): application CPU 10.5 % versus 25.2 %, system 
 
 - No audio playback tests (speaker, echo cancellation) on shared test cameras without explicit agreement.
 - Flash only complete OTA images.
+
+## QEMU crash bench (no camera)
+
+The `ingenic-txx` branch of [gtxaspec/qemu](https://github.com/gtxaspec/qemu) models T10, T20, T21, T23, T31, T40 and T41 (`-M ingenic-<soc>`). A camera flash image (a copy: QEMU writes the flash) boots unchanged, the sensor is a modelled device on the board's I2C bus, modules load and the streamer starts on all seven; the AVPU encoder runs on the host CPU. The ISP is a register-file model with synthetic colour-bar frames (no 3A statistics), so it is for oops, hang and reload tests, not for picture quality or timing. It found the T40 `rmmod` oops, the T40 ISR slot-index crash and the pending-interrupt storm on reload (T31/T23/T21). Details and the per-SoC table: `docs/QEMU_TESTING.md` in open-tx-isp.
+

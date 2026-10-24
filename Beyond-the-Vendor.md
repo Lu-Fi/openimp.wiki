@@ -87,6 +87,9 @@ T21/T23: reference frames shared between streams, about 1.5 MB less video memory
 
 ## Robustness
 
+- T40 reload and restart (evening 2026-10-24): 10 reloads, 10 `kill -9` + reload and 10 streamer restarts in one boot, 0 oops, memory flat (the vendor T40 module oopses on rmmod); a streamer killed while streaming no longer leaves the video path busy; tuning calls that used to oops the open T40 module (`SetModuleControl`, `SetMask`, `SetScalerLv`, CCM/CSC) return a result.
+- T31 front crop: a window that would enlarge more than 2.0x per axis returns `-EINVAL` instead of hanging the multi-scaler (2.0x is accepted by default).
+- T41 rate control: after a sudden light step OpenIMP recovers in about a second, the vendor holds the maximum QP for about 2.5 s; the remaining RC parameters equal the vendor library.
 - Reload and stop robustness: 10 stop/start and 10 rmmod/insmod cycles with 0 oops on T20/T21/T23/T31 and T41; kill -9 of the application recovers.
 - `rmmod` of a sensor module while streaming is refused (the sensor module is pinned while the ISP is open).
 - QBUF buffers outside the rmem window are rejected (`qbuf_guard`).

@@ -18,3 +18,5 @@ State of release candidate **RC1 v2026.10.11-rc1** (OpenIMP agg-35 687a68e4, ope
 C100 is not covered.
 
 **Since RC1 (`next`, not released, no soak yet):** T40 got frame-level rate control, H.265, ISP-drawn OSD and night-mode calls (device-tested on a T40 board with the vendor kernel driver); the open T40 kernel driver on the T40XP/sc830ai board delivers real frames but is in progress and not in `next`. T41 got seven ISP tuning calls (device-tested) and driver reload fixes (50 cycles clean). T31 CBR no longer collapses under an impossible scene (host test), and the crop upscale parameter is capped at 100 after a hang at 150 %. See [Changelog](Changelog).
+
+**Evening 2026-10-24 (`next`, not released, soak running):** T40 (Eufy T40XP/sc830ai, open driver) now reloads and restarts cleanly (30/30 cycles), its tuning controls no longer oops, and 29 of the 45 matrix rows are ✅ (see [Feature Matrix](Feature-Matrix)); T41 rate-control parameters equal the vendor library 1.2.6; T31 front crop enlarges up to 2.0x. T40/T41 stay experimental until the soak and the release gate are through.

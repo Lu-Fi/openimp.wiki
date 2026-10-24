@@ -14,7 +14,7 @@ Many diagnostic parameters exist per SoC (T23 regtrace `source_*`/`direct_*`, T4
 | `isp_memopt` | int, read-only | 1 on T41, 0 on T23, T31, T40 | ISP memory optimisation. T23, T31, T40, T41. |
 | `direct_mode` | int, perm 0 | 0 | ISP direct mode. T23, T41. |
 
-| `fcrop_upscale_pct` | uint, 0644 | 0 | Front crop (`IMP_ISP_Tuning_SetFrontCrop`): percentage by which the geometry check tolerates an MSCA upscale; 0 = no upscaling allowed, a window smaller than a running channel's scaler output is refused with -EINVAL. T23 and T31 only. Measured on T23: upscaling up to 2.0 works, at 2.2 the MSCA stalled briefly and the crop was dropped without a reboot; the T31 limit was not established, leave it at 0. **Also a runtime marker:** `/sys/module/tx_isp_t23/parameters/fcrop_upscale_pct` or `/sys/module/tx_isp_t31/parameters/fcrop_upscale_pct` exists only in drivers with the safe front-crop path, so an application can test for the file before offering front crop. |
+| `fcrop_upscale_pct` | uint, 0644 | T31: 100 since 2026-10-24 (0 before); T23: 0 | Front crop (`IMP_ISP_Tuning_SetFrontCrop`): percentage by which the geometry check tolerates an MSCA upscale (100 = up to 2.0x per axis, the maximum; larger values are clamped); 0 = no upscaling allowed, a window smaller than a running channel's scaler output is refused with -EINVAL. T23 and T31 only. Measured on T23: upscaling up to 2.0 works, at 2.2 the MSCA stalled briefly and the crop was dropped without a reboot; on the T31 2.0x is clean and larger values hang the MSCA (the default is now 100). **Also a runtime marker:** `/sys/module/tx_isp_t23/parameters/fcrop_upscale_pct` or `/sys/module/tx_isp_t31/parameters/fcrop_upscale_pct` exists only in drivers with the safe front-crop path, so an application can test for the file before offering front crop. |
 
 ## T10 / T20 (shared firmware generation)
 
@@ -75,7 +75,7 @@ Stock-like defaults of RC1 (they ran overnight plus many application restarts). 
 
 ## T31
 
-`fcrop_upscale_pct` (0644, default 0) is described under "Common to all SoCs". RC1 front-crop rule: T31 digital zoom works only when every running channel has a scaler output no larger than the window; an unscaled main stream makes `SetFrontCrop` fail with -EINVAL.
+`fcrop_upscale_pct` (0644, default 100 = 2.0x on T31 since 2026-10-24) is described under "Common to all SoCs". RC1 front-crop rule: T31 digital zoom works only when every running channel has a scaler output no larger than the window; an unscaled main stream makes `SetFrontCrop` fail with -EINVAL.
 
 | Parameter | Default | Meaning |
 |---|---|---|
@@ -110,7 +110,17 @@ A module-parameter heap overwrite on T41 occurs only across rmmod/insmod (not in
 
 ## T40
 
-Many `enable_*`, `ae_soft_*`, `awb_*`, `bcsh_*`, `ccm_*` parameters used while the userspace-driven AE/AWB is tuned; treat them as bring-up controls.
+Many `enable_*`, `ae_soft_*`, `awb_*`, `bcsh_*`, `ccm_*` parameters used while the userspace-driven AE/AWB is tuned; treat them as bring-up controls. Since 2026-10-24 the bring-up parameter set is a build switch (`TX_ISP_T40_BRINGUP_PARAMS`, default off, module 1557 -> 1445 KB). Parameters that stay:
+
+| Parameter | Default | Meaning |
+|---|---|---|
+| `t40_dmsc_follow` | 1 | The demosaic block follows the night bank and total gain (night mid-tone lift like the vendor). |
+| `t40_ev_follow` | 1 | The AE exposure value is fanned out to defog, ADR, CCM and BCSH like the OEM; 0 restores the frozen parameters (A/B). |
+| `t40_adr_ev_shift` | 0 | Scales the EV fed to the ADR chain (diagnosis only). |
+| `t40_c2_flip` | 0 | Sensor flip through the sensor register profile; off like the vendor, which ignores the sensor flip on the sc830ai. |
+| `t40_csc_unsafe` | 0 | 1 re-enables the lifted 92-byte CSC path that overran a stack slot (do not use). |
+| `t40_rmmod_skip_slake` | 1 | Skips the slake step on unload. |
+| `t40_c2_state` | read-only | State of the CCM/CSC/gamma/flip section. |
 
 ## Reading values on the camera
 
