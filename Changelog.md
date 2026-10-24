@@ -8,6 +8,7 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 
 ## Contents
 
+- [2026-10-24: T41 defog fixed and on, size, CPU method, RC parameters](#2026-10-24-newest-t41-defog-fixed-and-on-t41-size-cpu-load-method-rc-parameters-dpc-roi-telemetry-t40-quality-openimp-next-518df91-open-tx-isp-next-091e1fa2)
 - [RC2 work in progress (2026-10-17, branches, not in next)](#rc2-work-in-progress-2026-10-17-branches-not-in-next)
 - [After RC1: next (agg-36 to agg-38)](#after-rc1-next-agg-36-to-agg-38-state-of-2026-10-12)
 - [RC1 (v2026.10.11-rc1)](#rc1-v20261011-rc1)
@@ -15,6 +16,17 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 - Dated log of the campaign, newest first (2026-10-10 back to 2026-09-30)
 
 Status words such as "in branch, not yet in an aggregate" in the dated log are historic and describe the moment of writing. What RC1 contains is defined by the RC1 section below and its "Next" list.
+
+## 2026-10-24 (newest): T41 defog fixed and on, T41 size, CPU load method, RC parameters, DPC, ROI, telemetry, T40 quality (OpenIMP next 518df91, open-tx-isp next 091e1fa2)
+
+- **T41 defog root cause found and fixed (open-tx-isp `cfdd1420`), defog default ON (`091e1fa2`):** the translated defog chain read its constant tables from the rodata image of the vendor-AE translation (15760 B) instead of the rodata of the module it was translated from (14784 B). The tables sit 1056 bytes apart, so the weight and curve tables were scaled from garbage and the saturated-weight zone showed as a bright diamond at every block corner (18 x 10 lattice on the 2880x1620 sensor). With the right image the defog registers equal the vendor dump (0 differences, before 64), the diamond metric is -0.7 (before +8..+18), contrast +7.5 %. This also explained the "night is 30 % softer than the vendor" finding: it was the missing defog block (lifted blacks, weaker detail bands), not noise reduction (noise is lower than the vendor with and without defog). Strength sweep not tested.
+- **T41 module size (`2b4740a6`):** `TX_ISP_T41_BRINGUP_PARAMS` and the new `TX_ISP_T41_TMO_SELFTEST` default to `n`; module file 885 -> 836 KB (vendor 778 KB), xz 314 -> 297 KB, RAM -34 KB; 5 reload cycles and AE identical to the stock module. Accepted for RC2 (+7 % over the vendor are functions the vendor module lacks). Scripts reading bring-up parameters need `=y`.
+- **T41 CPU load method:** the `/proc/stat` system column cannot compare the stacks (`NO_HZ_FULL` + `VIRT_CPU_ACCOUNTING_GEN` hides the vendor ISP kernel thread). With one idle-priority spinner per core the open stack leaves about 4 % more CPU free than the vendor on the same camera. Optional `t41_tmo_map_interval=2` / `t41_adr_interval=2` save about 2 % more (not default).
+- **T41 RC parameters (OpenIMP `518df91`):** `SetDefaultParam`, return codes, QP clamps, read-backs and the run-time `SetChnAttrRcMode` (bitrate and QP bounds only) like the vendor libimp 1.2.6. Open: IP/PB delta (RE running).
+- **T41 DPC:** true-dark test, DPC on removes all hot pixels (about 330 peaks per frame remain with the module bypassed), default = vendor ratio 128. **T41 ROI** works under FixQP (the vendor shows no effect), **telemetry** (`IMP_Encoder_Query` real values, `OpenIMP_Encoder_GetTelemetry`), **WDR/DRC** strength measured, **live crop envelope** 1920x1080.
+- **T40 picture (`claude/t40-quality`):** vendor AWB per frame on by default, AE settles in < 1 s, day colours at the vendor level; sharpness (-28 %) and night luma (-16 %) still open.
+- **T31 AWB statistics sweeps** use the MXU2 vector unit by default after a load-time selftest (bit-exact against C, about 2.4x faster sweeps; tested on a T31X and a T31L).
+- **Open:** a T41 camera rebooted twice under 1080p + 360p at 25 fps 8000 kbit/s and a second one once (cause not found, investigation running); buffer sharing (`claude/t4x-bufshare`, vendor stream-slot default and `SetAvpuBsShare`) pending merge; IP/PB delta RE; defog strength sweep.
 
 ## RC2 work in progress (2026-10-17, branches, not in `next`)
 

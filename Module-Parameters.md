@@ -88,10 +88,13 @@ Stock-like defaults of RC1 (they ran overnight plus many application restarts). 
 
 ## T41 (experimental)
 
+Build switches (not parameters): `TX_ISP_T41_BRINGUP_PARAMS` and `TX_ISP_T41_TMO_SELFTEST` default to `n` since 2026-10-24 (smaller module); the bring-up parameters and `t41_tmo_map_selftest` exist only in a build with `=y`.
+
 Mostly read-only telemetry `t41_*` (AE/AWB/CCM/LSC/gamma states and error counters) plus bring-up switches (`t41_defer_*`, `t41_late_start_mask`, `t41_checkpoint_*`). Notable:
 
 | Parameter | Default | Meaning |
 |---|---|---|
+| `t41_defog` | 1 (0444) | Translated defog chain (on by default since 2026-10-24, tables fixed); 0 disables it. |
 | `t41_native_awb` | 1 (0444) | Use the privately owned, frame-driven calibrated AWB. |
 | `t41_ae_flicker_frequency_hz`, `t41_ae_flicker_*_lines` | - | Anti-flicker frequency and exposure line limits. |
 | `t41_adr_bypass` | - | Bypass ADR (diagnostic). |
