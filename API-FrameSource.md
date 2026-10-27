@@ -97,13 +97,11 @@ See also: [`IMP_FrameSource_CreateChn`](#imp_framesource_createchn)
 int IMP_FrameSource_EnableChn(int chnNum);
 ```
 
-Starts the channel. The sensor stream starts with the first enabled channel, and the buffers are allocated here.
+Starts the channel: the capture format is programmed into the frame device and the capture buffers are allocated here.
 
-**Returns:** 0 on success, -1 on error (no sensor, size too large, not enough buffer memory).
+**Returns:** 0 on success and when the channel is already running. -1 for a channel number out of range, when the channel was not created, when FrameSource is not initialised (T10 to T31), when the frame device cannot be opened or the format or buffer setup is refused, and on T10 to T31 when `nrVBs` plus the delay FIFO depth exceed the buffer limit. On T40 and T41 the pixel format must be NV12 and the size positive, otherwise -1.
 
-Call it after all consumers are bound, so no frame is produced before somebody can take it. Enabling an already running channel is not an error.
-
-Details not yet verified.
+Create the channel and set `SetFrameDepth` / `SetMaxDelay` first; both are read at this point. On T10 to T31 (except T20) the frame depth adds that many capture buffers to `nrVBs`. Bind the consumers before enabling, as in the typical order above.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -119,11 +117,9 @@ See also: [`IMP_FrameSource_DisableChn`](#imp_framesource_disablechn)
 int IMP_FrameSource_DisableChn(int chnNum);
 ```
 
-Stops the channel. Frames that the application still holds stay valid until they are released.
+Stops the channel and releases its capture buffers.
 
-**Returns:** 0 on success (also when the channel was not running), -1 for an invalid number.
-
-Details not yet verified.
+**Returns:** 0 on success and when the channel was not running. -1 for a channel number out of range, on T10 to T31 also when FrameSource is not initialised, and on T40 and T41 when stopping the stream fails.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -142,18 +138,16 @@ int IMP_FrameSource_GetChnAttr(int chnNum, IMPFSChnAttr *chn_attr);
 int IMP_FrameSource_SetChnAttr(int chnNum, IMPFSChnAttr *chn_attr);
 ```
 
-Reads or changes the attributes of a channel. Setting is only allowed while the channel is created and not running.
+Reads or changes the attribute structure of a channel. The values reach the hardware only when `EnableChn` runs.
 
 **Parameters**
 
 - `chnNum`: Channel number.
-- `chn_attr`: Attribute structure to read into or to apply.
+- `chn_attr`: Attribute structure to read into or to store.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 on a NULL pointer, a channel number out of range, or when the channel does not exist yet. `SetChnAttr` on T10 to T31 also returns -1 when `pixFmt` is not RAW and `picWidth` is not a multiple of 16, when channel 0 is not of type `FS_PHY_CHANNEL`, or when FrameSource is not initialised; `GetChnAttr` returns -1 until an attribute was set. On T40 and T41 `SetChnAttr` on a running channel returns -1 unless the structure is unchanged apart from the I2D and frame rate words.
 
-A change of the picture size has to be followed by a matching change of the encoder channel. For a rotated or cropped stream see `SetChnRotate`, `SetI2dAttr` and the crop fields of the structure.
-
-Details not yet verified.
+On T20 a picture or scaler output height that is not a multiple of 8 is rounded up (with a warning), and `GetChnAttr` reports the rounded value. The crop and scaler fields of the structure are applied at `EnableChn`.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -161,7 +155,7 @@ Details not yet verified.
 
 Used by: prudynt, raptor, timps.
 
-See also: [`IMP_FrameSource_CreateChn`](#imp_framesource_createchn)
+See also: [`IMP_FrameSource_CreateChn`](#imp_framesource_createchn), [`IMP_FrameSource_Get/SetI2dAttr`](#imp_framesource_getseti2dattr)
 
 ### IMP_FrameSource_SetYuvAlign
 
@@ -169,16 +163,14 @@ See also: [`IMP_FrameSource_CreateChn`](#imp_framesource_createchn)
 int IMP_FrameSource_SetYuvAlign(int chnNum, IMPFrameAlign *param);
 ```
 
-Asks for line padding of the YUV frames to a multiple of 8, 16 or 32 bytes.
+Asks for the YUV frames to be padded so that width and height are multiples of 8, 16 or 32.
 
 **Parameters**
 
 - `chnNum`: Channel number.
 - `param`: Enable flag and alignment of width and height.
 
-**Returns:** 0 when the channel size already satisfies the alignment, -1 (errno ENOTSUP) when padded frames would be needed.
-
-Details not yet verified.
+**Returns:** 0 when the channel size already satisfies the alignment (or alignment is disabled), -1 (errno ENOTSUP) when padded frames would be needed or the alignment code is out of range, 0x80010001 for a channel number of 7 or more, 0x80010008 for a missing channel or NULL parameter.
 
 **SoC:** T41
 
@@ -201,18 +193,16 @@ int IMP_FrameSource_GetFrameDepth(int chnNum, int *depth);
 int IMP_FrameSource_SetFrameDepth(int chnNum, int depth);
 ```
 
-Sets or reads how many frames the channel keeps ready for `GetFrame`. Without a depth, `GetFrame` has nothing to return.
+Sets or reads how many frames the application may hold at once through `GetFrame`.
 
 **Parameters**
 
 - `chnNum`: Channel number.
-- `depth`: Number of queued frames. 0 disables the queue and frees the frames in it.
+- `depth`: Number of frames. 0 removes the depth.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 for a channel number out of range or a NULL pointer; the setter on T40 and T41 also refuses a negative depth.
 
-The queue is separate from what the encoder sees through the bind. Use the smallest depth that works (1 or 2), since every frame is a full capture buffer.
-
-Details not yet verified.
+On T41 a depth of 0 makes `GetFrame` return 0 without a frame, and with the depth reached `GetFrame` waits for a `ReleaseFrame`, 2 s at most, then returns 0x80012000. On T40 `GetFrame` works without a depth. On T10 to T31 (except T20) the depth is added to the capture buffer count at `EnableChn`, so every frame costs a full capture buffer; keep it small.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -255,11 +245,9 @@ See also: [`IMP_FrameSource_ReleaseFrame`](#imp_framesource_releaseframe), [`IMP
 int IMP_FrameSource_ReleaseFrame(int chnNum, void *frame);
 ```
 
-Returns a frame obtained with `GetFrame` to the channel.
+Gives a frame obtained with `GetFrame` back to the channel. Release every frame, or the channel runs out of buffers.
 
-**Returns:** 0 on success, -1 for an invalid channel or pointer.
-
-Details not yet verified.
+**Returns:** 0 on success. -1 for a channel number out of range or a NULL frame; on T40 and T41 also when the channel is not running or the frame is not one of its buffers (or was already released).
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -275,11 +263,9 @@ See also: [`IMP_FrameSource_GetFrame`](#imp_framesource_getframe)
 int IMP_FrameSource_GetFrameEx(int chnNum, IMPFrameInfo **frame);
 ```
 
-Variant of `GetFrame` for T40 and T41 that returns the frame without the depth queue, straight from the channel.
+Variant of `GetFrame` for T40 and T41 that takes a frame straight from the capture queue and does not need `SetFrameDepth`.
 
-**Returns:** 0 on success, -1 on error or timeout.
-
-Details not yet verified.
+**Returns:** 0 on success, -1 for a channel number of 7 or more or a NULL pointer, otherwise the result of `GetFrame` (no frame within the wait).
 
 **SoC:** only in the vendor API of T40, T41
 
@@ -295,11 +281,9 @@ See also: [`IMP_FrameSource_ReleaseFrameEx`](#imp_framesource_releaseframeex)
 int IMP_FrameSource_ReleaseFrameEx(int chnNum, IMPFrameInfo *pframe);
 ```
 
-Gives back a frame obtained with `GetFrameEx`.
+Gives back a frame obtained with `GetFrameEx`; it does the same as `ReleaseFrame`.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
-
-Details not yet verified.
+**Returns:** 0 on success, -1 for a channel number of 7 or more, a NULL frame, or the errors of `ReleaseFrame`.
 
 **SoC:** only in the vendor API of T40, T41
 
@@ -342,16 +326,14 @@ Used by: raptor.
 /* IMP_FrameSource_SetFrameDepthCopyType: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Chooses whether frames of the depth queue are copies or are held in place (zero copy).
+Chooses whether frames of the depth queue are copies or are held in place (zero copy). Call it while the frame depth is 0.
 
 **Parameters**
 
 - `chnNum`: Channel number.
 - `bNoCopy`: Non-zero for zero copy.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
-
-Details not yet verified.
+**Returns:** 0 on success, -1 for an invalid channel, or when the frame depth is not in the required state: switching to zero copy needs depth 0, switching back needs the depth reset to 0 first.
 
 **SoC:** T31
 
@@ -516,11 +498,9 @@ Rotates, flips or mirrors the output of the channel with the hardware I2D block.
 - `chnNum`: Channel number.
 - `attr`: Enable flags for flip, mirror and rotate, and the angle.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success. Errors are the codes 0x80010001 (channel number 7 or more), 0x80010002 (NULL pointer) and 0x80010040 (channel does not exist or is not supported, or a forbidden flag combination).
 
-The attribute is stored in the channel and read when the channel is enabled; the hardware is not touched by the call itself. The encoder size has to follow a rotation by 90 degrees.
-
-Details not yet verified.
+The call only stores the attribute in the channel; `EnableChn` applies it, so a running channel takes a new attribute at its next enable. Flip together with mirror, or flip or mirror together with rotate, is refused. For a rotation the frame width and height must be multiples of 8 (width of 16 for 90 and 270 degrees) and the angle 0, 90, 180 or 270, otherwise `EnableChn` fails. The encoder size has to follow a rotation by 90 degrees.
 
 **SoC:** T40 and T41
 
@@ -539,16 +519,14 @@ int IMP_FrameSource_GetPool(int chnNum);
 int IMP_FrameSource_SetPool(int chnNum, int poolId);
 ```
 
-Binds the channel's buffers to a memory pool created with `IMP_System_MemPoolRequest`, or reads the pool id.
+Records which memory pool a channel is bound to (created with `IMP_System_MemPoolRequest`), or reads it back.
 
 **Parameters**
 
 - `chnNum`: Channel number.
 - `poolId`: Id of the pool. Set it before `EnableChn`.
 
-**Returns:** The getter returns the pool id; the setter returns 0 or -1.
-
-Details not yet verified.
+**Returns:** Checked on T31 and T41: the getter returns the pool id, or -1 if none was set or the channel is invalid. The setter returns 0, or -1 for an invalid channel or a negative id; on T31 also when a pool is already set for the channel, on T41 also when the channel does not exist or is already running.
 
 **SoC:** T23, T31, T41
 
@@ -558,7 +536,7 @@ Details not yet verified.
 
 Used by: raptor.
 
-**Difference from the vendor library:** Real pools on T23 and T31. On T41 the id is only recorded and the buffers still come from the normal memory.
+**Difference from the vendor library:** In OpenIMP a pool is a name only: every channel takes its buffers from the one common memory arena, so `SetPool` reserves nothing and has no effect on where the buffers come from.
 
 ### IMP_FrameSource_ClearPoolId
 
@@ -586,11 +564,9 @@ A channel that is filled by the application instead of the sensor, for example t
 int IMP_FrameSource_DequeueBuffer(int chnNum, IMPFrameInfo **frame);
 ```
 
-Takes an empty buffer of an injection channel, which the application then fills with an NV12 picture.
+Takes a free buffer of an injection channel (T40 and T41); the application then fills it with an NV12 picture and hands it back with `QueueBuffer`.
 
-**Returns:** 0 on success, -1 on error.
-
-Details not yet verified.
+**Returns:** 0 on success with the frame in `*frame`; -1 for a bad channel or NULL pointer, when the injection channel is not enabled, or when no buffer is free.
 
 **SoC:** only in the vendor API of T40, T41
 
@@ -606,11 +582,9 @@ See also: [`IMP_FrameSource_QueueBuffer`](#imp_framesource_queuebuffer)
 int IMP_FrameSource_QueueBuffer(int chnNum, const IMPFrameInfo *frame);
 ```
 
-Hands a filled buffer of an injection channel to the consumers of the channel.
+Hands a filled buffer of an injection channel to its consumers. The CPU cache is written back first, and a frame without time stamp gets the current system time stamp.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
-
-Details not yet verified.
+**Returns:** 0 on success, -1 when the channel is not enabled or the frame is not a buffer obtained with `DequeueBuffer`.
 
 **SoC:** only in the vendor API of T40, T41
 
@@ -626,11 +600,9 @@ See also: [`IMP_FrameSource_DequeueBuffer`](#imp_framesource_dequeuebuffer)
 int IMP_FrameSource_ExternInject_CreateChn(int chnNum, IMPFSChnAttr *chnAttr);
 ```
 
-Creates an injection channel, a channel without sensor that is fed by the application.
+Creates an injection channel (T40 and T41): a channel without sensor that is fed by the application. Use a channel number that the sensor channels do not use.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
-
-Details not yet verified.
+**Returns:** 0 on success, -1 for a channel number of 7 or more, a NULL attribute, a width that is not a positive multiple of 16, a height of 0 or less, a pixel format other than NV12, a scaler on channel 0, a channel number that is already a sensor channel, or an injection channel that already exists.
 
 **SoC:** only in the vendor API of T40, T41
 
@@ -646,11 +618,9 @@ See also: [`IMP_FrameSource_DequeueBuffer`](#imp_framesource_dequeuebuffer)
 int IMP_FrameSource_ExternInject_DestroyChn(int chnNum);
 ```
 
-Destroys an injection channel.
+Destroys an injection channel. Disable it first.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
-
-Details not yet verified.
+**Returns:** 0 on success, -1 for a bad channel number, when the channel does not exist, or while it is still enabled.
 
 **SoC:** only in the vendor API of T40, T41
 
@@ -664,11 +634,9 @@ Details not yet verified.
 int IMP_FrameSource_ExternInject_EnableChn(int chnNum);
 ```
 
-Starts the injection channel, so buffers can be dequeued.
+Starts the injection channel and allocates its buffers (`nrVBs`, 3 if unset, at most 8), so buffers can be dequeued.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
-
-Details not yet verified.
+**Returns:** 0 on success and when already enabled, -1 when the channel does not exist or the frame memory cannot be allocated.
 
 **SoC:** only in the vendor API of T40, T41
 
@@ -682,11 +650,9 @@ Details not yet verified.
 int IMP_FrameSource_ExternInject_DisableChn(int chnNum);
 ```
 
-Stops the injection channel.
+Stops the injection channel and frees its buffers.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
-
-Details not yet verified.
+**Returns:** 0 on success, -1 when the channel does not exist or a consumer (such as the encoder) still holds a frame.
 
 **SoC:** only in the vendor API of T40, T41
 
@@ -724,11 +690,14 @@ Reads the state of a channel as a number.
 /* IMP_FrameSource_SetDirectModeAttr: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Selects the direct (online) mode between ISP and encoder, in which frames are not routed through a memory buffer.
+Stores and reads back the data threshold of the direct (online) mode of a channel. OpenIMP only records the value.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Parameters**
 
-Details not yet verified.
+- `chn`: Channel number.
+- `data_threshold`: Threshold value.
+
+**Returns:** 0 on success, -1 when the channel has no attribute yet or the pointer is NULL.
 
 **SoC:** T23
 
@@ -742,16 +711,14 @@ Details not yet verified.
 /* IMP_FrameSource_SetSource: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Declares which physical channel an extension channel (`FS_EXT_CHANNEL`) is derived from.
+Declares which physical channel an extension channel (`FS_EXT_CHANNEL`) is derived from; the value is stored in the channel.
 
 **Parameters**
 
 - `extchnNum`: Number of the extension channel.
 - `sourcechnNum`: Number of the physical channel it is cut from, 0 to 2.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
-
-Details not yet verified.
+**Returns:** 0 on success, -1 for an extension channel number out of range, a source channel of 3 or more, or when FrameSource is not initialised.
 
 **SoC:** T31
 
@@ -765,11 +732,9 @@ Details not yet verified.
 int IMP_FrameSource_EnableChnUndistort(int chnNum);
 ```
 
-Switches the lens distortion correction of the channel on. Accepted, no effect in OpenIMP (the call returns 0).
+Switches the lens distortion correction of the channel on. Accepted, no effect in OpenIMP.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
-
-Details not yet verified.
+**Returns:** 0, or -1 for a channel number out of range.
 
 ### IMP_FrameSource_DisableChnUndistort
 
@@ -779,9 +744,7 @@ int IMP_FrameSource_DisableChnUndistort(int chnNum);
 
 Switches the lens distortion correction of the channel off. Accepted, no effect in OpenIMP.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
-
-Details not yet verified.
+**Returns:** 0, or -1 for a channel number out of range.
 
 ### IMP_FrameSource_SetFrameOffset
 
@@ -791,9 +754,7 @@ int IMP_FrameSource_SetFrameOffset(int chnNum, int offset);
 
 Sets a frame offset for the channel. Accepted and ignored, returns 0.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
-
-Details not yet verified.
+**Returns:** 0, or -1 for a channel number out of range.
 
 ### IMP_FrameSource_CloseNCUInfo
 
@@ -801,8 +762,6 @@ Details not yet verified.
 /* IMP_FrameSource_CloseNCUInfo: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Turns off the per-frame NCU information of the buffer manager. Internal helper of the vendor library, kept for compatibility.
+Sets the flag that turns off the per-frame NCU information of the buffer manager. Internal helper of the vendor library, kept for compatibility.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
-
-Details not yet verified.
+**Returns:** 0 on success, -1 when the buffer manager does not exist yet.

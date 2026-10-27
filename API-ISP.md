@@ -126,11 +126,11 @@ See also: [`IMP_ISP_EnableSensor`](#imp_isp_enablesensor), [`IMP_ISP_DelSensor`]
 int IMP_ISP_DelSensor(IMPSensorInfo *pinfo);
 ```
 
-Removes a registered sensor from the ISP driver.
+Unregisters the sensor from the ISP driver and releases the buffers the library kept for it. The sensor has to be disabled first.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success. -1 on T10 to T31 when the ISP is not open or the sensor is still enabled, and when the driver refuses the request (the driver's result is returned). On T40 and T41 -1 for a video input out of range, a NULL pointer, when no sensor is registered, or while it is enabled.
 
-Details not yet verified.
+On T40 the call only deselects the input, since the sensor kernel module owns the sensor device; on T41 it also releases the sensor I2C client, so a new sensor can be registered without reloading the module.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -146,13 +146,11 @@ See also: [`IMP_ISP_AddSensor`](#imp_isp_addsensor)
 int IMP_ISP_EnableSensor(void);
 ```
 
-Powers up the registered sensor and starts its data stream into the ISP.
+Starts the registered sensor and links it into the ISP data path.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success. -1 on T10 to T31 when the ISP is not open, no sensor was registered, or a driver request fails. On T40 and T41 -1 for a video input out of range, a NULL pointer, when no sensor is registered or a driver request fails; calling it on an enabled sensor returns 0.
 
-Do it before `IMP_System_Init` (the usual start-up order of the vendor samples). The `_VI` form selects the sensor input on dual-sensor SoCs.
-
-Details not yet verified.
+Do it before `IMP_System_Init`, as in the typical order above. The `_VI` form selects the sensor input on dual-sensor SoCs.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -168,11 +166,9 @@ See also: [`IMP_ISP_DisableSensor`](#imp_isp_disablesensor)
 int IMP_ISP_DisableSensor(void);
 ```
 
-Stops the sensor stream and powers the sensor down.
+Stops the sensor and unlinks it from the ISP data path.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
-
-Details not yet verified.
+**Returns:** 0 on success. -1 on T10 to T31 when the ISP is not open, no sensor was selected, or a driver request fails. On T40 and T41 -1 for a video input out of range or a failing driver request; calling it when the sensor is not enabled returns 0.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -225,18 +221,16 @@ int IMP_ISP_Tuning_GetSensorFPS(uint32_t *fps_num, uint32_t *fps_den);
 int IMP_ISP_Tuning_SetSensorFPS(uint32_t fps_num, uint32_t fps_den);
 ```
 
-Sets or reads the frame rate of the sensor as a fraction.
+Sets or reads the frame rate of the sensor as a fraction (numerator and denominator, each packed into 16 bits for the driver).
 
 **Parameters**
 
-- `fps_num`: Numerator, for example 25.
-- `fps_den`: Denominator, for example 1.
+- `fps_num`: Numerator, for example 25. At most 65535.
+- `fps_den`: Denominator, for example 1. Must not be 0.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 for a zero denominator or a NULL pointer. The setter on T40 and T41 also refuses a video input other than the main one and values above 65535. T10 to T31 also return -1 outside the tuning session, except T23, whose frame-rate calls do not check it.
 
-On T40 and T41 the arguments are the video input and a frame-rate structure instead of two integers. Whether the sensor driver rounds the value to a supported rate was not checked, so read the value back.
-
-Details not yet verified.
+On T40 and T41 the arguments are the video input and, on T41, a frame-rate structure (on T40 two pointers) instead of two integers. On T23 the call also retimes the frame source to the new rate. Except on T23 the getter returns the last known rate even when the driver request fails. The sensor driver decides whether it rounds the value to a rate it supports, so read the value back.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -254,11 +248,11 @@ See also: [`IMP_FrameSource_Get/SetChnAttr`](#imp_framesource_getsetchnattr)
 int IMP_ISP_Tuning_GetSensorAttr(IMPISPSENSORAttr *attr);
 ```
 
-Reads the description of the registered sensor (name, resolution, bus, frame rate range).
+Reads the sensor timing into `IMPISPSENSORAttr`: horizontal and vertical total size (`hts`, `vts`), frame rate and picture width and height (20 bytes).
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 for a NULL pointer. On T31 a driver without the call leaves the structure zero except for `fps`, which then holds the last rate set with `SetSensorFPS`; on T23 the driver's answer is copied unchanged, and T40 and T41 pass the structure to the driver.
 
-Details not yet verified.
+Only on T23, T31, T40 and T41.
 
 **SoC:** only in the vendor API of T23, T31, T40, T41
 
@@ -299,13 +293,15 @@ Used by: raptor.
 /* IMP_ISP_SetDefaultBinPath: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Sets or reads the path of the ISP tuning binary (`.bin`) that the library loads at start-up.
+Sets or reads the path of the ISP tuning binary (`.bin`) loaded at start-up.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Parameters**
 
-Set it before `IMP_ISP_AddSensor`. The default directory is `/etc/sensor`.
+- `path`: Path string. On T10 to T31 and T23 at most 63 characters; the getter's buffer needs 64 bytes. On T40 and T41 the first argument is the video input (main only).
 
-Details not yet verified.
+**Returns:** 0 on success. The setter returns -1 for a NULL pointer, a path that is too long, and on T10 to T31 when the ISP is not open or the sensor is already running. The getter returns -1 for a NULL pointer, when the ISP is not open or no sensor was added (T10 to T31), or on T40 and T41 when no path was ever set and no default file is known.
+
+Call the setter after `IMP_ISP_Open` and before `IMP_ISP_AddSensor` (T40 and T41 refuse it once a sensor is added). On T41, when no path was set, the getter reports `/etc/sensor/<sensor>-t41.bin` if that file exists.
 
 **SoC:** only in the vendor API of T23, T31, T40, T41
 
@@ -323,11 +319,13 @@ Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_
 /* IMP_ISP_Tuning_SwitchBin: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Loads another tuning binary while running (for example a night set).
+Switches the ISP tuning binary while running: with `enable` 1 it loads the file named in `bname`, with 0 it returns to the sensor's default bin.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Parameters**
 
-Details not yet verified.
+- `attr`: `IMPISPBinAttr` with `enable` and the file name (64 bytes on T40, 128 on T41); the name is always terminated in the copy sent to the driver.
+
+**Returns:** 0 on success. Failures: T40 -4 (video input of 4 or more), -9 (NULL), -5 (tuning not running), -10 (`enable` not 0 or 1), -6 (driver refused). T41 uses the same numbers as -4096 plus the code (-4096+12 for the input, whose limit is 2).
 
 **SoC:** only in the vendor API of T23, T40, T41
 
@@ -346,11 +344,9 @@ Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_
 /* IMP_ISP_SetFrameDrop: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Sets or reads a frame drop pattern, which makes the ISP skip frames.
+Sets or reads the frame drop pattern, which makes the ISP skip frames: three channels, each with an enable flag and a pattern size.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
-
-Details not yet verified.
+**Returns:** 0 on success, -1 for a NULL pointer or a missing ISP; otherwise the driver's result. On T40 and T41 only the main input is accepted and the setter refuses a size above 31 or an enable value out of range.
 
 **SoC:** only in the vendor API of T23, T31, T40, T41
 
@@ -373,14 +369,12 @@ Writes or reads a register of the sensor directly through the ISP.
 
 **Parameters**
 
-- `reg`: Sensor register address.
+- `reg`: Sensor register address. On T41 an `{addr, value}` structure after the video input; on T40 pointers after the video input.
 - `value`: Value to write, or the output for the read.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 for a NULL pointer, a missing or closed ISP, when no sensor runs, or for a sensor on an SPI bus (only I2C sensors are supported on T10 to T31); otherwise the driver's result. On T40 and T41 only the main input is accepted.
 
 For debugging and tuning only; the sensor driver does not know about changes made this way.
-
-Details not yet verified.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -401,13 +395,11 @@ int IMP_ISP_Tuning_GetExpr(IMPISPExpr *expr);
 int IMP_ISP_Tuning_SetExpr(IMPISPExpr *expr);
 ```
 
-Reads the exposure mode and integration time in use, or overrides them. `IMPISPExpr` holds the mode (auto or manual) and the integration time, in lines or in microseconds.
+Reads the exposure mode and integration time in use, or sets them. `IMPISPExpr` is a union: the setter uses `s_attr` (mode, unit line or microsecond, time) and the getter fills `g_attr` (mode, current, minimum and maximum integration time, microseconds per line).
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 for a NULL pointer or outside the tuning session; otherwise the driver's result.
 
-A manual setting stops the auto exposure; set the mode back to auto to resume. The structure carries no gain fields. Details of the clamping were not checked.
-
-Details not yet verified.
+A manual mode setting stops the auto exposure; set the mode back to auto to resume. The structure carries no gain fields; limit the gain with `SetMaxAgain` / `SetMaxDgain`. Clamping of the time is done by the driver.
 
 **SoC:** not in the vendor API of T40, T41
 
@@ -427,13 +419,11 @@ See also: [`IMP_ISP_Tuning_GetEVAttr`](#imp_isp_tuning_getevattr), [`IMP_ISP_Tun
 int IMP_ISP_Tuning_GetEVAttr(IMPISPEVAttr *attr);
 ```
 
-Reads the exposure state into `IMPISPEVAttr`, an array of six 32-bit values. The order of the values follows the vendor library of the SoC.
+Reads the exposure state into `IMPISPEVAttr`, an array of six 32-bit values filled by the driver. The meaning of the values is the driver's.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 for a NULL pointer or outside the tuning session. On T23 the 24 bytes are copied out even when the driver request failed.
 
-Use it for telemetry; to see how bright the scene is, read `GetTotalGain`.
-
-Details not yet verified.
+Use it for telemetry; to see how bright the scene is, read `GetTotalGain` or `GetAeLuma`.
 
 **SoC:** not in the vendor API of T40, T41
 
@@ -482,17 +472,15 @@ See [Beyond the Vendor](Beyond-the-Vendor): [New in RC1 (since the 2026-10-06 st
 int IMP_ISP_Tuning_SetMaxAgain(uint32_t gain);
 ```
 
-Limits the analogue gain the auto exposure may use.
+Sets or reads the ceiling of the analogue gain the auto exposure may use.
 
 **Parameters**
 
-- `gain`: Maximum analogue gain in the gain unit of the ISP. The vendor T21 documentation gives 0 for 1x and 32 for 2x, which suggests a logarithmic scale; other SoCs were not checked.
+- `gain`: Ceiling in the gain unit of the ISP driver; the library passes the value on unchanged. 0 means no ceiling and 1 the smallest ceiling (1x) in the sensor-hold code of OpenIMP.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 for a NULL pointer (getter) or outside the tuning session; otherwise the driver's result. A failed getter stores 0 in the output.
 
-Lowering it reduces noise in the dark at the price of a darker picture or longer integration time.
-
-Details not yet verified.
+Lowering it reduces noise in the dark at the price of a darker picture or longer integration time. The ceiling only binds while the auto exposure runs.
 
 **SoC:** not in the vendor API of T40, T41
 
@@ -511,11 +499,9 @@ Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_
 int IMP_ISP_Tuning_SetMaxDgain(uint32_t gain);
 ```
 
-Limits the digital gain the auto exposure may use.
+Sets or reads the ceiling of the digital gain the auto exposure may use.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
-
-Details not yet verified.
+**Returns:** 0 on success, -1 for a NULL pointer (getter) or outside the tuning session; otherwise the driver's result. A failed getter stores 0 in the output.
 
 **SoC:** not in the vendor API of T40, T41
 
@@ -536,17 +522,15 @@ int IMP_ISP_Tuning_GetBacklightComp(uint32_t *pstrength);
 int IMP_ISP_Tuning_SetBacklightComp(uint32_t strength);
 ```
 
-Sets the strength of backlight compensation.
+Sets or reads the strength of backlight compensation.
 
 **Parameters**
 
-- `strength`: Strength; the scale was not verified.
+- `strength`: Strength; the library passes it on unchanged, the range is the driver's.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 for a NULL pointer (getter) or outside the tuning session; otherwise the driver's result.
 
-On T41 the open driver answers -EOPNOTSUPP (the call fails instead of being accepted without effect). On T40 the value is only stored.
-
-Details not yet verified.
+Only on T23 and T31. A driver that does not support the control makes the call fail instead of being accepted without effect.
 
 **SoC:** only in the vendor API of T23, T31
 
@@ -565,17 +549,13 @@ int IMP_ISP_Tuning_GetHiLightDepress(uint32_t *pstrength);
 int IMP_ISP_Tuning_SetHiLightDepress(uint32_t strength);
 ```
 
-Sets how strongly very bright areas are held down.
+Sets or reads how strongly very bright areas are held down.
 
 **Parameters**
 
-- `strength`: 0 switches the function off; the vendor T21 documentation gives 0 to 10 as the range.
+- `strength`: Strength; the library passes it on unchanged, the range is the driver's.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
-
-On T41 the open driver answers -EOPNOTSUPP. On T40 the value is only stored.
-
-Details not yet verified.
+**Returns:** 0 on success, -1 for a NULL pointer (getter) or outside the tuning session; otherwise the driver's result.
 
 **SoC:** not in the vendor API of T40, T41
 
@@ -619,11 +599,15 @@ Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_
 /* IMP_ISP_Tuning_SetIntegrationTime: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Sets or reads the exposure integration time, either as a value or as a range for the auto exposure.
+Sets or reads the exposure integration time of the legacy interface, either as a fixed value or as an upper limit for the auto exposure.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Parameters**
 
-Details not yet verified.
+- `itattr`: Structure with the mode (0 auto, 1 manual, 2 limit), the integration time and the maximum integration time.
+
+**Returns:** 0 on success, -1 for a NULL pointer, a mode other than 0 to 2, or outside the tuning session. On T20 and T21 a manual integration time of 256 or more is refused with -1.
+
+Mode 1 fixes the integration time; mode 2 sets the maximum the auto exposure may use; mode 0 returns to auto. The getter reports mode 1 for a fixed time, 0 otherwise. Only on T10, T20, T21 and T30; newer SoCs use `SetExpr`.
 
 **SoC:** only in the vendor API of T10, T20, T21, T30
 
@@ -633,7 +617,7 @@ Details not yet verified.
 
 Used by: timps.
 
-**Difference from the vendor library:** On T21 the range part (upper limit of the auto exposure time) is honoured by OpenIMP; the vendor library ignores it.
+**Difference from the vendor library:** 
 See [Beyond the Vendor](Beyond-the-Vendor): [Behaviour that differs from the vendor (better or deviating on purpose)](Beyond-the-Vendor#behaviour-that-differs-from-the-vendor-better-or-deviating-on-purpose).
 
 ### IMP_ISP_Tuning_Get/SetAeAttr
@@ -643,11 +627,11 @@ int IMP_ISP_Tuning_GetAeAttr(void *ae_attr);
 int IMP_ISP_Tuning_SetAeAttr(void *ae_attr);
 ```
 
-Reads or changes the AE attributes block (targets, speed, exposure limits) in one structure.
+Reads or changes the AE attribute block in one structure.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 for a NULL pointer or outside the tuning session; otherwise the driver's result.
 
-Details not yet verified.
+Only on T23 and T31. The library converts between the public structure and the layout the driver uses; the meaning of the values is the driver's.
 
 **SoC:** only in the vendor API of T23, T31
 
@@ -763,11 +747,11 @@ Details not yet verified.
 /* IMP_ISP_Tuning_SetAeMin: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Sets or reads the lower limit of the exposure (minimum integration time and gain) of the auto exposure.
+Sets or reads the lower limit of the exposure (minimum integration time and gain) for the auto exposure.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 for a NULL pointer or outside the tuning session; otherwise the driver's result.
 
-Details not yet verified.
+Only on T21, T23 and T31.
 
 **SoC:** only in the vendor API of T21, T23, T31
 
@@ -786,11 +770,11 @@ int IMP_ISP_Tuning_GetAeTargetList(IMPISPAETargetList *at_list);
 int IMP_ISP_Tuning_SetAeTargetList(IMPISPAETargetList *at_list);
 ```
 
-Sets or reads the table that maps total gain to the AE brightness target, so the target can fall in the dark.
+Sets or reads the table (10 values, `IMPISPAETargetList`) that maps total gain to the AE brightness target, so the target can fall in the dark.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success. -1 for a NULL pointer on T31 and T10 to T30, and on T31 also outside the tuning session or on a driver failure.
 
-Details not yet verified.
+Only on T23 and T31. On T31 the table reaches the driver. In the T-series library code for the other SoCs (T10 to T30) the table is only kept in memory and read back.
 
 **SoC:** only in the vendor API of T23, T31
 
@@ -811,9 +795,9 @@ Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_
 
 Sets or reads the metering weights of the AE grid; zones with a higher weight count more.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 for a NULL pointer or outside the tuning session; otherwise the driver's result. On T40 and T41 -1 for a video input out of range or NULL (the first argument is the video input).
 
-Details not yet verified.
+The grid size and weight range are defined by the driver.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -832,9 +816,9 @@ Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_
 
 Reads or sets the histogram parameters of the AE (bin thresholds and weights).
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 for a NULL pointer or outside the tuning session; otherwise the driver's result.
 
-Details not yet verified.
+Not on T40 and T41.
 
 **SoC:** not in the vendor API of T40, T41
 
@@ -874,9 +858,9 @@ Details not yet verified.
 
 Sets or reads a region of interest for the exposure metering.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 for a NULL pointer or outside the tuning session; otherwise the driver's result.
 
-Details not yet verified.
+On T20 the 4-byte region is handed to the driver by value instead of through a pointer. Not on T40 and T41.
 
 **SoC:** not in the vendor API of T40, T41
 
@@ -896,9 +880,9 @@ Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_
 
 Reads the upper limit of the AE integration time.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 for a NULL pointer or outside the tuning session; otherwise the driver's result. A failed read stores 0 in the output.
 
-Details not yet verified.
+Only on T23 and T31.
 
 **SoC:** only in the vendor API of T23, T31
 
@@ -916,11 +900,11 @@ Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_
 /* IMP_ISP_Tuning_SetAe_IT_MAX: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Sets the upper limit of the AE integration time. A short limit reduces motion blur and raises gain instead.
+Sets the upper limit of the AE integration time. A short limit reduces motion blur and makes the auto exposure raise gain instead.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 outside the tuning session; otherwise the driver's result.
 
-Details not yet verified.
+Only on T23 and T31. On the other T-series SoCs use `SetIntegrationTime` in mode 2.
 
 **SoC:** only in the vendor API of T23, T31
 
@@ -940,9 +924,9 @@ Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_
 
 Freezes the current exposure (non-zero) or releases it (zero).
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 outside the tuning session; otherwise the driver's result.
 
-Details not yet verified.
+Only on T23 and T31 (the T20 and T21 drivers have no freeze). OpenIMP's own hold for test patterns uses gain ceilings and a manual integration time instead, because those work on every driver.
 
 **SoC:** only in the vendor API of T23, T31
 
@@ -1006,13 +990,11 @@ Reads or sets the white balance mode and, for manual mode, the red and blue gain
 
 **Parameters**
 
-- `wb`: `IMPISPWB`: `mode` (`IMPISP_WB_MODE_AUTO` or `IMPISP_WB_MODE_MANUAL`; the field also takes the other values of the driver's white-balance mode enum, which are fixed presets), `rgain` and `bgain`. On T20 the gains are Q7 (128 is 1.0) and only the low 8 bits count.
+- `wb`: `IMPISPWB`: `mode` (`IMPISP_WB_MODE_AUTO` or `IMPISP_WB_MODE_MANUAL`; the driver's other white-balance preset values pass through unchanged), `rgain` and `bgain`.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 for a NULL pointer or outside the tuning session; otherwise the driver's result.
 
-Manual mode needs the gains in the structure; auto mode ignores them.
-
-Details not yet verified.
+Manual mode needs the gains in the structure; auto mode ignores them. OpenIMP's own hold for test patterns switches to manual mode with the gains read from `GetWB_Statis` and restores the previous setting afterwards.
 
 **SoC:** not in the vendor API of T40, T41
 
@@ -1024,8 +1006,6 @@ Used by: prudynt, raptor, timps.
 
 Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_` prefix.
 
-**Difference from the vendor library:** On T21, auto mode could show a magenta picture in one test; open.
-
 See also: [`IMP_ISP_Tuning_GetWB_Statis`](#imp_isp_tuning_getwb_statis)
 
 ### IMP_ISP_Tuning_GetWB_Statis
@@ -1036,9 +1016,7 @@ int IMP_ISP_Tuning_GetWB_Statis(IMPISPWB *wb);
 
 Reads the colour temperature and gains that the AWB currently uses.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
-
-Details not yet verified.
+**Returns:** 0 on success, -1 for a NULL pointer or outside the tuning session; otherwise the driver's result. Only `rgain` and `bgain` are written (unpacked from one 32-bit word); `mode` is left alone.
 
 **SoC:** not in the vendor API of T40, T41
 
@@ -1058,9 +1036,7 @@ int IMP_ISP_Tuning_GetWB_GOL_Statis(IMPISPWB *wb);
 
 Reads the global AWB statistics (mean R, G, B of the picture).
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
-
-Details not yet verified.
+**Returns:** 0 on success, -1 for a NULL pointer or outside the tuning session; otherwise the driver's result. Only `rgain` and `bgain` are written (unpacked from one 32-bit word); `mode` is left alone.
 
 **SoC:** only in the vendor API of T21, T23, T31
 
@@ -1120,11 +1096,9 @@ Details not yet verified.
 
 Sets or reads the weights of the AWB zones.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 for a NULL pointer or outside the tuning session; otherwise the driver's result. On T40 and T41 the first argument is the video input; an invalid input or NULL gives -1.
 
 On T23 and T31 the stock driver treats this as a no-op, and OpenIMP matches that.
-
-Details not yet verified.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -1164,11 +1138,9 @@ Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_
 
 Reads or sets the AWB histogram parameters.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 for a NULL pointer or outside the tuning session; otherwise the driver's result.
 
 A no-op on T23 and T31, like the stock driver.
-
-Details not yet verified.
 
 **SoC:** not in the vendor API of T40, T41
 
@@ -1317,9 +1289,7 @@ Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_
 
 Reads or sets the red, green and blue correction coefficients of the white balance.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
-
-Details not yet verified.
+**Returns:** 0 on success, -1 for a NULL pointer or outside the tuning session; otherwise the driver's result.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -1414,13 +1384,15 @@ int IMP_ISP_Tuning_GetBcshHue(unsigned char *phue);
 int IMP_ISP_Tuning_SetBcshHue(unsigned char hue);
 ```
 
-Sets or reads the hue rotation (one byte). The scale was not verified.
+Sets or reads the hue rotation (one byte).
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Parameters**
 
-On T40 and T41 the call takes the video input and a pointer to the byte.
+- `hue`: Hue byte. On T40 and T41 a pointer to the byte, after the video input.
 
-Details not yet verified.
+**Returns:** 0 on success, -1 for a NULL pointer or outside the tuning session; otherwise the driver's result. On T40 the codes are -4 (video input out of range), -9 (NULL pointer), -5 (tuning not running) and -6 (driver refused); the T40 getter returns the byte cached by the last set (128 before any set) and does not ask the driver. T41 takes only the main input and returns -1 otherwise.
+
+On T40 the driver maps the byte 0 to 255 onto a hue angle of 0 to 120 degrees.
 
 **SoC:** only in the vendor API of T23, T31, T40, T41
 
@@ -1598,11 +1570,9 @@ Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_
 
 Sets or reads the gamma curve table.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 for a NULL pointer or outside the tuning session; otherwise the driver's result.
 
 A curve that falls anywhere is rejected. On T23 the new curve is applied at once.
-
-Details not yet verified.
 
 **SoC:** not in the vendor API of T40, T41
 
@@ -1753,11 +1723,9 @@ Switches individual ISP processing blocks on or off (bypass bits).
 
 - `ispmodule`: Bit field with one bit per processing block (`IMPISPModuleCtl`).
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 for a NULL pointer; on T31 also when the driver refuses the request.
 
-Useful to find out which block causes an artefact. On T41 the driver may refuse the control.
-
-Details not yet verified.
+On T23 and T31 the mask goes to the driver. On T21 the driver request is tried and a refusal is ignored, the value being kept. On T20 the mask is only kept in the library and read back. Only the module bits the driver knows have an effect.
 
 **SoC:** not in the vendor API of T10, T20, T30
 
@@ -1860,9 +1828,7 @@ int IMP_ISP_Tuning_SetDPC_Strength(uint32_t ratio);
 
 Sets or reads the strength of the dead pixel correction, as a percentage.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
-
-Details not yet verified.
+**Returns:** 0 on success, -1 for a NULL pointer or outside the tuning session; otherwise the driver's result.
 
 **SoC:** only in the vendor API of T23, T31
 
@@ -1883,9 +1849,9 @@ int IMP_ISP_Tuning_SetDRC_Strength(uint32_t ratio);
 
 Sets or reads the strength of the dynamic range compression (it brings out dark areas).
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 for a NULL pointer or outside the tuning session; otherwise the driver's result.
 
-Details not yet verified.
+On T20 the strength is limited to 255; if the driver refuses the ratio control, the call falls back to the strength field of the DRC attribute block.
 
 **SoC:** only in the vendor API of T21, T23, T31
 
@@ -1949,9 +1915,13 @@ int IMP_ISP_Tuning_SetDefog_Strength(uint8_t *ratio);
 
 Sets or reads the defog strength.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Parameters**
 
-Details not yet verified.
+- `ratio`: Pointer to the strength byte (the setter takes the pointer too).
+
+**Returns:** 0 on success, -1 for a NULL pointer or outside the tuning session (T10 to T31); otherwise the driver's result.
+
+On T40 and T41 the call is an OpenIMP extension of the single-argument form: 0 to 255, 128 neutral, applied through the module ratio of the ISP firmware (the vendor's own defog strength call is a stub there), main sensor only; the getter returns 128 while the unit is not enabled.
 
 **SoC:** only in the vendor API of T23, T31
 
@@ -2077,11 +2047,11 @@ int IMP_ISP_Tuning_GetSinterStrength(uint32_t *ratio);
 int IMP_ISP_Tuning_SetSinterStrength(uint32_t ratio);
 ```
 
-Sets the strength of the spatial (2D) noise reduction as a ratio.
+Sets the strength of the spatial (2D) noise reduction as a ratio; 128 is the neutral value.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 outside the tuning session; otherwise the driver's result.
 
-Details not yet verified.
+On T21 the strength is converted to the sinter block of the driver. On T20 it is scaled to a percentage of the table (capped at 200 percent). The vendor library uses a different driver control there.
 
 **SoC:** not in the vendor API of T40, T41
 
@@ -2100,11 +2070,11 @@ int IMP_ISP_Tuning_GetTemperStrength(uint32_t *ratio);
 int IMP_ISP_Tuning_SetTemperStrength(uint32_t ratio);
 ```
 
-Sets the strength of the temporal (3D) noise reduction as a ratio.
+Sets the strength of the temporal (3D) noise reduction as a ratio; 128 is the neutral value.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 outside the tuning session; otherwise the driver's result.
 
-Details not yet verified.
+On T20 the strength is scaled to a percentage of the table (capped at 200 percent) and the getter returns the last value set.
 
 **SoC:** not in the vendor API of T40, T41
 
@@ -2166,13 +2136,11 @@ Switches the ISP between day mode and night mode, or reads the mode.
 
 **Parameters**
 
-- `mode`: `IMPISP_RUNNING_MODE_DAY` (0) or `IMPISP_RUNNING_MODE_NIGHT` (1).
+- `mode`: `IMPISP_RUNNING_MODE_DAY` (0) or `IMPISP_RUNNING_MODE_NIGHT` (1). On T40 and T41 a pointer to the mode, after the video input.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success. -1 for a NULL pointer or outside the tuning session (T10 to T31, except T23, which does not check the session); otherwise the driver's result. On T40: -4 for a video input out of range or a mode outside the vendor range, -9 for NULL, -5 when tuning is not running on the getter, -6 when the driver refuses the getter. T41 takes only the main input.
 
-The IR-cut filter and the IR LEDs are not switched by this call (it is a user-space and driver call only); the application drives them. A common sequence for night is IR-cut off, LEDs on, then this call.
-
-Details not yet verified.
+The library does not switch the IR-cut filter or the IR LEDs; the application drives them. On T20 and T21 a successful switch re-applies brightness, contrast and saturation for the new mode. On T23 the call restarts the frame source change wait.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -2216,9 +2184,7 @@ int IMP_ISP_Tuning_SetSceneMode(IMPISPSceneMode mode);
 
 Selects a scene preset (auto, indoor, outdoor and so on).
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
-
-Details not yet verified.
+**Returns:** 0 on success, -1 outside the tuning session; otherwise the driver's result.
 
 **SoC:** only in the vendor API of T10, T20, T21, T30
 
@@ -2339,17 +2305,15 @@ int IMP_ISP_Tuning_GetHVFLIP(IMPISPHVFLIP *hvflip);
 int IMP_ISP_Tuning_SetHVFLIP(IMPISPHVFLIP hvflip);
 ```
 
-Sets or reads the horizontal and vertical flip as one value (normal, mirror, flip, both).
+Sets or reads the horizontal and vertical flip as one value (normal, horizontal, vertical, both).
 
 **Parameters**
 
-- `hvflip`: `IMPISP_FLIP_NORMAL_MODE` (0), `_H_MODE` (1), `_V_MODE` (2) or `_HV_MODE` (3).
+- `hvflip`: `IMPISP_FLIP_NORMAL_MODE` (0), `_H_MODE` (1), `_V_MODE` (2) or `_HV_MODE` (3). On T23 a value above 3 is refused. On T40 and T41 a pointer to the value after the video input.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 outside the tuning session; otherwise the driver's result. T23 refuses a value above 3 with -1. On T40: -4 (video input out of range or mode out of range), -9 (NULL), -5 (tuning not running), -6 (driver refused).
 
-Flipping mirrors the sensor read-out or the ISP output. After a flip the Bayer pattern changes, the library and driver adjust it.
-
-Details not yet verified.
+On T10 to T31 the horizontal and vertical bits are set through two separate driver controls. On T40 the getter returns the mode cached by the last set (0 before any set), because the driver has no getter.
 
 **SoC:** only in the vendor API of T23, T31, T40, T41
 
@@ -2367,11 +2331,9 @@ Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_
 int IMP_ISP_Tuning_GetHVFlip(IMPISPHVFLIP *hvflip);
 ```
 
-Reads the combined flip, spelling used by the newer library.
+Reads the combined flip; the same call as `GetHVFLIP` under the spelling of the newer library.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
-
-Details not yet verified.
+**Returns:** 0 on success, -1 for a NULL pointer; on T10 to T31 also outside the tuning session or when a driver read fails. On T40 the video input is checked (-4) and the cached value of the last set is returned (-9 for NULL).
 
 **SoC:** only in the vendor API of T23, T31, T40, T41
 
@@ -2394,11 +2356,11 @@ Sets or reads the horizontal mirror of the ISP output.
 
 **Parameters**
 
-- `mode`: Enable or disable.
+- `mode`: `IMPISP_TUNING_OPS_MODE_ENABLE` or `_DISABLE`.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 for a NULL pointer (getter) or outside the tuning session (T10 to T31, except T23); otherwise the driver's result.
 
-Details not yet verified.
+On T23 every set restarts the frame source change wait.
 
 **SoC:** not in the vendor API of T40, T41
 
@@ -2419,9 +2381,13 @@ int IMP_ISP_Tuning_SetISPVflip(IMPISPTuningOpsMode mode);
 
 Sets or reads the vertical flip of the ISP output.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Parameters**
 
-Details not yet verified.
+- `mode`: `IMPISP_TUNING_OPS_MODE_ENABLE` or `_DISABLE`.
+
+**Returns:** 0 on success, -1 for a NULL pointer (getter) or outside the tuning session (T10 to T31, except T23); otherwise the driver's result.
+
+On T23 every set restarts the frame source change wait.
 
 **SoC:** not in the vendor API of T40, T41
 
@@ -2507,11 +2473,9 @@ Crops the picture at the ISP input, before scaling, so a smaller window of the s
 
 - `ispfrontcrop`: Enable flag, position and size of the window.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 for a NULL pointer or outside the tuning session; otherwise the driver's result.
 
-Changes the picture area, so FrameSource sizes have to be compatible. The window is aligned to the sensor pattern.
-
-Details not yet verified.
+Only on T23 and T31.
 
 **SoC:** only in the vendor API of T23, T31
 
@@ -2534,9 +2498,7 @@ See [Beyond the Vendor](Beyond-the-Vendor): [New in RC1 (since the 2026-10-06 st
 
 Sets a crop window and scaler output for a smooth digital zoom (auto zoom).
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
-
-Details not yet verified.
+**Returns:** 0 on success, -1 for a NULL pointer or outside the tuning session; otherwise the driver's result.
 
 **SoC:** only in the vendor API of T23, T31, T40, T41
 
@@ -2679,11 +2641,15 @@ Used by: raptor.
 /* IMP_ISP_WDR_ENABLE: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Turns the WDR block on (driver control).
+Switches the wide dynamic range mode of the ISP on (1) or off (0).
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Parameters**
 
-Details not yet verified.
+- `mode`: T31: the integer 0 or 1. T40 and T41: a pointer to the mode after the video input (main input only).
+
+**Returns:** 0 on success. -1 when the ISP is not open or the driver refuses; on T40 and T41 also for a NULL pointer or an input other than the main one. A value other than 0 and 1 is accepted without effect.
+
+The library remembers the last mode, and the matching getter (`ISP_WDR_ENABLE_GET` on T40 and T41) answers from that memory without asking the driver.
 
 **SoC:** only in the vendor API of T31, T40, T41
 
@@ -2699,11 +2665,9 @@ Used by: raptor.
 /* IMP_ISP_WDR_ENABLE_GET: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Reads whether WDR is on.
+Reads the WDR mode the library last set.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
-
-Details not yet verified.
+**Returns:** 0 on success, -1 for a NULL pointer or an input other than the main one (T40 and T41).
 
 **SoC:** only in the vendor API of T40, T41
 
@@ -2760,11 +2724,9 @@ Details not yet verified.
 
 Reads or sets the AF histogram parameters.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 for a NULL pointer or outside the tuning session; otherwise the driver's result.
 
 The AF statistics chain is off by default on T23.
-
-Details not yet verified.
 
 **SoC:** not in the vendor API of T40, T41
 
@@ -2785,9 +2747,7 @@ Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_
 
 Sets or reads the weights of the AF zones.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
-
-Details not yet verified.
+**Returns:** 0 on success, -1 for a NULL pointer or outside the tuning session; otherwise the driver's result. On T40 and T41 the first argument is the video input and an invalid input or NULL gives -1.
 
 **SoC:** not in the vendor API of T10, T20, T30
 
@@ -2943,9 +2903,9 @@ int IMP_ISP_Tuning_GetAeLuma(int *luma);
 
 Reads the mean luma of the picture as seen by the AE.
 
-**Returns:** 0 on success, -1 on error. The value is written to the output argument.
+**Returns:** 0 on success, -1 for a NULL pointer or outside the tuning session; otherwise the driver's result. A failed read stores 0 in the output.
 
-Details not yet verified.
+Only on T21, T23 and T31.
 
 **SoC:** only in the vendor API of T21, T23, T31
 
@@ -2963,11 +2923,11 @@ Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_
 /* IMP_ISP_Tuning_GetAeState: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Reads whether the AE has converged.
+Reads the state block of the AE into the structure you pass (whether the exposure has settled); the layout is defined by the driver.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 for a NULL pointer or outside the tuning session; otherwise the driver's result.
 
-Details not yet verified.
+Only on T23 and T31.
 
 **SoC:** only in the vendor API of T23, T31
 
@@ -2987,9 +2947,7 @@ Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_
 
 Reads the per-zone luma values of the AE grid.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
-
-Details not yet verified.
+**Returns:** 0 on success, -1 for a NULL pointer or outside the tuning session; otherwise the driver's result.
 
 **SoC:** not in the vendor API of T30, T40, T41
 
@@ -3011,9 +2969,9 @@ Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_
 
 Reads the unprocessed AE histogram.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 for a NULL pointer or outside the tuning session; otherwise the driver's result.
 
-Details not yet verified.
+Only on T23 and T31.
 
 **SoC:** only in the vendor API of T23, T31
 
@@ -3103,11 +3061,9 @@ Details not yet verified.
 int IMP_ISP_Tuning_GetAwbZone(IMPISPAWBZone *awb_zone);
 ```
 
-Reads the per-zone AWB statistics (average R/G and B/G of each zone).
+Reads the per-zone white balance statistics (`IMPISPAWBZone`: 225 red, 225 green and 225 blue values, 15 by 15 zones).
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
-
-Details not yet verified.
+**Returns:** 0 on success, -1 for a NULL pointer, outside the tuning session, or when the driver has no statistics frame of the running stream; the call then does not return a zero-filled or stale block.
 
 **SoC:** only in the vendor API of T10, T20, T23, T31
 
@@ -3165,9 +3121,9 @@ Used by: timps.
 
 Reads the total gain (analogue and digital together) used by the exposure.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 for a NULL pointer or when the ISP or its tuning object does not exist; otherwise the driver's result.
 
-Details not yet verified.
+On T23 the call does not check the tuning session and stores the value only on success. On T20 the driver writes the value through an address that the library passes in the request.
 
 **SoC:** not in the vendor API of T40, T41
 
