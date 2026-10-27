@@ -1074,13 +1074,11 @@ One `AI_ReleaseFrame` of the first frame releases both.
 /* IMP_AI_EnableAlgo: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Reads the profile file `webrtc_profile.ini` and switches on noise suppression, AGC and high-pass filter as it says.
+Reads the profile file `webrtc_profile.ini` and switches on noise suppression, AGC and the high-pass filter of the microphone as the file says.
 
-**Returns:** -1 for an invalid device or channel or when the device attributes cannot be read.
+**Returns:** 0, also when the file is missing (nothing is switched on then); -1 for a device other than 0 or 1, a channel above 0, or when the device attributes cannot be read. A failing noise suppression or AGC start is only logged; a failing high-pass filter start returns -1.
 
-The file is looked up in the directory set with `AI_Set_WebrtcProfileIni_Path`, default `/etc`. The sections `NS_AI` (noise suppression) and further AI sections switch the effects.
-
-Details not yet verified against the implementation.
+The file is looked up in the directory set with `AI_Set_WebrtcProfileIni_Path` (a path ending in `.ini` is used as the file itself), default `/etc/webrtc_profile.ini`. Section `NS_AI` (`NS_enable = true`, `set_level` = kLow, kModerate, kHigh or kVeryHigh, default kHigh), section `AGC_AI` (`AGC_enable`, `set_mode`, `set_target_level_dbfs`, `set_compression_gain_db`) and section `HP_AI` (`HP_enable`, `cofrequency`, default 400) turn on the matching effect with the public `AI_Enable*` calls. `AI_DisableAlgo` switches the three effects off again.
 
 **SoC:** Only on T23 and T41.
 
@@ -1182,11 +1180,11 @@ Debug server hook of the vendor library. OpenIMP has no debug server, so the cal
 /* IMP_AO_EnableAlgo: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Reads the profile file `webrtc_profile.ini` (section `AGC_AO`) and enables AGC and high-pass filter of the playback as it says.
+Reads the profile file `webrtc_profile.ini` and enables the AGC and the high-pass filter of the playback as the file says.
 
-**Returns:** -1 for an invalid device or channel or when the device attributes cannot be read.
+**Returns:** 0, also when the file is missing; -1 for a device or channel other than 0 or when the device attributes cannot be read. A failing AGC start is only logged; a failing high-pass filter start returns -1.
 
-Details not yet verified against the implementation.
+Same file lookup as `AI_EnableAlgo`. Section `AGC_AO` (`AGC_enable`, `set_mode`, `set_target_level_dbfs`, `set_compression_gain_db`) and section `HP_AO` (`HP_enable`, `cofrequency`, default 400). The playback keeps its own AGC mode. `AO_DisableAlgo` switches both off.
 
 **SoC:** Only on T23 and T41.
 

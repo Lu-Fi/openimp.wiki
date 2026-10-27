@@ -1,17 +1,17 @@
 # Per-SoC status
 
-**State 2026-10-27:** RC2 (`v2026.10.25-rc2`) is tagged; **RC3 is in progress** in `next` (not released); rules and counts: [Release Gates](Release-Gates). Rendered, filterable matrix: https://lu-fi.github.io/openimp/feature-matrix.html. Project board: https://github.com/users/Lu-Fi/projects/1.
+**State 2026-10-27:** RC2 (`v2026.10.25-rc2`) is tagged; **the RC3 gate is GREEN** in `next` (1787 of 1787 streamer-function cells work) but RC3 is not tagged yet: next an RC3 candidate image, one night of soak, then the tag; Release 1 = RC3 tag + 14 days on the fleet. Rules and counts: [Release Gates](Release-Gates). Rendered, filterable matrix: https://lu-fi.github.io/openimp/feature-matrix.html. Project board: https://github.com/users/Lu-Fi/projects/1.
 
 | SoC | Streamer functions that work (RC3 gate) | Matrix, 45 features (✅ / ✅+ / ⚠️ / 🔧 / not applicable) | API functions working (all areas) | Notes |
 |---|---|---|---|---|
-| T10 | 227/228 | 31 / 10 / 0 / 0 / 4 | 268/333 | release SoC; open: ISP bypass |
-| T20 | 227/228 | 31 / 10 / 0 / 0 / 4 | 271/333 | release SoC; open: ISP bypass |
-| T21 | 252/252 | 17 / 25 / 0 / 0 / 3 | 286/333 | release SoC; RC3 streamer set complete |
-| T23 | 289/290 | 30 / 12 / 1 / 0 / 2 | 371/457 | release SoC; open: ISP bypass, no real WDR |
+| T10 | 228/228 | 31 / 10 / 0 / 0 / 4 | 270/333 | release SoC; RC3 streamer set complete; real ISP bypass refused (issue 129) |
+| T20 | 228/228 | 31 / 10 / 0 / 0 / 4 | 273/333 | release SoC; RC3 streamer set complete; real ISP bypass refused (issue 129) |
+| T21 | 252/252 | 17 / 25 / 0 / 0 / 3 | 286/333 | release SoC; RC3 streamer set complete; real ISP bypass refused (issue 129) |
+| T23 | 290/290 | 30 / 12 / 1 / 0 / 2 | 372/457 | release SoC; RC3 streamer set complete; real ISP bypass refused (issue 129), no real WDR |
 | T30 | not a gate SoC | 12 in progress, 31 unknown | 0/354 device-tested | no camera: host and QEMU evidence only |
-| T31 | 296/319 | 33 / 9 / 1 / 0 / 2 | 323/406 | release SoC; open: ISP bypass, DMIC; long-term stability still a defect (one unexplained reboot 2026-10-17) |
-| T40 | 195/217 | 33 / 5 / 0 / 2 / 5 | 293/402 | open driver usable end to end; open: DMIC (issue 61), manual CCM effect, sharpness 4-5 % below the vendor |
-| T41 | 227/253 | 34 / 5 / 0 / 0 / 6 | 302/449 | complete against the matrix; open: DMIC (issue 74), `FrameSource_Get/SetPool`, ISP bypass has no picture effect |
+| T31 | 319/319 | 33 / 9 / 1 / 0 / 2 | 346/406 | release SoC; RC3 streamer set complete (DMIC at API round-trip level); real ISP bypass refused (issue 129); long-term stability still a defect (one unexplained reboot 2026-10-17) |
+| T40 | 217/217 | 33 / 5 / 0 / 2 / 5 | 315/402 | open driver usable end to end; RC3 streamer set complete (DMIC at API round-trip level); open: manual CCM effect, sharpness 4-5 % below the vendor |
+| T41 | 253/253 | 34 / 5 / 0 / 0 / 6 | 328/449 | RC3 streamer set complete (DMIC at API round-trip level); ISP bypass: Set 0 works, Set 1 refused with -1, Get stays 0 (issue 125) |
 
 T32 (QEMU only, no camera) and T33 (planned) are in the matrix but have no OpenIMP build for T32 and no device evidence. The counts are generated from `docs/status/features.yaml` and `docs/FEATURE_MATRIX.md` (OpenIMP `next`).
 

@@ -16,28 +16,30 @@ T10, T20, T21, T23, T31, T40, T41. T30 (no camera), T32 and T33 are not part of 
 
 **Every vendor function that a streamer (timps, prudynt, raptor) calls works on every gate SoC.** "Works" means the API matrix cell is `dev`, `dev+`, `run`, `rt` or a vendor no-op that OpenIMP matches (see [Testing](Testing) for the evidence levels). The streamer call sets are the "Used by" data of `docs/api_evidence.json`; fleet runs are in `docs/api_run.json`.
 
-State of `next` on 2026-10-27 (generated): **1713 of 1787 streamer-function cells work, 74 missing**, so RC3 is not reached.
+State of `next` on 2026-10-27 (generated): **1787 of 1787 streamer-function cells work, 0 missing: the RC3 gate is GREEN.**
 
-| SoC | works | missing | what is missing (summary) |
-|---|--:|--:|---|
-| T10 | 227/228 | 1 | `ISP_Tuning_SetISPBypass` |
-| T20 | 227/228 | 1 | `ISP_Tuning_SetISPBypass` |
-| T21 | 252/252 | 0 | nothing |
-| T23 | 289/290 | 1 | `ISP_Tuning_SetISPBypass` |
-| T31 | 296/319 | 23 | `ISP_Tuning_SetISPBypass`, `DMIC_*` |
-| T40 | 195/217 | 22 | `DMIC_*` (issue 61) |
-| T41 | 227/253 | 26 | `DMIC_*` (issue 74), `FrameSource_Get/SetPool` (issue 72), `ISP_Get/SetISPBypass` |
+| SoC | works | missing |
+|---|--:|--:|
+| T10 | 228/228 | 0 |
+| T20 | 228/228 | 0 |
+| T21 | 252/252 | 0 |
+| T23 | 290/290 | 0 |
+| T31 | 319/319 | 0 |
+| T40 | 217/217 | 0 |
+| T41 | 253/253 | 0 |
+
+**RC3 is not tagged yet.** Next steps: build an RC3 candidate image, run it for one night of soak, then tag RC3. Some cells count as working at the evidence level "API round trip" (for example `DMIC_*` on T31, T40 and T41) or as a matched vendor no-op; the matrix shows which. The ISP bypass is one of the matched cases: on T10, T20, T21, T23 and T31 `SetISPBypass(ENABLE)` (full ISP, the streamer's start-up call) is a no-op returning 0 and `DISABLE` (the real bypass) is refused with -1 like the vendor T21 library (issues 119 and 126); on T41 Set 0 works and Set 1 is refused with -1 (issue 125). A working real bypass is issue 129.
 
 ## Release 1
 
-RC3 is green **and published (tag)**, and the image built from that tag then runs for at least **14 days without a reset on the fleet**:
+RC3 is green (reached) **and published (tag)**, and the image built from that tag then runs for at least **14 days without a reset on the fleet**:
 
 - at least 1 camera per gate SoC reaches the 14 stable days (a SoC is as good as its best camera),
 - 0 unplanned reboots and 0 kernel oopses in the counted window,
 - a reset is an unplanned reboot, an oops or a new image, and restarts the counter,
 - planned flashes and tests are excluded only if the camera's status log marks the line as "planned".
 
-The 14-day counter starts only when RC3 is published. State on 2026-10-27: not started (0 of 7 SoCs). The soak data is refreshed daily (`make status-soak`).
+Release 1 = RC3 tag + 14 days on the fleet. The 14-day counter starts only when RC3 is published. State on 2026-10-27: not started (0 of 7 SoCs). The soak data is refreshed daily (`make status-soak`).
 
 ## How a user can help
 

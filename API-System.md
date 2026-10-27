@@ -330,14 +330,15 @@ See [Beyond the Vendor](Beyond-the-Vendor): [Behaviour that differs from the ven
 ### IMP_MemPool_InitPool
 
 ```c
-/* IMP_MemPool_InitPool: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+int IMP_MemPool_InitPool(int pool_id, uint32_t size, int flags);  /* T21, T23, T30, T31 */
+int IMP_MemPool_InitPool(int pool_id, uint32_t size, const char *name);  /* T40, T41 */
 ```
 
-On T41 the call behind `System_MemPoolRequest`; it carves one contiguous block out of rmem and registers it under the pool id. Use the System call instead.
+Low-level pool creation; not in the public header. On T41 it is the call behind `System_MemPoolRequest`.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success; -1 for an invalid id, a size of 0, a pool that is already in use, or when the memory is not available.
 
-Details not yet verified against the implementation.
+T21, T23, T30 and T31: ids 0 to 15, one DMA block of the given size, `flags` is ignored. T40 and T41: ids 0 to 31, size up to 2 GiB, the block is carved out of rmem as one contiguous range and registered under the id with its name. On T40 the System call only records the request and does not use this function. Use `System_MemPoolRequest`.
 
 **SoC:** only in the vendor API of T23, T31
 
@@ -348,14 +349,15 @@ Details not yet verified against the implementation.
 ### IMP_MemPool_GetById
 
 ```c
-/* IMP_MemPool_GetById: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+int IMP_MemPool_GetById(int pool_id, void *info_out);  /* T21, T23, T30, T31 */
+void *IMP_MemPool_GetById(int pool_id);  /* T40, T41 */
 ```
 
-Returns a non-NULL pointer when a pool with that id exists, else NULL. FrameSource checks it before binding a channel to the pool (T41).
+Looks up a pool by id. Not in the public header.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** T21, T23, T30, T31: 0 and an `IMPDMABufferInfo` (name, physical and virtual address, size, id) in `info_out`; -1 for an invalid id, a NULL pointer or a pool that is not in use. T40, T41: a non-NULL pointer when the pool exists, otherwise NULL.
 
-Details not yet verified against the implementation.
+On T41 FrameSource checks it before it binds a channel to the pool.
 
 **SoC:** only in the vendor API of T23, T31
 
@@ -366,16 +368,16 @@ Details not yet verified against the implementation.
 ### IMP_MemPool_Release
 
 ```c
-/* IMP_MemPool_Release: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+int IMP_MemPool_Release(int pool_id);
 ```
 
-Low-level release of a pool. Use `System_MemPoolFree`.
+Low-level release of a pool. Use `System_MemPoolFree` where it exists.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success and for a pool that is not in use; -1 for an invalid id.
 
-Details not yet verified against the implementation.
+Only on T21, T23, T30 and T31 (ids 0 to 15); it frees the DMA block. T40 and T41 release pools through `System_MemPoolFree`.
 
-**SoC:** only in the vendor API of T31
+**SoC:** T21, T23, T30 and T31.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|

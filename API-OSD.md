@@ -581,11 +581,11 @@ On T40 and T41 the sum of all slot pictures is checked against this size and `Se
 int IMP_OSD_Init_ISP(void);
 ```
 
-Prepares the ISP OSD. Calling it is optional on T40 and T41, which prepare themselves on first use.
+Prepares the ISP OSD. Calling it is optional on T40 and T41, which prepare themselves on the first region call.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0.
 
-Details not yet verified against the implementation.
+T23 clears its picture slots; the pictures get their own rmem buffers, so `SetPoolSize_ISP` has no memory effect there.
 
 **SoC:** Only on T23, T40 and T41.
 
@@ -603,7 +603,7 @@ Destroys every ISP picture slot that is still in use.
 
 **Returns:** no value.
 
-Details not yet verified against the implementation.
+T23 first hides the slots that are shown, then frees their pictures. T40 and T41 destroy every region that was created.
 
 **SoC:** Only on T23, T40 and T41.
 
@@ -618,17 +618,15 @@ Details not yet verified against the implementation.
 /* IMP_OSD_SetRgnAttr_ISP: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Draws or reads ISP line, rectangle and cover regions (the ISP draws boxes and masks, not pictures). The region attribute carries the draw or mask block.
+Sets or reads an ISP line, rectangle or cover region (the ISP draws boxes and masks, not pictures). The region attribute carries the draw block or the mask block.
 
 **Parameters**
 
-- `show`: Non-zero draws the region.
+- `show`: Remembered and returned by Get; the enable field inside the ISP block decides whether the region is drawn.
 
-**Returns:** -1 on error.
+**Returns:** 0 on success; -1 on error. On T23 a type outside the three ISP types gives the OSD not-supported error and a NULL attribute the parameter error.
 
-T23 takes (attr, show) with `_Sec` for the second sensor and `MultiCamera_` variants with a sensor number; `RegisterRgn`, `SetRgnAttr` and `ShowRgn` call it for you for ISP line and cover regions. T40 takes (sensor, attr, show): sensor below 2, region type 10 to 12 only; the line/rectangle type goes to `IMP_ISP_SetDrawAttr`, the cover type to `IMP_ISP_Tuning_SetMask`, a picture type is refused (use `SetRgnAttr_PicISP`).
-
-Details not yet verified against the implementation.
+T23 takes (attr, show) with `_Sec` for the second sensor and `MultiCamera_` variants with a sensor number; the line/rectangle type goes to `Tuning_SetDrawBlock`, the cover type to `Tuning_SetMaskBlock`, a picture type is refused (use `SetRgnAttr_PicISP`); Get reads the OSD attributes and the mask block. `RegisterRgn`, `SetRgnAttr` and `ShowRgn` call it for you for ISP line and cover regions. T40 takes (sensor, attr, show): sensor below 2, region type 10 to 12 only; the line/rectangle type goes to `IMP_ISP_SetDrawAttr`, the cover type to `IMP_ISP_Tuning_SetMask`, a picture type is refused; Get reads the draw attributes, the OSD attributes and the mask.
 
 **SoC:** T23 and T40; not exported on T41.
 

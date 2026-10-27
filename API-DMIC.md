@@ -153,11 +153,15 @@ int IMP_DMIC_GetChnParam(int dmicDevId, int dmicChnId, IMPDmicChnParam *chnParam
 int IMP_DMIC_SetChnParam(int dmicDevId, int dmicChnId, IMPDmicChnParam *chnParam);
 ```
 
-Stores or reads the channel parameter (frame queue depth).
+Sets or reads the channel parameter `usrFrmDepth`, the number of frames the application may hold at the same time.
 
-**Returns:** -1 for an invalid device or channel or a NULL pointer.
+**Parameters**
 
-Details not yet verified against the implementation.
+- `chnParam`: `IMPDmicChnParam`; only `usrFrmDepth` is used.
+
+**Returns:** 0 on success; -1 for an invalid device or channel or a NULL pointer. Set also fails for a depth below 2 or above the frame count from `SetPubAttr`, and after `EnableChn`. Get also fails before `Enable`.
+
+Call Set between `Enable` and `EnableChn`. Get fills the whole structure with zeros before it writes the depth.
 
 **SoC:** only in the vendor API of T30, T31, T40, T41
 
@@ -380,11 +384,11 @@ Used by: raptor.
 int IMP_DMIC_DisableAecRefFrame(int dmicDevId, int dmicChnId, int audioAoDevId, int aoChn);
 ```
 
-Stops reference delivery.
+Stops the delivery of the playback reference frames started with `EnableAecRefFrame`.
 
-**Returns:** -1 for invalid arguments or when the device is not running.
+**Returns:** 0 on success; -1 for an invalid device or channel, when the device or channel is not enabled, or when the reference delivery was not enabled.
 
-Details not yet verified against the implementation.
+The AO device and channel arguments are accepted and ignored.
 
 **SoC:** only in the vendor API of T30, T40, T41
 

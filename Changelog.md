@@ -41,7 +41,7 @@ Release gates are now machine-readable (see [Release Gates](Release-Gates)); RC3
 - **T21** `GetIntegrationTime`, `SetIntegrationTime(MANUAL/AUTO)` and `WaitFrame` work, also with the stock libimp (issue 110). **T20** manual integration time takes effect (issue 128) and `GetGamma` reports the curve in use instead of zeros (issue 121).
 - **T31/T23 custom mode:** `SetISPCustomMode(DISABLE)` without a custom bin is a no-op returning 0 (issues 117, 122); **T31** `GetWdr_OutputMode` on a linear sensor returns the default mode (issue 118); **T31** sensor register get/set reach the sensor (issue 113).
 - **T23 ISP-drawn OSD** pictures appear in the frame (issue 127, parameter `isp_osd`); **T23 AutoZoom** Get works and crop off shows the whole sensor picture.
-- **T41:** user gamma curves reach the LUT (issue 114), `SetDefaultBinPath` ioctl (116), `SetISPBypass` ioctl served (115; bypass 1 has no picture effect yet, open gap), AE statistics/FaceAe/AeExpList (90, parameters `t41_vendor_ae`, `t41_ae_roi_stats`).
+- **T41:** user gamma curves reach the LUT (issue 114), `SetDefaultBinPath` ioctl (116), `SetISPBypass` ioctl served (115; later: Set 0 works, Set 1 is refused with -1 and Get stays 0, issue 125), AE statistics/FaceAe/AeExpList (90, parameters `t41_vendor_ae`, `t41_ae_roi_stats`).
 - **T40:** `Awb_Get/SetRgbCoefft`, `GetAfStatistics`, `GetAFMetricesInfo` no longer oops; `SetSensorFPS` with the current rate is a no-op; the AE tuning calls (statistics, `AeTargetComp`, `GetAeExprInfo` 220 bytes, freeze/manual/min gain, weights, HLC/BLC, AeSpeed, antiflicker) act on the frame AE.
 
 **Tests and status data:**

@@ -484,15 +484,15 @@ See also: [`IMP_Encoder_Get/SetChnRcAttr`](#imp_encoder_getsetchnrcattr)
 ### IMP_Encoder_Get/SetChnRcAttr
 
 ```c
-int IMP_Encoder_GetChnRcAttr(int encChn, void *rcAttr);
 int IMP_Encoder_SetChnRcAttr(int encChn, void *rcAttr);
+int IMP_Encoder_GetChnRcAttr(int encChn, void *rcAttr);
 ```
 
-Reads or sets the rate-control block through a generic pointer.
+Reads or sets the rate-control block of a channel through a generic pointer.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** Declared in the header only.
 
-Details not yet verified against the implementation.
+OpenIMP does not implement these two calls on any SoC, so a program that uses them does not link. Use `SetChnAttrRcMode` and the other rate-control calls of this page.
 
 **SoC:** only in the vendor API of T10, T20
 
@@ -768,11 +768,15 @@ int IMP_Encoder_GetGDRCfg(int encChn, IMPEncoderGDRCfg *cfg);
 int IMP_Encoder_SetGDRCfg(int encChn, const IMPEncoderGDRCfg *cfg);
 ```
 
-Configures gradual decoder refresh, which refreshes the picture in slices over several frames instead of one large key frame.
+Sets or reads gradual decoder refresh, which refreshes the picture in slices over several frames instead of one large key frame.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Parameters**
 
-Details not yet verified against the implementation.
+- `cfg`: `IMPEncoderGDRCfg`: `enable`, `gdrCycle` (frames between refreshes) and `gdrFrames` (frames one refresh is spread over).
+
+**Returns:** 0 on success; -1 for an invalid channel, a NULL pointer (Set) or a channel that is not created.
+
+With `enable` set, a `gdrCycle` outside 3 to 65535 becomes 120 and a `gdrFrames` outside 2 to 10 becomes 6. Setting `enable` to 0 switches it off. Get returns the values as stored. `Encoder_RequestGDR` starts one refresh on demand.
 
 **SoC:** T23
 
