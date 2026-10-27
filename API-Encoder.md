@@ -784,11 +784,16 @@ Details not yet verified.
 int IMP_Encoder_RequestGDR(int encChn, int gdrFrames);
 ```
 
-Starts a gradual refresh cycle of the given number of frames.
+Starts a gradual refresh cycle (GDR) of the given number of frames: instead of one IDR picture the channel refreshes the picture over those frames.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Parameters**
 
-Details not yet verified.
+- `encChn`: Channel number.
+- `gdrFrames`: Number of frames of the cycle, 2 to 10.
+
+**Returns:** 0 on success; -1 for a bad channel, a channel that was not created, or a frame count outside 2 to 10.
+
+T23 only; the request is passed to the encoder with the frame control of the next picture. Checked in the userspace audit only.
 
 **SoC:** T23
 
@@ -1237,16 +1242,16 @@ Details not yet verified.
 int IMP_Encoder_InsertUserData(int encChn, void *data, uint32_t size);
 ```
 
-Inserts user data into the stream of the next picture, as a user_data_unregistered SEI message.
+Inserts user data into the stream before the next picture, as a user_data_unregistered SEI message (H.264 channels only).
 
 **Parameters**
 
 - `data`: Bytes to insert.
 - `size`: Length in bytes.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success; -1 for a NULL pointer, a size of 0 or more than 1024 bytes, a channel that does not exist or is not H.264 (T20, T21, T23, T30).
 
-Details not yet verified.
+The data goes into the channel's user-data cache (the number and size of the payloads come from `userData.maxUserDataCnt` / `maxUserDataSize` in the channel attribute, two payloads in the vendor library) and is written in front of the next picture; the application finds it in the next frames of the stream. Checked with the API test on T10, T20, T21 and T23.
 
 **SoC:** T10, T20, T21, T23
 
@@ -1921,14 +1926,16 @@ Details not yet verified.
 int IMP_Encoder_GetChnEvalInfo(int encChn, void *info);
 ```
 
-Reads the evaluation record of the most recent picture of an H.264 channel on T31: six hardware picture counters, then the slice QP and the lowest and highest QP used.
+Reads the evaluation record of the most recent picture of an H.264 channel on T31: bytes of the picture, six hardware picture counters, then the slice QP and the lowest and highest QP used.
 
 **Parameters**
 
 - `encChn`: Channel number.
-- `info`: Buffer of at least 36 bytes.
+- `info`: Buffer of at least 36 bytes (8 for a JPEG channel); lay it over `IMPEncoderStreamInfo` (`IMPEncoderJpegInfo` for JPEG).
 
 **Returns:** 0 on success, -1 for an invalid channel, a NULL pointer or a channel that was not created (errno ENOTSUP on the SoCs that do not have it). The record is 36 bytes (8 bytes for a JPEG channel) and is refreshed with every stream the encoder finishes.
+
+Checked on a T31 camera with an AVC channel: `iNumBytes` 3993 for a 4003-byte access unit, QP 20/20/23; and a JPEG channel with 40209 bytes at quality 75.
 
 **SoC:** T31
 
@@ -1937,3 +1944,5 @@ Reads the evaluation record of the most recent picture of an H.264 channel on T3
 | · | · | · | · | · | ✅ | · | · |
 
 Used by: raptor.
+
+**Difference from the vendor library:** The record has the layout of `IMPEncoderStreamInfo` in the header: `iNumBytes` (entropy bytes of the picture) at offset 0, the six counters at 4 to 27, slice, minimum and maximum QP at 28, 30 and 32. The vendor 1.1.6 library copies the same data one 32-bit word later (no `iNumBytes`, every field 4 bytes earlier). This is a deliberate difference: do not apply a 4-byte compensation for the vendor shift with OpenIMP. A JPEG channel returns 8 bytes: `iNumBytes` (JPEG size) at 0 and the quality factor at 4.

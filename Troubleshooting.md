@@ -33,6 +33,10 @@ Collect first: `dmesg`, the application log (OpenIMP prints to stderr, optionall
 | ISP-drawn OSD does not appear (T23) | Older driver: the pictures were stored but never written into the MSCA. | Update open-tx-isp (parameter `isp_osd=1`, default). |
 | `IMP_ISP_Tuning_GetAeStatistics` returns -1 / EAGAIN (T40) | No statistics yet: the call is made before the first frame of the stream. | Retry after the first frames. |
 | `IMP_Encoder_YuvEncode` returns -1 (T40/T41) | The access unit does not fit the output buffer (`outLen` on entry is the capacity), or the bit rate was given in bit/s instead of kbit/s (vendor `YuvInit` multiplies by 1000, so 512000 asks for 512 Mbit/s and the stream buffer allocation fails). | Set `outLen` to the buffer size; give `targetBitrate`/`maxBitrate` in kbit/s. |
+| `IMP_DMIC_Enable` returns -1 (T40/T41) | The audio module parameter `dmic_enable` is 0, so the module has no DMIC route. | Load the audio module with `dmic_enable=1` on a board with a digital microphone. Without the guard the vendor library oopses the kernel here. |
+| `IMP_ISP_Tuning_SetOSDBlock` / `SetOsdRgnAttr` returns -1 (T23) | The picture width is odd; an odd width stops the T23 ISP, so OpenIMP and the driver refuse it. | Use an even `osd_width`. |
+| `IMP_FrameSource_SetPool` returns 0x80010040 / 0x80010020 / 0x80010001 (T41) | No pool with that id (`IMP_System_MemPoolRequest` first), the channel is already bound to a pool, or the channel number is 33 or more. | Request the pool, set it once per channel before `EnableChn`. A pool smaller than the capture buffers makes `EnableChn` fail. |
+| T31 `GetChnEvalInfo` fields look wrong / shifted by 4 bytes | The record follows `IMPEncoderStreamInfo` (`iNumBytes` first). Code written against the vendor library undid the vendor's one-word shift. | Read the record with the header struct; remove the compensation. |
 | `FrameSource_GetFrame` returns 0x80012000 after 2 s (T41) | Frame depth N: N frames are held by the application and not released. | Release frames; with depth 0 the call returns 0 and leaves `*frame` untouched (vendor 1.2.5 semantics). |
 
 ## Telling kernel from userspace problems
