@@ -9,7 +9,18 @@ Both repositories (OpenIMP and open-tx-isp) use the same scheme. Not to be confu
 | `aperto` | the released open stack in the opensensor repositories: fast-forward only from `next` after a clean soak; every commit was flashed and checked on cameras |
 | tags `vYYYY.MM.DD` (and `-rcN`) | date tags, so thingino can pin a tag instead of a SHA on a moving branch |
 
-## Current state: RC1
+## Current state: RC2 tagged, RC3 in progress
+
+The newest tag is the release candidate **`v2026.10.25-rc2`** (2026-10-25): OpenIMP `e4d11eee` (code next 7c30aa99 plus documentation), open-tx-isp `e4c2b1da` (code next 1bf4549d plus documentation); 278 and 636 commits since RC1; the code ran on all 19 test cameras. Release note: [RELEASE_NOTES_RC2.md](https://github.com/Lu-Fi/openimp/blob/next/docs/RELEASE_NOTES_RC2.md). Use matching tags of both repositories.
+
+Next steps are gates, not dates ([Release Gates](Release-Gates)):
+
+- **RC3:** every vendor function a streamer calls works on T10, T20, T21, T23, T31, T40 and T41 (1713 of 1787 cells on 2026-10-27).
+- **Release 1:** RC3 published, then the image built from the RC3 tag runs 14 days on the fleet (at least one camera per SoC, 0 unplanned reboots, 0 oopses).
+
+**Upgrade notes RC1 to RC2** (changed defaults, full table in the release note): `t41_defog=1`; T41/T40 bring-up parameters only with `TX_ISP_T41_BRINGUP_PARAMS=y` / `TX_ISP_T40_BRINGUP_PARAMS=y` (scripts that set such parameters must be updated); `t31_awb_impl=2`; `fcrop_upscale_pct=100` (T31); `t40_dmsc_follow=1`; T40/T41 default stream-buffer count 4 to 2; `OpenIMPEncoderTelemetry` is versioned (rebuild streamers built against the unversioned layout); T23 OEM Helix bridge off; `OPENIMP_LOG_LEVEL` default 5. Module and library must come from the same tag. **Known RC2 limitations:** T31 long-term stability (one unexplained reboot 2026-10-17), T40 manual CCM effect small and sharpness 4-5 % below the vendor, T21 VIC quiesce QEMU-tested only.
+
+## RC1 state (history)
 
 The first tag is the release candidate **`v2026.10.11-rc1`** (2026-10-11), set on both repositories:
 

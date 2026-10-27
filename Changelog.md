@@ -1,6 +1,6 @@
 # Changelog
 
-Release candidate **RC1 (v2026.10.11-rc1)** is the newest release entry; work merged into `next` after RC1 (agg-36 to agg-38, not released) is listed first. Release pages: [openimp](https://github.com/Lu-Fi/openimp/releases/tag/v2026.10.11-rc1), [open-tx-isp](https://github.com/Lu-Fi/open-tx-isp/releases/tag/v2026.10.11-rc1) (the same tag exists in the Lu-Fi forks and in the opensensor repositories).
+Newest release candidate: **RC2 (v2026.10.25-rc2)**; **RC3 is in progress** (see [Release Gates](Release-Gates)). Work merged into `next` after RC2 is listed first (not released); the RC1 summary and the full dated log of the campaign follow. Release pages: [openimp](https://github.com/Lu-Fi/openimp/releases/tag/v2026.10.11-rc1), [open-tx-isp](https://github.com/Lu-Fi/open-tx-isp/releases/tag/v2026.10.11-rc1) (the same tag exists in the Lu-Fi forks and in the opensensor repositories).
 
 This page contains the **complete** open-stack changelog: the RC1 summary first, then the state by camera and area, then the full dated log of the test campaign (since 2026-09-30) for OpenIMP, open-tx-isp and the thingino integration. The same text is kept in the repository as [`docs/OPEN_STACK_CHANGELOG.md`](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/OPEN_STACK_CHANGELOG.md) (pinned to the RC1 tag).
 
@@ -8,6 +8,9 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 
 ## Contents
 
+- [2026-10-27: RC3 in progress, API test app, issue fixes](#2026-10-27-rc3-in-progress-api-test-app-on-every-soc-issue-fixes-openimp-and-open-tx-isp-next-not-released)
+- [2026-10-26: fallback frame, T41 ISP OSD, T40 3A without client, API gaps](#2026-10-26-fallback-frame-t41-isp-osd-t40-3a-without-client-t4x-api-gaps-openimp-and-open-tx-isp-next)
+- [2026-10-25: RC2 and first post-RC2 changes](#2026-10-25-rc2-v20261025-rc2-and-the-first-post-rc2-changes)
 - [2026-10-24 evening: T40 reload, picture and tuning controls; T41 RC parameters; T31 front crop; QEMU findings](#2026-10-24-evening-newest-t40-reload-picture-and-tuning-controls-t41-rc-parameters-t31-front-crop-qemu-findings-openimp-next-f55f620f-open-tx-isp-next-e5030fd4)
 - [2026-10-24: T41 defog fixed and on, size, CPU method, RC parameters](#2026-10-24-newest-t41-defog-fixed-and-on-t41-size-cpu-load-method-rc-parameters-dpc-roi-telemetry-t40-quality-openimp-next-518df91-open-tx-isp-next-091e1fa2)
 - [RC2 work in progress (2026-10-17, branches, not in next)](#rc2-work-in-progress-2026-10-17-branches-not-in-next)
@@ -18,7 +21,55 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 
 Status words such as "in branch, not yet in an aggregate" in the dated log are historic and describe the moment of writing. What RC1 contains is defined by the RC1 section below and its "Next" list.
 
-## 2026-10-24 evening (newest): T40 reload, picture and tuning controls; T41 RC parameters; T31 front crop; QEMU findings (OpenIMP next f55f620f, open-tx-isp next e5030fd4)
+## 2026-10-27: RC3 in progress, API test app on every SoC, issue fixes (OpenIMP and open-tx-isp `next`, not released)
+
+Release gates are now machine-readable (see [Release Gates](Release-Gates)); RC3 means every vendor function a streamer calls works on T10, T20, T21, T23, T31, T40 and T41. Count of the generated matrix: **1713 of 1787 streamer-function cells work** (T10 227/228, T20 227/228, T21 252/252, T23 289/290, T31 296/319, T40 195/217, T41 227/253). Fixes were tested in QEMU of their SoC and on a camera of that SoC (ko or libimp swapped in at run time, stock restored); the driver changelog names the test per entry.
+
+**Library (OpenIMP):**
+- **T41 AE tuning API:** `IMP_ISP_Tuning_Set/GetFaceAe` and `Set/GetAeExpList` are exported (vendor 1.2.6 layout); `GetAeStatistics` and `SetStatisConfig` histThresh report what the vendor AE computes (issue 90). New apitest cases `aestats`, `faceae`, `aeexplist`.
+- **T41 `FrameSource_GetFrame` follows the frame depth** of the vendor library 1.2.5 (depth 0 returns 0 and leaves the frame alone; depth N lets N frames be held, then the next call waits 2 s and fails with 0x80012000).
+- **T31 `IMP_Encoder_GetChnEvalInfo`** returns the vendor 36-byte record (8 bytes for JPEG) instead of ENOTSUP.
+- **T10/T20 `IMP_ISP_Tuning_Enable/DisableMovestate`** return 0 and run the vendor library logic (issue 109); before they returned -1.
+- **T41 `IMP_ISP_SetDefaultBinPath` before `AddSensor`** uses the 132-byte T41 record (issue 116); **T31 `GetSensorRegister`** clears the request value first (issue 113).
+- **T40 stale first snapshot** verified on the device (issue 89, apitest case `stalesnap`); `SetMaxStreamCnt` on a created channel fails like the vendor.
+- **System_WriteReg32 and IVS_ReleaseData** are tested on all 7 SoCs; T23 ISP OSD, T31 EvalInfo, T21 SuperFrameCfg, T23 AutoZoom/SetExpr and T41 FrameDepth moved to device-tested.
+
+**Driver (open-tx-isp):**
+- **T21** `GetIntegrationTime`, `SetIntegrationTime(MANUAL/AUTO)` and `WaitFrame` work, also with the stock libimp (issue 110). **T20** manual integration time takes effect (issue 128) and `GetGamma` reports the curve in use instead of zeros (issue 121).
+- **T31/T23 custom mode:** `SetISPCustomMode(DISABLE)` without a custom bin is a no-op returning 0 (issues 117, 122); **T31** `GetWdr_OutputMode` on a linear sensor returns the default mode (issue 118); **T31** sensor register get/set reach the sensor (issue 113).
+- **T23 ISP-drawn OSD** pictures appear in the frame (issue 127, parameter `isp_osd`); **T23 AutoZoom** Get works and crop off shows the whole sensor picture.
+- **T41:** user gamma curves reach the LUT (issue 114), `SetDefaultBinPath` ioctl (116), `SetISPBypass` ioctl served (115; bypass 1 has no picture effect yet, open gap), AE statistics/FaceAe/AeExpList (90, parameters `t41_vendor_ae`, `t41_ae_roi_stats`).
+- **T40:** `Awb_Get/SetRgbCoefft`, `GetAfStatistics`, `GetAFMetricesInfo` no longer oops; `SetSensorFPS` with the current rate is a no-op; the AE tuning calls (statistics, `AeTargetComp`, `GetAeExprInfo` 220 bytes, freeze/manual/min gain, weights, HLC/BLC, AeSpeed, antiflicker) act on the frame AE.
+
+**Tests and status data:**
+- **One device test app per SoC** (`openimp-apitest`, `--list/--areas/--cases/--json`, `make apitest`), QEMU-first workflow, `untestable.yaml` and a coverage check in `make status-check`: see [Testing](Testing).
+- **Status data:** the matrix is generated from `docs/status/features.yaml`; gaps and bugs are public GitHub issues, the board is [Lu-Fi project 1](https://github.com/users/Lu-Fi/projects/1); rendered matrix: https://lu-fi.github.io/openimp/feature-matrix.html.
+
+## 2026-10-26: fallback frame, T41 ISP OSD, T40 3A without client, T4x API gaps (OpenIMP and open-tx-isp `next`)
+
+- **Fallback frame (T40/T41, beyond vendor, ON by default):** a channel without sensor frames for 2 s delivers a "NO SENSOR SIGNAL" test picture at the channel rate and switches back by itself. `OPENIMP_FALLBACK_FRAME=0` switches it off, `OPENIMP_FALLBACK_TIMEOUT_MS` sets the dwell time. See [Beyond the Vendor](Beyond-the-Vendor).
+- **JPEG reuse marker:** `OpenIMP_Encoder_StreamIsReused(chn, &stream)` tells a re-delivered stand-in JPEG from a fresh one.
+- **T40 AE/AWB/day-night keep running with no stream client** (FrameSource kept open, nobody pulling): the frame feeder recycles the idle 3A channel (`OPENIMP_3A_FEED`, `OPENIMP_3A_FEED_DIV`). Driver side: AE runs with a sub-stream-only consumer.
+- **T41 ISP-drawn OSD** (`IMP_ISP_Tuning_*OsdRgn`, `IMP_OSD_*_ISP`, `Set/GetOSDAttr`, `Set/GetOSDBlock`), drawn into the main stream.
+- **T40/T41 API gaps closed:** `IMP_Decoder_*` (ENOTSUP), FrameSource external inject and Ex calls, `IMP_Encoder_YuvInit/YuvEncode/YuvExit`, `Vbm*`, `InputJpege`, audio digital gain, raw capture, `EnableAlgo`, `EnableHs`.
+- **T40 release-gate fixes:** `SetMaxStreamCnt`, `Awb_GetRgbCoefft`; T41 encoder read-back after the next picture (apitest expectation).
+- **T40 plain-C chains** instead of literal mips2c: defog (with three behaviour fixes better than the vendor: `t40_defog_dn_cache_reset`, `t40_defog_trans_reset_all`, `t40_defog_motion_var`), ADR, CDNS, BCSH; the unused lifted OEM AE and the `t40_oem_ae` parameter are removed (module 1375932 to 1312024 bytes); statistics DMA stopped before its buffers are freed (reload hardening).
+- **T41:** ISP bypass ioctl, default bin path, gamma curve (see 10-27); night AE compared with the vendor (analysis only, no code change).
+- **T32** (not a release SoC): driver skeleton, frame path, VIC/CSI from the sensor attributes, channels 1 and 2; QEMU-tested only, no camera.
+- **Feature matrix v2:** compact HTML with filters, tag chips, side panel, "since RC1/RC2" badges; API coverage tables generated per function.
+
+## 2026-10-25: RC2 (`v2026.10.25-rc2`) and the first post-RC2 changes
+
+- **RC2 tagged:** OpenIMP `e4d11eee`, open-tx-isp `e4c2b1da` (code OpenIMP next 7c30aa99 and open-tx-isp next 1bf4549d plus documentation); 278 OpenIMP and 636 open-tx-isp commits since RC1; the code ran on all 19 test cameras and the overnight soak of 2026-10-24/25 on T40/T41 was clean. Release note: [RELEASE_NOTES_RC2.md](https://github.com/Lu-Fi/openimp/blob/next/docs/RELEASE_NOTES_RC2.md); upgrade notes and known limitations are summarised in [Release Scheme](Release-Scheme).
+- **T41 H.264/H.265 FixQP:** P pictures as small as the vendor's (vendor dynamic lambda), H.265 FixQP streams decode again (PPS `cu_qp_delta_enabled_flag` 1, `OPENIMP_T41_HEVC_FIXQP_CUQPD=0` restores the old behaviour).
+- **T41 defog strength API:** `IMP_ISP_Tuning_SetDefog_Strength` / `GetDefog_Strength` (0..255, 128 neutral) as an extension for T40/T41.
+- **T40 first snapshot after an idle period is fresh** (stale capture buffers dropped), same fix existed for T41.
+- **T40/T41 software JPEG:** 13-22 % less CPU per picture, byte-identical output.
+- **Rotation with the MXU2 vector unit** on T10/T20/T31 (1.5-2.4x faster, bit-exact selftest, `OPENIMP_MXU=0` keeps C).
+- **Test pattern:** mode 5 (ISP-middle picture, T23), mode 4 on T20/T21 jxf23 holds, `OpenIMP_TestPattern_Supported(mode)`; see [Test Pattern](Test-Pattern).
+- **Driver:** T40 colour after night to day fixed (`t40_dn_keep_awb1`), DMSC follows the day bank (`t40_dmsc_day_follow`), 8-bit table interpolation rounds like the OEM, `SetISPRunningMode` no longer reports a false error, AE runs with a sub-stream-only consumer; T40 DPC/LCE/SDNS in plain C; T31 `isp_memopt` default 1; T23 `t23_isr_enable` and T31 `t31_isr_enable` mask unused ISP interrupt sources; T23 `mdns_ref_hold`; T21 IRQ quiesce also parks the VIC; T30 in QEMU: six oops/lockup fixes (no T30 camera); T31 builds on Linux 7.x again, proc re-publish and unpaired `s_stream` warnings fixed. Details: [driver changelog](https://github.com/Lu-Fi/open-tx-isp/wiki/Changelog).
+
+## 2026-10-24 evening: T40 reload, picture and tuning controls; T41 RC parameters; T31 front crop; QEMU findings (OpenIMP next f55f620f, open-tx-isp next e5030fd4)
 
 Merged after the entry below; the fleet soak of exactly this state (T41 cameras on open-tx-isp c41e18d2 + OpenIMP f55f620f, one T40 on e5030fd4 + f55f620f) runs until 2026-10-25 10:00. Matrix: see the first Summary entry of the repository's `docs/FEATURE_MATRIX.md` (T40 2 -> 3 ✅+, 16 -> 29 ✅, 0 🔧 left; T41 #27 ✅; T31 #20 ✅).
 

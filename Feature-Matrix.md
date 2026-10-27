@@ -1,4 +1,12 @@
-# Feature matrix (RC1)
+# Feature matrix
+
+**Current matrix (generated, filterable):** https://lu-fi.github.io/openimp/feature-matrix.html. It is generated from the status data (`docs/status/features.yaml`, 45 features x SoCs, plus the API evidence per vendor function) and shows: works / not working / in progress (construction sign = open issue labelled `type:wip`) / vendor-equal or better (✅+), the open items with issue numbers, the streamer priorities, the release gates ([Release Gates](Release-Gates)) and badges for cells that changed since RC1 or RC2. Every cell explains itself on hover or click (state, evidence, note, issue). The Markdown source in the repository is `docs/FEATURE_MATRIX.md` (branch `next`); project board: https://github.com/users/Lu-Fi/projects/1.
+
+State 2026-10-27: RC2 tagged, **RC3 in progress** (1713 of 1787 streamer-function cells work). Per-SoC counts: [Per-SoC Status](Per-SoC-Status). The sections below keep the RC1 overview and the dated update notes of 2026-10-24.
+
+---
+
+## RC1 overview
 
 State: **RC1 v2026.10.11-rc1** (OpenIMP agg-35 687a68e4, open-tx-isp 6e464ac7). Open stack vs vendor stack, one row per feature, one column per SoC. The table below is the overview of the repository's matrix; every row links to its detail section (full per-SoC text, evidence and the vendor-stack behaviour) in the tag-pinned file.
 

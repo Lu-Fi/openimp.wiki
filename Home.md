@@ -1,6 +1,6 @@
 # OpenIMP: open libimp for Ingenic SoCs
 
-> **Status: release candidate RC1 (v2026.10.11-rc1).** Release SoCs: T10, T20, T21, T23, T31. Experimental: T30, T40, T41. Releases: [openimp](https://github.com/Lu-Fi/openimp/releases/tag/v2026.10.11-rc1), [open-tx-isp](https://github.com/Lu-Fi/open-tx-isp/releases/tag/v2026.10.11-rc1). Feature matrix: [Feature Matrix](Feature-Matrix). Branches and tags: [Release Scheme](Release-Scheme).
+> **Status: RC2 (v2026.10.25-rc2) tagged, RC3 in progress.** Gate SoCs: T10, T20, T21, T23, T31, T40, T41 (T30 experimental, no camera). Rules: [Release Gates](Release-Gates); live matrix: https://lu-fi.github.io/openimp/feature-matrix.html; board: https://github.com/users/Lu-Fi/projects/1. RC1 releases (kept for history): Releases: [openimp](https://github.com/Lu-Fi/openimp/releases/tag/v2026.10.11-rc1), [open-tx-isp](https://github.com/Lu-Fi/open-tx-isp/releases/tag/v2026.10.11-rc1). Feature matrix: [Feature Matrix](Feature-Matrix). Branches and tags: [Release Scheme](Release-Scheme).
 
 OpenIMP is an open implementation of Ingenic's `libimp` video API (framesource, ISP tuning, encoder, JPEG, OSD, IVS, audio I/O). This wiki documents the whole open stack; the kernel-driver view is in the companion wiki.
 
@@ -13,7 +13,13 @@ The open stack is a replacement for the vendor camera media stack on Ingenic T-s
 
 It is used in [thingino](https://github.com/themactep/thingino-firmware) firmware, selected with `BR2_PACKAGE_THINGINO_ISP_OPEN=y`. The packages live in the upstream branch `aperto` (pull request #1756) and are pinned to a revision of OpenIMP and open-tx-isp; with RC1 they can pin the tag `v2026.10.11-rc1` of both repositories. The goal is behavioural equivalence with the vendor stack, plus fixes and extras where the vendor stack is weak (see [Beyond the Vendor](Beyond-the-Vendor)).
 
-## Status: RC1 (v2026.10.11-rc1, 2026-10-11)
+## Status: RC2 tagged, RC3 in progress (2026-10-27)
+
+- **RC2 `v2026.10.25-rc2`** (OpenIMP `e4d11eee`, open-tx-isp `e4c2b1da`): T41 complete against the matrix, T40 usable end to end on the open driver, T31 MXU2 AWB. Release note and upgrade notes: [Release Scheme](Release-Scheme).
+- **RC3 (in progress, `next`):** every vendor function a streamer calls works on the seven gate SoCs; 1713 of 1787 cells on 2026-10-27. **Release 1:** RC3 published plus 14 days fleet soak. See [Release Gates](Release-Gates) and [Per-SoC Status](Per-SoC-Status).
+- New since RC2 (all in [Changelog](Changelog), user-visible items in [Beyond the Vendor](Beyond-the-Vendor)): fallback frame "NO SENSOR SIGNAL" on by default on T40/T41, JPEG reuse marker, T40 3A without client, T21/T20/T23/T41 ISP fixes, one device test app per SoC ([Testing](Testing)).
+
+## Status of RC1 (v2026.10.11-rc1, 2026-10-11)
 
 - **Release SoCs:** T10, T20, T21, T23, T31. **Experimental** (not part of the release promise): T30 (no device in the lab, host/build evidence only), T40 (first device run only) and T41 (channel 1 and night colour open). Per SoC: [Per-SoC Status](Per-SoC-Status).
 - **Code:** OpenIMP agg-35 (687a68e4, plus documentation) and open-tx-isp 6e464ac7. The agg-35 soak ran on 10 cameras from 2026-10-10 18:04 to 2026-10-11 08:00 (about 14 h): 0 kernel oopses, 0 unexplained reboots, 0 application restarts.
@@ -33,12 +39,14 @@ It is used in [thingino](https://github.com/themactep/thingino-firmware) firmwar
 - [Beyond the Vendor](Beyond-the-Vendor) - extra features and how applications use them
 - [Memory](Memory) - rmem, ispmem, MMAP pool, shortfall log lines
 - [Troubleshooting](Troubleshooting) - log lines and their meaning
-- [Testing](Testing) - device checks and the A/B method
+- [Testing](Testing) - device checks, the A/B method, the device API test app, QEMU first
 - [Performance](Performance) - open stack versus vendor stack: sizes, memory, CPU, latency, bitrate
-- [Feature Matrix](Feature-Matrix) - open versus vendor feature matrix (RC1, 8 SoC columns)
-- [Per-SoC Status](Per-SoC-Status) - one row per SoC (RC1)
-- [Changelog](Changelog) - RC1 summary and the full dated log
-- [Release Scheme](Release-Scheme) - main, next, aperto, tags (RC1)
+- [Feature Matrix](Feature-Matrix) - open versus vendor feature matrix (link to the generated, filterable page)
+- [Per-SoC Status](Per-SoC-Status) - one row per SoC (current counts)
+- [Changelog](Changelog) - newest changes first, RC1 summary and the full dated log
+- [Release Scheme](Release-Scheme) - main, next, aperto, tags (RC1, RC2)
+- [Release Gates](Release-Gates) - RC3 and Release 1 rules, current counts, matrix and board links
+- [Test Pattern](Test-Pattern) - synthetic test pictures, modes 1-5
 
 ## Reporting a problem
 

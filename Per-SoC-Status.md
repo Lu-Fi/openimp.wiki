@@ -1,4 +1,21 @@
-# Per-SoC status (RC1)
+# Per-SoC status
+
+**State 2026-10-27:** RC2 (`v2026.10.25-rc2`) is tagged; **RC3 is in progress** in `next` (not released); rules and counts: [Release Gates](Release-Gates). Rendered, filterable matrix: https://lu-fi.github.io/openimp/feature-matrix.html. Project board: https://github.com/users/Lu-Fi/projects/1.
+
+| SoC | Streamer functions that work (RC3 gate) | Matrix, 45 features (✅ / ✅+ / ⚠️ / 🔧 / not applicable) | API functions working (all areas) | Notes |
+|---|---|---|---|---|
+| T10 | 227/228 | 31 / 10 / 0 / 0 / 4 | 268/333 | release SoC; open: ISP bypass |
+| T20 | 227/228 | 31 / 10 / 0 / 0 / 4 | 271/333 | release SoC; open: ISP bypass |
+| T21 | 252/252 | 17 / 25 / 0 / 0 / 3 | 286/333 | release SoC; RC3 streamer set complete |
+| T23 | 289/290 | 30 / 12 / 1 / 0 / 2 | 371/457 | release SoC; open: ISP bypass, no real WDR |
+| T30 | not a gate SoC | 12 in progress, 31 unknown | 0/354 device-tested | no camera: host and QEMU evidence only |
+| T31 | 296/319 | 33 / 9 / 1 / 0 / 2 | 323/406 | release SoC; open: ISP bypass, DMIC; long-term stability still a defect (one unexplained reboot 2026-10-17) |
+| T40 | 195/217 | 33 / 5 / 0 / 2 / 5 | 293/402 | open driver usable end to end; open: DMIC (issue 61), manual CCM effect, sharpness 4-5 % below the vendor |
+| T41 | 227/253 | 34 / 5 / 0 / 0 / 6 | 302/449 | complete against the matrix; open: DMIC (issue 74), `FrameSource_Get/SetPool`, ISP bypass has no picture effect |
+
+T32 (QEMU only, no camera) and T33 (planned) are in the matrix but have no OpenIMP build for T32 and no device evidence. The counts are generated from `docs/status/features.yaml` and `docs/FEATURE_MATRIX.md` (OpenIMP `next`).
+
+## RC1 state (history)
 
 State of release candidate **RC1 v2026.10.11-rc1** (OpenIMP agg-35 687a68e4, open-tx-isp 6e464ac7). "Fully open" = open driver and OpenIMP run from a flashed image. Evidence: the agg-35 soak ran on 10 cameras from 2026-10-10 18:04 to 2026-10-11 08:00 (about 14 h) with 0 kernel oopses, 0 unexplained reboots and 0 application restarts. Details: [Changelog](Changelog), [Feature Matrix](Feature-Matrix), [Supported SoCs and Sensors](Supported-SoCs-and-Sensors). Release: [v2026.10.11-rc1](https://github.com/Lu-Fi/openimp/releases/tag/v2026.10.11-rc1).
 

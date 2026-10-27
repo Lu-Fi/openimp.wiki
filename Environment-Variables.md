@@ -62,3 +62,30 @@ Note on `OPENIMP_T10_RC` / `OPENIMP_T20_RC`: the OEM-style controller is the def
 | `OPENIMP_T23_*`, `OPENIMP_HELIX_*`, `OPENIMP_P1_*`, `OPENIMP_P2_*` | internal bring-up/trace switches, not documented | internal |
 
 Further variables exist in the source; treat everything not listed here as internal. Variables are read once, usually at channel or interface creation, so a restart of the application is needed.
+
+## Added after RC1 (checked against `getenv` in `src/` of `next`)
+
+Behaviour switches (RC2/RC3 work, `next`):
+
+| Variable | Purpose | Default | Class |
+|---|---|---|---|
+| `OPENIMP_FALLBACK_FRAME` | `0` switches the fallback frame ("NO SENSOR SIGNAL" test picture when the sensor stops, T40/T41) off for all channels; the API call `OpenIMP_FrameSource_SetFallback` works at any time | on | user-facing |
+| `OPENIMP_FALLBACK_TIMEOUT_MS` | dwell time without a real frame before the fallback starts, 200..60000 ms | 2000 | user-facing |
+| `OPENIMP_3A_FEED` | T40: feed the idle 3A channel so AE/AWB/day-night run with no stream client. `0` off, `hi` feeds the highest enabled channel, anything else the lowest | on (lowest) | user-facing |
+| `OPENIMP_3A_FEED_DIV` | T40: feed every n-th frame interval, 1..30 | 1 | user-facing |
+| `OPENIMP_MXU` | `0` or `off` keeps every MXU2 kernel (today: channel rotation on T10/T20/T31) on its C reference; otherwise each kernel runs a bit-exact selftest once and uses MXU2 when it passes | on | user-facing |
+| `OPENIMP_LOG_LEVEL` | log level `0`..`7` (syslog priorities, one digit); `OPENIMP_DEBUG_TRACE` forces debug. Debug-level code is compiled in only with `OPENIMP_DEBUG=1` at build time | 5 | user-facing |
+| `OPENIMP_FS_ROTATE_MAX_PIXELS` | largest picture (pixels) the T21 frame-source rotation handles; larger channels are not rotated | 704x576 | user-facing |
+| `OPENIMP_FS_ROTATE_STATS` | non-zero prints frame-source rotation statistics | off | debug-only |
+| `OPENIMP_OSD_RETRY`, `OPENIMP_OSD_RETRY_IDLE_MS`, `OPENIMP_OSD_RETRY_WINDOW_MS` | T31/T21 OSD retry after a failed update (on by default on T21, off elsewhere) | per SoC | debug-only |
+| `OPENIMP_IVS_MOVE_INTERVAL` | analyse every n-th frame for motion (T31 path) (2..1000), saves CPU | 1 | user-facing |
+| `OPENIMP_JPEG_MIN_WAIT_MS` | minimum wait of the JPEG fan-out of the p2 encoder, 0..5000 ms | built-in | debug-only |
+| `OPENIMP_SU_SHUTDOWN` | `SU_Base_Shutdown` mode: unset = SIGTERM to init (reboot on busybox), `vendor` = SIGCHLD, `poweroff` = SIGUSR2 | reboot | user-facing |
+| `OPENIMP_T41_HEVC_FIXQP_CUQPD` | `0` restores the old H.265 FixQP PPS (`cu_qp_delta_enabled_flag 0`; such streams do not decode) | on | debug-only |
+| `OPENIMP_T41_FIXQP_LDA` | `0` uses the integer lambda table instead of the vendor dynamic lambda under FixQP | on | debug-only |
+| `OPENIMP_T41_FIXQP_HWRC` | `1` keeps the hardware rate control under FixQP | off | debug-only |
+| `OPENIMP_HELIX_JPEG_BUSY_WAIT_MS` | Helix JPEG (T20/T21/T30): how long a JPEG that may be replaced by the last picture waits for the VPU before it is skipped (0 = never wait); used to force the path of `OpenIMP_Encoder_StreamIsReused` | 200 | debug-only |
+
+Test pattern (see [Test Pattern](Test-Pattern)): `OPENIMP_TEST_PATTERN` (start mode 1..3), `OPENIMP_TEST_PATTERN_CTL` (control socket for `tpctl`), `OPENIMP_TEST_PATTERN_STEP` (grid step), `OPENIMP_TEST_PATTERN_NOISE`, `OPENIMP_TEST_PATTERN_EVENTS` (event script of mode 3), `OPENIMP_TP_LOGO` (`0`/`1`). Mode 5 is entered through `OpenIMP_TestPattern_Set(OPENIMP_TP_ISP_MID, ...)` or `tpctl set 5`; it has no environment variable.
+
+Many further `OPENIMP_T23_*` (Helix bring-up), `OPENIMP_T40_*`, `OPENIMP_T41_DUMP_*`, `OPENIMP_QBUF_*`, `OPENIMP_REF_SHARE_*`, `OPENIMP_PERSIST_TRACE_FILE`, `OPENIMP_DEBUG_ROI`, `OPENIMP_DEBUG_CHROMA_QP` variables exist in `src/` as bring-up or trace switches; treat them as internal.

@@ -11,7 +11,7 @@ Many diagnostic parameters exist per SoC (T23 regtrace `source_*`/`direct_*`, T4
 | `isp_clk` | int, 0444 on T31, otherwise not in sysfs (perm 0) | T20: 90000000 (T10 builds from the T20 SDK sources); T21: 100000000; T23: 153000000; T30: 90000000; T31: 200000000; T40: 200000000; T41: 285000000 | ISP core clock in Hz. Leave at default unless a sensor mode needs more. |
 | `print_level` | int, 0444 on T31, otherwise perm 0 | 1 (T21, T23, T30, T40, T41); `ISP_WARN_LEVEL` = 1 (T31) | ISP driver log verbosity. |
 | `qbuf_guard` | bool, 0644 | 1 | Reject frame-channel QBUF buffers that lie outside the rmem window from the kernel command line. Protects against stray DMA. `0` disables the check (debug only). T20, T21, T23, T31, T41. |
-| `isp_memopt` | int, read-only | 1 on T41, 0 on T23, T31, T40 | ISP memory optimisation. T23, T31, T40, T41. |
+| `isp_memopt` | int, read-only | 1 on T31 (since 2026-10-25) and T41, 0 on T23, T40 | ISP memory optimisation. T23, T31, T40, T41. |
 | `direct_mode` | int, perm 0 | 0 | ISP direct mode. T23, T41. |
 
 | `fcrop_upscale_pct` | uint, 0644 | T31: 100 since 2026-10-24 (0 before); T23: 0 | Front crop (`IMP_ISP_Tuning_SetFrontCrop`): percentage by which the geometry check tolerates an MSCA upscale (100 = up to 2.0x per axis, the maximum; larger values are clamped); 0 = no upscaling allowed, a window smaller than a running channel's scaler output is refused with -EINVAL. T23 and T31 only. Measured on T23: upscaling up to 2.0 works, at 2.2 the MSCA stalled briefly and the crop was dropped without a reboot; on the T31 2.0x is clean and larger values hang the MSCA (the default is now 100). **Also a runtime marker:** `/sys/module/tx_isp_t23/parameters/fcrop_upscale_pct` or `/sys/module/tx_isp_t31/parameters/fcrop_upscale_pct` exists only in drivers with the safe front-crop path, so an application can test for the file before offering front crop. |
@@ -121,6 +121,31 @@ Many `enable_*`, `ae_soft_*`, `awb_*`, `bcsh_*`, `ccm_*` parameters used while t
 | `t40_csc_unsafe` | 0 | 1 re-enables the lifted 92-byte CSC path that overran a stack slot (do not use). |
 | `t40_rmmod_skip_slake` | 1 | Skips the slake step on unload. |
 | `t40_c2_state` | read-only | State of the CCM/CSC/gamma/flip section. |
+
+## Added or changed after RC1 (verified against the driver sources of `next`)
+
+| Parameter | SoC | Default / perm | Meaning |
+|---|---|---|---|
+| `isp_memopt` | T31 | **1** since 2026-10-25 (0444) | Smaller ISP memory layout (MDNS allocation 0x2f8740, fits `rmem=22M`); `0` loads the larger OEM layout. The common table above still lists the other SoCs (T41 1, T23 and T40 0; permission 0, not in sysfs). T32: MDNS memory ratio in 1/1000. |
+| `t23_isr_enable` | T23 | masks sources 12, 13, 16 (0644) | ISP core interrupt enable word (core register 0xb0). Default drops three sources that raised an interrupt of their own once per frame and were only acknowledged (78 to 45 IRQ/s at 15 fps). `0xffffffff` = stock; takes effect at once while streaming. |
+| `t31_isr_enable` | T31 | masks source 16 (0644) | Same for T31 (105.6 to 90.6 IRQ/s at 30 fps); `0xffffffff` = stock. |
+| `t41_isr_enable` | T41 | array of 4 words (0644) | ISP IRQ enable words 0x40020, 0x40060, 0x400a0, 0x400b0; default: all but AF bit 6, all, LSC/BCSH frame-down bits 4+20, 0x3f (stock: all, all, all, 0x3f). |
+| `isp_osd` | T23 | 1 (0644) | Write the ISP-drawn OSD pictures into the MSCA every frame; `0` only stores the requests (switch the hardware drawing off). Read-only counters `osd_commits`, `osd_busy_skips`. |
+| `mdns_ref_hold` | T23 | 0 (0644) | Bit mask holding the 3D-denoise reference weights at maximum: bit 0 weights 0x799c/0x7a6c, bit 1 fake/mv weights, bit 2 ratio words. For a user of the reference plane (OpenIMP test pattern mode 5 sets bit 0). 0 = unchanged behaviour, no cost. |
+| `t41_vendor_ae` | T41 | 1 (0444) | Run the translated vendor AE per frame; `0` = safe AE controller (then `GetAeStatistics` keeps the raw-histogram reply). |
+| `t41_ae_roi_stats` | T41 | 1 (0644) | Copy the ROI-window AE statistics per frame; the face AE (`SetFaceAe`) meters them. `0` = the face AE has nothing to meter. |
+| `t41_proc_watch` | T41 | 1 (0444) | Report-only watcher for `/proc/jz/isp` entries. |
+| `t40_ae_af_enable` | T40 | 1 (0644) | Antiflicker (`SetAntiFlickerAttr`) reaches the frame AE: integration time in whole half mains periods. `0` = off. |
+| `t40_ae_api` | T40 | read-only (0444) | Diagnostic: AE API state and statistics sources. |
+| `t40_defog_dn_cache_reset`, `t40_defog_trans_reset_all`, `t40_defog_motion_var` | T40 | 1 (0644) | Defog fixes over the OEM: drop the air-light/transmission caches on a day/night refresh; drop all 256 (not 180) transmission entries on an EV/strength change; motion weighting from the 5x5 window variance. `0` = OEM-exact (bit-identical to the vendor chain). |
+| `adr_forced_blocked` | T40 | 0444 | Diagnostic: ADR chain forced-blocked state. |
+| `t40_dn_keep_awb1` | T40 | 1 (0644) | Keep AWB1 (TOP bit 6) at the day-bank state at night; avoids the grey/green-magenta day picture after night to day. `0` follows the night bank. |
+| `t40_dmsc_day_follow` | T40 | 1 (0644) | With `t40_dmsc_follow` the DMSC chain also runs in day mode (OEM behaviour). `0` = static day block. |
+| `t31_awb_impl` | T31 | 2 | AWB colour-temperature detection: 0 reference C, 1 fast C, 2 MXU2 (after a load-time selftest, fast C otherwise); all bit-exact. |
+| `t31_mxu2_cpm` | T31 | 0444 | Information only: CPM 0x10000034 read by the selftest (not an MXU2 gate). |
+| `fcrop_upscale_pct` | T23, T31 | T31 100, T23 0 (0644) | Front-crop upscale tolerance, clamped to 100 (2.0x per axis); larger windows are refused with `-EINVAL`. |
+
+Removed: `t40_oem_ae` (the lifted OEM AE is gone). T32 (new, QEMU-tested only) has its own small set (`isp_irq`, `vic_irq`, `listen_timeout_ms`, `t32_trace`, `isp_memopt`); it is not a release SoC.
 
 ## Reading values on the camera
 

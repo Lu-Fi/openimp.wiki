@@ -17,5 +17,8 @@
 * [Performance](Performance)
 * [Changelog](Changelog)
 * [Release Scheme](Release-Scheme)
+* [Release Gates](Release-Gates)
+* [Live feature matrix](https://lu-fi.github.io/openimp/feature-matrix.html)
+* [Project board](https://github.com/users/Lu-Fi/projects/1)
 
-**Current: RC1 (v2026.10.11-rc1)**
+**Current: RC2 (v2026.10.25-rc2); RC3 in progress**
