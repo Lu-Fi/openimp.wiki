@@ -10,6 +10,7 @@
 * [Module Parameters](Module-Parameters)
 * [Environment Variables](Environment-Variables)
 * [Beyond the Vendor](Beyond-the-Vendor)
+* [API reference](API-Reference)
 * [Memory](Memory)
 * [Troubleshooting](Troubleshooting)
 * [Testing](Testing)

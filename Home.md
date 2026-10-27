@@ -37,6 +37,7 @@ It is used in [thingino](https://github.com/themactep/thingino-firmware) firmwar
 - [Module Parameters](Module-Parameters) - open-tx-isp load-time parameters
 - [Environment Variables](Environment-Variables) - OPENIMP_* switches
 - [Beyond the Vendor](Beyond-the-Vendor) - extra features and how applications use them
+- [API Reference](API-Reference) - every ISP, FrameSource and Encoder function explained, with per-SoC status ([ISP](API-ISP), [FrameSource](API-FrameSource), [Encoder](API-Encoder))
 - [Memory](Memory) - rmem, ispmem, MMAP pool, shortfall log lines
 - [Troubleshooting](Troubleshooting) - log lines and their meaning
 - [Testing](Testing) - device checks, the A/B method, the device API test app, QEMU first
