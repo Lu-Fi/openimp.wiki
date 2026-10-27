@@ -7,8 +7,13 @@ Reference of the public OpenIMP API for people who build streamers and tools on 
 | [ISP (including ISP tuning)](API-ISP) | 186 | 186 |
 | [FrameSource](API-FrameSource) | 34 | 34 |
 | [Encoder](API-Encoder) | 94 | 94 |
+| [OSD](API-OSD) | 31 | 31 |
+| [IVS](API-IVS) | 17 | 17 |
+| [Audio (AI, AO, AENC, ADEC)](API-Audio) | 82 | 82 |
+| [DMIC](API-DMIC) | 17 | 17 |
+| [System](API-System) | 26 | 26 |
 
-More modules (OSD, IVS, Audio, System) follow. One entry covers a Get/Set pair.
+One entry covers a Get/Set pair. Entries that are marked "not yet verified" are described from the function name and a quick look at the implementation; they are being checked one by one.
 
 Status symbols are those of the [feature matrix](https://lu-fi.github.io/openimp/feature-matrix.html) (API coverage tables):
 

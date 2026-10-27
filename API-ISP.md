@@ -405,7 +405,7 @@ A manual mode setting stops the auto exposure; set the mode back to auto to resu
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| 🔧a | 🔧a | ✅ | ✅ | ? | ✅ | · | · |
+| ✅ | ✅ | ✅ | ✅ | ? | ✅ | · | · |
 
 Used by: raptor.
 
@@ -969,13 +969,11 @@ Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_
 /* IMP_ISP_SetAeAlgoFunc: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Registers an application-supplied auto exposure algorithm, which then replaces the built-in AE. The application receives the statistics and writes exposure values back.
+Registers an application-supplied auto exposure algorithm as a table of callbacks. The function is copied and kept; it is handed to the driver the next time a sensor is enabled (and is re-registered at every enable).
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 for NULL or no memory.
 
-The `_close` and `_internal` entries are helpers of the same registration in the vendor library.
-
-Details not yet verified.
+Register before `IMP_ISP_EnableSensor`. `DisableSensor` unregisters the algorithm again, so register it once per run of the sensor.
 
 **SoC:** only in the vendor API of T23, T31, T40, T41
 
@@ -1370,11 +1368,11 @@ Both gains travel in one 32-bit control value (`rgain << 16 | bgain`, control 0x
 /* IMP_ISP_Tuning_AwbSync: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Copies the AWB result of one sensor to the other on dual-sensor boards.
+Has the kernel synchronise the AWB of sensor 1 to sensor 0 (dual-sensor boards).
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success; sensors 0 and 2 and above return 0 without any request; the driver error otherwise.
 
-Details not yet verified.
+Only sensor 1 is synchronised.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -1388,11 +1386,11 @@ Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_
 /* IMP_ISP_SetAwbAlgoFunc: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Registers an application-supplied auto white balance algorithm that replaces the built-in AWB.
+Registers an application-supplied auto white balance algorithm as a table of callbacks; handled like `SetAeAlgoFunc`.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 for NULL or no memory.
 
-Details not yet verified.
+Register before `IMP_ISP_EnableSensor`; `DisableSensor` unregisters it.
 
 **SoC:** only in the vendor API of T23, T31, T40, T41
 
@@ -1747,7 +1745,7 @@ Reads or sets the mode of the chroma conversion stage.
 
 **Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
 
-Details not yet verified.
+Details not yet verified against the implementation.
 
 **SoC:** only in the vendor API of T41
 
@@ -1766,7 +1764,7 @@ Reads or sets how strongly individual ISP blocks work, as a ratio.
 
 **Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
 
-Details not yet verified.
+Details not yet verified against the implementation.
 
 **SoC:** only in the vendor API of T40, T41
 
@@ -1829,11 +1827,9 @@ Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_
 /* IMP_ISP_Tuning_SetFixedContraster: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Fixes the contrast ratio.
+Hands an `IMPISPFixedContrastAttr` to the driver as the fixed-contrast control (T40 and T41 form with a sensor number).
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
-
-Details not yet verified.
+**Returns:** 0 on success, non-zero on error.
 
 **SoC:** only in the vendor API of T40
 
@@ -1847,11 +1843,11 @@ Details not yet verified.
 /* IMP_ISP_SetFixedContraster: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Fixes the contrast ratio at library level.
+Fixes the contrast of the picture: the argument points to an `IMPISPFixedContrastAttr` (mode and a low and a high limit) that is handed to the driver.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 when the tuning session is not open or the pointer is NULL, otherwise the driver result.
 
-Details not yet verified.
+On T23 the call goes to the sensor-0 form of the multi-camera call. On T10, T20, T21 and T30 the call does nothing and returns 0.
 
 **SoC:** only in the vendor API of T23, T31
 
@@ -2044,13 +2040,11 @@ Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_
 int IMP_ISP_Tuning_SetAntiFogAttr(int attr);
 ```
 
-Sets the anti-fog attribute.
+Sets the anti-fog level: 0 off, 1 strong, 2 medium, 3 weak.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 without an open tuning session, otherwise the driver result; the T10 and T20 driver rejects levels above 3.
 
 Accepted, no picture change on T21 in our tests, as with the vendor library.
-
-Details not yet verified.
 
 **SoC:** only in the vendor API of T10, T20, T21, T30
 
@@ -2114,11 +2108,11 @@ Used by: prudynt.
 int IMP_ISP_Tuning_SetTemperDnsCtl(IMPISPTemperDenoiseAttr *attribute);
 ```
 
-Sets the control word of the temporal noise reduction.
+Run-time control of the temporal noise reduction: a type and, for the manual type, a strength.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 for NULL or no tuning session, otherwise the driver result.
 
-Details not yet verified.
+T20: ignored while the ISP runs in night mode (returns 0); the type and the manual strength are sent only when they changed. T30: the value is only kept, no driver control is written. T21 sends the control to the driver.
 
 **SoC:** only in the vendor API of T10, T20, T21, T30
 
@@ -2205,7 +2199,7 @@ Reads or sets the tone mapping curve.
 
 **Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
 
-Details not yet verified.
+Details not yet verified against the implementation.
 
 **SoC:** only in the vendor API of T41
 
@@ -2298,11 +2292,11 @@ Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_
 /* IMP_ISP_Tuning_SetFWFreeze: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Freezes the ISP firmware loop (AE, AWB and the other adaptive steps) while the picture stays, or resumes it.
+Sends the firmware-freeze flag (1 or 0) to the ISP driver as a tuning control.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 when the tuning session is not open, otherwise the driver result.
 
-Details not yet verified.
+On T23 a value equal to the last one is not sent again. T20 and T21 use the older control interface for the same control.
 
 **SoC:** only in the vendor API of T10, T20, T21, T30
 
@@ -2316,11 +2310,11 @@ Details not yet verified.
 /* IMP_ISP_Tuning_SetISPProcess: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Switches the ISP processing of the frames on or off.
+Sends the ISP-process flag to the ISP driver as a tuning control.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 when the tuning session is not open, otherwise the driver result.
 
-Details not yet verified.
+On T23 a value equal to the last one is not sent again. T20 and T21 pass the argument as the control value, the other SoCs pass a pointer to it.
 
 **SoC:** only in the vendor API of T10, T20, T21, T30
 
@@ -2344,7 +2338,7 @@ The stock T31 driver ignores the control, so there the visible effects are a key
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅rt | ✅rt | ✅rt | ✅○ | ? | ✅rt | · | · |
+| ✅rt | ✅rt | ✅ | ✅○ | 🔧+ | ✅rt | · | · |
 
 Used by: raptor.
 
@@ -2366,7 +2360,7 @@ T10, T20 and T31 run the vendor library logic (captured block of control 0x80000
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅rt | ✅rt | ✅rt | ✅○ | 🔧+ | ✅rt | · | · |
+| ✅rt | ✅rt | ✅ | ✅○ | 🔧+ | ✅rt | · | · |
 
 Used by: raptor.
 
@@ -2382,7 +2376,7 @@ Starts the night mode sequence of the ISP firmware.
 
 **Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
 
-Details not yet verified.
+Details not yet verified against the implementation.
 
 **SoC:** only in the vendor API of T40, T41
 
@@ -2504,7 +2498,7 @@ Sets or reads both ISP flips at once.
 
 **Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
 
-Details not yet verified.
+Details not yet verified against the implementation.
 
 **SoC:** only in the vendor API of T10, T20, T30
 
@@ -2523,7 +2517,7 @@ Sets or reads the horizontal flip done by the sensor itself.
 
 **Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
 
-Details not yet verified.
+Details not yet verified against the implementation.
 
 **SoC:** only in the vendor API of T23
 
@@ -2544,7 +2538,7 @@ Sets or reads the vertical flip done by the sensor itself.
 
 **Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
 
-Details not yet verified.
+Details not yet verified against the implementation.
 
 **SoC:** only in the vendor API of T23
 
@@ -2614,7 +2608,7 @@ Reads the auto zoom window.
 
 **Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
 
-Details not yet verified.
+Details not yet verified against the implementation.
 
 **SoC:** only in the vendor API of T23, T40, T41
 
@@ -2675,7 +2669,7 @@ Switches the wide dynamic range processing on or off, or reads the state.
 
 **Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
 
-Details not yet verified.
+Details not yet verified against the implementation.
 
 **SoC:** only in the vendor API of T10, T20, T30
 
@@ -2694,7 +2688,7 @@ Chooses how the WDR frame is delivered (fusion in the ISP or the long/short fram
 
 **Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
 
-Details not yet verified.
+Details not yet verified against the implementation.
 
 **SoC:** only in the vendor API of T40, T41
 
@@ -2773,11 +2767,11 @@ Used by: raptor.
 /* IMP_ISP_WDR_ENABLE_Get: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Reads whether WDR is on (older spelling).
+Reads whether WDR is on (0 or 1) from the mode the library keeps.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 for a NULL pointer or an ISP that is not open.
 
-Details not yet verified.
+If the library holds a mode other than 0 or 1 it logs the fact and leaves the result unchanged.
 
 **SoC:** only in the vendor API of T31
 
@@ -2791,11 +2785,9 @@ Details not yet verified.
 /* IMP_ISP_WDR_OPEN: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Opens the WDR path of the ISP.
+Opens the WDR path (T40 and T41 form with a sensor number). For the linear running mode the sensor and input mode go to the driver; for the WDR running mode WDR is enabled in the driver.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
-
-Details not yet verified.
+**Returns:** 0 on success, -8 for a NULL attribute or when the ISP is not open, -1 when the driver refuses, -9 for another running mode.
 
 **SoC:** only in the vendor API of T40, T41
 
@@ -2881,7 +2873,7 @@ Reads the AF metrics information block.
 
 **Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
 
-Details not yet verified.
+Details not yet verified against the implementation.
 
 **SoC:** only in the vendor API of T40, T41
 
@@ -2899,7 +2891,7 @@ Reads the AF statistics.
 
 **Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
 
-Details not yet verified.
+Details not yet verified against the implementation.
 
 **SoC:** only in the vendor API of T40, T41
 
@@ -2939,7 +2931,7 @@ Sets the AF threshold.
 
 **Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
 
-Details not yet verified.
+Details not yet verified against the implementation.
 
 ## Statistics and reading the ISP state
 
@@ -2973,11 +2965,11 @@ Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_
 /* IMP_ISP_Tuning_WaitFrameDone: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Frame-done wait of the newer SoCs (`IMPVI_NUM` and the same attribute structure as `WaitFrame`). On T41 a timeout returns -1 with `errno` ETIMEDOUT and leaves the structure unchanged.
+Waits for the next frame-done event of the sensor `num` and returns the frame counter and interrupt type of that event (T40 and T41).
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 for a NULL attribute or an invalid sensor number. On T41 a timeout returns -1 with `errno` set to ETIMEDOUT and leaves the structure unchanged; the vendor driver returns 0 on a timeout and the caller has to compare the counter.
 
-Details not yet verified.
+The first word of the attribute is the timeout. The wait happens outside the library lock, so other ISP calls are not blocked meanwhile.
 
 **SoC:** only in the vendor API of T40, T41
 
@@ -3338,7 +3330,7 @@ Reads the mask block table.
 
 **Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
 
-Details not yet verified.
+Details not yet verified against the implementation.
 
 **SoC:** only in the vendor API of T23, T41
 
@@ -3359,7 +3351,7 @@ Reads or sets the block table the ISP draws (rectangles).
 
 **Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
 
-Details not yet verified.
+Details not yet verified against the implementation.
 
 **SoC:** only in the vendor API of T23, T41
 
@@ -3380,7 +3372,7 @@ Reads or sets the drawing attributes.
 
 **Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
 
-Details not yet verified.
+Details not yet verified against the implementation.
 
 **SoC:** only in the vendor API of T40
 
@@ -3399,7 +3391,7 @@ Reads or sets the ISP OSD attributes.
 
 **Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
 
-Details not yet verified.
+Details not yet verified against the implementation.
 
 **SoC:** only in the vendor API of T40
 
@@ -3418,7 +3410,7 @@ Reads or sets the attributes of one OSD region.
 
 **Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
 
-Details not yet verified.
+Details not yet verified against the implementation.
 
 **SoC:** only in the vendor API of T40
 
@@ -3610,7 +3602,7 @@ Allocates the memory for ISP OSD data.
 
 **Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
 
-Details not yet verified.
+Details not yet verified against the implementation.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -3640,7 +3632,7 @@ T41 only. Set sends the bypass ioctl of the ISP device (0x80085418) and remember
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | · | · | ❌e |
+| · | · | · | · | · | · | · | ✅rt |
 
 Used by: prudynt.
 
@@ -3664,7 +3656,7 @@ T10 and T20 set the ISP-process control only. T21: disabling is a no-op (the pro
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| 🔧a | 🔧a | ✅rt | ❌e | ? | 🔧a | ✅rt | · |
+| ✅rt | ✅rt | ✅rt | ✅rt | ? | ✅rt | ✅rt | · |
 
 Used by: prudynt, raptor.
 
@@ -3690,13 +3682,13 @@ T40: reads the bypass flag stored by `SetISPBypass` (0 before the first Set).
 /* IMP_ISP_Bypass_Bind: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Binds a bypass output (raw frames straight from the sensor) to a FrameSource channel.
+Programs the three bypass outputs of sensor `num` (enable flag, virtual channel index and DMA index each) so the raw frames go to the selected DMA channels.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -4 for a sensor number of 4 or more, -9 for a NULL attribute, -8 when the ISP device is not open, -1 when the driver refuses.
 
-Details not yet verified.
+Call it after `IMP_ISP_Open`, and not together with `IMP_ISP_Tuning_SetISPBypass`.
 
-**SoC:** only in the vendor API of T40
+**SoC:** Implemented for T40 and T41.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -3708,13 +3700,13 @@ Details not yet verified.
 /* IMP_ISP_GetRaw: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Captures one raw frame.
+Captures one raw frame of sensor `num` into a buffer that the library allocates and keeps per sensor (grown when a larger frame is requested); the buffer address and size are returned in the attribute.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 for a NULL attribute, a `raw_bit` other than 8 or 16, a zero size or a driver error, -2 when the buffer cannot be allocated, -4 for a sensor number of 4 or more, -8 when the ISP is not open.
 
-Details not yet verified.
+`raw_bit` 8 uses width times height bytes, 16 uses twice that. The cache is invalidated so the data read after the call is what the DMA wrote.
 
-**SoC:** only in the vendor API of T40
+**SoC:** Implemented for T40; not on T41.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -3731,7 +3723,7 @@ Reads or sets the hardware lens distortion correction.
 
 **Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
 
-Details not yet verified.
+Details not yet verified against the implementation.
 
 **SoC:** only in the vendor API of T40
 
@@ -3749,7 +3741,7 @@ Switches the lens distortion correction on or off.
 
 **Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
 
-Details not yet verified.
+Details not yet verified against the implementation.
 
 **SoC:** only in the vendor API of T30
 
@@ -3768,7 +3760,7 @@ Reads or sets the lens distortion correction attributes.
 
 **Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
 
-Details not yet verified.
+Details not yet verified against the implementation.
 
 **SoC:** only in the vendor API of T41
 
@@ -3786,7 +3778,7 @@ Initialises the lens distortion correction.
 
 **Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
 
-Details not yet verified.
+Details not yet verified against the implementation.
 
 **SoC:** only in the vendor API of T41
 
@@ -3828,11 +3820,11 @@ Used by: raptor.
 /* IMP_ISP_SetCameraInputMode: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Sets how the camera input is wired.
+Passes the dual-sensor camera input mode to the ISP driver; the argument is a structure whose first field is the mode number.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** T23: 0 on success, -1 when the ISP is not open, the pointer is NULL, the mode is 73 or above or its low nibble is 9 or above, or the driver refuses. T40 and T41: 0 on success, -8 when the ISP is not open, -9 for a NULL pointer, -4 for an invalid combination.
 
-Details not yet verified.
+The accepted mode is remembered. Call it before the sensors are enabled.
 
 **SoC:** only in the vendor API of T23, T40
 
@@ -3870,11 +3862,11 @@ Used by: raptor.
 /* IMP_ISP_Tuning_SetSharpness_internal: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Internal helper of the vendor library for the sharpness call, exported for compatibility.
+Internal sharpness entry (value and mode). On T23 it forwards to the multi-camera internal entry for sensor 0.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, non-zero on error.
 
-Details not yet verified.
+Exported for compatibility with the vendor library; applications use `IMP_ISP_Tuning_SetSharpness`.
 
 Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_` prefix.
 
@@ -3884,11 +3876,11 @@ Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_
 /* IMP_ISP_Tuning_SetContrast_internal: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Internal helper of the vendor library for the contrast call, exported for compatibility.
+Internal contrast entry (value and mode). On T23 it forwards to the multi-camera internal entry for sensor 0; elsewhere it needs an open tuning session and logs an error without one.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, non-zero on error.
 
-Details not yet verified.
+Exported for compatibility with the vendor library; applications use `IMP_ISP_Tuning_SetContrast`.
 
 Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_` prefix.
 
@@ -3898,11 +3890,13 @@ Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_
 /* IMP_ISP_Tuning_SetShading: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Selects the lens shading table.
+Sends the enable flag to the ISP driver as the lens-shading control.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 when the tuning session is not open, otherwise the driver result.
 
-Details not yet verified.
+The T23 implementation prints a trace line to standard output on every call.
+
+**SoC:** Implemented on T23 only.
 
 ### IMP_ISP_SetAeAlgoFunc_close
 
@@ -3910,11 +3904,11 @@ Details not yet verified.
 /* IMP_ISP_SetAeAlgoFunc_close: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Unregisters the custom AE algorithm again (helper of `SetAeAlgoFunc`).
+Tells the driver to stop using the custom AE algorithm and clears the registration flag.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 when the ISP is not open or the driver refuses.
 
-Details not yet verified.
+Called by `DisableSensor`.
 
 ### IMP_ISP_SetAeAlgoFunc_internal
 
@@ -3922,11 +3916,11 @@ Details not yet verified.
 /* IMP_ISP_SetAeAlgoFunc_internal: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Internal registration entry behind `SetAeAlgoFunc`; exported for compatibility.
+Registers the callback table directly with the driver (used by `EnableSensor`) and then stores it as `SetAeAlgoFunc` does.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 for NULL, when the sensor is already running, or when the driver refuses.
 
-Details not yet verified.
+Exported for compatibility with the vendor library; applications call `SetAeAlgoFunc`.
 
 ### IMP_ISP_SetAwbAlgoFunc_close
 
@@ -3934,11 +3928,11 @@ Details not yet verified.
 /* IMP_ISP_SetAwbAlgoFunc_close: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Unregisters the custom AWB algorithm again (helper of `SetAwbAlgoFunc`).
+Tells the driver to stop using the custom AWB algorithm and clears the registration flag.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 when the ISP is not open or the driver refuses.
 
-Details not yet verified.
+Called by `DisableSensor`.
 
 ### IMP_ISP_SetAwbAlgoFunc_internal
 
@@ -3946,11 +3940,11 @@ Details not yet verified.
 /* IMP_ISP_SetAwbAlgoFunc_internal: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Internal registration entry behind `SetAwbAlgoFunc`; exported for compatibility.
+Registers the AWB callback table with the driver (used by `EnableSensor`) and stores it as `SetAwbAlgoFunc` does.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 for NULL, when the sensor is already running, or when the driver refuses.
 
-Details not yet verified.
+Exported for compatibility with the vendor library; applications call `SetAwbAlgoFunc`.
 
 ### IMP_ISP_SET_GPIO_INIT_OR_FREE
 
@@ -3958,11 +3952,9 @@ Details not yet verified.
 /* IMP_ISP_SET_GPIO_INIT_OR_FREE: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Claims or releases the GPIO pins that the ISP firmware uses for IR-cut or sensor switching.
+Hands a GPIO description (an int array) to the driver, which claims or releases the pin.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
-
-Details not yet verified.
+**Returns:** 0 on success, -1 for NULL or when the ISP is not open, otherwise the driver result.
 
 **SoC:** only in the vendor API of T23, T31, T41
 
@@ -3976,11 +3968,9 @@ Details not yet verified.
 /* IMP_ISP_SET_GPIO_STA: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Sets the level of such a GPIO pin.
+Hands a GPIO description (an int array) to the driver, which sets the pin level.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
-
-Details not yet verified.
+**Returns:** 0 on success, -1 for NULL or when the ISP is not open, otherwise the driver result.
 
 **SoC:** only in the vendor API of T23, T31, T41
 
@@ -3998,7 +3988,7 @@ Selects the GPIO that switches between two sensors on a multi-camera board.
 
 **Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
 
-Details not yet verified.
+Details not yet verified against the implementation.
 
 **SoC:** only in the vendor API of T23
 
@@ -4014,11 +4004,9 @@ Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_
 /* IMP_ISP_SetPreDqtime: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Sets the time the ISP waits before it releases the first frames of a stream.
+Hands a pre-dequeue time value to the ISP driver (T40 and T41).
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
-
-Details not yet verified.
+**Returns:** 0 on success, -4 for a sensor number of 4 or more, -9 for a NULL pointer, -8 when the ISP device is missing, -6 when the driver refuses.
 
 **SoC:** only in the vendor API of T40
 
@@ -4032,13 +4020,11 @@ Details not yet verified.
 /* IMP_ISP_SetStreamOut: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Switches the ISP frame output on or off.
+Hands a state structure to the driver's stream-out request.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 when the ISP is not open or the pointer is NULL, otherwise the driver result.
 
-Details not yet verified.
-
-**SoC:** only in the vendor API of T23
+**SoC:** Implemented on T23 only.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -4050,13 +4036,11 @@ Details not yet verified.
 /* IMP_ISP_StreamCheck: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Checks that the sensor stream arrives.
+Hands a state structure to the driver's stream-check request.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, -1 when the ISP is not open or the pointer is NULL, otherwise the driver result.
 
-Details not yet verified.
-
-**SoC:** only in the vendor API of T23
+**SoC:** Implemented on T23 only.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -4068,11 +4052,11 @@ Details not yet verified.
 /* IMP_ISP_Tuning_GetNCUAlloc: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Reads the size of the NCU (neural compute) buffer reserved by the ISP. Internal entry kept for compatibility.
+Returns the NCU buffer allocation of sensor 0 that `IMP_ISP_AddSensor` made, as an integer (0 when there is none).
 
 **Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
 
-Details not yet verified.
+**SoC:** Implemented on T23 only.
 
 ### IMP_ISP_Tuning_GetNCUInfo
 
@@ -4080,8 +4064,8 @@ Details not yet verified.
 /* IMP_ISP_Tuning_GetNCUInfo: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Reads the NCU buffer information. Internal entry kept for compatibility.
+Reads the NCU information block of the ISP driver into the buffer you pass.
 
-**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+**Returns:** 0 on success, non-zero for a NULL pointer or a driver error.
 
-Details not yet verified.
+**SoC:** Implemented on T23 only.
