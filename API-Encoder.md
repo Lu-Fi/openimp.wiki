@@ -61,7 +61,7 @@ Creates an encoder group, the container a FrameSource channel is bound to.
 
 - `encGroup`: Group number.
 
-**Returns:** 0 on success, -1 if the group exists or the number is invalid.
+**Returns:** 0 on success, -1 if the group number is invalid. Creating a group twice is not an error.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -77,9 +77,9 @@ See also: [`IMP_Encoder_CreateChn`](#imp_encoder_createchn), [`IMP_Encoder_Regis
 int IMP_Encoder_DestroyGroup(int encGroup);
 ```
 
-Removes a group. All channels must be unregistered first.
+Removes a group. All channels must be unregistered from it first.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, -1 for an invalid or never created group, or when a channel is still registered in it.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -100,10 +100,9 @@ Creates an encoder channel from an attribute structure (profile, size, rate cont
 - `encChn`: Channel number.
 - `attr`: Encoder, rate control and GOP attributes.
 
-**Returns:** 0 on success, -1 on invalid attributes, a channel in use, or a profile the SoC cannot encode.
+**Returns:** 0 on success, -1 on an invalid channel number or NULL attribute, a channel that already exists, invalid rate-control attributes, or a profile the SoC cannot encode (H.265 on a SoC without HEVC).
 
-The picture size has to match the FrameSource channel, and the rate-control block has to belong to the selected mode.
-The log prints the rate control that is really used; the requested mode can map to a different one on some SoCs.
+Create the channel before `RegisterChn`. The picture size has to match the FrameSource channel, and the rate-control block has to belong to the selected mode. The log prints the rate control that is really used; the requested mode can map to a different one on some SoCs.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -121,9 +120,9 @@ See also: [`IMP_Encoder_SetDefaultParam`](#imp_encoder_setdefaultparam), [`IMP_E
 int IMP_Encoder_DestroyChn(int encChn);
 ```
 
-Destroys a channel and frees its buffers. The channel must not be receiving pictures.
+Destroys a channel and frees its buffers. The channel has to be unregistered first (`StopRecvPic`, then `UnRegisterChn`).
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, -1 for an invalid or never created channel, a channel that is still registered, or a stream that has not been released.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -137,14 +136,14 @@ Used by: prudynt, raptor, timps.
 int IMP_Encoder_RegisterChn(int encGroup, int encChn);
 ```
 
-Attaches a channel to a group, which makes it a destination of the bound FrameSource.
+Attaches a created channel to a group, which makes it a destination of the FrameSource bound to that group.
 
 **Parameters**
 
 - `encGroup`: Group number.
 - `encChn`: Channel number.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, -1 for an invalid group or channel, a channel that was not created, or one that is already registered.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -158,9 +157,9 @@ Used by: prudynt, raptor, timps.
 int IMP_Encoder_UnRegisterChn(int encChn);
 ```
 
-Detaches a channel from its group.
+Detaches a channel from its group. Stop the channel with `StopRecvPic` first.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, -1 for an invalid, not created or not registered channel, or one that is still receiving pictures.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -176,9 +175,9 @@ int IMP_Encoder_StartRecvPic(int encChn);
 
 Starts encoding. Pictures that arrive after this call are encoded.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, -1 for an invalid channel or one that is not registered.
 
-Call after the bind. Pictures that came before are not encoded.
+Call after `RegisterChn` and after the bind.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -194,9 +193,9 @@ See also: [`IMP_Encoder_StopRecvPic`](#imp_encoder_stoprecvpic)
 int IMP_Encoder_StopRecvPic(int encChn);
 ```
 
-Stops encoding. Streams already encoded can still be fetched.
+Stops encoding. A stream that is already encoded can still be fetched.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, -1 for an invalid or not created channel.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -206,7 +205,7 @@ Used by: prudynt, raptor, timps.
 
 ## Streams
 
-One call chain per picture - `PollingStream` (wait), `GetStream` (take), `ReleaseStream` (return). Streams that are not fetched are dropped by the encoder, not queued without limit.
+One call chain per picture - `PollingStream` (wait), `GetStream` (take), `ReleaseStream` (return). OpenIMP keeps one outstanding stream per channel, so release it before the next fetch.
 
 ### IMP_Encoder_GetStream
 
@@ -219,13 +218,12 @@ Takes the next encoded stream of a channel. The stream consists of packs that po
 **Parameters**
 
 - `encChn`: Channel number.
-- `stream`: Receives the pack list, sequence number and reference type.
-- `block`: Non-zero waits for a stream, zero returns at once.
+- `stream`: Receives the pack list and the stream description.
+- `block`: Non-zero waits for a stream (up to 1 second, as `PollingStream` does), zero returns at once.
 
-**Returns:** 0 on success, -1 when there is no stream or on error.
+**Returns:** 0 on success, -1 when there is no stream (timeout or `block` 0 without a ready stream), the channel is invalid, or on error.
 
-A stream is one picture, in several packs (parameter sets and slices). The pack timestamps are in microseconds. Return it with
-`ReleaseStream`; holding streams too long stalls the encoder when the stream buffer is full.
+A stream is one picture, in several packs (parameter sets and slices). Return it with `ReleaseStream` before you take the next one: OpenIMP keeps one outstanding stream per channel.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -245,7 +243,9 @@ See also: [`IMP_Encoder_PollingStream`](#imp_encoder_pollingstream), [`IMP_Encod
 
 Internal worker behind `GetStream`, exported by some builds of the library.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 ### IMP_Encoder_ReleaseStream
 
@@ -255,7 +255,7 @@ int IMP_Encoder_ReleaseStream(int encChn, IMPEncoderStream *stream);
 
 Returns a stream taken with `GetStream`.
 
-**Returns:** 0 on success, -1 on a stream that does not belong to the channel.
+**Returns:** 0 on success, -1 when the channel has no stream outstanding (nothing was fetched, or it was already released).
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -276,7 +276,9 @@ Waits until the channel has a stream or the timeout expires.
 - `encChn`: Channel number.
 - `timeoutMsec`: Maximum wait in milliseconds.
 
-**Returns:** 0 when a stream is ready, -1 on timeout or error.
+**Returns:** 0 when a stream is ready, -1 on timeout, for an invalid channel, or for a channel that is not created or not registered.
+
+A second thread that polls the same channel waits for the first to finish.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -301,7 +303,9 @@ Waits on several channels at once and reports which have a stream.
 - `encChnBitmap`: Bit mask of channels to wait on; on return the channels that are ready.
 - `timeoutMsec`: Maximum wait in milliseconds.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** not in the vendor API of T10, T20, T30
 
@@ -315,9 +319,9 @@ Waits on several channels at once and reports which have a stream.
 int IMP_Encoder_FlushStream(int encChn);
 ```
 
-Drops the encoded streams nobody has fetched, so the next stream is fresh.
+Requests a key frame and drops a finished stream that nobody has taken yet, so the next stream is fresh.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, -1 for an invalid or not created channel.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -333,9 +337,11 @@ int IMP_Encoder_GetFd(int encChn);
 
 Returns a file descriptor that becomes readable when a stream is ready, for use with `select` or `poll`.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
 
-On T21, T23 and T31 this is a pipe filled by a helper thread.
+In OpenIMP the descriptor is the read end of a pipe that a helper thread fills when a stream is ready. -1 for an invalid or not created channel. The pipe is closed by `UnRegisterChn` or `DestroyChn`.
+
+Details not yet verified.
 
 **SoC:** not in the vendor API of T10, T20
 
@@ -361,7 +367,9 @@ Reads the channel statistics - pictures waiting, streams ready, state and the bi
 - `encChn`: Channel number.
 - `stat`: Receives the statistics structure.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -381,9 +389,11 @@ int IMP_Encoder_GetChnAttr(int encChn, IMPEncoderChnAttr *attr);
 
 Reads the attributes of a channel as they are in effect.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
 
 Rate-control values are the ones after clamping, not necessarily those you set.
+
+Details not yet verified.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -399,21 +409,25 @@ See also: [`IMP_Encoder_CreateChn`](#imp_encoder_createchn)
 int IMP_Encoder_SetDefaultParam(IMPEncoderChnAttr *attr, IMPEncoderProfile profile, IMPEncoderRcMode rcMode, int width, int height, int fpsNum, int fpsDen, int gopLen, int maxSameSceneCnt, int quality, int bitrate);
 ```
 
-Fills an attribute structure with sensible values for a profile, rate-control mode, size, frame rate and GOP length.
+Fills an attribute structure with defaults for a profile, rate-control mode, size, frame rate, GOP length, quality and bitrate.
 
 **Parameters**
 
-- `attr`: Structure to fill.
+- `attr`: Structure to fill (cleared first).
 - `profile`: `IMP_ENC_PROFILE_*`, for example AVC main or HEVC main.
-- `rcMode`: Rate-control mode.
+- `rcMode`: Rate-control mode (`IMP_ENC_RC_MODE_*`, 0 to 8; JPEG accepts any).
 - `width`: Picture width.
 - `height`: Picture height.
 - `fpsNum`: Frame rate numerator.
 - `fpsDen`: Frame rate denominator.
+- `gop_length`: GOP length in frames.
+- `max_same_scene`: Maximum length of an unchanged scene (`uMaxSameSenceCnt`).
+- `quality`: Initial QP (for FIXQP the QP itself).
+- `bitrate`: Target bitrate in kbit/s. For VBR and the capped modes the maximum is set to 4/3 of it.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, -1 for a NULL attribute, a size or frame rate of 0, an unknown codec type or an unknown rate-control mode (the structure is not touched then).
 
-The remaining arguments are the GOP length, the QP bounds and the bitrate; see the header for the exact order. Start from this and then change the fields you need.
+Start from this and then change the fields you need.
 
 **SoC:** T31, T40, T41
 
@@ -431,7 +445,9 @@ int IMP_Encoder_GetChnEncType(int encChn, IMPPayloadType *encType);
 
 Reads the payload type (H.264, H.265, JPEG) of a channel.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** not in the vendor API of T10, T20
 
@@ -444,8 +460,7 @@ Used by: raptor.
 ## Rate control
 
 Modes: `FIXQP` keeps one quantiser, `CBR` holds the bitrate, `VBR` lets it vary within a range, the capped modes limit
-the quality-driven rate to a ceiling. Bitrate is in kbit/s in the attribute structures. Out-of-range QP and frame rate
-values are clamped with a warning in the log.
+the quality-driven rate to a ceiling. Bitrate is in kbit/s in the attribute structures.
 
 ### IMP_Encoder_Get/SetChnAttrRcMode
 
@@ -456,9 +471,11 @@ int IMP_Encoder_SetChnAttrRcMode(int encChn, IMPEncoderAttrRcMode *rcMode);
 
 Reads or changes the rate-control attribute (mode and its parameters) of a running channel.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
 
 Changing the mode at run time restarts the rate controller; the next picture is a key frame on most SoCs.
+
+Details not yet verified.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -479,7 +496,9 @@ int IMP_Encoder_SetChnRcAttr(int encChn, void *rcAttr);
 
 Reads or sets the rate-control block through a generic pointer.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** only in the vendor API of T10, T20
 
@@ -497,10 +516,12 @@ Changes the target and maximum bitrate of a channel without touching the other r
 
 **Parameters**
 
-- `bitrate`: Target in kbit/s.
-- `bitrateMax`: Upper limit in kbit/s (used by the VBR modes).
+- `bitrate`: Target in bit/s (not kbit/s; OpenIMP divides by 1000).
+- `bitrateMax`: Upper limit in bit/s. 0 or less uses the target; in CBR mode the maximum equals the target.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, -1 for an invalid or not created channel or a bitrate of 0 or less. On T41, calls with no target bitrate, with FIXQP, or with a missing maximum in a mode other than CBR are ignored and return 0.
+
+The bitrate fields of the attribute structures (`uTargetBitRate`, `outBitRate`) are in kbit/s; this call takes bit/s.
 
 **SoC:** T31, T40, T41
 
@@ -519,9 +540,11 @@ int IMP_Encoder_SetMbRC(int encChn, int enable);
 
 Switches macroblock-level rate control on or off. When on, the quantiser can change inside a picture to hold the picture budget.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
 
 On T21 and T23 the setting is parsed and kept. The T23 macroblock rate control is opt-in via `OPENIMP_EPRC_*` variables.
+
+Details not yet verified.
 
 **SoC:** not in the vendor API of T31, T40, T41
 
@@ -540,9 +563,11 @@ int IMP_Encoder_SetSuperFrameCfg(int encChn, const IMPEncoderSuperFrmCfg *config
 
 Configures what happens when a single picture gets much larger than planned (a "super frame").
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
 
 The configuration sets a size limit for key and predicted pictures and an action - do nothing, discard or re-encode with a higher quantiser.
+
+Details not yet verified.
 
 **SoC:** not in the vendor API of T31, T40, T41
 
@@ -561,7 +586,9 @@ int IMP_Encoder_SetChnMaxPictureSize(int encChn, uint32_t maxPictureSizeI, uint3
 
 Sets or reads the largest size, in bytes, of an I and a P picture before the encoder re-encodes with a higher quantiser.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** T23, T40, T41
 
@@ -579,7 +606,9 @@ int IMP_Encoder_SetChnRcTrigLevel(int encChn, float level, int mode);
 
 Sets the level at which the rate control switches its mode (trigger level).
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** not in the vendor API of T31, T40, T41
 
@@ -593,15 +622,15 @@ Sets the level at which the rate control switches its mode (trigger level).
 int IMP_Encoder_GetChnAveBitrate(int encChn, IMPEncoderStream *stream, int frames, double *bitrate);
 ```
 
-Computes the average bitrate over a number of streams.
+Averages the bitrate over a number of streams that you pass in one by one.
 
 **Parameters**
 
-- `stream`: A stream just fetched.
-- `frames`: How many frames to average over.
-- `bitrate`: Receives the result in kbit/s.
+- `stream`: A stream just fetched; its pack sizes are added up.
+- `frames`: Window length in streams; when that many have been counted the average is published and the window restarts.
+- `bitrate`: Receives the result in kbit/s (a double on T40 and T41, an int on the others).
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, -1 for an invalid channel, a NULL pointer or `frames` of 0 or less.
 
 **SoC:** only in the vendor API of T31
 
@@ -619,7 +648,9 @@ int IMP_Encoder_SetFrameRelease(int encChn, int num, int den);
 
 Sets the ratio at which the encoder gives the source frame back early (num/den).
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** T31, T40, T41
 
@@ -642,9 +673,11 @@ Reads or changes the output frame rate of the channel.
 
 - `rate`: Numerator and denominator.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
 
 The rate must not exceed the FrameSource rate. The encoder drops pictures to get down to it.
+
+Details not yet verified.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -661,9 +694,11 @@ int IMP_Encoder_SetGOPSize(int encChn, const IMPEncoderGOPSizeCfg *gop);
 
 Reads or sets the GOP length - the number of pictures between two key frames.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
 
 A short GOP recovers faster after packet loss, a long one is smaller. For per-channel control after creation use this or `SetChnGopAttr`.
+
+Details not yet verified.
 
 **SoC:** not in the vendor API of T31, T40, T41
 
@@ -682,7 +717,9 @@ int IMP_Encoder_SetChnGopAttr(int encChn, IMPEncoderGopAttr *gopAttr);
 
 Reads or sets the GOP attributes (length, type and reference structure).
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** T31, T40, T41
 
@@ -698,7 +735,9 @@ int IMP_Encoder_SetChnGopLength(int encChn, int gopLength);
 
 Changes the GOP length of a running channel.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** T31, T40, T41
 
@@ -714,9 +753,9 @@ int IMP_Encoder_RequestIDR(int encChn);
 
 Asks the encoder to make the next picture a key frame (IDR), with fresh parameter sets.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, -1 for an invalid or not created channel. On a JPEG channel the call does nothing and returns 0.
 
-Use it when a new client connects, or after a loss. Several requests before one picture count once.
+Use it when a new client connects, or after a loss.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -733,7 +772,9 @@ int IMP_Encoder_SetGDRCfg(int encChn, const IMPEncoderGDRCfg *cfg);
 
 Configures gradual decoder refresh, which refreshes the picture in slices over several frames instead of one large key frame.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** T23
 
@@ -749,7 +790,9 @@ int IMP_Encoder_RequestGDR(int encChn, int gdrFrames);
 
 Starts a gradual refresh cycle of the given number of frames.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** T23
 
@@ -766,7 +809,9 @@ int IMP_Encoder_SetChangeRef(int encChn, int bEnable);
 
 Reads or sets the switch for changing the reference picture.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** not in the vendor API of T31, T40, T41
 
@@ -783,9 +828,11 @@ int IMP_Encoder_SetChnHSkip(int encChn, const IMPEncoderAttrHSkip *attr);
 
 Reads or sets the hierarchical skip mode, a reference structure in which some predicted pictures can be dropped.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
 
 Needs a created channel. On T10, T20 and T30 the setting is only stored.
+
+Details not yet verified.
 
 **SoC:** not in the vendor API of T31, T40, T41
 
@@ -801,7 +848,9 @@ int IMP_Encoder_SetChnHSkipBlackEnhance(int encChn, const int bBlackEnhance);
 
 Sets the black enhancement flag of the skip mode.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** not in the vendor API of T31, T40, T41
 
@@ -818,7 +867,9 @@ int IMP_Encoder_SetChnFrmUsedMode(int encChn, const IMPEncoderAttrFrmUsed *attr)
 
 Reads or sets the frame use mode, which says how input frames are used by the encoder.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** not in the vendor API of T31, T40, T41
 
@@ -836,7 +887,9 @@ int IMP_Encoder_SetChnQp(int encChn, int iQP);
 
 Fixes the quantiser (QP) of the channel to one value.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** T31
 
@@ -855,11 +908,11 @@ Sets the lowest and highest quantiser the rate control may use.
 **Parameters**
 
 - `minQp`: Lowest QP, lower means better quality.
-- `maxQp`: Highest QP.
+- `maxQp`: Highest QP (51 at most).
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, -1 for an invalid or not created channel, a minimum below 0, a maximum above 51, or a minimum above the maximum. On T41 values of 0 or less are ignored and return 0.
 
-Out-of-range values are clamped with a warning.
+On T41 the values are clamped to what the hardware accepts.
 
 **SoC:** T31, T40, T41
 
@@ -877,7 +930,9 @@ int IMP_Encoder_SetChnQpBoundsPerFrame(int encChn, int minQpI, int maxQpI, int m
 
 Sets separate QP bounds for I and P pictures.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** T41
 
@@ -893,7 +948,7 @@ int IMP_Encoder_SetChnQpIPDelta(int encChn, int delta);
 
 Sets the QP difference between I and P pictures.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, -1 for an invalid or not created channel or when the codec refuses the value.
 
 **SoC:** T31
 
@@ -911,7 +966,9 @@ int IMP_Encoder_SetChnInitQP(int encChn, uint32_t initQP);
 
 Sets the quantiser of the first picture.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** T23
 
@@ -928,7 +985,9 @@ int IMP_Encoder_SetQpgMode(int encChn, const IMPEncoderQpgMode *mode);
 
 Selects the mode of the quantiser generator. On T21 it is kept without check, as in the vendor library.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** only in the vendor API of T21, T23, T30
 
@@ -951,9 +1010,11 @@ Defines regions of interest in which the picture is coded with better quality.
 
 - `config`: Region rectangles and the QP offset per region.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
 
 Regions are in picture coordinates and aligned to the macroblock grid (16 pixels).
+
+Details not yet verified.
 
 **SoC:** not in the vendor API of T31, T40, T41
 
@@ -974,7 +1035,9 @@ int IMP_Encoder_SetChnRoiAttr(int encChn, IMPEncoderRoiAttr *roiAttr);
 
 Region of interest attributes of the newer SoCs, with several regions and a QP value for each.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** T40, T41
 
@@ -993,7 +1056,9 @@ int IMP_Encoder_SetChnMapRoi(int encChn, IMPEncoderMapRoiAttr *pstMapRoi);
 
 Sets a region of interest from a map with one entry per macroblock.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** T40, T41
 
@@ -1010,7 +1075,9 @@ int IMP_Encoder_SetChnColor2Grey(int encChn, const IMPEncoderColor2GreyCfg *conf
 
 Makes the encoder code the picture without colour (the chroma planes are neutral), which saves bits at night.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** T10, T20, T21, T23, T30
 
@@ -1029,7 +1096,9 @@ int IMP_Encoder_SetChnDenoise(int encChn, const IMPEncoderAttrDenoise *config);
 
 Reads or sets the encoder-side noise filter.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** T10, T20, T21, T23
 
@@ -1048,7 +1117,9 @@ int IMP_Encoder_SetChnDemask(int encChn, const IMPEncoderAttrDemask *attr);
 
 Reads or sets the demask (lens shading) attribute of the encoder. The values are stored.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** T10, T20
 
@@ -1065,7 +1136,9 @@ int IMP_Encoder_SetChnCrop(int encChn, const IMPEncoderCropCfg *cfg);
 
 Crops the picture at the encoder input.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** T23
 
@@ -1081,7 +1154,9 @@ int IMP_Encoder_SetChnResizeMode(int encChn, int en);
 
 Switches the resize mode of the channel.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** T31, T40, T41
 
@@ -1100,7 +1175,9 @@ int IMP_Encoder_SetH264TransCfg(int encChn, const IMPEncoderH264TransCfg *config
 
 Reads or sets H.264 transform options such as the chroma QP offset.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** T10, T20, T21, T23
 
@@ -1119,7 +1196,9 @@ int IMP_Encoder_SetH265TransCfg(int encChn, const IMPEncoderH265TransCfg *config
 
 Reads or sets H.265 transform options. Checked and dropped on T21 and T23, as the vendor does.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** T20, T21, T23
 
@@ -1137,7 +1216,9 @@ int IMP_Encoder_SetChnEntropyMode(int encChn, IMPEncoderEntropyMode mode);
 
 Chooses CAVLC or CABAC for H.264.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** T31
 
@@ -1154,7 +1235,9 @@ int IMP_Encoder_SetChnSeiAttr(int encChn, IMPEncoderSeiAttr *SeiAttr);
 
 Enables and configures a user-data SEI message that is written into the stream.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** T40, T41
 
@@ -1177,7 +1260,9 @@ Inserts user data into the stream of the next picture, as a user_data_unregister
 - `data`: Bytes to insert.
 - `size`: Length in bytes.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** T10, T20, T21, T23
 
@@ -1194,7 +1279,9 @@ int IMP_Encoder_Setframelossthd(int encChn, uint32_t framelossthd);
 
 Reads or sets the frame loss threshold. On T23 the value is kept for the getter only.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** T23
 
@@ -1210,7 +1297,9 @@ int IMP_Encoder_SetMultiSectionMode(int mode, int size, int cnt);
 
 Sets slice (section) splitting of pictures. Kept for the getter only on T23.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** T23
 
@@ -1229,9 +1318,11 @@ int IMP_Encoder_SetJpegeQl(int encChn, IMPEncoderJpegeQl *attr);
 
 Reads or sets the quantisation table level of a JPEG channel - the picture quality.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
 
 Takes effect on the next picture. Can be called while the channel runs.
+
+Details not yet verified.
 
 **SoC:** not in the vendor API of T31, T40
 
@@ -1247,7 +1338,9 @@ int IMP_Encoder_SetAvpuJpegQp(int encChn, int jpegQp);
 
 Sets the JPEG quality value on T40 and T41 (hardware encoder).
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** T41
 
@@ -1272,7 +1365,9 @@ Encodes one picture to JPEG without a channel.
 - `q`: Quality.
 - `stream_length`: Receives the JPEG size in bytes.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** T23, T41
 
@@ -1290,7 +1385,9 @@ int IMP_Encoder_InputJpege_Ex(uint8_t *src, uint8_t *dst, int src_w, int src_h, 
 
 Same as `InputJpege` for a context with an integer handle.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** T41
 
@@ -1311,7 +1408,9 @@ int IMP_Encoder_YuvInit(void **h, int inWidth, int inHeight, IMPEncoderYuvIn *en
 
 Creates an encoder context for frames supplied by the application.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** T23, T40, T41
 
@@ -1332,9 +1431,11 @@ int IMP_Encoder_YuvEncode(void *h, IMPFrameInfo frame, IMPEncoderYuvOut *encOut)
 
 Encodes one frame with the context and returns the stream.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
 
 An output buffer must be big enough; a non-zero `outLen` on entry is the capacity of `outAddr`.
+
+Details not yet verified.
 
 **SoC:** T23, T40, T41
 
@@ -1354,7 +1455,9 @@ int IMP_Encoder_YuvExit(void *h);
 
 Frees the context.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** only in the vendor API of T23, T40, T41
 
@@ -1372,7 +1475,9 @@ int IMP_Encoder_YuvRequestIDR(void *h);
 
 Makes the next frame of the context a key frame.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** only in the vendor API of T23
 
@@ -1390,7 +1495,9 @@ int IMP_Encoder_YuvGetCrop(void *h, IMPEncoderCropCfg *cfg);
 
 Reads the crop of the context.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** only in the vendor API of T23
 
@@ -1406,7 +1513,9 @@ int IMP_Encoder_YuvSetCrop(void *h, IMPEncoderCropCfg *cfg);
 
 Sets a crop on the context.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** only in the vendor API of T23
 
@@ -1422,7 +1531,9 @@ int IMP_Encoder_YuvInit_Ex(int *h, int inWidth, int inHeight, IMPEncoderYuvIn *e
 
 Same as `YuvInit` with an integer handle.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** only in the vendor API of T41
 
@@ -1438,7 +1549,9 @@ int IMP_Encoder_YuvEncode_Ex(int h, IMPFrameInfo frame, IMPEncoderYuvOut *encOut
 
 Same as `YuvEncode` with an integer handle.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** only in the vendor API of T41
 
@@ -1454,7 +1567,9 @@ int IMP_Encoder_YuvExit_Ex(int h);
 
 Same as `YuvExit` with an integer handle.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** only in the vendor API of T41
 
@@ -1477,6 +1592,8 @@ Allocates a physically contiguous buffer that the YUV interface can read.
 
 **Returns:** Pointer to the buffer or NULL.
 
+Details not yet verified.
+
 **SoC:** only in the vendor API of T23, T40, T41
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
@@ -1493,7 +1610,9 @@ void IMP_Encoder_VbmFree(void *vaddr);
 
 Frees a buffer from `VbmAlloc`.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** only in the vendor API of T23, T40, T41
 
@@ -1511,7 +1630,9 @@ intptr_t IMP_Encoder_VbmV2P(intptr_t vaddr);
 
 Converts a virtual address of such a buffer to its physical address.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** only in the vendor API of T23, T40, T41
 
@@ -1529,7 +1650,9 @@ intptr_t IMP_Encoder_VbmP2V(intptr_t paddr);
 
 Converts a physical address back to the virtual one.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** only in the vendor API of T23, T40, T41
 
@@ -1545,7 +1668,9 @@ void *IMP_Encoder_VbmAlloc_Ex(uint32_t size, uint32_t align);
 
 Allocation for the handle based YUV interface.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** only in the vendor API of T41
 
@@ -1561,7 +1686,9 @@ void IMP_Encoder_VbmFree_Ex(void *vaddr);
 
 Free for the handle based YUV interface.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** only in the vendor API of T41
 
@@ -1578,11 +1705,16 @@ int IMP_Encoder_GetMaxStreamCnt(int encChn, int *cnt);
 int IMP_Encoder_SetMaxStreamCnt(int encChn, int cnt);
 ```
 
-Sets or reads how many streams a channel may hold at the same time.
+Sets or reads how many output streams a channel may hold.
 
-**Returns:** 0 on success, -1 on error.
+**Parameters**
 
-Raise it when the consumer is slow and you can afford the memory.
+- `channel`: Channel number.
+- `count`: 1 to 16.
+
+**Returns:** -1 for an invalid channel or a count outside 1 to 16. On T31, T40 and T41 the setter also fails with -1 once the channel is created.
+
+Call the setter before `CreateChn` on T31, T40 and T41.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -1597,11 +1729,11 @@ int IMP_Encoder_GetStreamBufSize(int encChn, int *size);
 int IMP_Encoder_SetStreamBufSize(int encChn, int size);
 ```
 
-Sets or reads the size of the stream buffer of a channel.
+Sets or reads the size, in bytes, of the stream buffer of a channel.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** -1 for an invalid channel, a size of 0 or less, or a channel that is already created.
 
-Set it before the channel starts; it should hold several key frames at your bitrate.
+Set it before `CreateChn`; it should hold several key frames at your bitrate.
 
 **SoC:** T31, T40, T41
 
@@ -1615,13 +1747,15 @@ Set it before the channel starts; it should hold several key frames at your bitr
 int IMP_Encoder_SetbufshareChn(int encChn, int shareChn);
 ```
 
-Shares the reference buffer of a channel with another, to save memory.
+Records which channel a JPEG channel should share its buffers with.
 
 **Parameters**
 
-- `shareChn`: The channel to share with.
+- `shareChn`: The video channel to share with.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success; an error code for a channel or share channel number that is out of range.
+
+In OpenIMP the value is only stored; a channel always has its own buffers. When the JPEG channel is created and the share channel does not hold a video encoder yet, OpenIMP logs a warning (the vendor library fails there) and goes on.
 
 **SoC:** T31, T40, T41
 
@@ -1639,7 +1773,9 @@ int IMP_Encoder_SetAvpuBsShare(bool enAvpuBs, uint32_t avpuBsSize);
 
 Switches sharing of the stream buffer of the hardware encoder.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** T41
 
@@ -1655,7 +1791,9 @@ int IMP_Encoder_SetRdBufShare(int encChn, int enable);
 
 Switches sharing of the read buffer between channels.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** T23
 
@@ -1671,7 +1809,9 @@ int IMP_Encoder_SetIvpuBsSize(uint32_t ivpuBsSize);
 
 Sets the size of the stream buffer of the second hardware unit.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** T41
 
@@ -1687,7 +1827,9 @@ int IMP_Encoder_SetPoolSize(int size);
 
 Sets the size of the encoder memory pool.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 ### IMP_Encoder_Get/SetPool
 
@@ -1698,7 +1840,9 @@ int IMP_Encoder_SetPool(int encChn, int poolId);
 
 Binds the encoder buffers to a memory pool, or reads the pool id.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** T23, T31, T40, T41
 
@@ -1716,7 +1860,9 @@ int IMP_Encoder_ClearPoolId(int encChn);
 
 Forgets the pool id of the channel.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** T31
 
@@ -1735,7 +1881,9 @@ int IMP_Encoder_SetFisheyeEnableStatus(int encChn, int enable);
 
 Marks the channel as a fisheye channel. The flag is only stored.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -1749,7 +1897,9 @@ int IMP_Encoder_EnableAllNCUDenoise(void);
 
 Switches the NCU based denoise on for all channels. Internal entry kept for compatibility.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 ### IMP_Encoder_DisableAllNCUDenoise
 
@@ -1759,7 +1909,9 @@ int IMP_Encoder_DisableAllNCUDenoise(void);
 
 Switches the NCU based denoise off for all channels.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 ### IMP_Encoder_PadFrame
 
@@ -1769,7 +1921,9 @@ Switches the NCU based denoise off for all channels.
 
 Pads the frame to the encoder size. Not exported by OpenIMP on T10, T20, T21 and T31.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** not in the vendor API of T31, T40, T41
 
@@ -1785,7 +1939,9 @@ Pads the frame to the encoder size. Not exported by OpenIMP on T10, T20, T21 and
 
 Sets the padding attributes for `PadFrame`.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** not in the vendor API of T31, T40, T41
 
@@ -1801,7 +1957,9 @@ int IMP_Encoder_GetChnEvalInfo(int encChn, void *info);
 
 Reads evaluation information of the channel for tuning.
 
-**Returns:** 0 on success, -1 on error.
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+Details not yet verified.
 
 **SoC:** T31
 
