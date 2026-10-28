@@ -73,6 +73,16 @@ The result of the channel is an `IMP_IVS_MoveOutput` with one flag per region (`
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3gaps2 2026-10-27 .31
+- **T20**: apitest rc3gaps2 2026-10-27 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest rc3gaps2 2026-10-27 .30
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest rc3gaps2 2026-10-27 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
+
 Used by: raptor, timps.
 
 See also: [`IMP_IVS_DestroyMoveInterface`](#imp_ivs_destroymoveinterface), [`IMP_IVS_CreateChn`](#imp_ivs_createchn)
@@ -90,6 +100,16 @@ Frees a motion interface. The channel using it has to be destroyed first.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3gaps2 2026-10-27 .31
+- **T20**: apitest rc3gaps2 2026-10-27 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest rc3gaps2 2026-10-27 .30
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest rc3gaps2 2026-10-27 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -113,6 +133,16 @@ The result is an `IMP_IVS_BaseMoveOutput` (`ret`, a data buffer and its length).
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3gaps2 2026-10-27 .31
+- **T20**: apitest rc3gaps2 2026-10-27 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest rc3gaps2 2026-10-27 .30
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest rc3gaps2 2026-10-27 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
+
 Used by: raptor.
 
 ### IMP_IVS_DestroyBaseMoveInterface
@@ -128,6 +158,16 @@ Frees a base motion interface. The channel using it has to be destroyed first.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3gaps2 2026-10-27 .31
+- **T20**: apitest rc3gaps2 2026-10-27 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest rc3gaps2 2026-10-27 .30
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest rc3gaps2 2026-10-27 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: raptor.
 
@@ -153,6 +193,16 @@ Creating a group twice is not an error (it only logs), as in the vendor library.
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3gaps2 2026-10-27 .31
+- **T20**: apitest rc3gaps2 2026-10-27 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest rc3gaps2 2026-10-27 .30
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest rc3gaps2 2026-10-27 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
+
 Used by: raptor, timps.
 
 ### IMP_IVS_DestroyGroup
@@ -168,6 +218,16 @@ Removes a group.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3gaps2 2026-10-27 .31
+- **T20**: apitest rc3gaps2 2026-10-27 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest rc3gaps2 2026-10-27 .30
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest rc3gaps2 2026-10-27 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -192,6 +252,16 @@ One interface serves one channel. Create a second interface for a second channel
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3gaps2 2026-10-27 .31
+- **T20**: apitest rc3gaps2 2026-10-27 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest rc3gaps2 2026-10-27 .30
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest rc3gaps2 2026-10-27 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
+
 Used by: raptor, timps.
 
 See also: [`IMP_IVS_DestroyChn`](#imp_ivs_destroychn), [`IMP_IVS_RegisterChn`](#imp_ivs_registerchn)
@@ -212,6 +282,16 @@ It is safe to call while another thread waits in `PollingResult`; that call retu
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3gaps2 2026-10-27 .31
+- **T20**: apitest rc3gaps2 2026-10-27 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest rc3gaps2 2026-10-27 .30
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest rc3gaps2 2026-10-27 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
+
 Used by: prudynt, raptor, timps.
 
 ### IMP_IVS_RegisterChn
@@ -228,6 +308,16 @@ Attaches a channel to a group so it receives the frames bound to that group.
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3gaps2 2026-10-27 .31
+- **T20**: apitest rc3gaps2 2026-10-27 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest rc3gaps2 2026-10-27 .30
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest rc3gaps2 2026-10-27 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
+
 Used by: raptor, timps.
 
 ### IMP_IVS_UnRegisterChn
@@ -243,6 +333,16 @@ Detaches a channel from its group.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3gaps2 2026-10-27 .31
+- **T20**: apitest rc3gaps2 2026-10-27 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest rc3gaps2 2026-10-27 .30
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest rc3gaps2 2026-10-27 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -262,6 +362,16 @@ Lets the channel receive and analyse frames.
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3gaps2 2026-10-27 .31
+- **T20**: apitest rc3gaps2 2026-10-27 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest rc3gaps2 2026-10-27 .30
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest rc3gaps2 2026-10-27 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
+
 Used by: raptor, timps.
 
 ### IMP_IVS_StopRecvPic
@@ -277,6 +387,16 @@ Stops frame delivery. A frame in flight is given up to about one second to finis
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3gaps2 2026-10-27 .31
+- **T20**: apitest rc3gaps2 2026-10-27 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest rc3gaps2 2026-10-27 .30
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest rc3gaps2 2026-10-27 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -301,6 +421,16 @@ Follow with `GetResult` and `ReleaseResult`.
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3gaps2 2026-10-27 .31
+- **T20**: apitest rc3gaps2 2026-10-27 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest rc3gaps2 2026-10-27 .30
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest rc3gaps2 2026-10-27 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
+
 Used by: raptor, timps.
 
 ### IMP_IVS_GetResult
@@ -324,6 +454,16 @@ For the two ready-made interfaces six results are kept in a ring, and the call d
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3gaps2 2026-10-27 .31
+- **T20**: apitest rc3gaps2 2026-10-27 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest rc3gaps2 2026-10-27 .30
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest rc3gaps2 2026-10-27 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
+
 Used by: raptor, timps.
 
 **Difference from the vendor library:** 
@@ -344,6 +484,16 @@ Gives a result back (the interface's `releaseResult` callback). For the ready-ma
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3gaps2 2026-10-27 .31
+- **T20**: apitest rc3gaps2 2026-10-27 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest rc3gaps2 2026-10-27 .30
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest rc3gaps2 2026-10-27 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: raptor, timps.
 
@@ -366,6 +516,16 @@ Call it where the vendor documentation says to, so the program also works with t
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3gaps2 2026-10-27 .31
+- **T20**: apitest rc3gaps2 2026-10-27 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest rc3gaps2 2026-10-27 .30
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest rc3gaps2 2026-10-27 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: raptor.
 
@@ -392,5 +552,15 @@ A new parameter set takes effect with the next accepted frame. `GetParam` return
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3gaps2 2026-10-27 .31
+- **T20**: apitest rc3gaps2 2026-10-27 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest rc3gaps2 2026-10-27 .30
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest rc3gaps2 2026-10-27 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: raptor, timps.

@@ -67,6 +67,12 @@ Set it before `Enable`.
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | 🔧a | ✅rt | ✅rt | ✅rt |
 
+Tested (tool, date, camera, what was checked):
+
+- **T31**: apitest dmic 2026-10-27 .26 + QEMU T31: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T40**: apitest dmic 2026-10-27 .184 + QEMU T40: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T41**: apitest dmic 2026-10-27 .34 + QEMU T41: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+
 Used by: raptor.
 
 ### IMP_DMIC_Enable
@@ -86,6 +92,12 @@ On T40 and T41 also -1 when the audio module runs without `dmic_enable=1` (see t
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | 🔧a | ✅rt | ✅rt | ✅rt |
+
+Tested (tool, date, camera, what was checked):
+
+- **T31**: apitest dmic 2026-10-27 .26 + QEMU T31: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T40**: apitest dmic 2026-10-27 .184 + QEMU T40: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T41**: apitest dmic 2026-10-27 .34 + QEMU T41: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
 
 Used by: raptor.
 
@@ -108,6 +120,12 @@ Stops the channel if needed and closes the device.
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | 🔧a | ✅rt | ✅rt | ✅rt |
 
+Tested (tool, date, camera, what was checked):
+
+- **T31**: apitest dmic 2026-10-27 .26 + QEMU T31: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T40**: apitest dmic 2026-10-27 .184 + QEMU T40: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T41**: apitest dmic 2026-10-27 .34 + QEMU T41: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+
 Used by: raptor.
 
 ### IMP_DMIC_EnableChn
@@ -126,6 +144,12 @@ Starts the record thread that fills the frame queue; when the application falls 
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | 🔧a | ✅rt | ✅rt | ✅rt |
 
+Tested (tool, date, camera, what was checked):
+
+- **T31**: apitest dmic 2026-10-27 .26 + QEMU T31: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T40**: apitest dmic 2026-10-27 .184 + QEMU T40: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T41**: apitest dmic 2026-10-27 .34 + QEMU T41: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+
 Used by: raptor.
 
 ### IMP_DMIC_DisableChn
@@ -143,6 +167,12 @@ Stops the record thread.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | 🔧a | ✅rt | ✅rt | ✅rt |
+
+Tested (tool, date, camera, what was checked):
+
+- **T31**: apitest dmic 2026-10-27 .26 + QEMU T31: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T40**: apitest dmic 2026-10-27 .184 + QEMU T40: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T41**: apitest dmic 2026-10-27 .34 + QEMU T41: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
 
 Used by: raptor.
 
@@ -169,6 +199,12 @@ Call Set between `Enable` and `EnableChn`. Get fills the whole structure with ze
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | 🔧a | ✅rt | ✅rt | ✅rt |
 
+Tested (tool, date, camera, what was checked):
+
+- **T31**: apitest dmic 2026-10-27 .26 + QEMU T31: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T40**: apitest dmic 2026-10-27 .184 + QEMU T40: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T41**: apitest dmic 2026-10-27 .34 + QEMU T41: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+
 Used by: raptor.
 
 ## Frames
@@ -192,6 +228,12 @@ Waits until a frame is queued.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | 🔧a | ✅rt | ✅rt | ✅rt |
+
+Tested (tool, date, camera, what was checked):
+
+- **T31**: apitest dmic 2026-10-27 .26 + QEMU T31: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T40**: apitest dmic 2026-10-27 .184 + QEMU T40: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T41**: apitest dmic 2026-10-27 .34 + QEMU T41: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
 
 Used by: raptor.
 
@@ -219,6 +261,12 @@ Give every frame back with `ReleaseFrame`.
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | 🔧a | ✅rt | ✅rt | ✅rt |
 
+Tested (tool, date, camera, what was checked):
+
+- **T31**: apitest dmic 2026-10-27 .26 + QEMU T31: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T40**: apitest dmic 2026-10-27 .184 + QEMU T40: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T41**: apitest dmic 2026-10-27 .34 + QEMU T41: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+
 Used by: raptor.
 
 **Difference from the vendor library:** `NOBLOCK` with an empty queue returns -1; the vendor library may return stale data.
@@ -238,6 +286,12 @@ Gives a frame back to the queue.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | 🔧a | ✅rt | ✅rt | ✅rt |
+
+Tested (tool, date, camera, what was checked):
+
+- **T31**: apitest dmic 2026-10-27 .26 + QEMU T31: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T40**: apitest dmic 2026-10-27 .184 + QEMU T40: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T41**: apitest dmic 2026-10-27 .34 + QEMU T41: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
 
 Used by: raptor.
 
@@ -260,6 +314,12 @@ Software volume, half decibels, -30 to 120, 60 = unity (the same curve as AI).
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | 🔧a | ✅rt | ✅rt | ✅rt |
 
+Tested (tool, date, camera, what was checked):
+
+- **T31**: apitest dmic 2026-10-27 .26 + QEMU T31: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T40**: apitest dmic 2026-10-27 .184 + QEMU T40: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T41**: apitest dmic 2026-10-27 .34 + QEMU T41: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+
 Used by: raptor.
 
 ### IMP_DMIC_Get/SetGain
@@ -278,6 +338,12 @@ Gain of the digital microphone in the codec, 0 to 31.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | 🔧a | ✅rt | ✅rt | ✅rt |
+
+Tested (tool, date, camera, what was checked):
+
+- **T31**: apitest dmic 2026-10-27 .26 + QEMU T31: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T40**: apitest dmic 2026-10-27 .184 + QEMU T40: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T41**: apitest dmic 2026-10-27 .34 + QEMU T41: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
 
 Used by: raptor.
 
@@ -304,6 +370,12 @@ Chooses which microphone of the array is used for echo cancellation and whether 
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | 🔧a | ✅rt | ✅rt | ✅rt |
 
+Tested (tool, date, camera, what was checked):
+
+- **T31**: apitest dmic 2026-10-27 .26 + QEMU T31: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T40**: apitest dmic 2026-10-27 .184 + QEMU T40: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T41**: apitest dmic 2026-10-27 .34 + QEMU T41: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+
 Used by: raptor.
 
 ### IMP_DMIC_GetFrameAndRef
@@ -321,6 +393,12 @@ Takes the oldest frame together with the playback reference frame (silence when 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | 🔧a | ✅rt | ✅rt | ✅rt |
+
+Tested (tool, date, camera, what was checked):
+
+- **T31**: apitest dmic 2026-10-27 .26 + QEMU T31: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T40**: apitest dmic 2026-10-27 .184 + QEMU T40: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T41**: apitest dmic 2026-10-27 .34 + QEMU T41: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
 
 Used by: raptor.
 
@@ -340,6 +418,12 @@ Starts echo cancellation on the microphone chosen with `SetUserInfo`, using the 
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | 🔧a | ✅rt | ✅rt | ✅rt |
 
+Tested (tool, date, camera, what was checked):
+
+- **T31**: apitest dmic 2026-10-27 .26 + QEMU T31: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T40**: apitest dmic 2026-10-27 .184 + QEMU T40: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T41**: apitest dmic 2026-10-27 .34 + QEMU T41: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+
 Used by: raptor.
 
 ### IMP_DMIC_DisableAec
@@ -358,6 +442,12 @@ Stops echo cancellation.
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | 🔧a | ✅rt | ✅rt | ✅rt |
 
+Tested (tool, date, camera, what was checked):
+
+- **T31**: apitest dmic 2026-10-27 .26 + QEMU T31: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T40**: apitest dmic 2026-10-27 .184 + QEMU T40: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T41**: apitest dmic 2026-10-27 .34 + QEMU T41: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+
 Used by: raptor.
 
 ### IMP_DMIC_EnableAecRefFrame
@@ -375,6 +465,12 @@ Delivers the playback reference with each frame for `GetFrameAndRef`.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | 🔧a | ✅rt | ✅rt | ✅rt |
+
+Tested (tool, date, camera, what was checked):
+
+- **T31**: apitest dmic 2026-10-27 .26 + QEMU T31: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T40**: apitest dmic 2026-10-27 .184 + QEMU T40: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T41**: apitest dmic 2026-10-27 .34 + QEMU T41: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
 
 Used by: raptor.
 
@@ -395,5 +491,10 @@ The AO device and channel arguments are accepted and ignored.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | 🔧a | · | ✅rt | ✅rt |
+
+Tested (tool, date, camera, what was checked):
+
+- **T40**: apitest dmic 2026-10-27 .184 + QEMU T40: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T41**: apitest dmic 2026-10-27 .34 + QEMU T41: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
 
 Used by: raptor.

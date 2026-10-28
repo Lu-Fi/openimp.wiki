@@ -82,6 +82,16 @@ Set it before `AI_Enable`.
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-26 .31
+- **T20**: apitest rc3-cases 2026-10-26 .107
+- **T21**: apitest rc3-cases 2026-10-27 .24
+- **T23**: apitest rc3-cases 2026-10-27 .30
+- **T31**: apitest next+ko/libimp swap 2026-10-27 .26
+- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+
 Used by: prudynt, raptor, timps.
 
 See also: [`IMP_AI_Enable`](#imp_ai_enable)
@@ -99,6 +109,16 @@ Opens the sound device for recording and programs the format into the codec driv
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-26 .31
+- **T20**: apitest rc3-cases 2026-10-26 .107
+- **T21**: apitest rc3-cases 2026-10-27 .24
+- **T23**: apitest rc3-cases 2026-10-27 .30
+- **T31**: apitest next+ko/libimp swap 2026-10-27 .26
+- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -118,6 +138,16 @@ Stops capture, closes the sound device and drops AEC state.
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-26 .31
+- **T20**: apitest rc3-cases 2026-10-26 .107
+- **T21**: apitest rc3-cases 2026-10-27 .24
+- **T23**: apitest rc3-cases 2026-10-27 .30
+- **T31**: apitest next+ko/libimp swap 2026-10-27 .26
+- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+
 Used by: prudynt, raptor, timps.
 
 ### IMP_AI_EnableChn
@@ -134,6 +164,16 @@ Starts the capture thread; captured audio collects in a queue until `GetFrame` t
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-26 .31
+- **T20**: apitest rc3-cases 2026-10-26 .107
+- **T21**: apitest rc3-cases 2026-10-27 .24
+- **T23**: apitest rc3-cases 2026-10-27 .30
+- **T31**: apitest next+ko/libimp swap 2026-10-27 .26
+- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+
 Used by: prudynt, raptor, timps.
 
 ### IMP_AI_DisableChn
@@ -149,6 +189,16 @@ Stops the capture thread and clears the queue.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-26 .31
+- **T20**: apitest rc3-cases 2026-10-26 .107
+- **T21**: apitest rc3-cases 2026-10-27 .24
+- **T23**: apitest rc3-cases 2026-10-27 .30
+- **T31**: apitest next+ko/libimp swap 2026-10-27 .26
+- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -168,6 +218,16 @@ OpenIMP only keeps the values (`usrFrmDepth` does not change the capture queue).
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-26 .31
+- **T20**: apitest rc3-cases 2026-10-26 .107
+- **T21**: apitest rc3-cases 2026-10-27 .24
+- **T23**: apitest rc3-cases 2026-10-27 .30
+- **T31**: apitest next+ko/libimp swap 2026-10-27 .26
+- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -190,6 +250,16 @@ Waits until one complete frame is available.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-26 .31
+- **T20**: apitest rc3-cases 2026-10-26 .107
+- **T21**: apitest rc3-cases 2026-10-27 .24
+- **T23**: apitest rc3-cases 2026-10-27 .30
+- **T31**: apitest next+ko/libimp swap 2026-10-27 .26
+- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -216,6 +286,16 @@ Only one frame may be outstanding; release it before the next call. The timestam
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-26 .31
+- **T20**: apitest rc3-cases 2026-10-26 .107
+- **T21**: apitest rc3-cases 2026-10-27 .24
+- **T23**: apitest rc3-cases 2026-10-27 .30
+- **T31**: apitest next+ko/libimp swap 2026-10-27 .26
+- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+
 Used by: prudynt, raptor, timps.
 
 See also: [`IMP_AI_ReleaseFrame`](#imp_ai_releaseframe)
@@ -233,6 +313,16 @@ Gives the frame back.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-26 .31
+- **T20**: apitest rc3-cases 2026-10-26 .107
+- **T21**: apitest rc3-cases 2026-10-27 .24
+- **T23**: apitest rc3-cases 2026-10-27 .30
+- **T31**: apitest next+ko/libimp swap 2026-10-27 .26
+- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -257,6 +347,16 @@ T10 to T31 apply the value to the samples in `AI_GetFrame`. T40 and T41 convert 
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-26 .31
+- **T20**: apitest rc3-cases 2026-10-26 .107
+- **T21**: apitest rc3-cases 2026-10-27 .24
+- **T23**: apitest rc3-cases 2026-10-27 .30
+- **T31**: apitest next+ko/libimp swap 2026-10-27 .26
+- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+
 Used by: prudynt, raptor, timps.
 
 ### IMP_AI_Get/SetGain
@@ -276,6 +376,16 @@ Takes effect on the codec at once if the device is enabled, otherwise it is kept
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-26 .31
+- **T20**: apitest rc3-cases 2026-10-26 .107
+- **T21**: apitest rc3-cases 2026-10-27 .24
+- **T23**: apitest rc3-cases 2026-10-27 .30
+- **T31**: apitest next+ko/libimp swap 2026-10-27 .26
+- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+
 Used by: prudynt, raptor, timps.
 
 ### IMP_AI_Get/SetAlcGain
@@ -294,6 +404,11 @@ ALC gain; in OpenIMP the same hardware setting as `SetGain` (the value is kept s
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | · | · | ✅ | · | · | ✅ | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T21**: apitest rc3-cases 2026-10-27 .24
+- **T31**: apitest next+ko/libimp swap 2026-10-27 .26
 
 Used by: timps.
 
@@ -317,6 +432,16 @@ Software mute, the codec is not touched; captured frames are silent while muted.
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-26 .31
+- **T20**: apitest rc3-cases 2026-10-26 .107
+- **T21**: apitest rc3-cases 2026-10-27 .24
+- **T23**: apitest rc3-cases 2026-10-27 .30
+- **T31**: apitest next+ko/libimp swap 2026-10-27 .26
+- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+
 Used by: raptor.
 
 ### IMP_AI_Get/SetDigitalGain
@@ -337,6 +462,11 @@ It uses the same register as `AI_SetVol`; the call made last wins. A failing cod
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | · | · | ✅ | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 ## AI effects
 
@@ -362,6 +492,16 @@ Set the cut-off with `AI_SetHpfCoFrequency` first; with 0 a default is used (300
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-26 .31
+- **T20**: apitest rc3-cases 2026-10-26 .107
+- **T21**: apitest rc3-cases 2026-10-27 .24
+- **T23**: apitest rc3-cases 2026-10-27 .30
+- **T31**: apitest next+ko/libimp swap 2026-10-27 .26
+- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+
 Used by: prudynt, raptor, timps.
 
 ### IMP_AI_DisableHpf
@@ -377,6 +517,16 @@ Switches the filter off.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-26 .31
+- **T20**: apitest rc3-cases 2026-10-26 .107
+- **T21**: apitest rc3-cases 2026-10-27 .24
+- **T23**: apitest rc3-cases 2026-10-27 .30
+- **T31**: apitest next+ko/libimp swap 2026-10-27 .26
+- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -397,6 +547,13 @@ It does not change a filter that is already running; call `DisableHpf` and `Enab
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | · | · | · | ✅ | · | ✅ | ✅ | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T23**: apitest rc3-cases 2026-10-27 .30
+- **T31**: apitest next+ko/libimp swap 2026-10-27 .26
+- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor.
 
@@ -419,6 +576,16 @@ Switches on noise suppression.
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-26 .31
+- **T20**: apitest rc3-cases 2026-10-26 .107
+- **T21**: apitest rc3-cases 2026-10-27 .24
+- **T23**: apitest rc3-cases 2026-10-27 .30
+- **T31**: apitest next+ko/libimp swap 2026-10-27 .26
+- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+
 Used by: prudynt, raptor, timps.
 
 ### IMP_AI_DisableNs
@@ -434,6 +601,16 @@ Switches noise suppression off.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-26 .31
+- **T20**: apitest rc3-cases 2026-10-26 .107
+- **T21**: apitest rc3-cases 2026-10-27 .24
+- **T23**: apitest rc3-cases 2026-10-27 .30
+- **T31**: apitest next+ko/libimp swap 2026-10-27 .26
+- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -456,6 +633,16 @@ Switches on automatic gain control with a target level and a compression gain.
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-26 .31
+- **T20**: apitest rc3-cases 2026-10-26 .107
+- **T21**: apitest rc3-cases 2026-10-27 .24
+- **T23**: apitest rc3-cases 2026-10-27 .30
+- **T31**: apitest next+ko/libimp swap 2026-10-27 .26
+- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+
 Used by: prudynt, raptor, timps.
 
 ### IMP_AI_DisableAgc
@@ -471,6 +658,16 @@ Switches AGC off.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-26 .31
+- **T20**: apitest rc3-cases 2026-10-26 .107
+- **T21**: apitest rc3-cases 2026-10-27 .24
+- **T23**: apitest rc3-cases 2026-10-27 .30
+- **T31**: apitest next+ko/libimp swap 2026-10-27 .26
+- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -489,6 +686,10 @@ Chooses the AGC mode (1 to 3, anything else becomes 2) used by the next `EnableA
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | · | ✅ | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T31**: apitest next+ko/libimp swap 2026-10-27 .26
 
 ## Echo cancellation
 
@@ -516,6 +717,16 @@ Needs `AI_EnableAecRefFrame` first. The application can then run its own echo ca
 |---|---|---|---|---|---|---|---|
 | ✅rt | ✅rt | ✅rt | ✅rt | ? | ✅rt | ✅rt | ✅rt |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
+- **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
+- **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
+- **T23**: apitest rc3-cases 2026-10-27 .30 (API round trip, no visible effect expected)
+- **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
+- **T40**: apitest rc3-cases 2026-10-27 .184 (API round trip, no visible effect expected)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
+
 Used by: raptor.
 
 ### IMP_AI_EnableAec
@@ -539,6 +750,11 @@ Enable the AI device (and the AO device whose playback is to be cancelled) first
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅rt | ✅rt |
 
+Tested (tool, date, camera, what was checked):
+
+- **T40**: apitest rc3-cases 2026-10-27 .184 (API round trip, no visible effect expected)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
+
 Used by: raptor, timps.
 
 **Difference from the vendor library:** The cancellation is OpenIMP's own (WebRTC AECM) running on the playback reference the codec driver records next to the microphone. It does not need the vendor AEC library.
@@ -559,6 +775,16 @@ Stops echo cancellation and, if nobody uses reference frames, the driver's playb
 |---|---|---|---|---|---|---|---|
 | ✅rt | ✅rt | ✅rt | ✅rt | ? | ✅rt | ✅rt | ✅rt |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
+- **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
+- **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
+- **T23**: apitest rc3-cases 2026-10-27 .30 (API round trip, no visible effect expected)
+- **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
+- **T40**: apitest rc3-cases 2026-10-27 .184 (API round trip, no visible effect expected)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
+
 Used by: raptor, timps.
 
 ### IMP_AI_EnableAecRefFrame
@@ -575,6 +801,16 @@ Lets the application receive the playback reference frame with `AI_GetFrameAndRe
 |---|---|---|---|---|---|---|---|
 | ✅rt | ✅rt | ✅rt | ✅rt | ? | ✅rt | ✅rt | ✅rt |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
+- **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
+- **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
+- **T23**: apitest rc3-cases 2026-10-27 .30 (API round trip, no visible effect expected)
+- **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
+- **T40**: apitest rc3-cases 2026-10-27 .184 (API round trip, no visible effect expected)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
+
 Used by: raptor.
 
 ### IMP_AI_DisableAecRefFrame
@@ -590,6 +826,16 @@ Stops delivering reference frames.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅rt | ✅rt | ✅rt | ✅rt | ? | ✅rt | ✅rt | ✅rt |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
+- **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
+- **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
+- **T23**: apitest rc3-cases 2026-10-27 .30 (API round trip, no visible effect expected)
+- **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
+- **T40**: apitest rc3-cases 2026-10-27 .184 (API round trip, no visible effect expected)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
 
 Used by: raptor.
 
@@ -612,6 +858,15 @@ Set it before `AO_Enable`. `numPerFrm` times the channel count sets the size of 
 |---|---|---|---|---|---|---|---|
 | ✅rt | ✅rt | ✅rt | ✅ | ? | ✅rt | ✅rt | ✅rt |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
+- **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
+- **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
+- **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
+- **T40**: apitest rc3-cases 2026-10-27 .184 (API round trip, no visible effect expected)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
+
 Used by: prudynt, raptor, timps.
 
 ### IMP_AO_Enable
@@ -627,6 +882,11 @@ Opens the sound device for playback and programs the format.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅rt | ✅rt |
+
+Tested (tool, date, camera, what was checked):
+
+- **T40**: apitest rc3-cases 2026-10-27 .184 (API round trip, no visible effect expected)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
 
 Used by: prudynt, raptor, timps.
 
@@ -644,6 +904,15 @@ Plays out what the cache still holds, then stops and closes the device.
 |---|---|---|---|---|---|---|---|
 | ✅rt | ✅rt | ✅rt | ✅ | ? | ✅rt | ✅rt | ✅rt |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
+- **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
+- **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
+- **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
+- **T40**: apitest rc3-cases 2026-10-27 .184 (API round trip, no visible effect expected)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
+
 Used by: prudynt, raptor, timps.
 
 ### IMP_AO_EnableChn
@@ -660,6 +929,11 @@ Opens the channel for `SendFrame`.
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅rt | ✅rt |
 
+Tested (tool, date, camera, what was checked):
+
+- **T40**: apitest rc3-cases 2026-10-27 .184 (API round trip, no visible effect expected)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
+
 Used by: prudynt, raptor, timps.
 
 ### IMP_AO_DisableChn
@@ -675,6 +949,15 @@ Closes the channel, writing out cached data first.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅rt | ✅rt | ✅rt | ✅ | ? | ✅rt | ✅rt | ✅rt |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
+- **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
+- **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
+- **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
+- **T40**: apitest rc3-cases 2026-10-27 .184 (API round trip, no visible effect expected)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
 
 Used by: prudynt, raptor, timps.
 
@@ -701,6 +984,11 @@ On T10 to T31 volume, mute and the high-pass/AGC effects are applied to each blo
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅rt | ✅rt |
 
+Tested (tool, date, camera, what was checked):
+
+- **T40**: apitest rc3-cases 2026-10-27 .184 (API round trip, no visible effect expected)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
+
 Used by: prudynt, raptor, timps.
 
 See also: [`IMP_AO_FlushChnBuf`](#imp_ao_flushchnbuf)
@@ -719,6 +1007,15 @@ Throws away audio that has been queued but not played.
 |---|---|---|---|---|---|---|---|
 | ✅rt | ✅rt | ✅rt | ✅ | ? | ✅rt | ✅rt | ✅rt |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
+- **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
+- **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
+- **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
+- **T40**: apitest rc3-cases 2026-10-27 .184 (API round trip, no visible effect expected)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
+
 Used by: raptor, timps.
 
 ### IMP_AO_FlushChnBuf
@@ -734,6 +1031,15 @@ Pads the pending partial block with silence, writes everything held, and waits u
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅rt | ✅rt | ✅rt | ✅ | ? | ✅rt | ✅rt | ✅rt |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
+- **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
+- **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
+- **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
+- **T40**: apitest rc3-cases 2026-10-27 .184 (API round trip, no visible effect expected)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
 
 Used by: prudynt, raptor, timps.
 
@@ -751,6 +1057,15 @@ Pauses playback; `SendFrame` fails with -1 while paused.
 |---|---|---|---|---|---|---|---|
 | ✅rt | ✅rt | ✅rt | ✅ | ? | ✅rt | ✅rt | ✅rt |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
+- **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
+- **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
+- **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
+- **T40**: apitest rc3-cases 2026-10-27 .184 (API round trip, no visible effect expected)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
+
 Used by: raptor.
 
 ### IMP_AO_ResumeChn
@@ -767,6 +1082,15 @@ Resumes a paused channel.
 |---|---|---|---|---|---|---|---|
 | ✅rt | ✅rt | ✅rt | ✅ | ? | ✅rt | ✅rt | ✅rt |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
+- **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
+- **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
+- **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
+- **T40**: apitest rc3-cases 2026-10-27 .184 (API round trip, no visible effect expected)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
+
 Used by: raptor.
 
 ### IMP_AO_QueryChnStat
@@ -782,6 +1106,15 @@ Reports the buffer count (`chnTotalNum`, `chnFreeNum`). In OpenIMP both equal th
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅rt | ✅rt | ✅rt | ✅ | ? | ✅rt | ✅rt | ✅rt |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
+- **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
+- **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
+- **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
+- **T40**: apitest rc3-cases 2026-10-27 .184 (API round trip, no visible effect expected)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
 
 Used by: raptor.
 
@@ -804,6 +1137,15 @@ Switches the play cache. With the cache on, the first data is held until two blo
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅rt | ✅rt | ✅rt | ✅ | ? | ✅rt | ✅rt | ✅rt |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
+- **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
+- **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
+- **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
+- **T40**: apitest rc3-cases 2026-10-27 .184 (API round trip, no visible effect expected)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
 
 Used by: raptor.
 
@@ -828,6 +1170,15 @@ T10 to T31 apply the value to the samples before the driver write. T40 and T41 c
 |---|---|---|---|---|---|---|---|
 | ✅rt | ✅rt | ✅rt | ✅ | ? | ✅rt | ✅rt | ✅rt |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
+- **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
+- **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
+- **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
+- **T40**: apitest rc3-cases 2026-10-27 .184 (API round trip, no visible effect expected)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
+
 Used by: prudynt, raptor, timps.
 
 ### IMP_AO_Get/SetGain
@@ -845,6 +1196,15 @@ Analog gain of the speaker output, 0 to 31.
 |---|---|---|---|---|---|---|---|
 | ✅rt | ✅rt | ✅rt | ✅ | ? | ✅rt | ✅rt | ✅rt |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
+- **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
+- **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
+- **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
+- **T40**: apitest rc3-cases 2026-10-27 .184 (API round trip, no visible effect expected)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
+
 Used by: prudynt, raptor, timps.
 
 ### IMP_AO_SetVolMute
@@ -860,6 +1220,15 @@ Mutes or unmutes the playback in software; while muted `SendFrame` plays silence
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅rt | ✅rt | ✅rt | ✅ | ? | ✅rt | ✅rt | ✅rt |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
+- **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
+- **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
+- **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
+- **T40**: apitest rc3-cases 2026-10-27 .184 (API round trip, no visible effect expected)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
 
 Used by: prudynt, raptor.
 
@@ -877,6 +1246,15 @@ Same as `AO_SetVolMute(…, 1)`.
 |---|---|---|---|---|---|---|---|
 | ✅rt | ✅rt | ✅rt | ✅ | ? | ✅rt | ✅rt | ✅rt |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
+- **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
+- **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
+- **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
+- **T40**: apitest rc3-cases 2026-10-27 .184 (API round trip, no visible effect expected)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
+
 Used by: raptor.
 
 ### IMP_AO_Soft_UNMute
@@ -892,6 +1270,15 @@ Same as `AO_SetVolMute(…, 0)`.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅rt | ✅rt | ✅rt | ✅ | ? | ✅rt | ✅rt | ✅rt |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
+- **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
+- **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
+- **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
+- **T40**: apitest rc3-cases 2026-10-27 .184 (API round trip, no visible effect expected)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
 
 Used by: raptor.
 
@@ -914,6 +1301,11 @@ Same register as `AO_SetVol`; the call made last wins.
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | · | · | ✅rt | ✅rt |
 
+Tested (tool, date, camera, what was checked):
+
+- **T40**: apitest rc3-cases 2026-10-27 .184 (API round trip, no visible effect expected)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
+
 ## AO effects
 
 ### IMP_AO_EnableHpf
@@ -930,6 +1322,15 @@ Switches on a high-pass filter on the playback signal.
 |---|---|---|---|---|---|---|---|
 | ✅rt | ✅rt | ✅rt | ✅ | ? | ✅rt | ✅rt | ✅rt |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
+- **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
+- **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
+- **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
+- **T40**: apitest rc3-cases 2026-10-27 .184 (API round trip, no visible effect expected)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
+
 Used by: raptor.
 
 ### IMP_AO_DisableHpf
@@ -945,6 +1346,15 @@ Switches the filter off.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅rt | ✅rt | ✅rt | ✅ | ? | ✅rt | ✅rt | ✅rt |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
+- **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
+- **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
+- **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
+- **T40**: apitest rc3-cases 2026-10-27 .184 (API round trip, no visible effect expected)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
 
 Used by: raptor.
 
@@ -964,6 +1374,12 @@ Stores the cut-off frequency for the next `AO_EnableHpf`.
 |---|---|---|---|---|---|---|---|
 | · | · | · | ✅ | · | ✅rt | ✅rt | ✅rt |
 
+Tested (tool, date, camera, what was checked):
+
+- **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
+- **T40**: apitest rc3-cases 2026-10-27 .184 (API round trip, no visible effect expected)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
+
 Used by: prudynt, raptor.
 
 ### IMP_AO_EnableAgc
@@ -980,6 +1396,15 @@ Switches on automatic gain control of the playback signal.
 |---|---|---|---|---|---|---|---|
 | ✅rt | ✅rt | ✅rt | ✅ | ? | ✅rt | ✅rt | ✅rt |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
+- **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
+- **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
+- **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
+- **T40**: apitest rc3-cases 2026-10-27 .184 (API round trip, no visible effect expected)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
+
 Used by: raptor.
 
 ### IMP_AO_DisableAgc
@@ -995,6 +1420,15 @@ Switches AGC off.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅rt | ✅rt | ✅rt | ✅ | ? | ✅rt | ✅rt | ✅rt |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
+- **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
+- **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
+- **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
+- **T40**: apitest rc3-cases 2026-10-27 .184 (API round trip, no visible effect expected)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
 
 Used by: raptor.
 
@@ -1016,6 +1450,13 @@ Sets the directory of the profile file `webrtc_profile.ini` that `AI_EnableAlgo`
 |---|---|---|---|---|---|---|---|
 | · | · | · | ✅ | · | ✅ | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T23**: apitest rc3-cases 2026-10-27 .30
+- **T31**: apitest next+ko/libimp swap 2026-10-27 .26
+- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+
 Used by: raptor.
 
 ### IMP_AI_EnableGetRaw
@@ -1034,6 +1475,10 @@ Allows `AI_GetFrameAndRaw` to deliver the capture before echo cancellation and e
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | · | · | · | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+
 ### IMP_AI_DisableGetRaw
 
 ```c
@@ -1049,6 +1494,10 @@ Switches raw delivery off again.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | · | · | · | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 ### IMP_AI_GetFrameAndRaw
 
@@ -1068,6 +1517,10 @@ One `AI_ReleaseFrame` of the first frame releases both.
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | · | · | · | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+
 ### IMP_AI_EnableAlgo
 
 ```c
@@ -1086,6 +1539,11 @@ The file is looked up in the directory set with `AI_Set_WebrtcProfileIni_Path` (
 |---|---|---|---|---|---|---|---|
 | · | · | · | ✅ | · | · | · | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T23**: apitest rc3-cases 2026-10-27 .30
+- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+
 ### IMP_AI_DisableAlgo
 
 ```c
@@ -1101,6 +1559,11 @@ Switches high-pass filter, noise suppression and AGC off.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | · | · | · | ✅ | · | · | · | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T23**: apitest rc3-cases 2026-10-27 .30
+- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 ### IMP_AI_EnableHs
 
@@ -1118,6 +1581,12 @@ Switches on howling suppression, run on every captured frame ahead of the other 
 |---|---|---|---|---|---|---|---|
 | · | · | · | ✅ | · | · | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T23**: apitest rc3-cases 2026-10-27 .30
+- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+
 ### IMP_AI_DisableHs
 
 ```c
@@ -1133,6 +1602,12 @@ Switches howling suppression off.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | · | · | · | ✅ | · | · | ✅ | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T23**: apitest rc3-cases 2026-10-27 .30
+- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 ### IMP_AI_IMPDBG_Init
 
@@ -1192,6 +1667,10 @@ Same file lookup as `AI_EnableAlgo`. Section `AGC_AO` (`AGC_enable`, `set_mode`,
 |---|---|---|---|---|---|---|---|
 | · | · | · | ✅ | · | · | · | ✅rt |
 
+Tested (tool, date, camera, what was checked):
+
+- **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
+
 ### IMP_AO_DisableAlgo
 
 ```c
@@ -1207,6 +1686,10 @@ Switches the playback filter and AGC off.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | · | · | · | ✅ | · | · | · | ✅rt |
+
+Tested (tool, date, camera, what was checked):
+
+- **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
 
 ### IMP_Audio_Select_Codec
 
@@ -1227,6 +1710,10 @@ Selects the internal or the external codec (`SELECT_INTERNAL` 0, `SELECT_EXTERNA
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | · | · | · | 🔧h |
+
+Tested (tool, date, camera, what was checked):
+
+- **T41**: OpenIMP claude/t4x-api-gaps (2026-10-26): host test; no camera run yet
 
 ## Audio encoder (AENC)
 
@@ -1254,6 +1741,12 @@ Registers a codec of the application and returns its slot (6 to 10).
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-27 .31 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
+- **T40**: apitest rc3-cases 2026-10-27 .184 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
+
 Used by: raptor.
 
 ### IMP_AENC_UnRegisterEncoder
@@ -1269,6 +1762,12 @@ Frees a user slot.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-27 .31 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
+- **T40**: apitest rc3-cases 2026-10-27 .184 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
 
 Used by: raptor.
 
@@ -1288,6 +1787,12 @@ The buffer size follows the AI frame size (800 bytes when AI has no attributes y
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-27 .31 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
+- **T40**: apitest rc3-cases 2026-10-27 .184 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
+
 Used by: raptor.
 
 ### IMP_AENC_DestroyChn
@@ -1303,6 +1808,12 @@ Frees the channel.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-27 .31 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
+- **T40**: apitest rc3-cases 2026-10-27 .184 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
 
 Used by: raptor.
 
@@ -1322,6 +1833,12 @@ Release streams with `ReleaseStream`, otherwise the buffers run out. User codecs
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-27 .31 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
+- **T40**: apitest rc3-cases 2026-10-27 .184 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
+
 Used by: raptor.
 
 ### IMP_AENC_PollingStream
@@ -1337,6 +1854,12 @@ Waits until an encoded stream is available.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-27 .31 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
+- **T40**: apitest rc3-cases 2026-10-27 .184 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
 
 Used by: raptor.
 
@@ -1358,6 +1881,12 @@ Takes the oldest encoded frame.
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-27 .31 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
+- **T40**: apitest rc3-cases 2026-10-27 .184 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
+
 Used by: raptor.
 
 ### IMP_AENC_ReleaseStream
@@ -1373,6 +1902,12 @@ Gives the encoded buffer back.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-27 .31 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
+- **T40**: apitest rc3-cases 2026-10-27 .184 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
 
 Used by: raptor.
 
@@ -1394,6 +1929,12 @@ Registers a decoder of the application and returns its slot (6 to 10).
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-27 .31 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
+- **T40**: apitest rc3-cases 2026-10-27 .184 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
+
 Used by: raptor.
 
 ### IMP_ADEC_UnRegisterDecoder
@@ -1409,6 +1950,12 @@ Frees a user slot.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-27 .31 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
+- **T40**: apitest rc3-cases 2026-10-27 .184 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
 
 Used by: raptor.
 
@@ -1426,6 +1973,12 @@ Creates one of the six decoder channels.
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-27 .31 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
+- **T40**: apitest rc3-cases 2026-10-27 .184 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
+
 Used by: raptor.
 
 ### IMP_ADEC_DestroyChn
@@ -1441,6 +1994,12 @@ Frees the channel.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-27 .31 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
+- **T40**: apitest rc3-cases 2026-10-27 .184 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
 
 Used by: raptor.
 
@@ -1464,6 +2023,12 @@ The built-in decoders never write beyond their buffer.
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-27 .31 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
+- **T40**: apitest rc3-cases 2026-10-27 .184 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
+
 Used by: raptor.
 
 ### IMP_ADEC_PollingStream
@@ -1479,6 +2044,12 @@ Waits until decoded PCM is available.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-27 .31 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
+- **T40**: apitest rc3-cases 2026-10-27 .184 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
 
 Used by: raptor.
 
@@ -1496,6 +2067,12 @@ Takes the oldest decoded block.
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-27 .31 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
+- **T40**: apitest rc3-cases 2026-10-27 .184 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
+
 Used by: raptor.
 
 ### IMP_ADEC_ReleaseStream
@@ -1512,6 +2089,12 @@ Gives the decoded buffer back.
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-27 .31 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
+- **T40**: apitest rc3-cases 2026-10-27 .184 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
+
 Used by: raptor.
 
 ### IMP_ADEC_ClearChnBuf
@@ -1527,5 +2110,11 @@ Drops all decoded blocks that have not been taken.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest rc3-cases 2026-10-27 .31 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
+- **T40**: apitest rc3-cases 2026-10-27 .184 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
+- **T41**: apitest rc3-cases 2026-10-27 .34 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
 
 Used by: raptor.

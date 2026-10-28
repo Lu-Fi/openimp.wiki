@@ -67,6 +67,16 @@ Creates an encoder group, the container a FrameSource channel is bound to.
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest agg47 2026-10-26 .31
+- **T20**: apitest agg47 2026-10-26 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest agg47 2026-10-26 .30
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
+
 Used by: prudynt, raptor, timps.
 
 See also: [`IMP_Encoder_CreateChn`](#imp_encoder_createchn), [`IMP_Encoder_RegisterChn`](#imp_encoder_registerchn)
@@ -84,6 +94,16 @@ Removes a group. All channels must be unregistered from it first.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest agg47 2026-10-26 .31
+- **T20**: apitest agg47 2026-10-26 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest agg47 2026-10-26 .30
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -108,6 +128,16 @@ Create the channel before `RegisterChn`. The picture size has to match the Frame
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest agg47 2026-10-26 .31
+- **T20**: apitest agg47 2026-10-26 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest agg47 2026-10-26 .30
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
+
 Used by: prudynt, raptor, timps.
 
 **Difference from the vendor library:** Asking for H.265 on a SoC without HEVC hardware fails with -1 and a log line. The vendor library returns 0 and creates a channel that never produces a frame.
@@ -127,6 +157,16 @@ Destroys a channel and frees its buffers. The channel has to be unregistered fir
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest agg47 2026-10-26 .31
+- **T20**: apitest agg47 2026-10-26 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest agg47 2026-10-26 .30
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -149,6 +189,16 @@ Attaches a created channel to a group, which makes it a destination of the Frame
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest agg47 2026-10-26 .31
+- **T20**: apitest agg47 2026-10-26 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest agg47 2026-10-26 .30
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
+
 Used by: prudynt, raptor, timps.
 
 ### IMP_Encoder_UnRegisterChn
@@ -164,6 +214,16 @@ Detaches a channel from its group. Stop the channel with `StopRecvPic` first.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest agg47 2026-10-26 .31
+- **T20**: apitest agg47 2026-10-26 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest agg47 2026-10-26 .30
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -183,6 +243,16 @@ Call after `RegisterChn` and after the bind.
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest agg47 2026-10-26 .31
+- **T20**: apitest agg47 2026-10-26 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest agg47 2026-10-26 .30
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
+
 Used by: prudynt, raptor, timps.
 
 See also: [`IMP_Encoder_StopRecvPic`](#imp_encoder_stoprecvpic)
@@ -200,6 +270,16 @@ Stops encoding. A stream that is already encoded can still be fetched.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest agg47 2026-10-26 .31
+- **T20**: apitest agg47 2026-10-26 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest agg47 2026-10-26 .30
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -228,6 +308,16 @@ A stream is one picture, in several packs (parameter sets and slices). Return it
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest agg47 2026-10-26 .31
+- **T20**: apitest agg47 2026-10-26 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest agg47 2026-10-26 .30
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -261,6 +351,16 @@ Returns a stream taken with `GetStream`.
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest agg47 2026-10-26 .31
+- **T20**: apitest agg47 2026-10-26 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest agg47 2026-10-26 .30
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
+
 Used by: prudynt, raptor, timps.
 
 ### IMP_Encoder_PollingStream
@@ -283,6 +383,16 @@ A second thread that polls the same channel waits for the first to finish.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest agg47 2026-10-26 .31
+- **T20**: apitest agg47 2026-10-26 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest agg47 2026-10-26 .30
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -313,6 +423,12 @@ The bitmap is input and output: a 0 on input means all channels, on output only 
 |---|---|---|---|---|---|---|---|
 | · | · | ✅ | 🔧a | · | ✅ | ✅ | 🔧a |
 
+Tested (tool, date, camera, what was checked):
+
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+
 ### IMP_Encoder_FlushStream
 
 ```c
@@ -326,6 +442,16 @@ Requests a key frame and drops a finished stream that nobody has taken yet, so t
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest agg47 2026-10-26 .31
+- **T20**: apitest agg47 2026-10-26 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest agg47 2026-10-26 .30
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor.
 
@@ -346,6 +472,14 @@ In OpenIMP the descriptor is the read end of a pipe. The first call starts a hel
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | · | · | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest agg47 2026-10-26 .30
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: raptor.
 
@@ -373,6 +507,16 @@ Reads the channel statistics: registration state, pictures and streams waiting, 
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest agg47 2026-10-26 .31
+- **T20**: apitest agg47 2026-10-26 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest agg47 2026-10-26 .30
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
+
 Used by: raptor, timps.
 
 **Difference from the vendor library:** OpenIMP has no input queue on T40 and T41: the encoder works on demand in `PollingStream` / `GetStream`, so `leftPics` is at most 1 and the number of waiting pictures is not a measure of load.
@@ -394,6 +538,16 @@ The structure reflects what the Set calls stored; on T41 the rate-control and GO
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest agg47 2026-10-26 .31
+- **T20**: apitest agg47 2026-10-26 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest agg47 2026-10-26 .30
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor.
 
@@ -431,6 +585,12 @@ Start from this and then change the fields you need.
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | · | ✅ | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
+
 Used by: timps.
 
 ### IMP_Encoder_GetChnEncType
@@ -450,6 +610,14 @@ The type is an `IMPPayloadType` (`PT_H264`, `PT_H265`, `PT_JPEG`) on T21, T23 an
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | · | · | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest agg47 2026-10-26 .30
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: raptor.
 
@@ -474,6 +642,16 @@ Bit rates are in kbit/s. On T31, T40 and T41 the QP values are normalised before
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest agg47 2026-10-26 .31
+- **T20**: apitest agg47 2026-10-26 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest agg47 2026-10-26 .30
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: raptor, timps.
 
@@ -523,6 +701,12 @@ The bitrate fields of the attribute structures (`uTargetBitRate`, `outBitRate`) 
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | · | ✅ | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
+
 Used by: timps.
 
 ### IMP_Encoder_Get/SetMbRC
@@ -549,6 +733,13 @@ On T21 and T23 the switch is passed to the macroblock rate control of the Helix 
 |---|---|---|---|---|---|---|---|
 | ✅○ | ✅ | ✅ | ✅ | ? | · | · | · |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest agg47 2026-10-26 .31
+- **T20**: apitest agg47 2026-10-26 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest agg47 2026-10-26 .30
+
 Used by: raptor.
 
 ### IMP_Encoder_Get/SetSuperFrameCfg
@@ -569,6 +760,13 @@ The configuration is stored and read back by the getter. On T20 it is passed to 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | · | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest agg47 2026-10-26 .31
+- **T20**: apitest agg47 2026-10-26 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest agg47 2026-10-26 .30
 
 Used by: raptor.
 
@@ -593,6 +791,11 @@ Sets or reads the largest size of an I and a P picture before the encoder lowers
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | · | · | · | ✅ | · | · | · | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T23**: apitest agg47 2026-10-26 .30
+- **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: raptor.
 
@@ -634,6 +837,10 @@ Averages the bitrate over a number of streams that you pass in one by one.
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | · | ✅ | · | · |
 
+Tested (tool, date, camera, what was checked):
+
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+
 Used by: timps.
 
 ### IMP_Encoder_SetFrameRelease
@@ -653,6 +860,11 @@ OpenIMP always returns each capture frame as soon as the hardware encoder has co
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | · | ✅○ | ✅○ | ❌ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
 
 **Difference from the vendor library:** Stored only; the early release of the vendor library is not needed here.
 
@@ -679,6 +891,16 @@ The call takes effect at run time; the output time stamps restart at the next pi
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest agg47 2026-10-26 .31
+- **T20**: apitest agg47 2026-10-26 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest agg47 2026-10-26 .30
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
+
 Used by: prudynt, raptor.
 
 ### IMP_Encoder_Get/SetGOPSize
@@ -704,6 +926,13 @@ The setter changes the maximum GOP length of the channel (the same value `SetChn
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | · | · | · |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest agg47 2026-10-26 .31
+- **T20**: apitest agg47 2026-10-26 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest agg47 2026-10-26 .30
+
 Used by: raptor.
 
 ### IMP_Encoder_Get/SetChnGopAttr
@@ -725,6 +954,12 @@ T23 and T30 only carry the GOP length (the maximum GOP of the rate-control attri
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | · | ✅ | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
+
 ### IMP_Encoder_SetChnGopLength
 
 ```c
@@ -743,6 +978,12 @@ On T41 the length is combined with the same-scene count of the GOP attribute (`u
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | · | ✅ | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
+
 ### IMP_Encoder_RequestIDR
 
 ```c
@@ -758,6 +999,16 @@ Use it when a new client connects, or after a loss.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest agg47 2026-10-26 .31
+- **T20**: apitest agg47 2026-10-26 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest agg47 2026-10-26 .30
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -784,6 +1035,10 @@ With `enable` set, a `gdrCycle` outside 3 to 65535 becomes 120 and a `gdrFrames`
 |---|---|---|---|---|---|---|---|
 | · | · | · | ✅ | · | · | · | · |
 
+Tested (tool, date, camera, what was checked):
+
+- **T23**: apitest agg47 2026-10-26 .30
+
 ### IMP_Encoder_RequestGDR
 
 ```c
@@ -807,6 +1062,10 @@ T23 only; the request is passed to the encoder with the frame control of the nex
 |---|---|---|---|---|---|---|---|
 | · | · | · | ✅ | · | · | · | · |
 
+Tested (tool, date, camera, what was checked):
+
+- **T23**: apitest agg47 2026-10-26 .30
+
 ### IMP_Encoder_Get/SetChangeRef
 
 ```c
@@ -825,6 +1084,11 @@ OpenIMP keeps the value; only the vendor encoder's reference-structure code read
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ⚠c | ⚠c | ✅ | ✅ | ⚠c | · | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest agg47 2026-10-26 .30
 
 ### IMP_Encoder_Get/SetChnHSkip
 
@@ -845,6 +1109,11 @@ On T21 and T23 the value is also used for the key frame period: the same-scene c
 |---|---|---|---|---|---|---|---|
 | ⚠c | ⚠c | ✅ | ✅ | ⚠c | · | · | · |
 
+Tested (tool, date, camera, what was checked):
+
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest agg47 2026-10-26 .30
+
 ### IMP_Encoder_SetChnHSkipBlackEnhance
 
 ```c
@@ -860,6 +1129,10 @@ Sets the black enhancement flag of the skip mode.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ⚠c | ⚠c | ⚠c | ✅ | ⚠c | · | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T23**: apitest agg47 2026-10-26 .30
 
 ### IMP_Encoder_Get/SetChnFrmUsedMode
 
@@ -880,6 +1153,13 @@ OpenIMP paces every channel at its frame rate, so the setting is only stored and
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | 🔧h | · | · | · |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest agg47 2026-10-26 .31
+- **T20**: apitest agg47 2026-10-26 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest agg47 2026-10-26 .30
+
 ## Quantiser, regions and picture quality
 
 ### IMP_Encoder_SetChnQp
@@ -897,6 +1177,10 @@ Fixes the quantiser (QP) of the channel to one value for I, P and B pictures.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | · | ✅ | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T31**: apitest rc3gaps2 2026-10-27 .26
 
 ### IMP_Encoder_SetChnQpBounds
 
@@ -921,6 +1205,12 @@ On T41 the values are clamped to what the hardware accepts.
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | · | ✅ | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
+
 Used by: timps.
 
 ### IMP_Encoder_SetChnQpBoundsPerFrame
@@ -939,6 +1229,10 @@ Sets separate QP bounds for I and P pictures.
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | · | · | · | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T41**: apitest rc3gaps2 2026-10-27 .34
+
 ### IMP_Encoder_SetChnQpIPDelta
 
 ```c
@@ -954,6 +1248,10 @@ Sets the QP difference between I and P pictures.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | · | ✅ | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T31**: apitest rc3gaps2 2026-10-27 .26
 
 Used by: timps.
 
@@ -973,6 +1271,10 @@ Sets the quantiser of the first picture (T23).
 |---|---|---|---|---|---|---|---|
 | · | · | · | ✅ | · | · | · | · |
 
+Tested (tool, date, camera, what was checked):
+
+- **T23**: apitest agg47 2026-10-26 .30
+
 ### IMP_Encoder_Get/SetQpgMode
 
 ```c
@@ -991,6 +1293,11 @@ The mode is stored and read back. On T23 it is passed to the encoder worker; on 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | · | · | ✅○ | ✅ | ? | · | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest agg47 2026-10-26 .30
 
 Used by: raptor.
 
@@ -1017,6 +1324,13 @@ The rectangle is converted to the 16-pixel macroblock grid, so the getter return
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅+ | ✅ | ? | · | · | · |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest agg47 2026-10-26 .31
+- **T20**: apitest agg47 2026-10-26 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest agg47 2026-10-26 .30
+
 Used by: raptor.
 
 **Difference from the vendor library:** Better than the vendor on T21.
@@ -1039,6 +1353,10 @@ On T40 the function can be switched off with `OPENIMP_T40_ROI=0`; see the status
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | · | · | ✅ | ⚠c |
+
+Tested (tool, date, camera, what was checked):
+
+- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
 
 **Difference from the vendor library:** 
 See [Beyond the Vendor](Beyond-the-Vendor): [New in RC1 (since the 2026-10-06 state)](Beyond-the-Vendor#new-in-rc1-since-the-2026-10-06-state).
@@ -1080,6 +1398,13 @@ The enable flag is stored and read back. On T10, T20 and T21 it is applied from 
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | · | · | · |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest agg47 2026-10-26 .31
+- **T20**: apitest agg47 2026-10-26 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest agg47 2026-10-26 .30
+
 Used by: raptor.
 
 ### IMP_Encoder_Get/SetChnDenoise
@@ -1100,6 +1425,13 @@ The on/off switch of the filter is the one given at channel creation; the setter
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | · | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest agg47 2026-10-26 .31
+- **T20**: apitest agg47 2026-10-26 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest agg47 2026-10-26 .30
 
 Used by: raptor.
 
@@ -1141,6 +1473,10 @@ Get on a non-H.264 channel returns zero values. The window is passed to the runn
 |---|---|---|---|---|---|---|---|
 | ❌ | ❌ | ❌ | ✅ | ❌ | · | · | · |
 
+Tested (tool, date, camera, what was checked):
+
+- **T23**: apitest agg47 2026-10-26 .30
+
 ### IMP_Encoder_SetChnResizeMode
 
 ```c
@@ -1156,6 +1492,12 @@ Stores the resize mode (0 or 1) of the channel.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | ? | ✅ | ✅ | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
 
 ## H.264 and H.265 options
 
@@ -1177,6 +1519,12 @@ The offset applies from the next IDR picture on (written into the picture parame
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ⚠c | ✅ | ✅ | ✅ | ? | · | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T20**: apitest agg47 2026-10-26 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest agg47 2026-10-26 .30
 
 Used by: raptor.
 
@@ -1214,6 +1562,10 @@ Chooses CAVLC or CABAC for H.264. It can be called before the channel is created
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | · | ✅ | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T31**: apitest rc3gaps2 2026-10-27 .26
 
 ### IMP_Encoder_Get/SetChnSeiAttr
 
@@ -1258,6 +1610,13 @@ The data goes into the channel's user-data cache (the number and size of the pay
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | · | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest agg47 2026-10-26 .31
+- **T20**: apitest agg47 2026-10-26 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest agg47 2026-10-26 .30
 
 ### IMP_Encoder_Get/Setframelossthd
 
@@ -1313,6 +1672,14 @@ On T21, T23, T30 and T41 the setting is passed to the running JPEG encoder and a
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | · | · | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest agg47 2026-10-26 .31
+- **T20**: apitest agg47 2026-10-26 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest agg47 2026-10-26 .30
+- **T41**: apitest rc3gaps2 2026-10-27 .34
+
 ### IMP_Encoder_SetAvpuJpegQp
 
 ```c
@@ -1328,6 +1695,10 @@ Sets the JPEG quality (0 to 100) of a JPEG channel from the next picture on (T41
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | · | · | · | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T41**: apitest rc3gaps2 2026-10-27 .34
 
 ### IMP_Encoder_InputJpege
 
@@ -1356,6 +1727,11 @@ On T41 the picture is coded by the software JPEG encoder; the vendor library ign
 |---|---|---|---|---|---|---|---|
 | · | · | · | ✅ | · | · | · | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T23**: apitest agg47 2026-10-26 .30
+- **T41**: apitest rc3gaps2 2026-10-27 .34
+
 Used by: timps.
 
 ### IMP_Encoder_InputJpege_Ex
@@ -1373,6 +1749,10 @@ Same as `InputJpege` for the secondary-process interface of the vendor library. 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | · | · | · | 🔧h |
+
+Tested (tool, date, camera, what was checked):
+
+- **T41**: OpenIMP claude/t4x-api-gaps (2026-10-26): host test; no camera run yet
 
 ## Unbound encoding of own frames (YUV interface)
 
@@ -1404,6 +1784,12 @@ On T40 and T41 the context runs the same codec as a bound channel, so rate contr
 |---|---|---|---|---|---|---|---|
 | · | · | · | ✅ | · | · | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T23**: apitest agg47 2026-10-26 .30
+- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
+
 Used by: timps.
 
 **Difference from the vendor library:** 
@@ -1433,6 +1819,12 @@ Use frame memory from `VbmAlloc` where possible. On T40/T41 a frame outside rese
 |---|---|---|---|---|---|---|---|
 | · | · | · | ✅ | · | · | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T23**: apitest agg47 2026-10-26 .30
+- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
+
 Used by: timps.
 
 **Difference from the vendor library:** A picture that does not fit the output buffer fails with -1 and `outLen` 0, instead of writing past the buffer.
@@ -1453,6 +1845,12 @@ Destroys the context and frees its resources.
 |---|---|---|---|---|---|---|---|
 | · | · | · | ✅ | · | · | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T23**: apitest agg47 2026-10-26 .30
+- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
+
 Used by: timps.
 
 ### IMP_Encoder_YuvRequestIDR
@@ -1470,6 +1868,10 @@ Makes the next frame of the context a key frame.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | · | · | · | ✅ | · | · | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T23**: apitest agg47 2026-10-26 .30
 
 Used by: timps.
 
@@ -1489,6 +1891,10 @@ Reads the crop of a context (T23).
 |---|---|---|---|---|---|---|---|
 | · | · | · | ✅ | · | · | · | · |
 
+Tested (tool, date, camera, what was checked):
+
+- **T23**: apitest agg47 2026-10-26 .30
+
 ### IMP_Encoder_YuvSetCrop
 
 ```c
@@ -1504,6 +1910,10 @@ Sets a crop rectangle on a context (T23). All values must be even and the rectan
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | · | · | · | ✅ | · | · | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T23**: apitest agg47 2026-10-26 .30
 
 ### IMP_Encoder_YuvInit_Ex
 
@@ -1521,6 +1931,10 @@ Same as `YuvInit`, but returns a small integer handle (0 to 7) instead of a poin
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | · | · | · | 🔧h |
 
+Tested (tool, date, camera, what was checked):
+
+- **T41**: OpenIMP claude/t4x-api-gaps (2026-10-26): host test; no camera run yet
+
 ### IMP_Encoder_YuvEncode_Ex
 
 ```c
@@ -1537,6 +1951,10 @@ Same as `YuvEncode` with an integer handle.
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | · | · | · | 🔧h |
 
+Tested (tool, date, camera, what was checked):
+
+- **T41**: OpenIMP claude/t4x-api-gaps (2026-10-26): host test; no camera run yet
+
 ### IMP_Encoder_YuvExit_Ex
 
 ```c
@@ -1552,6 +1970,10 @@ Same as `YuvExit` with an integer handle; the handle is free for reuse afterward
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | · | · | · | 🔧h |
+
+Tested (tool, date, camera, what was checked):
+
+- **T41**: OpenIMP claude/t4x-api-gaps (2026-10-26): host test; no camera run yet
 
 ### IMP_Encoder_VbmAlloc
 
@@ -1574,6 +1996,12 @@ Allocates a physically contiguous buffer from reserved memory that the YUV and J
 |---|---|---|---|---|---|---|---|
 | · | · | · | ✅ | · | · | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T23**: apitest agg47 2026-10-26 .30
+- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
+
 Used by: timps.
 
 ### IMP_Encoder_VbmFree
@@ -1591,6 +2019,12 @@ Frees a buffer from `VbmAlloc`. A NULL pointer is ignored.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | · | · | · | ✅ | · | · | ✅ | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T23**: apitest agg47 2026-10-26 .30
+- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: timps.
 
@@ -1610,6 +2044,12 @@ Converts a virtual address of such a buffer to its physical address. Returns 0 f
 |---|---|---|---|---|---|---|---|
 | · | · | · | ✅ | · | · | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T23**: apitest agg47 2026-10-26 .30
+- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
+
 Used by: timps.
 
 ### IMP_Encoder_VbmP2V
@@ -1628,6 +2068,12 @@ Converts the physical address of a `VbmAlloc` buffer back to the virtual one. Re
 |---|---|---|---|---|---|---|---|
 | · | · | · | ✅ | · | · | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T23**: apitest agg47 2026-10-26 .30
+- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
+
 ### IMP_Encoder_VbmAlloc_Ex
 
 ```c
@@ -1644,6 +2090,10 @@ Allocation for the secondary-process interface. In OpenIMP the same as `VbmAlloc
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | · | · | · | 🔧h |
 
+Tested (tool, date, camera, what was checked):
+
+- **T41**: OpenIMP claude/t4x-api-gaps (2026-10-26): host test; no camera run yet
+
 ### IMP_Encoder_VbmFree_Ex
 
 ```c
@@ -1659,6 +2109,10 @@ Free for the secondary-process interface. In OpenIMP the same as `VbmFree`, but 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | · | · | · | 🔧h |
+
+Tested (tool, date, camera, what was checked):
+
+- **T41**: OpenIMP claude/t4x-api-gaps (2026-10-26): host test; no camera run yet
 
 ## Memory, buffer sharing and pools
 
@@ -1684,6 +2138,16 @@ Call the setter before `CreateChn` on T31, T40 and T41.
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest agg47 2026-10-26 .31
+- **T20**: apitest agg47 2026-10-26 .107
+- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T23**: apitest agg47 2026-10-26 .30
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: gate1026 .184 2026-10-26 (open-tx-isp 2acd1afa, OpenIMP d2b40b9c): 100x, 0 oops, apitest PASS
+- **T41**: apitest rc3gaps2 2026-10-27 .34
+
 Used by: raptor.
 
 ### IMP_Encoder_Get/SetStreamBufSize
@@ -1704,6 +2168,12 @@ Set it before `CreateChn`; it should hold several key frames at your bitrate.
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | · | ✅ | ✅ | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
 
 ### IMP_Encoder_SetbufshareChn
 
@@ -1727,6 +2197,12 @@ In OpenIMP the value is only stored; a channel always has its own buffers. When 
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | · | ✅ | ✅ | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
+
 Used by: prudynt, raptor.
 
 ### IMP_Encoder_SetAvpuBsShare
@@ -1746,6 +2222,10 @@ Call it with `enAvpuBs` set before `CreateChn`; `avpuBsSize` is the buffer size 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | · | · | · | 🔧h |
+
+Tested (tool, date, camera, what was checked):
+
+- **T41**: exported by the OpenIMP build (corrected 2026-10-26 from miss)
 
 ### IMP_Encoder_SetRdBufShare
 
@@ -1783,6 +2263,10 @@ Call it before `IMP_System_Init`.
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | · | · | · | 🔧h |
 
+Tested (tool, date, camera, what was checked):
+
+- **T41**: OpenIMP claude/t4x-api-gaps (2026-10-26): host test; no camera run yet
+
 ### IMP_Encoder_SetPoolSize
 
 ```c
@@ -1814,6 +2298,13 @@ Records which memory pool the channel is bound to, or reads it back (-1 = none).
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | · | · | · | ✅ | · | ✅ | ✅ | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T23**: apitest agg47 2026-10-26 .30
+- **T31**: apitest rc3gaps2 2026-10-27 .26
+- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: raptor.
 
@@ -1930,6 +2421,10 @@ Checked on a T31 camera with an AVC channel: `iNumBytes` 3993 for a 4003-byte ac
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | · | ✅ | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T31**: apitest enc 2026-10-27 .26 (OpenIMP eb6aedda): IMPEncoderStreamInfo header layout (vendor record is shifted by 4 bytes), iNumBytes 3993 of 4003, counters sum to 640x368, QP 20/20/23; JPEG size + quality 75
 
 Used by: raptor.
 
