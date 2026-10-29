@@ -613,12 +613,13 @@ Reserves one of the 8 picture slots of a frame-source channel for an ISP-drawn p
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | ✅ | · | · | 🔧h | 🔧a |
+| · | · | · | ✅ | · | · | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest isposd 2026-10-27 .30 (open-tx-isp 8cb942a7, #127): luma 111.3 -> 234.0, hide 111.2, destroy, frames flow; stock agg47 ko draws nothing
-- **T41**: OpenIMP claude/t4x-api-gaps (2026-10-26): static audit against the vendor libimp.a, no host test of its own; no camera run yet
+- **T40**: apitest agg47 2026-10-28 .184
+- **T41**: apitest agg47 2026-10-28 .34
 
 ### IMP_OSD_SetRgnAttr_PicISP
 
@@ -642,11 +643,12 @@ On T40 and T41 the picture size of a slot cannot change after the first set; des
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | 🔧a | · | · | 🔧h | 🔧a |
+| · | · | · | 🔧a | · | · | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T41**: OpenIMP claude/t4x-api-gaps (2026-10-26): static audit against the vendor libimp.a, no host test of its own; no camera run yet
+- **T40**: apitest agg47 2026-10-28 .184
+- **T41**: apitest agg47 2026-10-28 .34
 
 **Difference from the vendor library:** On T23 an odd picture width is refused with -1 (the ISP stops on it; the vendor library accepts it). The vendor takes the picture as it is; OpenIMP copies it into rmem and flushes the cache before the driver sees it.
 See [Beyond the Vendor](Beyond-the-Vendor): [Behaviour that differs from the vendor (better or deviating on purpose)](Beyond-the-Vendor#behaviour-that-differs-from-the-vendor-better-or-deviating-on-purpose).
@@ -681,12 +683,13 @@ Reads back the stored attribute of a slot; `osd_enable` shows whether it is curr
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | ✅ | · | · | 🔧h | 🔧a |
+| · | · | · | ✅ | · | · | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest isposd 2026-10-27 .30 (open-tx-isp 8cb942a7, #127): luma 111.3 -> 234.0, hide 111.2, destroy, frames flow; stock agg47 ko draws nothing
-- **T41**: OpenIMP claude/t4x-api-gaps (2026-10-26): static audit against the vendor libimp.a, no host test of its own; no camera run yet
+- **T40**: apitest agg47 2026-10-28 .184
+- **T41**: apitest agg47 2026-10-28 .34
 
 ### IMP_OSD_ShowRgn_ISP
 
@@ -704,12 +707,13 @@ On T40 and T41 a shown region that overlaps an earlier shown one in the same cha
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | ✅ | · | · | 🔧h | 🔧a |
+| · | · | · | ✅ | · | · | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest isposd 2026-10-27 .30 (open-tx-isp 8cb942a7, #127): luma 111.3 -> 234.0, hide 111.2, destroy, frames flow; stock agg47 ko draws nothing
-- **T41**: OpenIMP claude/t4x-api-gaps (2026-10-26): static audit against the vendor libimp.a, no host test of its own; no camera run yet
+- **T40**: apitest agg47z-combo 2026-10-29 .184: CreateRgn, SetRgnAttr (visible after Show), ShowRgn/Hide, DestroyRgn PASS, 0 oops (agg47 oopsed in tisp_s_osd_single_pic)
+- **T41**: apitest agg47 2026-10-28 .34
 
 ### IMP_OSD_DestroyRgn_ISP
 
@@ -725,12 +729,13 @@ Hides the slot if needed, releases its picture memory and frees the slot.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | ✅ | · | · | 🔧h | 🔧a |
+| · | · | · | ✅ | · | · | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest isposd 2026-10-27 .30 (open-tx-isp 8cb942a7, #127): luma 111.3 -> 234.0, hide 111.2, destroy, frames flow; stock agg47 ko draws nothing
-- **T41**: OpenIMP claude/t4x-api-gaps (2026-10-26): static audit against the vendor libimp.a, no host test of its own; no camera run yet
+- **T40**: apitest agg47 2026-10-28 .184
+- **T41**: apitest agg47 2026-10-28 .34
 
 ### IMP_OSD_SetPoolSize_ISP
 
@@ -752,12 +757,13 @@ On T40 and T41 the sum of all slot pictures is checked against this size and `Se
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | ✅ | · | · | 🔧h | 🔧h |
+| · | · | · | ✅ | · | · | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest isposd 2026-10-27 .30 (open-tx-isp 8cb942a7, #127): luma 111.3 -> 234.0, hide 111.2, destroy, frames flow; stock agg47 ko draws nothing
-- **T41**: OpenIMP claude/t4x-api-gaps (2026-10-26): host test; no camera run yet
+- **T40**: apitest agg47 2026-10-28 .184
+- **T41**: apitest agg47 2026-10-28 .34
 
 **Difference from the vendor library:** The vendor allocates the pool at `IMP_System_Init`; OpenIMP counts the slot sizes against the latest value instead.
 

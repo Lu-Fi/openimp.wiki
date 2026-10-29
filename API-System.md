@@ -70,8 +70,8 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest rc3gaps2 2026-10-27 .184
-- **T41**: apitest rc3gaps2 2026-10-27 .34
+- **T40**: apitest agg47 2026-10-28 .184
+- **T41**: apitest agg47 2026-10-28 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -96,8 +96,8 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest rc3gaps2 2026-10-27 .184
-- **T41**: apitest rc3gaps2 2026-10-27 .34
+- **T40**: apitest agg47 2026-10-28 .184
+- **T41**: apitest agg47 2026-10-28 .34
 
 Used by: prudynt, raptor, timps.
 

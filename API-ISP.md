@@ -79,8 +79,8 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest rc3gaps2 2026-10-27 .184
-- **T41**: apitest rc3gaps2 2026-10-27 .34
+- **T40**: apitest agg47 2026-10-28 .184
+- **T41**: apitest agg47 2026-10-28 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -109,8 +109,8 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest rc3gaps2 2026-10-27 .184
-- **T41**: apitest rc3gaps2 2026-10-27 .34
+- **T40**: apitest agg47 2026-10-28 .184
+- **T41**: apitest agg47 2026-10-28 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -143,8 +143,8 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest rc3gaps2 2026-10-27 .184
-- **T41**: apitest rc3gaps2 2026-10-27 .34
+- **T40**: apitest agg47 2026-10-28 .184
+- **T41**: apitest agg47 2026-10-28 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -173,8 +173,8 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest rc3gaps2 2026-10-27 .184
-- **T41**: apitest rc3gaps2 2026-10-27 .34
+- **T40**: apitest agg47 2026-10-28 .184
+- **T41**: apitest agg47 2026-10-28 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -203,8 +203,8 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest rc3gaps2 2026-10-27 .184
-- **T41**: apitest rc3gaps2 2026-10-27 .34
+- **T40**: apitest agg47 2026-10-28 .184
+- **T41**: apitest agg47 2026-10-28 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -231,8 +231,8 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest rc3gaps2 2026-10-27 .184
-- **T41**: apitest rc3gaps2 2026-10-27 .34
+- **T40**: apitest agg47 2026-10-28 .184
+- **T41**: apitest agg47 2026-10-28 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -261,8 +261,8 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest rc3gaps2 2026-10-27 .184
-- **T41**: apitest rc3gaps2 2026-10-27 .34
+- **T40**: apitest agg47 2026-10-28 .184
+- **T41**: apitest agg47 2026-10-28 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -289,8 +289,8 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest rc3gaps2 2026-10-27 .184
-- **T41**: apitest rc3gaps2 2026-10-27 .34
+- **T40**: apitest agg47 2026-10-28 .184
+- **T41**: apitest agg47 2026-10-28 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -1255,10 +1255,11 @@ Pointer pass-through: the public structure goes to the ISP driver unchanged. T41
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | · | 🔧h | ✅ |
+| · | · | · | · | · | · | ✅rt | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
+- **T40**: apitest agg47z-combo 2026-10-29 .184 (open-tx-isp #139): GetFaceAe/SetFaceAe round trip, frames flow, 0 oops
 - **T41**: apitest issue-90 runtime swap 2026-10-27 .34 (open-tx-isp 42691882 + OpenIMP c34c0196): target 40 Y 98.2->88.4, target 180 ->105.8, off restores; Get returns the request (beyond vendor)
 
 ## White balance (AWB)
@@ -1755,7 +1756,11 @@ Pointer pass-through: the public structure goes to the ISP driver unchanged. Con
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | · | 🔧h | · |
+| · | · | · | · | · | · | ✅rt | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T40**: apitest agg47z-combo 2026-10-29 .184 (open-tx-isp #138): GetFaceAwb returns the stored attribute (enable, window, target as set; no kernel pointers), SetFaceAwb round trip; no effect on AWB, like the vendor
 
 ## Colour, contrast and sharpness
 
@@ -2285,7 +2290,11 @@ Hands an `IMPISPFixedContrastAttr` to the driver as the fixed-contrast control (
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | · | 🔧h | · |
+| · | · | · | · | · | · | ✅rt | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T40**: apitest agg47 2026-10-28 .184 (API round trip, no visible effect expected)
 
 ### IMP_ISP_SetFixedContraster
 
@@ -3319,7 +3328,11 @@ T40/T41 name of the scaler-level call, without `Tuning`; sends the same driver c
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | · | 🔧h | · |
+| · | · | · | · | · | · | ✅ | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T40**: apitest agg47 2026-10-28 .184
 
 ## Wide dynamic range
 
@@ -3895,6 +3908,10 @@ Pointer pass-through: the public structure goes to the ISP driver unchanged. Con
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | · | · | · | ✅ |
 
+Tested (tool, date, camera, what was checked):
+
+- **T41**: apitest agg47 2026-10-28 .34
+
 See also: [`IMP_ISP_Tuning_GetAeEvList`](#imp_isp_tuning_getaeevlist)
 
 ### IMP_ISP_Tuning_GetAeEvList
@@ -4247,7 +4264,11 @@ Pointer pass-through: the public structure goes to the ISP driver unchanged.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | · | 🔧h | · |
+| · | · | · | · | · | · | ✅rt | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T40**: apitest agg47z-combo 2026-10-29 .184 (open-tx-isp t40-isposd-oops): Set with an array image in chx0 pic0 returns 0, GetOSDAttr reads back the state; the picture does not appear yet (luma 33.0 vs base 33.7), effect path open
 
 ### IMP_ISP_Get/SetSingleOSDAttr
 
@@ -4269,7 +4290,11 @@ Reads or sets the attributes of a single ISP OSD region (44-byte block).
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | · | ✅ | · |
+| · | · | · | · | · | · | ✅rt | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T40**: apitest agg47z-combo 2026-10-29 .184: GetSingleOSDAttr PASS, SetSingleOSDAttr returns 0 but shows no picture (enable 1: luma 34.1 vs 33.7), effect path open; the oops of agg47 is fixed
 
 ### IMP_ISP_Tuning_Get/SetOSDAttr
 
@@ -4288,12 +4313,12 @@ The block is passed to the driver unchanged (T41: control 0x80000a1). Normally t
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | ✅ | · | · | · | 🔧h |
+| · | · | · | ✅ | · | · | · | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest isposd 2026-10-27 .30 (open-tx-isp 8cb942a7, #127): luma 111.3 -> 234.0, hide 111.2, destroy, frames flow; stock agg47 ko draws nothing
-- **T41**: OpenIMP claude/t4x-api-gaps (2026-10-26): host test; no camera run yet
+- **T41**: apitest agg47 2026-10-28 .34 (API round trip, no visible effect expected)
 
 Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_` prefix.
 
@@ -4314,12 +4339,12 @@ T23 and T41 only; the 20-byte block is passed to the driver unchanged. Normally 
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | ✅ | · | · | · | 🔧h |
+| · | · | · | ✅ | · | · | · | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest isposd 2026-10-27 .30 (open-tx-isp 8cb942a7, #127): luma 111.3 -> 234.0, hide 111.2, destroy, frames flow; stock agg47 ko draws nothing
-- **T41**: OpenIMP claude/t4x-api-gaps (2026-10-26): host test; no camera run yet
+- **T41**: apitest agg47 2026-10-28 .34
 
 Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_` prefix.
 
@@ -4424,12 +4449,13 @@ Reads back the attributes of an ISP OSD region; `osd_enable` shows whether it is
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | ✅ | · | · | ✅ | 🔧h |
+| · | · | · | ✅ | · | · | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest isposd 2026-10-27 .30 (open-tx-isp 8cb942a7, #127): luma 111.3 -> 234.0, hide 111.2, destroy, frames flow; stock agg47 ko draws nothing
-- **T41**: OpenIMP claude/t4x-api-gaps (2026-10-26): host test; no camera run yet
+- **T40**: apitest agg47 2026-10-28 .184
+- **T41**: apitest agg47 2026-10-28 .34
 
 ### IMP_ISP_Tuning_ShowOsdRgn
 
