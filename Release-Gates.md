@@ -16,7 +16,7 @@ T10, T20, T21, T23, T31, T40, T41. T30 (no camera), T32 and T33 are not part of 
 
 **Every vendor function that a streamer (timps, prudynt, raptor) calls works on every gate SoC.** "Works" means the API matrix cell is `dev`, `dev+`, `run`, `rt` or a vendor no-op that OpenIMP matches (see [Testing](Testing) for the evidence levels). The streamer call sets are the "Used by" data of `docs/api_evidence.json`; fleet runs are in `docs/api_run.json`.
 
-State of `next` on 2026-10-27 (generated): **1787 of 1787 streamer-function cells work, 0 missing: the RC3 gate is GREEN.**
+State of `next` on 2026-10-29 (generated): **1787 of 1787 streamer-function cells work, 0 missing: the RC3 gate is GREEN.**
 
 | SoC | works | missing |
 |---|--:|--:|
@@ -39,7 +39,7 @@ RC3 is green (reached) **and published (tag)**, and the image built from that ta
 - a reset is an unplanned reboot, an oops or a new image, and restarts the counter,
 - planned flashes and tests are excluded only if the camera's status log marks the line as "planned".
 
-Release 1 = RC3 tag + 14 days on the fleet. The 14-day counter starts only when RC3 is published. State on 2026-10-27: not started (0 of 7 SoCs). The soak data is refreshed daily (`make status-soak`).
+Release 1 = RC3 tag + 14 days on the fleet. The 14-day counter starts only when RC3 is published. State on 2026-10-29: not started (0 of 7 SoCs). The soak data is refreshed daily (`make status-soak`).
 
 ## How a user can help
 

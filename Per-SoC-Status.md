@@ -1,6 +1,6 @@
 # Per-SoC status
 
-**State 2026-10-27:** RC2 (`v2026.10.25-rc2`) is tagged; **the RC3 gate is GREEN** in `next` (1787 of 1787 streamer-function cells work) but RC3 is not tagged yet: next an RC3 candidate image, one night of soak, then the tag; Release 1 = RC3 tag + 14 days on the fleet. Rules and counts: [Release Gates](Release-Gates). Rendered, filterable matrix: https://lu-fi.github.io/openimp/feature-matrix.html. Project board: https://github.com/users/Lu-Fi/projects/1.
+**State 2026-10-29:** RC2 (`v2026.10.25-rc2`) is tagged; **the RC3 gate is GREEN** in `next` (1787 of 1787 streamer-function cells work) but RC3 is not tagged yet: next an RC3 candidate image, one night of soak, then the tag; Release 1 = RC3 tag + 14 days on the fleet. Rules and counts: [Release Gates](Release-Gates). Rendered, filterable matrix: https://lu-fi.github.io/openimp/feature-matrix.html. Project board: https://github.com/users/Lu-Fi/projects/1.
 
 | SoC | Streamer functions that work (RC3 gate) | Matrix, 45 features (✅ / ✅+ / ⚠️ / 🔧 / not applicable) | API functions working (all areas) | Notes |
 |---|---|---|---|---|
