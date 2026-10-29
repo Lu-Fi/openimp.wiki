@@ -928,7 +928,7 @@ Declares which physical channel an extension channel (`FS_EXT_CHANNEL`) is deriv
 ### IMP_FrameSource_EnableChnUndistort
 
 ```c
-int IMP_FrameSource_EnableChnUndistort(int chnNum);
+int IMP_FrameSource_EnableChnUndistort(int chnNum, int param);
 ```
 
 Switches the lens distortion correction of the channel on. Accepted, no effect in OpenIMP.
@@ -948,7 +948,7 @@ Switches the lens distortion correction of the channel off. Accepted, no effect 
 ### IMP_FrameSource_SetFrameOffset
 
 ```c
-int IMP_FrameSource_SetFrameOffset(int chnNum, int offset);
+int IMP_FrameSource_SetFrameOffset(int chnNum, int x, int y);
 ```
 
 Sets a frame offset for the channel. Accepted and ignored, returns 0.
