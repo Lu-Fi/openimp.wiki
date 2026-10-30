@@ -2,7 +2,7 @@
 
 **Current matrix (generated, filterable):** https://lu-fi.github.io/openimp/feature-matrix.html. It is generated from the status data (`docs/status/features.yaml`, 45 features x SoCs, plus the API evidence per vendor function) and shows: works / not working / in progress (construction sign = open issue labelled `type:wip`) / vendor-equal or better (✅+), the open items with issue numbers, the streamer priorities, the release gates ([Release Gates](Release-Gates)) and badges for cells that changed since RC1 or RC2. Every cell explains itself on hover or click (state, evidence, note, issue). The Markdown source in the repository is `docs/FEATURE_MATRIX.md` (branch `next`); project board: https://github.com/users/Lu-Fi/projects/1.
 
-State 2026-10-29: RC2 tagged, **RC3 gate green, tag pending** (1787 of 1787 streamer-function cells work). Per-SoC counts: [Per-SoC Status](Per-SoC-Status). The sections below keep the RC1 overview and the dated update notes of 2026-10-24.
+State 2026-10-30: RC2 tagged, **RC3 gate RED** (all 1787 streamer-function cells work; open critical/high severity or RC3-milestone issues block it, 19 on 2026-10-30). Per-SoC counts: [Per-SoC Status](Per-SoC-Status). The sections below keep the RC1 overview and the dated update notes of 2026-10-24.
 
 ---
 
