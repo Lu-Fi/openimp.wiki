@@ -8,6 +8,7 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 
 ## Contents
 
+- [2026-10-31, late evening: agg60 T40 device run, CPU vendor-like, nine issues closed (OpenIMP and open-tx-isp `next`, not released)](#2026-10-31-late-evening-agg60-t40-device-run-cpu-vendor-like-nine-issues-closed-openimp-and-open-tx-isp-next-not-released)
 - [2026-10-31, evening: agg59 T40 device run, #167/#168/#169 closed (OpenIMP and open-tx-isp `next`, not released)](#2026-10-31-evening-agg59-t40-device-run-167168169-closed-openimp-and-open-tx-isp-next-not-released)
 - [2026-10-31: merge round agg57, T40 device run (OpenIMP and open-tx-isp `next`, not released)](#2026-10-31-merge-round-agg57-t40-device-run-openimp-and-open-tx-isp-next-not-released)
 - [2026-10-27: RC3 in progress, API test app, issue fixes](#2026-10-27-rc3-in-progress-api-test-app-on-every-soc-issue-fixes-openimp-and-open-tx-isp-next-not-released)
@@ -22,6 +23,17 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 - Dated log of the campaign, newest first (2026-10-10 back to 2026-09-30)
 
 Status words such as "in branch, not yet in an aggregate" in the dated log are historic and describe the moment of writing. What RC1 contains is defined by the RC1 section below and its "Next" list.
+
+## 2026-10-31, late evening: agg60 T40 device run, CPU vendor-like, nine issues closed (OpenIMP and open-tx-isp `next`, not released)
+
+Device proof on the T40XP test camera (image agg60 = all #140 batches incl. 19 sensor/WDR ioctl sites and 2 AE sites): apitest all areas plus 28 cases PASS 270 / FAIL 0, 0 oopses, 0 `unresolved jalr`; the lost-argument call counters stay 0; raw ioctl probe ok.
+
+- **CPU, vendor-like (T40):** #133 closed (ISP busy 1.6 % against 1.4 % for the vendor); #149 closed (encoder load 0.71 % against 0.77 / 0.84 %; `t40_dqbuf_wait_ms` stays 0).
+- **Closed with camera proof:** #92 (T31X `isp_memopt=1` ran 5 days plus a 10 min check; the firmware pin to the RC3 tag is still open), #93, #133, #139, #140, #149, #167, #168, #169.
+- **Closed with evidence or decision:** #88 (not reproducible); #96 (the silent reset was a full tmpfs, reproduced on the T41 test camera; mitigations: save guard in the tools and a rule of no large files in /tmp); #131 (no DMIC hardware: T40/T41 flow in QEMU only, T31 API round trip only).
+- **Open RC3 blockers:** #84 (paused until the light measurement box exists), #94 and #108 (unexplained resets).
+- **Reboot diagnostics:** the RTC scratch register keeps the last panic record across a reset (proven on the T31L and the T31X); the T23 has no store that survives a reset (load sampler and reset-cause register only); DRAM pstore is useless; the kernel symbol table (KALLSYMS) must match the module ABI; SD-card autoupdate recovery of a boot-looping camera is proven.
+- RC3 gate: red, 3 blocking issues; all 1787 streamer-function cells work. See [Feature Matrix](Feature-Matrix), [Release Gates](Release-Gates).
 
 ## 2026-10-31, evening: agg59 T40 device run, #167/#168/#169 closed (OpenIMP and open-tx-isp `next`, not released)
 
