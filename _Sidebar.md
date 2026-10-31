@@ -13,6 +13,7 @@
 * [API reference](API-Reference)
 * [Memory](Memory)
 * [Troubleshooting](Troubleshooting)
+* [Reset Diagnostics](Reset-Diagnostics)
 * [Testing](Testing)
 * [Test Pattern](Test-Pattern)
 * [Performance](Performance)

@@ -8,6 +8,7 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 
 ## Contents
 
+- [2026-11-01: backlog rounds merged, T40 agg63 camera proof (OpenIMP and open-tx-isp `next`, not released)](#2026-11-01-backlog-rounds-merged-t40-agg63-camera-proof-openimp-and-open-tx-isp-next-not-released)
 - [2026-10-31, late evening: agg60 T40 device run, CPU vendor-like, nine issues closed (OpenIMP and open-tx-isp `next`, not released)](#2026-10-31-late-evening-agg60-t40-device-run-cpu-vendor-like-nine-issues-closed-openimp-and-open-tx-isp-next-not-released)
 - [2026-10-31, evening: agg59 T40 device run, #167/#168/#169 closed (OpenIMP and open-tx-isp `next`, not released)](#2026-10-31-evening-agg59-t40-device-run-167168169-closed-openimp-and-open-tx-isp-next-not-released)
 - [2026-10-31: merge round agg57, T40 device run (OpenIMP and open-tx-isp `next`, not released)](#2026-10-31-merge-round-agg57-t40-device-run-openimp-and-open-tx-isp-next-not-released)
@@ -23,6 +24,15 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 - Dated log of the campaign, newest first (2026-10-10 back to 2026-09-30)
 
 Status words such as "in branch, not yet in an aggregate" in the dated log are historic and describe the moment of writing. What RC1 contains is defined by the RC1 section below and its "Next" list.
+
+## 2026-11-01: backlog rounds merged, T40 agg63 camera proof (OpenIMP and open-tx-isp `next`, not released)
+
+- **Backlogs closed:** T31 (#28 #29 #30; 14 + 4 cells `dev` on the two T31L cameras), T23 (#9 to #13 and #172: software JPEG decoder in the default build, SwitchBin, WB algorithm, OSD alloc; T23 camera PASS 68), T41 (#77 #78; PASS 44 / FAIL 0 with 17 N/A), T40 (#66 to #70), T10/T20/T21 (#4 #6 #8; 127/0, 127/0, 133/0 after the libimp swap).
+- **Driver hardening closed:** #158 #160 #161 #164 #165 #166. The `/dev/tisp` parameter node exists only with `TX_ISP_T40_TISP_PAR=y`.
+- **T40 camera proof (image agg63, includes #161):** apitest all areas PASS 279, 6 of 6 reload cycles of our module clean, dark IR scene stable. #141 (OSD pictures on T40) proven on the camera; #148 (dark-scene livelock in the libimp gap flush) fixed; #149 encoder CPU at vendor level (0.71 % against 0.77 / 0.84 %).
+- **Also closed:** #2 (AE limit cycle), #88, #92, #93, #96, #104 (Linux 7.2: the T31L boots 7.2.11), #131, #133.
+- **Reset diagnostics:** new page [Reset Diagnostics](Reset-Diagnostics).
+- **Open:** RC3 blockers #84 (waits for the light measurement box), #94, #108 (unexplained resets); #65 (T40 AE/AWB algorithm callbacks, off by default, driver bug #173); #3 #5 #7 (T10/T20/T21 stored-only stubs); #171 (T41 ISP routes in the open driver, branch not merged); T32/T33 backlog. A fleet image needs the next modules (T23 ISP OSD pictures, SU CIPHER in libimp).
 
 ## 2026-10-31, late evening: agg60 T40 device run, CPU vendor-like, nine issues closed (OpenIMP and open-tx-isp `next`, not released)
 
