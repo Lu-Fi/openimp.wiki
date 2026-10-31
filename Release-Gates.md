@@ -16,7 +16,7 @@ T10, T20, T21, T23, T31, T40, T41. T30 (no camera), T32 and T33 are not part of 
 
 **Every vendor function that a streamer (timps, prudynt, raptor) calls works on every gate SoC.** "Works" means the API matrix cell is `dev`, `dev+`, `run`, `rt` or a vendor no-op that OpenIMP matches (see [Testing](Testing) for the evidence levels). The streamer call sets are the "Used by" data of `docs/api_evidence.json`; fleet runs are in `docs/api_run.json`.
 
-State of `next` on 2026-10-31: 1785 of 1787 streamer-function cells work (T40 `SetScalerLv` #169 and `SetGammaAttr` #167 fail on the device), and since 2026-10-30 the RC3 gate has two more conditions: **no open issue with severity critical or high and no open issue in the RC3 milestone. The gate is RED (15 blocking issues (4 critical, 9 high; as of 2026-10-31))**; the generated list is in the "Release gates" section of the [feature matrix](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md).
+State of `next` on 2026-10-31: all 1787 streamer-function cells work (T40 `SetScalerLv` #169 and `SetGammaAttr` #167 passed again in the agg59 device run), and since 2026-10-30 the RC3 gate has two more conditions: **no open issue with severity critical or high and no open issue in the RC3 milestone. The gate is RED (12 blocking issues (4 critical, 7 high; as of 2026-10-31))**; the generated list is in the "Release gates" section of the [feature matrix](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md).
 
 | SoC | works | missing |
 |---|--:|--:|
@@ -25,7 +25,7 @@ State of `next` on 2026-10-31: 1785 of 1787 streamer-function cells work (T40 `S
 | T21 | 252/252 | 0 |
 | T23 | 290/290 | 0 |
 | T31 | 319/319 | 0 |
-| T40 | 215/217 | 2 |
+| T40 | 217/217 | 0 |
 | T41 | 253/253 | 0 |
 
 **RC3 is not tagged yet.** Next steps: build an RC3 candidate image, run it for one night of soak, then tag RC3. Some cells count as working at the evidence level "API round trip" (for example `DMIC_*` on T31, T40 and T41) or as a matched vendor no-op; the matrix shows which. The ISP bypass is one of the matched cases: on T10, T20, T21, T23 and T31 `SetISPBypass(ENABLE)` (full ISP, the streamer's start-up call) is a no-op returning 0 and `DISABLE` (the real bypass) is refused with -1 like the vendor T21 library (issues 119 and 126); on T41 Set 0 works and Set 1 is refused with -1 (issue 125). A working real bypass is issue 129.

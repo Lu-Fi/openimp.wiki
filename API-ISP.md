@@ -20,7 +20,7 @@ to the value; check the vendor header of the SoC you build for. On T10 to T31 a 
 return their own negative codes for some failures (for example -4 for a video input number that is out of range).
 On T10 to T31 every `Tuning` call made outside the `EnableTuning` / `DisableTuning` window returns -1.
 
-Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-10-26. Part of the [API reference](API-Reference).
+Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-10-31. Part of the [API reference](API-Reference).
 
 ## Contents
 
@@ -79,7 +79,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg47 2026-10-28 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest agg47 2026-10-28 .34
 
 Used by: prudynt, raptor, timps.
@@ -109,7 +109,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg47 2026-10-28 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest agg47 2026-10-28 .34
 
 Used by: prudynt, raptor, timps.
@@ -143,7 +143,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg47 2026-10-28 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest agg47 2026-10-28 .34
 
 Used by: prudynt, raptor, timps.
@@ -173,7 +173,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg47 2026-10-28 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest agg47 2026-10-28 .34
 
 Used by: prudynt, raptor, timps.
@@ -203,7 +203,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg47 2026-10-28 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest agg47 2026-10-28 .34
 
 Used by: prudynt, raptor, timps.
@@ -231,7 +231,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg47 2026-10-28 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest agg47 2026-10-28 .34
 
 Used by: prudynt, raptor, timps.
@@ -261,7 +261,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg47 2026-10-28 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest agg47 2026-10-28 .34
 
 Used by: prudynt, raptor, timps.
@@ -289,7 +289,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg47 2026-10-28 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest agg47 2026-10-28 .34
 
 Used by: prudynt, raptor, timps.
@@ -323,7 +323,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: gate1026 .184 2026-10-26 (open-tx-isp 2acd1afa, OpenIMP d2b40b9c): 100x, 0 oops, apitest PASS
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -354,7 +354,7 @@ Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: raptor, timps.
@@ -776,7 +776,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -911,7 +911,7 @@ Pointer pass-through: the public structure goes to the ISP driver unchanged. Con
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 
 ### IMP_ISP_Tuning_Get/SetAeConvergeStep
 
@@ -1046,7 +1046,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor.
@@ -1418,7 +1418,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor.
@@ -2076,6 +2076,7 @@ T40 and T41. The table is passed to the driver as it is. On T40 the Get is devic
 
 Tested (tool, date, camera, what was checked):
 
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor.
@@ -2166,7 +2167,7 @@ The library converts between the public floating-point matrix and the driver blo
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 ### IMP_ISP_Get/SetCsccrMode
@@ -2783,7 +2784,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -3332,7 +3333,7 @@ T40/T41 name of the scaler-level call, without `Tuning`; sends the same driver c
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest agg47 2026-10-28 .184
+- **T40**: apitest agg59 2026-10-31 .184
 
 ## Wide dynamic range
 
@@ -3558,7 +3559,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: raptor.
@@ -3618,7 +3619,7 @@ Pointer pass-through: the block goes to the ISP driver unchanged and its layout 
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: gate1026 .184 2026-10-26 (open-tx-isp 2acd1afa, OpenIMP d2b40b9c): 100x, 0 oops, apitest PASS
+- **T40**: apitest agg59 2026-10-31 .184
 
 ### IMP_ISP_Tuning_GetAfStatistics
 
@@ -3645,7 +3646,7 @@ Pointer pass-through, as `GetAFMetricesInfo`.
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: gate1026 .184 2026-10-26 (open-tx-isp 2acd1afa, OpenIMP d2b40b9c): 100x, 0 oops, apitest PASS
+- **T40**: apitest agg59 2026-10-31 .184
 
 ### IMP_ISP_Tuning_GetAfZone
 
@@ -3742,10 +3743,11 @@ The first word of the attribute is the timeout. The wait happens outside the lib
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | · | 🔧h | ✅ |
+| · | · | · | · | · | · | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 ### IMP_ISP_Tuning_GetAeLuma
@@ -3883,7 +3885,7 @@ Pointer pass-through: the public structure goes to the ISP driver unchanged. T40
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest issue-90 runtime swap 2026-10-27 .34 (open-tx-isp 42691882 + OpenIMP c34c0196): 256-bin sum = 2880x1620, 5-bin split follows histThresh, zones 1..226
 
 ### IMP_ISP_Tuning_GetAEEvList
@@ -4015,7 +4017,7 @@ Pointer pass-through: the public structure goes to the ISP driver unchanged. T40
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 ### IMP_ISP_Tuning_GetAwbStatistics
@@ -4043,7 +4045,7 @@ T40 and T41 only. The symbol `OpenIMP_Cap_AwbStatistics` (int, 1) exists in a li
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: timps.
@@ -4104,7 +4106,7 @@ Pointer pass-through: the public structure goes to the ISP driver unchanged. Con
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest issue-90 runtime swap 2026-10-27 .34 (open-tx-isp 42691882 + OpenIMP c34c0196): 256-bin sum = 2880x1620, 5-bin split follows histThresh, zones 1..226
 
 ## OSD, masks and drawing
@@ -4612,7 +4614,7 @@ T40: reads the bypass flag stored by `SetISPBypass` (0 before the first Set).
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest rc3-cases 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 
 ### IMP_ISP_Bypass_Bind
 

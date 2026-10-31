@@ -1,6 +1,6 @@
 # Per-SoC status
 
-**State 2026-10-31:** RC2 (`v2026.10.25-rc2`) is tagged; **the RC3 gate is RED** in `next` (1785 of 1787 streamer-function cells work, but open critical/high severity or RC3-milestone issues block it: 15 on 2026-10-31) but RC3 is not tagged yet: next an RC3 candidate image, one night of soak, then the tag; Release 1 = RC3 tag + 14 days on the fleet. Rules and counts: [Release Gates](Release-Gates). Rendered, filterable matrix: https://lu-fi.github.io/openimp/feature-matrix.html. Project board: https://github.com/users/Lu-Fi/projects/1.
+**State 2026-10-31:** RC2 (`v2026.10.25-rc2`) is tagged; **the RC3 gate is RED** in `next` (all 1787 streamer-function cells work, but open critical/high severity or RC3-milestone issues block it: 12 on 2026-10-31) but RC3 is not tagged yet: next an RC3 candidate image, one night of soak, then the tag; Release 1 = RC3 tag + 14 days on the fleet. Rules and counts: [Release Gates](Release-Gates). Rendered, filterable matrix: https://lu-fi.github.io/openimp/feature-matrix.html. Project board: https://github.com/users/Lu-Fi/projects/1.
 
 | SoC | Streamer functions that work (RC3 gate) | Matrix, 45 features (✅ / ✅+ / ⚠️ / 🔧 / not applicable) | API functions working (all areas) | Notes |
 |---|---|---|---|---|
@@ -10,7 +10,7 @@
 | T23 | 290/290 | 30 / 12 / 1 / 0 / 2 | 391/457 | release SoC; RC3 streamer set complete; real ISP bypass refused (issue 129), no real WDR |
 | T30 | not a gate SoC | 12 in progress, 31 unknown | 0/354 device-tested | no camera: host and QEMU evidence only |
 | T31 | 319/319 | 33 / 9 / 1 / 0 / 2 | 348/406 | release SoC; RC3 streamer set complete (DMIC at API round-trip level); real ISP bypass refused (issue 129); long-term stability still a defect (one unexplained reboot 2026-10-17) |
-| T40 | 215/217 | 30 / 5 / 3 / 2 / 5 | 327/402 | open driver usable end to end; device run 2026-10-31 (apitest PASS 262 / FAIL 8, 0 oops); open: gamma curve without picture effect (#167), stale frame after a pause (#168), scaler level on channel 1 (#169), CPU vs the vendor |
+| T40 | 217/217 | 33 / 5 / 0 / 2 / 5 | 330/402 | open driver usable end to end; RC3 streamer set complete (DMIC at API round-trip level); device run 2026-10-31 (image agg59, apitest all areas plus 28 cases PASS 270 / FAIL 0, 0 oops); open: manual CCM effect, sharpness 4-5 % below the vendor, CPU vs the vendor (CPU fix in next, effect not measured) |
 | T41 | 253/253 | 34 / 5 / 0 / 0 / 6 | 341/449 | RC3 streamer set complete (DMIC at API round-trip level); ISP bypass: Set 0 works, Set 1 refused with -1, Get stays 0 (issue 125) |
 
 T32 (QEMU only, no camera) and T33 (planned) are in the matrix but have no OpenIMP build for T32 and no device evidence. The counts are generated from `docs/status/features.yaml` and `docs/FEATURE_MATRIX.md` (OpenIMP `next`).

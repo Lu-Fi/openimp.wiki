@@ -13,7 +13,7 @@ are `FIXQP`, `CBR`, `VBR`, `CAPPED_VBR` and `CAPPED_QUALITY` (some SoCs also `SM
 library (closed-loop capped modes, HEVC on T31, telemetry) is collected in [Beyond the Vendor](Beyond-the-Vendor).
 Calls whose status is `·` on a SoC do not exist in that SoC's vendor library.
 
-Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-10-26. Part of the [API reference](API-Reference).
+Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-10-31. Part of the [API reference](API-Reference).
 
 ## Contents
 
@@ -74,7 +74,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -102,7 +102,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -135,7 +135,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -165,7 +165,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -196,7 +196,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -222,7 +222,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -250,7 +250,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -278,7 +278,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -316,7 +316,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -358,7 +358,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -391,7 +391,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -427,7 +427,7 @@ Tested (tool, date, camera, what was checked):
 
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 
 ### IMP_Encoder_FlushStream
 
@@ -450,7 +450,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor.
@@ -478,7 +478,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: raptor.
@@ -514,7 +514,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: raptor, timps.
@@ -546,7 +546,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor.
@@ -588,7 +588,7 @@ Start from this and then change the fields you need.
 Tested (tool, date, camera, what was checked):
 
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: timps.
@@ -616,7 +616,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: raptor.
@@ -650,7 +650,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: raptor, timps.
@@ -704,7 +704,7 @@ The bitrate fields of the attribute structures (`uTargetBitRate`, `outBitRate`) 
 Tested (tool, date, camera, what was checked):
 
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: timps.
@@ -864,7 +864,7 @@ OpenIMP always returns each capture frame as soon as the hardware encoder has co
 Tested (tool, date, camera, what was checked):
 
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 
 **Difference from the vendor library:** Stored only; the early release of the vendor library is not needed here.
 
@@ -898,7 +898,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor.
@@ -957,7 +957,7 @@ T23 and T30 only carry the GOP length (the maximum GOP of the rate-control attri
 Tested (tool, date, camera, what was checked):
 
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 ### IMP_Encoder_SetChnGopLength
@@ -981,7 +981,7 @@ On T41 the length is combined with the same-scene count of the GOP attribute (`u
 Tested (tool, date, camera, what was checked):
 
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 ### IMP_Encoder_RequestIDR
@@ -1007,7 +1007,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -1208,7 +1208,7 @@ On T41 the values are clamped to what the hardware accepts.
 Tested (tool, date, camera, what was checked):
 
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: timps.
@@ -1356,7 +1356,7 @@ On T40 the function can be switched off with `OPENIMP_T40_ROI=0`; see the status
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 
 **Difference from the vendor library:** 
 See [Beyond the Vendor](Beyond-the-Vendor): [New in RC1 (since the 2026-10-06 state)](Beyond-the-Vendor#new-in-rc1-since-the-2026-10-06-state).
@@ -1496,7 +1496,7 @@ Stores the resize mode (0 or 1) of the channel.
 Tested (tool, date, camera, what was checked):
 
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 ## H.264 and H.265 options
@@ -1787,7 +1787,7 @@ On T40 and T41 the context runs the same codec as a bound channel, so rate contr
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest agg47 2026-10-26 .30
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: timps.
@@ -1822,7 +1822,7 @@ Use frame memory from `VbmAlloc` where possible. On T40/T41 a frame outside rese
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest agg47 2026-10-26 .30
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: timps.
@@ -1848,7 +1848,7 @@ Destroys the context and frees its resources.
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest agg47 2026-10-26 .30
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: timps.
@@ -1999,7 +1999,7 @@ Allocates a physically contiguous buffer from reserved memory that the YUV and J
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest agg47 2026-10-26 .30
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: timps.
@@ -2023,7 +2023,7 @@ Frees a buffer from `VbmAlloc`. A NULL pointer is ignored.
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest agg47 2026-10-26 .30
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: timps.
@@ -2047,7 +2047,7 @@ Converts a virtual address of such a buffer to its physical address. Returns 0 f
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest agg47 2026-10-26 .30
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: timps.
@@ -2071,7 +2071,7 @@ Converts the physical address of a `VbmAlloc` buffer back to the virtual one. Re
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest agg47 2026-10-26 .30
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 ### IMP_Encoder_VbmAlloc_Ex
@@ -2145,7 +2145,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: gate1026 .184 2026-10-26 (open-tx-isp 2acd1afa, OpenIMP d2b40b9c): 100x, 0 oops, apitest PASS
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: raptor.
@@ -2172,7 +2172,7 @@ Set it before `CreateChn`; it should hold several key frames at your bitrate.
 Tested (tool, date, camera, what was checked):
 
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 ### IMP_Encoder_SetbufshareChn
@@ -2200,7 +2200,7 @@ In OpenIMP the value is only stored; a channel always has its own buffers. When 
 Tested (tool, date, camera, what was checked):
 
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor.
@@ -2303,7 +2303,7 @@ Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest gate1026 (open-tx-isp 2acd1afa) 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: raptor.

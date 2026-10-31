@@ -25,7 +25,7 @@ codes of that SDK generation instead (for example 0x80020001 for a bad group, 0x
 0x80020008 for a region that does not exist, 0x80020010 for a NULL pointer). Test for "not 0", not for -1, in code
 that runs on both families. The `_ISP` calls always return -1.
 
-Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-10-26. Part of the [API reference](API-Reference).
+Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-10-31. Part of the [API reference](API-Reference).
 
 ## Contents
 
@@ -82,7 +82,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg47 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -110,7 +110,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg47 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -161,7 +161,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg47 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -189,7 +189,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg47 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: raptor.
@@ -219,7 +219,7 @@ Set it after `CreateGroup` and before the frame source is enabled. The callback 
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest agg47 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 ## Regions
@@ -253,7 +253,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg47 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -283,7 +283,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg47 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -317,7 +317,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg47 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -347,7 +347,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg47 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: raptor.
@@ -373,7 +373,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg47 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor.
@@ -401,7 +401,7 @@ Tells whether a region handle is in use.
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest agg47 2026-10-26 .30
-- **T40**: apitest agg47 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 ### IMP_OSD_RgnRegister_Query
@@ -427,7 +427,7 @@ Tells whether a region is registered in a group.
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest agg47 2026-10-26 .30
-- **T40**: apitest agg47 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 ### IMP_OSD_SetPoolSize
@@ -457,7 +457,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg47 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -495,7 +495,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg47 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -523,7 +523,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg47 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -550,7 +550,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg47 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -582,7 +582,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg47 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -870,7 +870,7 @@ Every pixel of a cell takes the value of the cell's top-left pixel; chroma stays
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest agg47 2026-10-26 .30
-- **T40**: apitest agg47 2026-10-26 .184
+- **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 ### IMP_OSD_Alloc

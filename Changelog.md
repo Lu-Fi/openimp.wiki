@@ -8,6 +8,7 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 
 ## Contents
 
+- [2026-10-31, evening: agg59 T40 device run, #167/#168/#169 closed (OpenIMP and open-tx-isp `next`, not released)](#2026-10-31-evening-agg59-t40-device-run-167168169-closed-openimp-and-open-tx-isp-next-not-released)
 - [2026-10-31: merge round agg57, T40 device run (OpenIMP and open-tx-isp `next`, not released)](#2026-10-31-merge-round-agg57-t40-device-run-openimp-and-open-tx-isp-next-not-released)
 - [2026-10-27: RC3 in progress, API test app, issue fixes](#2026-10-27-rc3-in-progress-api-test-app-on-every-soc-issue-fixes-openimp-and-open-tx-isp-next-not-released)
 - [2026-10-26: fallback frame, T41 ISP OSD, T40 3A without client, API gaps](#2026-10-26-fallback-frame-t41-isp-osd-t40-3a-without-client-t4x-api-gaps-openimp-and-open-tx-isp-next)
@@ -21,6 +22,16 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 - Dated log of the campaign, newest first (2026-10-10 back to 2026-09-30)
 
 Status words such as "in branch, not yet in an aggregate" in the dated log are historic and describe the moment of writing. What RC1 contains is defined by the RC1 section below and its "Next" list.
+
+## 2026-10-31, evening: agg59 T40 device run, #167/#168/#169 closed (OpenIMP and open-tx-isp `next`, not released)
+
+Device proof on the T40XP test camera (image agg59, open-tx-isp `next` 71d00b99, OpenIMP `next` 10d3fe59, ko 176f0f5b): apitest all areas plus 28 cases PASS 270 / FAIL 0, 0 oopses, 0 `unresolved jalr` (agg58: 268 / 2).
+
+- **Closed with camera proof:** #167 `SetGammaAttr` (the case is judged after the AE settled; the driver's soft-writer set path works, Y 156 against 64 at 250 ms); #168 stale frame after a pause (driver: STREAMOFF now runs `__vb2_queue_cancel`, FREE_BUFFER and clears the MSCA FIFO; A/B with the old library: agg57 fails 6/6, agg58 passes 49/0; the library requeue mitigation stays as a safety net); #169 `SetScalerLv` (the test baseline settles first).
+- **In the image, clean on the camera, effect not measured:** #139c, #140 (batch 3, anchor sweep, jalr batches 1 and 2: 7 class-A sites fixed, 58 left and classified in the issue), #149b (`t40_dqbuf_wait_ms`, default 0) and the CPU branch of #133 (merged, the CPU effect is not measured yet).
+- **QEMU only:** rmmod fix for two work items (10 of 10 reload cycles). Unloading only the vendor module is dangerous; the open module reloads cleanly since 2026-10-24.
+- **Reboot class (#94, #108):** no panic text reached the syslog host before the three unplanned resets of one T23; DRAM pstore proved useless on a T31L (the pattern is lost on reset); the second diagnostic uses RTCSAR, which survives a reset (proven on the T31L); the first runs on the T31L, the second is pending on the T31L and the T23.
+- RC3 gate: red, 12 blocking issues; all 1787 streamer-function cells work. See [Feature Matrix](Feature-Matrix), [Release Gates](Release-Gates).
 
 ## 2026-10-31: merge round agg57, T40 device run (OpenIMP and open-tx-isp `next`, not released)
 
