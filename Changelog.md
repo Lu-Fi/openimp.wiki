@@ -8,6 +8,7 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 
 ## Contents
 
+- [2026-10-31: merge round agg57, T40 device run (OpenIMP and open-tx-isp `next`, not released)](#2026-10-31-merge-round-agg57-t40-device-run-openimp-and-open-tx-isp-next-not-released)
 - [2026-10-27: RC3 in progress, API test app, issue fixes](#2026-10-27-rc3-in-progress-api-test-app-on-every-soc-issue-fixes-openimp-and-open-tx-isp-next-not-released)
 - [2026-10-26: fallback frame, T41 ISP OSD, T40 3A without client, API gaps](#2026-10-26-fallback-frame-t41-isp-osd-t40-3a-without-client-t4x-api-gaps-openimp-and-open-tx-isp-next)
 - [2026-10-25: RC2 and first post-RC2 changes](#2026-10-25-rc2-v20261025-rc2-and-the-first-post-rc2-changes)
@@ -20,6 +21,15 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 - Dated log of the campaign, newest first (2026-10-10 back to 2026-09-30)
 
 Status words such as "in branch, not yet in an aggregate" in the dated log are historic and describe the moment of writing. What RC1 contains is defined by the RC1 section below and its "Next" list.
+
+## 2026-10-31: merge round agg57, T40 device run (OpenIMP and open-tx-isp `next`, not released)
+
+Device proof on the T40XP test camera (image agg57, open-tx-isp `next` 24c2c556, OpenIMP `next` 772614e1): apitest all areas plus 28 cases PASS 262 / FAIL 8, 0 oopses, with real sensor frames. The test app now sends the board information first; the earlier runs of agg54-56 without it saw only fallback frames, so their PASS counts are void.
+
+- **Driver (T40):** channel slot loops with the core in slot 0 (the agg54 oops at AddSensor/MDNS is gone), frame-channel mapping fix, ioctl dispatch and frame-channel handlers re-translated from the OEM (#145), `GetSensorAttr` fps and size (#147), SDNS/DPC refresh and `SetModule_Ratio(sinter)` hang (#154), `SetAwbAttr` (#156). QEMU/host only so far: `/dev/tisp` hardening (#155, #157) and the T41 sensor register fix (#134). In the image but not behaviour-checked on a camera: reviewed `/dev/tisp` parameter setters (#139c), the `&sclk_name` anchor sweep (#140), optional blocking frame-channel DQBUF `t40_dqbuf_wait_ms` (#149 part 2, default 0 = off).
+- **Library:** `imp_log` sinks like the vendor (#143); encoder frame wait without 1 ms probes on the T40 (#149 part 1, encload 2.70 -> 0.90 percent CPU against 0.77 percent vendor).
+- **Still failing on the T40 (open):** `SetGammaAttr` without picture effect (#167, fix on a branch, QEMU only), stale frame after a pause in the full run (#168), `SetScalerLv` channel 1 without effect (#169). New: #170 (review leftovers).
+- **Closed:** #134, #137, #138, #142, #143, #145, #147, #154, #155, #156, #157, #159. RC3 gate: red, 15 blocking issues; matrix and gate text: [Feature Matrix](Feature-Matrix), [Release Gates](Release-Gates).
 
 ## 2026-10-27: RC3 in progress, API test app on every SoC, issue fixes (OpenIMP and open-tx-isp `next`, not released)
 

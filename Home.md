@@ -13,10 +13,10 @@ The open stack is a replacement for the vendor camera media stack on Ingenic T-s
 
 It is used in [thingino](https://github.com/themactep/thingino-firmware) firmware, selected with `BR2_PACKAGE_THINGINO_ISP_OPEN=y`. The packages live in the upstream branch `aperto` (pull request #1756) and are pinned to a revision of OpenIMP and open-tx-isp; with RC1 they can pin the tag `v2026.10.11-rc1` of both repositories. The goal is behavioural equivalence with the vendor stack, plus fixes and extras where the vendor stack is weak (see [Beyond the Vendor](Beyond-the-Vendor)).
 
-## Status: RC2 tagged, RC3 in progress (2026-10-29)
+## Status: RC2 tagged, RC3 in progress (2026-10-31)
 
 - **RC2 `v2026.10.25-rc2`** (OpenIMP `e4d11eee`, open-tx-isp `e4c2b1da`): T41 complete against the matrix, T40 usable end to end on the open driver, T31 MXU2 AWB. Release note and upgrade notes: [Release Scheme](Release-Scheme).
-- **RC3 (in progress, `next`):** every vendor function a streamer calls works on the seven gate SoCs: all 1787 streamer-function cells work, but the RC3 gate is RED while any critical/high severity issue or RC3-milestone issue is open (12 blocking issues (4 critical, 7 high; as of 2026-10-31) on 2026-10-30; see the generated Release gates section). **Release 1:** RC3 published plus 14 days fleet soak. See [Release Gates](Release-Gates) and [Per-SoC Status](Per-SoC-Status).
+- **RC3 (in progress, `next`):** every vendor function a streamer calls works on the seven gate SoCs: 1785 of 1787 streamer-function cells work (T40 `SetScalerLv` and `SetGammaAttr` fail on the device, #169 and #167), and the RC3 gate is RED while any critical/high severity issue or RC3-milestone issue is open (15 blocking issues (4 critical, 9 high; as of 2026-10-31); see the generated Release gates section). **Release 1:** RC3 published plus 14 days fleet soak. See [Release Gates](Release-Gates) and [Per-SoC Status](Per-SoC-Status).
 - New since RC2 (all in [Changelog](Changelog), user-visible items in [Beyond the Vendor](Beyond-the-Vendor)): fallback frame "NO SENSOR SIGNAL" on by default on T40/T41, JPEG reuse marker, T40 3A without client, T21/T20/T23/T41 ISP fixes, one device test app per SoC ([Testing](Testing)).
 
 ## Status of RC1 (v2026.10.11-rc1, 2026-10-11)
