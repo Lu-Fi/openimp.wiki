@@ -16,7 +16,7 @@ It is used in [thingino](https://github.com/themactep/thingino-firmware) firmwar
 ## Status: RC2 tagged, RC3 in progress (2026-10-29)
 
 - **RC2 `v2026.10.25-rc2`** (OpenIMP `e4d11eee`, open-tx-isp `e4c2b1da`): T41 complete against the matrix, T40 usable end to end on the open driver, T31 MXU2 AWB. Release note and upgrade notes: [Release Scheme](Release-Scheme).
-- **RC3 (in progress, `next`):** every vendor function a streamer calls works on the seven gate SoCs: all 1787 streamer-function cells work, but the RC3 gate is RED while any critical/high severity issue or RC3-milestone issue is open (19 blocking issues on 2026-10-30; see the generated Release gates section). **Release 1:** RC3 published plus 14 days fleet soak. See [Release Gates](Release-Gates) and [Per-SoC Status](Per-SoC-Status).
+- **RC3 (in progress, `next`):** every vendor function a streamer calls works on the seven gate SoCs: all 1787 streamer-function cells work, but the RC3 gate is RED while any critical/high severity issue or RC3-milestone issue is open (12 blocking issues (4 critical, 7 high; as of 2026-10-31) on 2026-10-30; see the generated Release gates section). **Release 1:** RC3 published plus 14 days fleet soak. See [Release Gates](Release-Gates) and [Per-SoC Status](Per-SoC-Status).
 - New since RC2 (all in [Changelog](Changelog), user-visible items in [Beyond the Vendor](Beyond-the-Vendor)): fallback frame "NO SENSOR SIGNAL" on by default on T40/T41, JPEG reuse marker, T40 3A without client, T21/T20/T23/T41 ISP fixes, one device test app per SoC ([Testing](Testing)).
 
 ## Status of RC1 (v2026.10.11-rc1, 2026-10-11)
