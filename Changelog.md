@@ -30,9 +30,10 @@ Status words such as "in branch, not yet in an aggregate" in the dated log are h
 - **Backlogs closed:** T31 (#28 #29 #30; 14 + 4 cells `dev` on the two T31L cameras), T23 (#9 to #13 and #172: software JPEG decoder in the default build, SwitchBin, WB algorithm, OSD alloc; T23 camera PASS 68), T41 (#77 #78; PASS 44 / FAIL 0 with 17 N/A), T40 (#66 to #70), T10/T20/T21 (#4 #6 #8; 127/0, 127/0, 133/0 after the libimp swap).
 - **Driver hardening closed:** #158 #160 #161 #164 #165 #166. The `/dev/tisp` parameter node exists only with `TX_ISP_T40_TISP_PAR=y`.
 - **T40 camera proof (image agg63, includes #161):** apitest all areas PASS 279, 6 of 6 reload cycles of our module clean, dark IR scene stable. #141 (OSD pictures on T40) proven on the camera; #148 (dark-scene livelock in the libimp gap flush) fixed; #149 encoder CPU at vendor level (0.71 % against 0.77 / 0.84 %).
+- **#173 closed (open-tx-isp):** `DisableSensor` with the T40 algorithm callbacks on no longer oopses (AWB close indexed an absolute address). Camera proof: apitest PASS 285 / FAIL 0 with `OPENIMP_ISP_ALGO_FUNC=1`, 6 of 6 reload cycles, 0 oopses. #65 stays open.
 - **Also closed:** #2 (AE limit cycle), #88, #92, #93, #96, #104 (Linux 7.2: the T31L boots 7.2.11), #131, #133.
 - **Reset diagnostics:** new page [Reset Diagnostics](Reset-Diagnostics).
-- **Open:** RC3 blockers #84 (waits for the light measurement box), #94, #108 (unexplained resets); #65 (T40 AE/AWB algorithm callbacks, off by default, driver bug #173); #3 #5 #7 (T10/T20/T21 stored-only stubs); #171 (T41 ISP routes in the open driver, branch not merged); T32/T33 backlog. A fleet image needs the next modules (T23 ISP OSD pictures, SU CIPHER in libimp).
+- **Open:** RC3 blockers #84 (waits for the light measurement box), #94, #108 (unexplained resets); #65 (T40 AE/AWB algorithm callbacks, off by default; the driver bug #173 is fixed, the `customalgo_t40` case has not run on a camera yet); #3 #5 #7 (T10/T20/T21 stored-only stubs); #171 (T41 ISP routes in the open driver, branch not merged); T32/T33 backlog. A fleet image needs the next modules (T23 ISP OSD pictures, SU CIPHER in libimp).
 
 ## 2026-10-31, late evening: agg60 T40 device run, CPU vendor-like, nine issues closed (OpenIMP and open-tx-isp `next`, not released)
 

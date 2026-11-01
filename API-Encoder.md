@@ -65,14 +65,15 @@ Creates an encoder group, the container a FrameSource channel is bound to.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
-- **T20**: apitest agg47 2026-10-26 .107
-- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T10**: apitest agg63 2026-10-31 .31
+- **T20**: apitest agg63 2026-10-31 .107
+- **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -93,14 +94,15 @@ Removes a group. All channels must be unregistered from it first.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
-- **T20**: apitest agg47 2026-10-26 .107
-- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T10**: apitest agg63 2026-10-31 .31
+- **T20**: apitest agg63 2026-10-31 .107
+- **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -126,14 +128,15 @@ Create the channel before `RegisterChn`. The picture size has to match the Frame
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
-- **T20**: apitest agg47 2026-10-26 .107
-- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T10**: apitest agg63 2026-10-31 .31
+- **T20**: apitest agg63 2026-10-31 .107
+- **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -156,14 +159,15 @@ Destroys a channel and frees its buffers. The channel has to be unregistered fir
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
-- **T20**: apitest agg47 2026-10-26 .107
-- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T10**: apitest agg63 2026-10-31 .31
+- **T20**: apitest agg63 2026-10-31 .107
+- **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -187,14 +191,15 @@ Attaches a created channel to a group, which makes it a destination of the Frame
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
-- **T20**: apitest agg47 2026-10-26 .107
-- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T10**: apitest agg63 2026-10-31 .31
+- **T20**: apitest agg63 2026-10-31 .107
+- **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -213,14 +218,15 @@ Detaches a channel from its group. Stop the channel with `StopRecvPic` first.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
-- **T20**: apitest agg47 2026-10-26 .107
-- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T10**: apitest agg63 2026-10-31 .31
+- **T20**: apitest agg63 2026-10-31 .107
+- **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -241,14 +247,15 @@ Call after `RegisterChn` and after the bind.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
-- **T20**: apitest agg47 2026-10-26 .107
-- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T10**: apitest agg63 2026-10-31 .31
+- **T20**: apitest agg63 2026-10-31 .107
+- **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -269,14 +276,15 @@ Stops encoding. A stream that is already encoded can still be fetched.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
-- **T20**: apitest agg47 2026-10-26 .107
-- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T10**: apitest agg63 2026-10-31 .31
+- **T20**: apitest agg63 2026-10-31 .107
+- **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -307,14 +315,15 @@ A stream is one picture, in several packs (parameter sets and slices). Return it
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
-- **T20**: apitest agg47 2026-10-26 .107
-- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T10**: apitest agg63 2026-10-31 .31
+- **T20**: apitest agg63 2026-10-31 .107
+- **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -349,14 +358,15 @@ Returns a stream taken with `GetStream`.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
-- **T20**: apitest agg47 2026-10-26 .107
-- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T10**: apitest agg63 2026-10-31 .31
+- **T20**: apitest agg63 2026-10-31 .107
+- **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -382,14 +392,15 @@ A second thread that polls the same channel waits for the first to finish.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
-- **T20**: apitest agg47 2026-10-26 .107
-- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T10**: apitest agg63 2026-10-31 .31
+- **T20**: apitest agg63 2026-10-31 .107
+- **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -425,7 +436,7 @@ The bitmap is input and output: a 0 on input means all channels, on output only 
 
 Tested (tool, date, camera, what was checked):
 
-- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T21**: apitest agg63 2026-10-31 .24
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 
@@ -441,14 +452,15 @@ Requests a key frame and drops a finished stream that nobody has taken yet, so t
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
-- **T20**: apitest agg47 2026-10-26 .107
-- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T10**: apitest agg63 2026-10-31 .31
+- **T20**: apitest agg63 2026-10-31 .107
+- **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -471,12 +483,13 @@ In OpenIMP the descriptor is the read end of a pipe. The first call starts a hel
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| · | · | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -505,14 +518,15 @@ Reads the channel statistics: registration state, pictures and streams waiting, 
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
-- **T20**: apitest agg47 2026-10-26 .107
-- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T10**: apitest agg63 2026-10-31 .31
+- **T20**: apitest agg63 2026-10-31 .107
+- **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -537,14 +551,15 @@ The structure reflects what the Set calls stored; on T41 the rate-control and GO
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
-- **T20**: apitest agg47 2026-10-26 .107
-- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T10**: apitest agg63 2026-10-31 .31
+- **T20**: apitest agg63 2026-10-31 .107
+- **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -589,7 +604,7 @@ Tested (tool, date, camera, what was checked):
 
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
-- **T41**: apitest rc3gaps2 2026-10-27 .34
+- **T41**: apitest agg61 2026-10-31 .34
 
 Used by: timps.
 
@@ -609,12 +624,13 @@ The type is an `IMPPayloadType` (`PT_H264`, `PT_H265`, `PT_JPEG`) on T21, T23 an
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| · | · | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -641,14 +657,15 @@ Bit rates are in kbit/s. On T31, T40 and T41 the QP values are normalised before
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
-- **T20**: apitest agg47 2026-10-26 .107
-- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T10**: apitest agg63 2026-10-31 .31
+- **T20**: apitest agg63 2026-10-31 .107
+- **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -731,14 +748,15 @@ On T21 and T23 the switch is passed to the macroblock rate control of the Helix 
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅○ | ✅ | ✅ | ✅ | ? | · | · | · |
+| ✅○ | ✅ | ✅ | ✅ | 🔧+ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
-- **T20**: apitest agg47 2026-10-26 .107
-- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T10**: apitest agg63 2026-10-31 .31
+- **T20**: apitest agg63 2026-10-31 .107
+- **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 
 Used by: raptor.
 
@@ -759,14 +777,15 @@ The configuration is stored and read back by the getter. On T20 it is passed to 
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | · | · | · |
+| ✅ | ✅ | ✅ | ✅ | ❌e | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
-- **T20**: apitest agg47 2026-10-26 .107
-- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T10**: apitest agg63 2026-10-31 .31
+- **T20**: apitest agg63 2026-10-31 .107
+- **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
+- **T30**: FAIL apitest t30audit 2026-10-31 QEMU (no camera): Encoder_GetSuperFrameCfg: ret=0 initial mode 0 I 0 P 0; Encoder_SetSuperFrameCfg: ret=-1 mode 1 I 400000 P 200000, read back mode 0 I 0 P 0 prio 0
 
 Used by: raptor.
 
@@ -805,15 +824,24 @@ Used by: raptor.
 int IMP_Encoder_SetChnRcTrigLevel(int encChn, float level, int mode);
 ```
 
-Sets the trigger level and mode of the rate controller's re-encode. The pair is only stored in OpenIMP; there is no getter.
+Sets the trigger level and mode (new maximum QP) of the rate controller's QP-cap lift. There is no getter.
 
-**Returns:** 0 for a valid channel (also for one that was not created), -1 for an invalid channel.
+**Returns:** 0 for a valid channel (also for one that was not created), -1 for a channel number of 6 or more (the vendor limit) or an invalid one.
+
+T10 and T20: a created H.264 channel hands the pair to the rate controller, which lifts the QP cap from the application's maximum QP to the new maximum while a GOP uses more than level times its budget (stock behaviour, mode clamped to 1 to 51). T21: the pair is stored with the stock return codes only; the T21 rate controller has no trigger yet.
 
 **SoC:** not in the vendor API of T31, T40, T41
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ? | ? | ❌ | ? | ? | · | · | · |
+| ✅rt | ✅rt | ⚠c | ✅rt | ? | · | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest t2xcov 2026-10-29 .31 (API round trip, no visible effect expected)
+- **T20**: apitest t2xcov 2026-10-29 .107 (API round trip, no visible effect expected)
+- **T21**: apitest t2xcov 2026-10-29 .24 (return codes as stock: idle channel 0, channel 99 -1; the pair is kept, the T21 rate control has no trigger yet)
+- **T23**: apitest agg62 2026-10-31 .30 (API round trip, no visible effect expected)
 
 ### IMP_Encoder_GetChnAveBitrate
 
@@ -851,7 +879,7 @@ int IMP_Encoder_SetFrameRelease(int encChn, int num, int den);
 
 Stores a ratio (num/den of a frame interval) at which the vendor library hands the source frame back before the encoder has finished with it.
 
-**Returns:** 0 on success, -1 for an invalid or not created channel.
+**Returns:** 0 on success. T31 and T40: -1 for an invalid or not created channel. T41: 0x80040001 for a channel of 8 or more, 0x80040008 for a channel that was not created.
 
 OpenIMP always returns each capture frame as soon as the hardware encoder has consumed it, so the stored ratio has no effect.
 
@@ -859,12 +887,13 @@ OpenIMP always returns each capture frame as soon as the hardware encoder has co
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | ✅○ | ✅○ | ❌ |
+| · | · | · | · | · | ✅○ | ✅○ | 🔧+ |
 
 Tested (tool, date, camera, what was checked):
 
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
+- **T41**: QEMU T41 2026-10-31 case framerel
 
 **Difference from the vendor library:** Stored only; the early release of the vendor library is not needed here.
 
@@ -889,14 +918,15 @@ The call takes effect at run time; the output time stamps restart at the next pi
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
-- **T20**: apitest agg47 2026-10-26 .107
-- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T10**: apitest agg63 2026-10-31 .31
+- **T20**: apitest agg63 2026-10-31 .107
+- **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -924,14 +954,15 @@ The setter changes the maximum GOP length of the channel (the same value `SetChn
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | · | · | · |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
-- **T20**: apitest agg47 2026-10-26 .107
-- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T10**: apitest agg63 2026-10-31 .31
+- **T20**: apitest agg63 2026-10-31 .107
+- **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 
 Used by: raptor.
 
@@ -998,14 +1029,15 @@ Use it when a new client connects, or after a loss.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
-- **T20**: apitest agg47 2026-10-26 .107
-- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T10**: apitest agg63 2026-10-31 .31
+- **T20**: apitest agg63 2026-10-31 .107
+- **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -1083,12 +1115,13 @@ OpenIMP keeps the value; only the vendor encoder's reference-structure code read
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ⚠c | ⚠c | ✅ | ✅ | ⚠c | · | · | · |
+| ⚠c | ⚠c | ✅ | ✅ | ❌e | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
+- **T30**: FAIL apitest t30audit 2026-10-31 QEMU (no camera): Encoder_GetChangeRef: ret=-1 ChangeRef = 0; Encoder_SetChangeRef: ret=0 ChangeRef set 1, read back 0
 
 ### IMP_Encoder_Get/SetChnHSkip
 
@@ -1111,7 +1144,7 @@ On T21 and T23 the value is also used for the key frame period: the same-scene c
 
 Tested (tool, date, camera, what was checked):
 
-- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
 
 ### IMP_Encoder_SetChnHSkipBlackEnhance
@@ -1123,6 +1156,8 @@ int IMP_Encoder_SetChnHSkipBlackEnhance(int encChn, const int bBlackEnhance);
 Sets the black enhancement flag of the skip mode.
 
 **Returns:** -1 for an invalid channel, otherwise 0 (the flag is kept; the Helix path codes no skip structure).
+
+Vendor T21 1.0.33 hands the flag to its closed encoder (parameter 10, H.264 channel only) and keeps a copy in the channel record; OpenIMP keeps the flag in the channel attribute only, because the Helix path codes no skip structure, so there is no visible effect.
 
 **SoC:** not in the vendor API of T31, T40, T41
 
@@ -1155,9 +1190,9 @@ OpenIMP paces every channel at its frame rate, so the setting is only stored and
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
-- **T20**: apitest agg47 2026-10-26 .107
-- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T10**: apitest agg63 2026-10-31 .31
+- **T20**: apitest agg63 2026-10-31 .107
+- **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
 
 ## Quantiser, regions and picture quality
@@ -1292,12 +1327,13 @@ The mode is stored and read back. On T23 it is passed to the encoder worker; on 
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | ✅○ | ✅ | ? | · | · | · |
+| · | · | ✅○ | ✅ | 🔧+ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 
 Used by: raptor.
 
@@ -1322,14 +1358,15 @@ The rectangle is converted to the 16-pixel macroblock grid, so the getter return
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅+ | ✅ | ? | · | · | · |
+| ✅ | ✅ | ✅+ | ✅ | ❌e | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
-- **T20**: apitest agg47 2026-10-26 .107
-- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T10**: apitest agg63 2026-10-31 .31
+- **T20**: apitest agg63 2026-10-31 .107
+- **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
+- **T30**: FAIL apitest t30audit 2026-10-31 QEMU (no camera): Encoder_GetChnROI: ret=0 enabled 0; Encoder_SetChnROI: ret=-1 roi 0 (64,64)-(319,255) dQP -4, read back en 0 (0,0)-(0,0) qp 0
 
 Used by: raptor.
 
@@ -1352,13 +1389,14 @@ On T40 the function can be switched off with `OPENIMP_T40_ROI=0`; see the status
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | · | ✅ | ⚠c |
+| · | · | · | · | · | · | ✅ | ✅+ |
 
 Tested (tool, date, camera, what was checked):
 
 - **T40**: apitest agg59 2026-10-31 .184
+- **T41**: docs/ROI.md T41 device tests (roitest .32/.34, 2026-10-18, FixQP 2026-10-24)
 
-**Difference from the vendor library:** 
+**Difference from the vendor library:** Better than the vendor on T41.
 See [Beyond the Vendor](Beyond-the-Vendor): [New in RC1 (since the 2026-10-06 state)](Beyond-the-Vendor#new-in-rc1-since-the-2026-10-06-state).
 
 ### IMP_Encoder_SetChnMapRoi
@@ -1377,7 +1415,13 @@ The map is copied. On T40 the function can be switched off with `OPENIMP_T40_ROI
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | · | 🔧h | ⚠c |
+| · | · | · | · | · | · | 🔧h | ✅+ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T41**: docs/ROI.md T41 device tests (roitest .32/.34, 2026-10-18, FixQP 2026-10-24)
+
+**Difference from the vendor library:** Better than the vendor on T41.
 
 ### IMP_Encoder_Get/SetChnColor2Grey
 
@@ -1396,14 +1440,15 @@ The enable flag is stored and read back. On T10, T20 and T21 it is applied from 
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | · | · | · |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
-- **T20**: apitest agg47 2026-10-26 .107
-- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T10**: apitest agg63 2026-10-31 .31
+- **T20**: apitest agg63 2026-10-31 .107
+- **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 
 Used by: raptor.
 
@@ -1424,14 +1469,15 @@ The on/off switch of the filter is the one given at channel creation; the setter
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | · | · | · |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
-- **T20**: apitest agg47 2026-10-26 .107
-- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T10**: apitest agg63 2026-10-31 .31
+- **T20**: apitest agg63 2026-10-31 .107
+- **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 
 Used by: raptor.
 
@@ -1446,7 +1492,7 @@ Stores or reads the demask attribute (enable and auto flags, count, threshold). 
 
 **Returns:** 0 on success, -1 for an invalid channel or a NULL pointer.
 
-Valid before and after `CreateChn`, which copies the same block in from the rate-control attribute.
+Valid before and after `CreateChn`, which copies the same block in from the rate-control attribute. The older 3.9.0 T10/T20 library also had `Get/SetChnH264Demask`, `Get/SetChnH264Denoise`, `Get/SetChnH264FrmUsedMode` and `Get/SetChnRcAttr`; the 3.12.0 library on the cameras dropped or renamed them (to this call, `ChnDenoise` and `ChnFrmUsedMode`), and OpenIMP follows 3.12.0, so those four pairs are not exported.
 
 **SoC:** T10, T20
 
@@ -1465,17 +1511,22 @@ Sets or reads the crop window (x, y, w, h and an enable flag) at the encoder inp
 
 **Returns:** 0 on success, -1 for an invalid or not created channel, a NULL pointer, a window that leaves the encoded picture, or on Set any of x, y, w, h being odd.
 
-Get on a non-H.264 channel returns zero values. The window is passed to the running encoder.
+Get on a non-H.264 channel returns zero values. The window is passed to the running encoder. On T10, T20 and T21 (exported by the vendor library without a header) x, y, w and h must be multiples of 16 (any other value is -1, also with enable 0), a channel that was never created answers 0 and does nothing, and an enabled window must be non-empty and inside the picture. The window is the visible rectangle of the stream: it is written as frame cropping into the SPS, applied between two pictures, and the next picture is an IDR. Only H.264 channels; JPEG channels answer 0 without effect.
 
-**SoC:** T23
+**SoC:** T10, T20, T21, T23
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ❌ | ❌ | ❌ | ✅ | ❌ | · | · | · |
+| 🔧+ | 🔧+ | 🔧+ | ✅ | ❌ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
+- **T10**: apitest t2xbl 2026-10-31 QEMU (no camera)
+- **T20**: apitest t2xbl 2026-10-31 QEMU (no camera)
+- **T21**: apitest t2xbl 2026-10-31 QEMU (no camera)
 - **T23**: apitest agg47 2026-10-26 .30
+
+**Difference from the vendor library:** T10, T20, T21: the vendor library hands the window to its closed encoder in macroblock units; OpenIMP crops through the SPS of its own Helix encoder (the stream decodes to the window size). The coded picture is still the whole macroblock-aligned picture.
 
 ### IMP_Encoder_SetChnResizeMode
 
@@ -1491,10 +1542,11 @@ Stores the resize mode (0 or 1) of the channel.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | ? | ✅ | ✅ | ✅ |
+| · | · | · | · | 🔧h | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
+- **T30**: static audit + host test p2_gap_test_t30 2026-11-01 (OpenIMP claude/t30-audit)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -1518,13 +1570,14 @@ The offset applies from the next IDR picture on (written into the picture parame
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ⚠c | ✅ | ✅ | ✅ | ? | · | · | · |
+| ⚠c | ✅ | ✅ | ✅ | 🔧+ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T20**: apitest agg47 2026-10-26 .107
-- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T20**: apitest agg63 2026-10-31 .107
+- **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 
 Used by: raptor.
 
@@ -1543,7 +1596,7 @@ Reads or sets the H.265 chroma QP offsets for Cb and Cr. Stored and read back on
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | ✅○ | ✅○ | ? | · | · | · |
+| · | · | ✅○ | ✅○ | 🔧h | · | · | · |
 
 Used by: raptor.
 
@@ -1580,11 +1633,11 @@ Sets or reads a user-data SEI message (a 16-byte UUID and up to 128 bytes of dat
 
 A `userDataSize` above 128 is cut to 128 in your structure (and logged). The mode `ALL` writes the SEI before every picture, `INTRA` and any other non-zero value before intra pictures only. OpenIMP copies the UUID and data, so your buffers can change afterwards. Get returns the stored attribute.
 
-**SoC:** T40, T41
+**SoC:** T40 only; the T41 vendor library has no such call.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | · | 🔧h | ❌ |
+| · | · | · | · | · | · | 🔧h | · |
 
 **Difference from the vendor library:** On IDR pictures of T40 the SEI may be left out, because the header area holds the parameter sets twice.
 
@@ -1609,14 +1662,15 @@ The data goes into the channel's user-data cache (the number and size of the pay
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | · | · | · |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
-- **T20**: apitest agg47 2026-10-26 .107
-- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T10**: apitest agg63 2026-10-31 .31
+- **T20**: apitest agg63 2026-10-31 .107
+- **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 
 ### IMP_Encoder_Get/Setframelossthd
 
@@ -1643,7 +1697,7 @@ int IMP_Encoder_SetMultiSectionMode(int mode, int size, int cnt);
 
 Splits the encoder memory into `cnt` sections of `size` KiB. Kept only on T23: the values are recorded, nothing is allocated differently.
 
-**Returns:** 0 on success, -1 for mode 0, a size or count of 0 or less. Modes above 2 count as 1.
+**Returns:** 0 on success, -1 for mode 0, a size or count of 0 or less, and (as the vendor library) -1 once the encoder module is initialised, i.e. after the first encoder group or channel was created. Modes above 2 count as 1.
 
 **SoC:** T23
 
@@ -1670,14 +1724,15 @@ On T21, T23, T30 and T41 the setting is passed to the running JPEG encoder and a
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | · | · | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | · | · | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
-- **T20**: apitest agg47 2026-10-26 .107
-- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T10**: apitest agg63 2026-10-31 .31
+- **T20**: apitest agg63 2026-10-31 .107
+- **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 ### IMP_Encoder_SetAvpuJpegQp
@@ -2136,14 +2191,15 @@ Call the setter before `CreateChn` on T31, T40 and T41.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
-- **T20**: apitest agg47 2026-10-26 .107
-- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T10**: apitest agg63 2026-10-31 .31
+- **T20**: apitest agg63 2026-10-31 .107
+- **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -2243,7 +2299,11 @@ Kept only: the T23 hardware encoder follows the environment variable `OPENIMP_RE
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | ? | · | · | · | · |
+| · | · | · | ✅rt | · | · | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T23**: apitest agg62 2026-10-31 .30 (API round trip, no visible effect expected)
 
 ### IMP_Encoder_SetIvpuBsSize
 
@@ -2324,7 +2384,11 @@ Removes the pool binding (`SetPool`) from every encoder channel; the channel num
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | ? | · | · |
+| · | · | · | · | · | ✅ | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T31**: apitest agg61 2026-10-31 .26
 
 ## Other
 
@@ -2341,9 +2405,15 @@ Stores a fisheye flag for a channel and returns it. The fisheye processing itsel
 
 Set it before the channel is created.
 
+**SoC:** T10 to T31 and T40; the T41 vendor library has no such call.
+
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ⚠c | ⚠c | ⚠c | ⚠c | ⚠c | ⚠c | ⚠c | ❌ |
+| ⚠c | ⚠c | ⚠c | ⚠c | ⚠c | ⚠c | ⚠c | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T40**: apitest agg60 2026-10-31 .184: Set on a created channel refused (-1), idle channel 5 set 1 -> get 1, set 0 -> get 0 (API round trip as the vendor); vendor 1.3.1 disassembly match, see note
 
 ### IMP_Encoder_EnableAllNCUDenoise
 
@@ -2371,17 +2441,24 @@ NCU denoise exists on T30-class SoCs only; on T23 the call fails.
 /* IMP_Encoder_PadFrame: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Vendor entry for feeding application frames into the encoder in place of captured ones. On T23 OpenIMP refuses every frame: it calls the release callback to give the frame back and returns -1.
+Hands a processed copy of a captured frame (with a release callback) to the encoder. While pad frames are enabled with `SetPadFrameAttr`, every captured frame is encoded from the pad frame that matches it instead, and a captured frame without one is not encoded.
 
-**Returns:** -1 on T23.
+**Returns:** 0 when the frame was queued (also for a channel that is registered and started but not created, as stock). -1, with the release callback called, for an invalid channel, a NULL frame, a channel that is not registered or not started, pad frames not enabled, or a full queue after one frame interval.
 
-Only the attribute side (`SetPadFrameAttr`) is stored.
+The pad frame uses the encoder input layout (luma width x height rounded up to 16, chroma behind it). Matching follows the stock arithmetic: in time-stamp mode a pad frame is taken when its time stamp is within the tolerance of the capture, a newer one waits, an older one is released. The time stamp sits at +0x28 of the frame on T23 and at +0x20 on T10, T20 and T21. Device-tested on T10, T20 and T21: free mode encodes the pad frames (a black pad frame cost 26 to 51 bytes against 1000 to 8000 for the scene), stale frames in time-stamp mode are refused and released, nothing stays in flight after `DestroyChn`.
 
-**SoC:** not in the vendor API of T31, T40, T41
+**SoC:** T10, T20, T21, T23
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ❌ | ❌ | ❌ | ? | ❌ | · | · | · |
+| ✅ | ✅ | ✅ | ✅rt | ❌ | · | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest t2xcov 2026-10-29 .31 (case padframe_t23: free mode encodes the pad frames, scene 1032 B, black pad frames 51 B; stale frames in time-stamp mode are refused and released)
+- **T20**: apitest t2xcov 2026-10-29 .107 (case padframe_t23: free mode encodes the pad frames, scene 3120 B, black pad frames 39 B; stale frames in time-stamp mode are refused and released)
+- **T21**: apitest t2xcov 2026-10-29 .24 (case padframe_t23: free mode encodes the pad frames, scene 8132 B, black pad frames 26 B; stale frames in time-stamp mode are refused and released)
+- **T23**: apitest agg62 2026-10-31 .30 (API round trip, no visible effect expected)
 
 ### IMP_Encoder_SetPadFrameAttr
 
@@ -2389,15 +2466,22 @@ Only the attribute side (`SetPadFrameAttr`) is stored.
 /* IMP_Encoder_SetPadFrameAttr: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Stores the pad-frame attribute and enable flag for an H.264 channel. The attribute is only kept, because `PadFrame` is refused.
+Switches pad frames on or off for an H.264 channel and stores the 32-byte attribute: word 1 selects time-stamp matching (0 takes the next pad frame), words 2 and 3 are the tolerance.
 
-**Returns:** 0 on success for an H.264 channel, -1 for an invalid channel.
+**Returns:** 0 on success, -1 for an invalid channel (6 or more on T10, T20 and T21, 9 or more on T23).
 
-**SoC:** T23
+**SoC:** T10, T20, T21, T23
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ❌ | ❌ | ❌ | ? | ❌ | · | · | · |
+| ✅ | ✅ | ✅ | ✅rt | ❌ | · | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest t2xcov 2026-10-29 .31 (case padframe_t23: free mode encodes the pad frames, scene 1032 B, black pad frames 51 B; stale frames in time-stamp mode are refused and released)
+- **T20**: apitest t2xcov 2026-10-29 .107 (case padframe_t23: free mode encodes the pad frames, scene 3120 B, black pad frames 39 B; stale frames in time-stamp mode are refused and released)
+- **T21**: apitest t2xcov 2026-10-29 .24 (case padframe_t23: free mode encodes the pad frames, scene 8132 B, black pad frames 26 B; stale frames in time-stamp mode are refused and released)
+- **T23**: apitest agg62 2026-10-31 .30 (API round trip, no visible effect expected)
 
 ### IMP_Encoder_GetChnEvalInfo
 

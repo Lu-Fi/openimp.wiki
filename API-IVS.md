@@ -71,7 +71,7 @@ The result of the channel is an `IMP_IVS_MoveOutput` with one flag per region (`
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -79,6 +79,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3gaps2 2026-10-27 .107
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -99,7 +100,7 @@ Frees a motion interface. The channel using it has to be destroyed first.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -107,6 +108,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3gaps2 2026-10-27 .107
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -131,7 +133,7 @@ The result is an `IMP_IVS_BaseMoveOutput` (`ret`, a data buffer and its length).
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -139,6 +141,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3gaps2 2026-10-27 .107
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -157,7 +160,7 @@ Frees a base motion interface. The channel using it has to be destroyed first.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -165,6 +168,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3gaps2 2026-10-27 .107
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -191,7 +195,7 @@ Creating a group twice is not an error (it only logs), as in the vendor library.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -199,6 +203,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3gaps2 2026-10-27 .107
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -217,7 +222,7 @@ Removes a group.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -225,6 +230,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3gaps2 2026-10-27 .107
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -250,7 +256,7 @@ One interface serves one channel. Create a second interface for a second channel
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -258,6 +264,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3gaps2 2026-10-27 .107
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -280,7 +287,7 @@ It is safe to call while another thread waits in `PollingResult`; that call retu
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -288,6 +295,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3gaps2 2026-10-27 .107
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -306,7 +314,7 @@ Attaches a channel to a group so it receives the frames bound to that group.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -314,6 +322,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3gaps2 2026-10-27 .107
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -332,7 +341,7 @@ Detaches a channel from its group.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -340,6 +349,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3gaps2 2026-10-27 .107
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -360,7 +370,7 @@ Lets the channel receive and analyse frames.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -368,6 +378,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3gaps2 2026-10-27 .107
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -386,7 +397,7 @@ Stops frame delivery. A frame in flight is given up to about one second to finis
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -394,6 +405,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3gaps2 2026-10-27 .107
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -419,7 +431,7 @@ Follow with `GetResult` and `ReleaseResult`.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -427,6 +439,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3gaps2 2026-10-27 .107
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -452,7 +465,7 @@ For the two ready-made interfaces six results are kept in a ring, and the call d
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -460,6 +473,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3gaps2 2026-10-27 .107
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -483,7 +497,7 @@ Gives a result back (the interface's `releaseResult` callback). For the ready-ma
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -491,6 +505,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3gaps2 2026-10-27 .107
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -515,7 +530,7 @@ Call it where the vendor documentation says to, so the program also works with t
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -523,6 +538,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3gaps2 2026-10-27 .107
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -551,7 +567,7 @@ A new parameter set takes effect with the next accepted frame. `GetParam` return
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -559,6 +575,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3gaps2 2026-10-27 .107
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34

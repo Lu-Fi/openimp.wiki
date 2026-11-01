@@ -22,10 +22,10 @@ Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-10-31. Part of the [
 - [Binding modules](#binding-modules) (3)
 - [Time and identification](#time-and-identification) (4)
 - [Register access](#register-access) (2)
-- [Memory pools](#memory-pools) (5)
+- [Memory pools](#memory-pools) (16)
 - [Logging](#logging) (1)
 - [Decoder (T23)](#decoder-t23) (8)
-- [System utilities (SU)](#system-utilities-su) (1)
+- [System utilities (SU)](#system-utilities-su) (19)
 
 Status symbols are those of the [feature matrix](https://lu-fi.github.io/openimp/feature-matrix.html) (API coverage tables):
 
@@ -61,17 +61,18 @@ Call it once, before any other module call.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest rc3gaps2 2026-10-27 .31
-- **T20**: apitest rc3gaps2 2026-10-27 .107
-- **T21**: apitest rc3gaps2 2026-10-27 .24
-- **T23**: apitest rc3gaps2 2026-10-27 .30
-- **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg59 2026-10-31 .184
-- **T41**: apitest agg47 2026-10-28 .34
+- **T10**: apitest agg63 2026-10-31 .31
+- **T20**: apitest agg63 2026-10-31 .107
+- **T21**: apitest agg63 2026-10-31 .24
+- **T23**: apitest agg62 2026-10-31 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T31**: apitest agg61 2026-10-31 .26
+- **T40**: apitest agg62 2026-10-31 .184
+- **T41**: apitest agg61 2026-10-31 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -87,17 +88,18 @@ Shuts the parts down in the reverse order.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest rc3gaps2 2026-10-27 .31
-- **T20**: apitest rc3gaps2 2026-10-27 .107
-- **T21**: apitest rc3gaps2 2026-10-27 .24
-- **T23**: apitest rc3gaps2 2026-10-27 .30
-- **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg59 2026-10-31 .184
-- **T41**: apitest agg47 2026-10-28 .34
+- **T10**: apitest agg63 2026-10-31 .31
+- **T20**: apitest agg63 2026-10-31 .107
+- **T21**: apitest agg63 2026-10-31 .24
+- **T23**: apitest agg62 2026-10-31 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T31**: apitest agg61 2026-10-31 .26
+- **T40**: apitest agg62 2026-10-31 .184
+- **T41**: apitest agg61 2026-10-31 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -122,14 +124,15 @@ Typical binds are FrameSource -> encoder, FrameSource -> IVS, FrameSource -> OSD
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest rc3gaps2 2026-10-27 .31
-- **T20**: apitest rc3gaps2 2026-10-27 .107
-- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T10**: apitest agg63 2026-10-31 .31
+- **T20**: apitest agg63 2026-10-31 .107
+- **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -150,14 +153,15 @@ Removes a bind.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
-- **T20**: apitest agg47 2026-10-26 .107
-- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T10**: apitest agg63 2026-10-31 .31
+- **T20**: apitest agg63 2026-10-31 .107
+- **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -181,14 +185,15 @@ Finds the source cell that feeds a destination cell.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
-- **T20**: apitest agg47 2026-10-26 .107
-- **T21**: apitest rc3gaps2 2026-10-27 .24
+- **T10**: apitest agg63 2026-10-31 .31
+- **T20**: apitest agg63 2026-10-31 .107
+- **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -213,7 +218,7 @@ Writes the version text of the library into a buffer.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -221,6 +226,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3gaps2 2026-10-27 .107
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -243,7 +249,7 @@ The variant is read from the SoC when possible; otherwise a default of the famil
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -251,6 +257,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3gaps2 2026-10-27 .107
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -271,7 +278,7 @@ FrameSource frame timestamps are on this timeline.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -279,6 +286,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3gaps2 2026-10-27 .107
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -303,7 +311,7 @@ Use it to align the timeline with an external clock (for example the first RTP t
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -311,6 +319,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3gaps2 2026-10-27 .107
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -339,7 +348,7 @@ The access maps one page of `/dev/mem` per call. It was tested by reading and wr
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -347,6 +356,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3gaps2 2026-10-27 .107
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -372,7 +382,7 @@ Writing the wrong register can hang the SoC.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -380,6 +390,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3gaps2 2026-10-27 .107
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
@@ -465,11 +476,12 @@ T21, T23, T30 and T31: ids 0 to 15, one DMA block of the given size, `flags` is 
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | ✅ | · | ? | · | · |
+| · | · | · | ✅ | · | ✅ | · | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T23**: apitest apitest-cov 2026-10-27 .30
+- **T23**: apitest agg62 2026-10-31 .30
+- **T31**: apitest agg61 2026-10-31 .26
 
 ### IMP_MemPool_GetById
 
@@ -488,11 +500,12 @@ On T41 FrameSource checks it before it binds a channel to the pool.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | ✅ | · | ? | · | · |
+| · | · | · | ✅ | · | ✅ | · | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T23**: apitest apitest-cov 2026-10-27 .30
+- **T23**: apitest agg62 2026-10-31 .30
+- **T31**: apitest agg61 2026-10-31 .26
 
 ### IMP_MemPool_Release
 
@@ -510,7 +523,277 @@ Only on T21, T23, T30 and T31 (ids 0 to 15); it frees the DMA block. T40 and T41
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | ? | · | · |
+| · | · | · | · | · | ✅ | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T31**: apitest agg61 2026-10-31 .26
+
+### IMP_PoolAlloc
+
+```c
+uintptr_t IMP_PoolAlloc(int pool_id, void *info, intptr_t size, char *tag);
+```
+
+Allocates a buffer from the pool `pool_id` made with `MemPool_InitPool`. Not in the public header.
+
+**Returns:** Descriptor form (`info` is a descriptor): 0 and the virtual and physical address in the descriptor, -1 on failure. Size form: the virtual address, 0 on failure.
+
+Free with `PoolFree`. The T31 vendor library takes the same four arguments and allocates through the pool object.
+
+**SoC:** only in the vendor API of T23, T31
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | ✅ | · | ✅ | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T23**: apitest agg62 2026-10-31 .30
+- **T31**: apitest agg61 2026-10-31 .26
+
+### IMP_PoolFree
+
+```c
+void IMP_PoolFree(void *ptr);
+```
+
+Gives a pool buffer back. Not in the public header.
+
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+No return value.
+
+**SoC:** only in the vendor API of T23, T31
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | ✅ | · | ✅ | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T23**: apitest agg62 2026-10-31 .30
+- **T31**: apitest agg61 2026-10-31 .26
+
+### IMP_PoolAlloc_Dump
+
+```c
+int IMP_PoolAlloc_Dump(void);
+```
+
+Prints the pools and the buffers allocated from them to the log. Debug aid.
+
+**Returns:** 0.0
+
+**SoC:** only in the vendor API of T23, T31
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | ✅ | · | ✅ | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T23**: apitest agg62 2026-10-31 .30
+- **T31**: apitest agg61 2026-10-31 .26
+
+### IMP_PoolAlloc_Set_Attr
+
+```c
+int IMP_PoolAlloc_Set_Attr(uint32_t alignment, uint32_t cache_policy);
+```
+
+Stores the alignment and cache policy for later pool allocations.
+
+**Returns:** 0.0
+
+**SoC:** only in the vendor API of T23, T31
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | ✅ | · | ✅ | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T23**: apitest agg62 2026-10-31 .30
+- **T31**: apitest agg61 2026-10-31 .26
+
+**Difference from the vendor library:** The T31 vendor function is an empty stub that returns 0 and stores nothing. OpenIMP stores the values and `PoolAlloc_Get_Attr` reads them back; the allocator itself does not use them (extra, documented).
+
+### IMP_PoolAlloc_Get_Attr
+
+```c
+int IMP_PoolAlloc_Get_Attr(uint32_t *alignment, uint32_t *cache_policy);
+```
+
+Reads back the values stored by `PoolAlloc_Set_Attr` (default 4096 and 0).
+
+**Returns:** 0.0
+
+**SoC:** only in the vendor API of T23, T31
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | ✅ | · | ✅ | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T23**: apitest agg62 2026-10-31 .30
+- **T31**: apitest agg61 2026-10-31 .26
+
+**Difference from the vendor library:** The T31 vendor function returns 0 and leaves both outputs untouched. OpenIMP fills them (extra, documented).
+
+### IMP_PoolFlushCache
+
+```c
+int IMP_PoolFlushCache(void *ptr, uint32_t size);
+```
+
+Writes the data cache of a pool buffer back to memory.
+
+**Returns:** 0; -1 for a NULL pointer or a size of 0.
+
+**SoC:** only in the vendor API of T23, T31
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | ✅ | · | ✅ | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T23**: apitest agg62 2026-10-31 .30
+- **T31**: apitest agg61 2026-10-31 .26
+
+**Difference from the vendor library:** The T31 vendor function is an empty stub that returns 0. OpenIMP flushes the range through the memory driver (extra, documented).
+
+### IMP_PoolPhys_to_Virt
+
+```c
+void *IMP_PoolPhys_to_Virt(uint32_t phys);
+```
+
+Converts a physical address inside a pool buffer to the virtual address.
+
+**Returns:** The address, NULL when it is not inside a live buffer.
+
+**SoC:** only in the vendor API of T23, T31
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | ✅ | · | ✅ | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T23**: apitest agg62 2026-10-31 .30
+- **T31**: apitest agg61 2026-10-31 .26
+
+**Difference from the vendor library:** The T31 vendor function always returns 0. OpenIMP converts (extra, documented).
+
+### IMP_PoolVirt_to_Phys
+
+```c
+uint32_t IMP_PoolVirt_to_Phys(void *virt);
+```
+
+Converts a virtual address inside a pool buffer to the physical address.
+
+**Returns:** The address, 0 when it is not inside a live buffer.
+
+**SoC:** only in the vendor API of T23, T31
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | ✅ | · | ✅ | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T23**: apitest agg62 2026-10-31 .30
+- **T31**: apitest agg61 2026-10-31 .26
+
+**Difference from the vendor library:** The T31 vendor function always returns 0. OpenIMP converts (extra, documented).
+
+### IMP_Phys_to_Virt
+
+```c
+void *IMP_Phys_to_Virt(uint32_t phys);
+```
+
+Converts a physical address inside an `IMP_Alloc` buffer to the virtual address (offsets inside the buffer work). Not in the public header.
+
+**Returns:** The address, NULL when it is not inside a live buffer.
+
+**SoC:** not in the vendor API of T40, T41
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| 🔧+ | 🔧+ | 🔧+ | ✅ | 🔧+ | ✅ | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest t2xbl 2026-10-31 QEMU (no camera)
+- **T20**: apitest t2xbl 2026-10-31 QEMU (no camera)
+- **T21**: apitest t2xbl 2026-10-31 QEMU (no camera)
+- **T23**: apitest agg62 2026-10-31 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T31**: apitest agg61 2026-10-31 .26
+
+**Difference from the vendor library:** T10, T20, T21: the vendor function forwards to the allocator, which converts any address inside its whole memory region linearly (0 outside it). OpenIMP converts inside live buffers only, so an address in the region but outside every buffer gives NULL (stricter).
+
+### IMP_Virt_to_Phys
+
+```c
+uint32_t IMP_Virt_to_Phys(void *virt);
+```
+
+Converts a virtual address inside an `IMP_Alloc` buffer to the physical address. Not in the public header.
+
+**Returns:** The address, 0 when it is not inside a live buffer.
+
+**SoC:** not in the vendor API of T40, T41
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| 🔧+ | 🔧+ | 🔧+ | ✅ | 🔧+ | ✅ | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest t2xbl 2026-10-31 QEMU (no camera)
+- **T20**: apitest t2xbl 2026-10-31 QEMU (no camera)
+- **T21**: apitest t2xbl 2026-10-31 QEMU (no camera)
+- **T23**: apitest agg62 2026-10-31 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T31**: apitest agg61 2026-10-31 .26
+
+**Difference from the vendor library:** T10, T20, T21: the vendor function converts any address inside the allocator region (0 outside); OpenIMP only inside live buffers.
+
+### IMP_Sp_Alloc
+
+```c
+uintptr_t IMP_Sp_Alloc(int size, char *tag);   /* T23 form, used on the other SoCs too */
+int IMP_Sp_Alloc(IMPDMABufferInfo *info, uintptr_t phys);   /* T10, T20, T21 */
+```
+
+T23: allocates a physically contiguous buffer, like `IMP_Alloc`, and returns its virtual address. T10, T20 and T21: takes one more reference on a live buffer and fills the descriptor. Not in the public header.
+
+**Returns:** T23: the virtual address, 0 on failure. T10, T20, T21: 0 and the descriptor filled; -1 for a NULL descriptor, a physical address of 0 or an address that is not a live buffer.
+
+T10, T20, T21: `phys` is the physical address of a buffer from `IMP_Alloc` (exact start address, as the vendor allocator compares it). Every `Sp_Alloc` needs one more `IMP_Free`; the buffer is released by the last one. Disassembly of the T20/T10 3.12.0 and T21 1.0.33 libraries: the vendor function is the reference-count increment of the allocator (counter at +16 of the allocation record, initial value 1, `free` decrements and releases at 0).
+
+**SoC:** not in the vendor API of T40, T41
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| 🔧+ | 🔧+ | 🔧+ | ✅ | 🔧+ | ✅ | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest t2xbl 2026-10-31 QEMU (no camera)
+- **T20**: apitest t2xbl 2026-10-31 QEMU (no camera)
+- **T21**: apitest t2xbl 2026-10-31 QEMU (no camera)
+- **T23**: apitest agg62 2026-10-31 .30
+- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T31**: apitest agg61 2026-10-31 .26
+
+**Difference from the vendor library:** The T31 vendor function also takes a descriptor plus a second non-NULL argument and returns 0 or -1, so it very likely is the same reference call; the OpenIMP call form on T31 still follows the T23 library and is not tested on a T31 camera.
 
 ## Logging
 
@@ -551,7 +834,7 @@ Tested (tool, date, camera, what was checked):
 
 ## Decoder (T23)
 
-A hardware JPEG decoder on channel 0, implemented by OpenIMP on T23 only (the T40 and T41 vendor libraries export it too; OpenIMP does not). It decodes JPEG pictures into NV12, NV21 or YUV420P and runs in the helper process that also hosts the T23 H.264 encoder. The status row is marked as having a known defect because that helper is off by default since agg-37, so the decoder is not usable in a default T23 build.
+A JPEG decoder on channel 0, implemented by OpenIMP on T23 only (the T40 and T41 vendor libraries export it too; OpenIMP does not). It decodes JPEG pictures into NV12, NV21 or YUV420P. The vendor library decodes on the VPU; OpenIMP decodes in its own software decoder (baseline JPEG, gray or YCbCr, 4:4:4, 4:2:2, 4:4:0 or 4:2:0, restart intervals; progressive and arithmetic-coded files are refused) in the calling thread. A build with the OEM helper process (`OPENIMP_T23_HELIX_BRIDGE=1`) uses the helper's VPU decoder instead and falls back to the software decoder when the helper cannot be started. The picture is always 4:2:0 with the width and height of the file (no alignment padding), the colour planes taken straight from the file's Cb and Cr.
 
 ### IMP_Decoder_CreateChn
 
@@ -559,7 +842,7 @@ A hardware JPEG decoder on channel 0, implemented by OpenIMP on T23 only (the T4
 /* IMP_Decoder_CreateChn: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Creates the decoder channel 0 and starts the decoding worker.
+Creates the decoder channel 0 (software decoder, or the OEM helper when built in).
 
 **Parameters**
 
@@ -568,11 +851,19 @@ Creates the decoder channel 0 and starts the decoding worker.
 
 **Returns:** -1 for another channel, another payload type or pixel format, a zero size, an existing channel or when the worker cannot be started.
 
-**SoC:** Implemented by OpenIMP on T23 only.
+**SoC:** Implemented by OpenIMP on T23. T10, T20 and T21 export the call as a stub that returns -1 with errno ENOTSUP (no JPEG decoder in OpenIMP there); T30 to T41 do not export it.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ❌ | ❌ | ❌ | ❌e | ❌ | · | ❌ | ❌ |
+| ❌e | ❌e | ❌e | ❌e | ❌ | · | · | ❌e |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
+- **T20**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
+- **T21**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
+- **T40**: vendor libimp T40 1.3.1 (uclibc and glibc libimp.so, libimp.a): no IMP_Decoder_* symbol exported (nm -D, strings); the names only exist in the SDK header imp_decoder.h, so the stock library answers a program with an unresolved symbol (checked 2026-10-31, #66)
+- **T41**: QEMU T41 2026-10-31 case dec 8/8
 
 ### IMP_Decoder_DestroyChn
 
@@ -580,15 +871,23 @@ Creates the decoder channel 0 and starts the decoding worker.
 /* IMP_Decoder_DestroyChn: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Stops the worker and releases all frames.
+Destroys the channel (stops the helper when one is used) and releases all frames.
 
 **Returns:** -1 for another channel or a channel that does not exist.
 
-**SoC:** Implemented by OpenIMP on T23 only.
+**SoC:** Implemented by OpenIMP on T23. T10, T20 and T21 export the call as a stub that returns -1 with errno ENOTSUP (no JPEG decoder in OpenIMP there); T30 to T41 do not export it.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ❌ | ❌ | ❌ | ❌e | ❌ | · | ❌ | ❌ |
+| ❌e | ❌e | ❌e | ❌e | ❌ | · | · | ❌e |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
+- **T20**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
+- **T21**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
+- **T40**: vendor libimp T40 1.3.1 (uclibc and glibc libimp.so, libimp.a): no IMP_Decoder_* symbol exported (nm -D, strings); the names only exist in the SDK header imp_decoder.h, so the stock library answers a program with an unresolved symbol (checked 2026-10-31, #66)
+- **T41**: QEMU T41 2026-10-31 case dec 8/8
 
 ### IMP_Decoder_StartRecvPic
 
@@ -600,11 +899,19 @@ Marks the channel as receiving.
 
 **Returns:** -1 for another channel or a channel that does not exist.
 
-**SoC:** Implemented by OpenIMP on T23 only.
+**SoC:** Implemented by OpenIMP on T23. T10, T20 and T21 export the call as a stub that returns -1 with errno ENOTSUP (no JPEG decoder in OpenIMP there); T30 to T41 do not export it.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ❌ | ❌ | ❌ | ❌e | ❌ | · | ❌ | ❌ |
+| ❌e | ❌e | ❌e | ❌e | ❌ | · | · | ❌e |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
+- **T20**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
+- **T21**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
+- **T40**: vendor libimp T40 1.3.1 (uclibc and glibc libimp.so, libimp.a): no IMP_Decoder_* symbol exported (nm -D, strings); the names only exist in the SDK header imp_decoder.h, so the stock library answers a program with an unresolved symbol (checked 2026-10-31, #66)
+- **T41**: QEMU T41 2026-10-31 case dec 8/8
 
 ### IMP_Decoder_StopRecvPic
 
@@ -616,11 +923,19 @@ Marks the channel as not receiving and wakes any waiting caller.
 
 **Returns:** -1 for another channel or a channel that does not exist.
 
-**SoC:** Implemented by OpenIMP on T23 only.
+**SoC:** Implemented by OpenIMP on T23. T10, T20 and T21 export the call as a stub that returns -1 with errno ENOTSUP (no JPEG decoder in OpenIMP there); T30 to T41 do not export it.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ❌ | ❌ | ❌ | ❌e | ❌ | · | ❌ | ❌ |
+| ❌e | ❌e | ❌e | ❌e | ❌ | · | · | ❌e |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
+- **T20**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
+- **T21**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
+- **T40**: vendor libimp T40 1.3.1 (uclibc and glibc libimp.so, libimp.a): no IMP_Decoder_* symbol exported (nm -D, strings); the names only exist in the SDK header imp_decoder.h, so the stock library answers a program with an unresolved symbol (checked 2026-10-31, #66)
+- **T41**: QEMU T41 2026-10-31 case dec 8/8
 
 ### IMP_Decoder_SendStreamTimeout
 
@@ -628,22 +943,30 @@ Marks the channel as not receiving and wakes any waiting caller.
 /* IMP_Decoder_SendStreamTimeout: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Decodes one JPEG picture. It waits up to the timeout for a free picture buffer, decodes in the helper process and queues the picture.
+Decodes one JPEG picture. It waits up to the timeout for a free picture buffer, decodes and queues the picture.
 
 **Parameters**
 
 - `stream`: JPEG data (`p_payload`, `i_payload`) and a timestamp that is passed on to the picture.
 - `timeout_ms`: Maximum wait in milliseconds for a buffer and for the decode.
 
-**Returns:** -1 for another channel, an empty or NULL stream, no free buffer within the timeout, or a decode error.
+**Returns:** -1 for another channel, an empty or NULL stream, no free buffer within the timeout, a file that is not a baseline JPEG, damaged or truncated, or a picture larger than the channel's maximum size.
 
 Number of pictures that can be held at once is the `nrKeepStream` of the channel attribute (at least 1). Give every picture back with `ReleaseFrame`.
 
-**SoC:** Implemented by OpenIMP on T23 only.
+**SoC:** Implemented by OpenIMP on T23. T10, T20 and T21 export the call as a stub that returns -1 with errno ENOTSUP (no JPEG decoder in OpenIMP there); T30 to T41 do not export it.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ❌ | ❌ | ❌ | ❌e | ❌ | · | ❌ | ❌ |
+| ❌e | ❌e | ❌e | ❌e | ❌ | · | · | ❌e |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
+- **T20**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
+- **T21**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
+- **T40**: vendor libimp T40 1.3.1 (uclibc and glibc libimp.so, libimp.a): no IMP_Decoder_* symbol exported (nm -D, strings); the names only exist in the SDK header imp_decoder.h, so the stock library answers a program with an unresolved symbol (checked 2026-10-31, #66)
+- **T41**: QEMU T41 2026-10-31 case dec 8/8
 
 ### IMP_Decoder_PollingFrame
 
@@ -655,11 +978,19 @@ Waits until a decoded picture is ready.
 
 **Returns:** 0 when ready; -1 on timeout, for another channel or when the channel does not exist.
 
-**SoC:** Implemented by OpenIMP on T23 only.
+**SoC:** Implemented by OpenIMP on T23. T10, T20 and T21 export the call as a stub that returns -1 with errno ENOTSUP (no JPEG decoder in OpenIMP there); T30 to T41 do not export it.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ❌ | ❌ | ❌ | ❌e | ❌ | · | ❌ | ❌ |
+| ❌e | ❌e | ❌e | ❌e | ❌ | · | · | ❌e |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
+- **T20**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
+- **T21**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
+- **T40**: vendor libimp T40 1.3.1 (uclibc and glibc libimp.so, libimp.a): no IMP_Decoder_* symbol exported (nm -D, strings); the names only exist in the SDK header imp_decoder.h, so the stock library answers a program with an unresolved symbol (checked 2026-10-31, #66)
+- **T41**: QEMU T41 2026-10-31 case dec 8/8
 
 ### IMP_Decoder_GetFrame
 
@@ -671,11 +1002,19 @@ Hands out the oldest decoded picture (a pointer to its frame info with address a
 
 **Returns:** -1 when none is ready, for another channel, NULL or when the channel does not exist.
 
-**SoC:** Implemented by OpenIMP on T23 only.
+**SoC:** Implemented by OpenIMP on T23. T10, T20 and T21 export the call as a stub that returns -1 with errno ENOTSUP (no JPEG decoder in OpenIMP there); T30 to T41 do not export it.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ❌ | ❌ | ❌ | ❌e | ❌ | · | ❌ | ❌ |
+| ❌e | ❌e | ❌e | ❌e | ❌ | · | · | ❌e |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
+- **T20**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
+- **T21**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
+- **T40**: vendor libimp T40 1.3.1 (uclibc and glibc libimp.so, libimp.a): no IMP_Decoder_* symbol exported (nm -D, strings); the names only exist in the SDK header imp_decoder.h, so the stock library answers a program with an unresolved symbol (checked 2026-10-31, #66)
+- **T41**: QEMU T41 2026-10-31 case dec 8/8
 
 ### IMP_Decoder_ReleaseFrame
 
@@ -687,13 +1026,410 @@ Gives a picture back so the buffer can be reused.
 
 **Returns:** -1 for another channel, NULL, or a frame that was not handed out.
 
-**SoC:** Implemented by OpenIMP on T23 only.
+**SoC:** Implemented by OpenIMP on T23. T10, T20 and T21 export the call as a stub that returns -1 with errno ENOTSUP (no JPEG decoder in OpenIMP there); T30 to T41 do not export it.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ❌ | ❌ | ❌ | ❌e | ❌ | · | ❌ | ❌ |
+| ❌e | ❌e | ❌e | ❌e | ❌ | · | · | ❌e |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
+- **T20**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
+- **T21**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
+- **T40**: vendor libimp T40 1.3.1 (uclibc and glibc libimp.so, libimp.a): no IMP_Decoder_* symbol exported (nm -D, strings); the names only exist in the SDK header imp_decoder.h, so the stock library answers a program with an unresolved symbol (checked 2026-10-31, #66)
+- **T41**: QEMU T41 2026-10-31 case dec 8/8
 
 ## System utilities (SU)
+
+### SU_Base_SetWkupMode
+
+```c
+int SU_Base_SetWkupMode(int mode);
+```
+
+Selects how the RTC wake-up behaves (mode 1 or 2). T41 only.
+
+**Returns:** 0 when the RTC accepted the request, -1 (with `errno`) for a mode other than 1 or 2 (EINVAL, nothing is touched), a missing `/dev/rtc0`, or an RTC driver that does not know the request.
+
+The request is the one of the vendor libsysutils: a three-word block {0, 0x2c, mode code} sent to `/dev/rtc0`. The call changes the wake-up configuration, so test it only on purpose.
+
+**SoC:** only in the vendor API of T41
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | 🔧h |
+
+Tested (tool, date, camera, what was checked):
+
+- **T41**: host test tests/core/su_base_wkup_test.c; QEMU T41 2026-10-31 mode 0 refusal
+
+**Difference from the vendor library:** The board's libsysutils writes the mode number into `/sys/power/state`, which the kernel rejects; OpenIMP sends the vendor request instead. The symbol is in `libimp.so`, so it wins only where libimp is resolved first.
+
+### SU_Base_Get/SetTime
+
+```c
+int SU_Base_GetTime(SUTime *time);
+int SU_Base_SetTime(SUTime *time);
+```
+
+Reads or sets the battery-backed RTC (`/dev/rtc0`). Month is 1 to 12 and the year is the full year.
+
+**Returns:** 0, -1 when the RTC node cannot be opened or the ioctl fails (a board without an RTC driver).
+
+**SoC:** T40 (ported from the vendor libsysutils into libimp; other SoCs use the vendor libsysutils.so).
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧h | 🔧a |
+
+Tested (tool, date, camera, what was checked):
+
+- **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
+- **T40**: host test tests/core/su_sysutils_test.c (fake ioctl and temp files, 2026-10-31); ported from the vendor libsysutils 1.3.1 disassembly; no camera run yet (the Eufy .184 may have no RTC / ADC / gpio_keys / LED, apitest reports N/A there)
+
+### SU_Base_Get/SetAlarm
+
+```c
+int SU_Base_GetAlarm(SUTime *time);
+int SU_Base_SetAlarm(SUTime *time);
+```
+
+Reads or sets the RTC alarm time.
+
+**Returns:** 0, -1 on a missing RTC or a failing ioctl.
+
+**SoC:** T40.
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧h | 🔧a |
+
+Tested (tool, date, camera, what was checked):
+
+- **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
+- **T40**: host test tests/core/su_sysutils_test.c (fake ioctl and temp files, 2026-10-31); ported from the vendor libsysutils 1.3.1 disassembly; no camera run yet (the Eufy .184 may have no RTC / ADC / gpio_keys / LED, apitest reports N/A there)
+
+### SU_Base_EnableAlarm
+
+```c
+int SU_Base_EnableAlarm(void);
+```
+
+Switches the RTC alarm interrupt on. Refused with -1 unless the alarm time lies after the current time.
+
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+An armed alarm can wake or power the camera on boards that wire it up.
+
+**SoC:** T40.
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧h | 🔧a |
+
+Tested (tool, date, camera, what was checked):
+
+- **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
+- **T40**: host test tests/core/su_sysutils_test.c (fake ioctl and temp files, 2026-10-31); ported from the vendor libsysutils 1.3.1 disassembly; no camera run yet (the Eufy .184 may have no RTC / ADC / gpio_keys / LED, apitest reports N/A there)
+
+### SU_Base_DisableAlarm
+
+```c
+int SU_Base_DisableAlarm(void);
+```
+
+Switches the RTC alarm interrupt off.
+
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+**SoC:** T40.
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧h | 🔧a |
+
+Tested (tool, date, camera, what was checked):
+
+- **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
+- **T40**: host test tests/core/su_sysutils_test.c (fake ioctl and temp files, 2026-10-31); ported from the vendor libsysutils 1.3.1 disassembly; no camera run yet (the Eufy .184 may have no RTC / ADC / gpio_keys / LED, apitest reports N/A there)
+
+### SU_Base_PollingAlarm
+
+```c
+int SU_Base_PollingAlarm(uint32_t timeoutMsec);
+```
+
+Waits up to `timeoutMsec` for the RTC alarm.
+
+**Returns:** 0, also after the timeout (the vendor only logs it); -1 when the RTC node cannot be opened.
+
+**SoC:** T40.
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧h | 🔧a |
+
+Tested (tool, date, camera, what was checked):
+
+- **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
+- **T40**: host test tests/core/su_sysutils_test.c (fake ioctl and temp files, 2026-10-31); ported from the vendor libsysutils 1.3.1 disassembly; no camera run yet (the Eufy .184 may have no RTC / ADC / gpio_keys / LED, apitest reports N/A there)
+
+### SU_Base_Reboot
+
+```c
+int SU_Base_Reboot(void);
+```
+
+Syncs and sends SIGTERM to init (reboot on busybox init). Returns 0.
+
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+**SoC:** T40.
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧h | 🔧a |
+
+Tested (tool, date, camera, what was checked):
+
+- **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
+- **T40**: host test tests/core/su_sysutils_test.c (fake ioctl and temp files, 2026-10-31); ported from the vendor libsysutils 1.3.1 disassembly; no camera run yet (the Eufy .184 may have no RTC / ADC / gpio_keys / LED, apitest reports N/A there)
+
+### SU_Base_Suspend
+
+```c
+int SU_Base_Suspend(void);
+```
+
+Writes `mem` to `/sys/power/state`.
+
+**Returns:** 0, -1 when the node cannot be opened or written.
+
+**SoC:** T40.
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧h | 🔧a |
+
+Tested (tool, date, camera, what was checked):
+
+- **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
+- **T40**: host test tests/core/su_sysutils_test.c (fake ioctl and temp files, 2026-10-31); ported from the vendor libsysutils 1.3.1 disassembly; no camera run yet (the Eufy .184 may have no RTC / ADC / gpio_keys / LED, apitest reports N/A there)
+
+### SU_ADC_Init
+
+```c
+int SU_ADC_Init(void);
+```
+
+Opens the six ADC channel nodes `/dev/ingenic_adc_aux_0` to `_5`.
+
+**Returns:** 0, -1 when one node is missing (the board has no ADC driver).
+
+**SoC:** T40.
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | 🔧h | 🔧a |
+
+Tested (tool, date, camera, what was checked):
+
+- **T40**: host test tests/core/su_sysutils_test.c (fake ioctl and temp files, 2026-10-31); ported from the vendor libsysutils 1.3.1 disassembly; no camera run yet (the Eufy .184 may have no RTC / ADC / gpio_keys / LED, apitest reports N/A there)
+- **T41**: disassembly of libsysutils 1.2.5 and apitest su area, QEMU T41 2026-10-31 (N/A: no node)
+
+### SU_ADC_Exit
+
+```c
+int SU_ADC_Exit(void);
+```
+
+Closes the channel nodes.
+
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+**SoC:** T40.
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧h | 🔧a |
+
+Tested (tool, date, camera, what was checked):
+
+- **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
+- **T40**: host test tests/core/su_sysutils_test.c (fake ioctl and temp files, 2026-10-31); ported from the vendor libsysutils 1.3.1 disassembly; no camera run yet (the Eufy .184 may have no RTC / ADC / gpio_keys / LED, apitest reports N/A there)
+
+### SU_ADC_EnableChn
+
+```c
+int SU_ADC_EnableChn(uint32_t chn_num);
+```
+
+Switches an ADC channel on (0 to 5).
+
+**Returns:** 0, -1 for a channel above 5, before `SU_ADC_Init` or on an ioctl error.
+
+**SoC:** T40.
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧h | 🔧a |
+
+Tested (tool, date, camera, what was checked):
+
+- **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
+- **T40**: host test tests/core/su_sysutils_test.c (fake ioctl and temp files, 2026-10-31); ported from the vendor libsysutils 1.3.1 disassembly; no camera run yet (the Eufy .184 may have no RTC / ADC / gpio_keys / LED, apitest reports N/A there)
+
+### SU_ADC_DisableChn
+
+```c
+int SU_ADC_DisableChn(uint32_t chn_num);
+```
+
+Switches an ADC channel off.
+
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+**SoC:** T40.
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧h | 🔧a |
+
+Tested (tool, date, camera, what was checked):
+
+- **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
+- **T40**: host test tests/core/su_sysutils_test.c (fake ioctl and temp files, 2026-10-31); ported from the vendor libsysutils 1.3.1 disassembly; no camera run yet (the Eufy .184 may have no RTC / ADC / gpio_keys / LED, apitest reports N/A there)
+
+### SU_ADC_GetChnValue
+
+```c
+int SU_ADC_GetChnValue(uint32_t chn_num, int *value);
+```
+
+Reads the current value of an ADC channel.
+
+**Returns:** 0, -1 for a bad channel, NULL pointer or a failing read.
+
+**SoC:** T40.
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧h | 🔧a |
+
+Tested (tool, date, camera, what was checked):
+
+- **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
+- **T40**: host test tests/core/su_sysutils_test.c (fake ioctl and temp files, 2026-10-31); ported from the vendor libsysutils 1.3.1 disassembly; no camera run yet (the Eufy .184 may have no RTC / ADC / gpio_keys / LED, apitest reports N/A there)
+
+### SU_Key_ReadEvent
+
+```c
+int SU_Key_ReadEvent(int evfd, int *keyCode, SUKeyEvent *event);
+```
+
+Blocks until a key event arrives on the handle of `SU_Key_OpenEvent`; returns the key code (low 8 bits of the input code) and pressed / released.
+
+**Returns:** 0, -1 on a read error.
+
+Key press events of the `gpio_keys` input device only.
+
+**SoC:** T40.
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧h | 🔧a |
+
+Tested (tool, date, camera, what was checked):
+
+- **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
+- **T40**: host test tests/core/su_sysutils_test.c (fake ioctl and temp files, 2026-10-31); ported from the vendor libsysutils 1.3.1 disassembly; no camera run yet (the Eufy .184 may have no RTC / ADC / gpio_keys / LED, apitest reports N/A there)
+
+### SU_Key_EnableEvent
+
+```c
+int SU_Key_EnableEvent(int keyCode);
+```
+
+Takes a hardware key out of the `disabled_keys` list of the gpio_keys driver again.
+
+**Returns:** 0, -1 when the gpio_keys sysfs nodes are missing.
+
+**SoC:** T40.
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧h | 🔧a |
+
+Tested (tool, date, camera, what was checked):
+
+- **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
+- **T40**: host test tests/core/su_sysutils_test.c (fake ioctl and temp files, 2026-10-31); ported from the vendor libsysutils 1.3.1 disassembly; no camera run yet (the Eufy .184 may have no RTC / ADC / gpio_keys / LED, apitest reports N/A there)
+
+### SU_Key_DisableEvent
+
+```c
+int SU_Key_DisableEvent(int keyCode);
+```
+
+Masks a hardware key in the gpio_keys driver (`disabled_keys`).
+
+**Returns:** 0, -1 when the gpio_keys sysfs nodes are missing.
+
+**SoC:** T40.
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧h | 🔧a |
+
+Tested (tool, date, camera, what was checked):
+
+- **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
+- **T40**: host test tests/core/su_sysutils_test.c (fake ioctl and temp files, 2026-10-31); ported from the vendor libsysutils 1.3.1 disassembly; no camera run yet (the Eufy .184 may have no RTC / ADC / gpio_keys / LED, apitest reports N/A there)
+
+### SU_LED_Command
+
+```c
+int SU_LED_Command(int ledNum, SULedCmd cmd);
+```
+
+Drives the LED on GPIO `ledNum` through sysfs (export, active_low 0, direction out, value). `LED_GPIO_UNEXPORT` writes 0 and releases the GPIO.
+
+**Returns:** 0, -1 when one of the sysfs nodes cannot be opened.
+
+**SoC:** T40.
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧h | 🔧a |
+
+Tested (tool, date, camera, what was checked):
+
+- **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
+- **T40**: host test tests/core/su_sysutils_test.c (fake ioctl and temp files, 2026-10-31); ported from the vendor libsysutils 1.3.1 disassembly; no camera run yet (the Eufy .184 may have no RTC / ADC / gpio_keys / LED, apitest reports N/A there)
+
+### SU_CIPHER_Init
+
+```c
+int SU_CIPHER_Init(void);
+```
+
+Hardware AES engine of the vendor library. Not provided: the open stack has no AES/DES kernel driver.
+
+**Returns:** -1 with `errno` ENOTSUP; the same for `SU_CIPHER_Exit`, `CreateHandle`, `DestroyHandle`, `ConfigHandle`, `Encrypt`, `Decrypt`, `DES_Init`, `DES_Exit` and `DES_Test`.
+
+The vendor library answers -1 as well on a kernel without `/dev/aes` and `/dev/jz-des`. Software AES/DES would be an extra beyond the vendor and is not offered.
+
+**SoC:** T40.
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | ❌e | 🔧a |
+
+Tested (tool, date, camera, what was checked):
+
+- **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
+- **T40**: apitest area su in QEMU T40 2026-10-31: -1 / ENOTSUP PASS for all 10 calls
 
 ### SU_Base_Shutdown
 
