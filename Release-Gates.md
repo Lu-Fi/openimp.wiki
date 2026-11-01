@@ -30,6 +30,10 @@ State of `next` on 2026-11-01: all 1787 streamer-function cells work (T40 `SetSc
 
 **RC3 is not tagged yet.** Next steps: build an RC3 candidate image, run it for one night of soak, then tag RC3. Some cells count as working at the evidence level "API round trip" (for example `DMIC_*` on T31, T40 and T41) or as a matched vendor no-op; the matrix shows which. The ISP bypass is one of the matched cases: on T10, T20, T21, T23 and T31 `SetISPBypass(ENABLE)` (full ISP, the streamer's start-up call) is a no-op returning 0 and `DISABLE` (the real bypass) is refused with -1 like the vendor T21 library (issues 119 and 126); on T41 Set 0 works and Set 1 is refused with -1 (issue 125). A working real bypass is issue 129.
 
+## Board statuses
+
+The project board (https://github.com/users/Lu-Fi/projects/1) has the statuses Todo, In progress, **Monitoring**, **Waiting**, Review and Done. **Monitoring** means diagnostics are running and the issue waits for the next event of its kind (for example the unexplained resets #94 and #108). **Waiting** means the issue is blocked from outside, for example on test hardware or a measurement setup (a light box A/B for #82 and #84, a board with a running RTC for #80); the issue comment says what it waits for. Both kinds stay open and still count for the gates above.
+
 ## Release 1
 
 RC3 is green (reached) **and published (tag)**, and the image built from that tag then runs for at least **14 days without a reset on the fleet**:

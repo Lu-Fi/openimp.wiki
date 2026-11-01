@@ -3813,12 +3813,12 @@ Pointer pass-through: the block goes to the ISP driver unchanged and its layout 
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | · | ✅ | ❌e |
+| · | · | · | · | · | · | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
 - **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest agg5u 2026-11-01 .34: OpenIMP pass-through done (vendor codes, sizes checked); the open-tx-isp T41 module answers EPERM (-4090): the AF statistics path is not ported there (open-tx-isp #179, a separate stability item: AF block stays off)
+- **T41**: apitest agg5v 2026-11-01 .34 (open-tx-isp next ac1913e3, module loaded with t41_af=1): PASS, 30 min soak with a read every 10 s (180/180 ret 0, metric follows the scene), 6 reload cycles, 0 oopses; open-tx-isp #179
 
 ### IMP_ISP_Tuning_GetAfStatistics
 
@@ -3841,12 +3841,12 @@ Pointer pass-through: control 0x8000031, 0x1518 bytes. T41 return codes: -4087 N
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | · | ✅ | ❌e |
+| · | · | · | · | · | · | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
 - **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest agg5u 2026-11-01 .34: OpenIMP pass-through done (vendor codes, sizes checked); the open-tx-isp T41 module answers EPERM (-4090): the AF statistics path is not ported there (open-tx-isp #179, a separate stability item: AF block stays off)
+- **T41**: apitest agg5v 2026-11-01 .34 (open-tx-isp next ac1913e3, module loaded with t41_af=1): PASS, 30 min soak with a read every 10 s (180/180 ret 0, metric follows the scene), 6 reload cycles, 0 oopses; open-tx-isp #179
 
 ### IMP_ISP_Tuning_GetAfZone
 
@@ -4778,15 +4778,15 @@ Used by: prudynt.
 int IMP_ISP_Tuning_SetISPBypass(IMPISPTuningOpsMode enable);
 ```
 
-Switches the ISP bypass. On T10, T20, T21, T23 and T31 `ENABLE` (full ISP, the state after `EnableSensor`) does nothing and `DISABLE` (the real bypass) is refused.
+Switches the ISP bypass. T10 and T20 pass the mode to the driver (`ENABLE` = processed pipeline, `DISABLE` = raw bypass); on T21, T23 and T31 `ENABLE` (full ISP, the state after `EnableSensor`) does nothing and `DISABLE` is refused.
 
 **Parameters**
 
 - `enable`: `IMPISP_TUNING_OPS_MODE_ENABLE` or `_DISABLE`.
 
-**Returns:** 0 for `ENABLE`; -1 for `DISABLE`. T40: 0 on success, -1 for a video input other than `IMPVI_MAIN` or NULL.
+**Returns:** T10 and T20: 0 when the driver took the value, -1 on failure or without a tuning session. T21, T23, T31: 0 for `ENABLE`; -1 for `DISABLE`. T40: 0 on success, -1 for a video input other than `IMPVI_MAIN` or NULL.
 
-T10, T20, T21, T23 and T31: `ENABLE` is what a streamer calls at start-up; it is a no-op returning 0 and the running pipeline keeps streaming. `DISABLE` (the real bypass) is refused with -1 and nothing is touched, like the vendor T21 library; on the open drivers a bypassed pipeline delivers no frames (issues 119 and 126; a working real bypass is issue 129). T40 only stores the flag in the library and sends nothing to the driver. Not in the T41 library under this name (see `ISP_Get/SetISPBypass`).
+T10 and T20 (one vendor binary for both): one tuning control (0x98e907) with the mode, like the vendor library. The driver switches the ISP core registers: `DISABLE` sets the raw bypass (the picture of a running channel turns dark and flat, a camera test measured SSIM 0.37 against the processed picture) and the frame channels then offer only the raw format; `ENABLE` restores the processed pipeline (SSIM 0.98 against the picture before). A FrameSource created while the bypass is on has to ask for the raw format; OpenIMP does not build that raw capture channel yet, so use the call only at run time and end with `ENABLE` (issue 129). T21, T23 and T31: `ENABLE` is what a streamer calls at start-up; it is a no-op returning 0 and the running pipeline keeps streaming. `DISABLE` (the real bypass) is refused with -1 and nothing is touched, like the vendor T21 library; the open drivers have no bypass graph (issues 119 and 126; a working real bypass is issue 129). T40 only stores the flag in the library and sends nothing to the driver. Not in the T41 library under this name (see `ISP_Get/SetISPBypass`).
 
 **SoC:** not in the vendor API of T41
 
@@ -4796,8 +4796,8 @@ T10, T20, T21, T23 and T31: `ENABLE` is what a streamer calls at start-up; it is
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest ispbypass_old 2026-10-27 .31 (open-tx-isp + OpenIMP next, #119/#126): ENABLE (full ISP, the streamer call) ret 0, DISABLE (real bypass) refused with -1 like the vendor T21, nothing touched, frames flow; real bypass = #129
-- **T20**: apitest ispbypass_old 2026-10-27 .107 (open-tx-isp + OpenIMP next, #119/#126): ENABLE (full ISP, the streamer call) ret 0, DISABLE (real bypass) refused with -1 like the vendor T21, nothing touched, frames flow; real bypass = #129
+- **T10**: OpenIMP claude/issue-129-t20-bypass 2026-11-01 .31 (open-tx-isp next, own process with the new libimp, timps stopped; #129): ENABLE ret 0 ...
+- **T20**: OpenIMP claude/issue-129-t20-bypass 2026-11-01 .107 (open-tx-isp next, own process with the new libimp, timps stopped; #129): ENABLE ret 0 ...
 - **T21**: apitest ispbypass_old 2026-10-27 .24 (open-tx-isp + OpenIMP next, #119/#126): ENABLE (full ISP, the streamer call) ret 0, DISABLE (real bypass) refused with -1 like the vendor T21, nothing touched, frames flow; real bypass = #129
 - **T23**: apitest ispbypass_old 2026-10-27 .30 (open-tx-isp + OpenIMP next, #119/#126): ENABLE (full ISP, the streamer call) ret 0, DISABLE (real bypass) refused with -1 like the vendor T21, nothing touched, frames flow; real bypass = #129
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
@@ -5264,11 +5264,11 @@ ioctl 0xc004542f (set) and 0xc0045430 (get), 24 bytes (three channel type and vi
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | · | · | ❌e |
+| · | · | · | · | · | · | · | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
-- **T41**: QEMU T41 2026-10-31 case t41isp (APITEST_RISKY=1 where it reprograms the ISP): OpenIMP pass-through done (vendor codes, sizes checked); the open-tx-isp T41 module has no handler for the ISP-device ioctl 0xc004542f / 0xc0045430 (ENOTTY) ...
+- **T41**: apitest agg5y 2026-11-01 .34 (open-tx-isp next a84b6be2, isp area, no APITEST_RISKY): Get ch0/1/2 types 0/1/2; Set with the same values returns 0 and reads back equal, frames flow; open-tx-isp #181
 
 ### IMP_ISP_RAW_RwControl
 

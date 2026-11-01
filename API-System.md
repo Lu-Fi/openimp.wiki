@@ -24,7 +24,7 @@ Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-01. Part of the [
 - [Register access](#register-access) (2)
 - [Memory pools](#memory-pools) (16)
 - [Logging](#logging) (1)
-- [Decoder (T23)](#decoder-t23) (8)
+- [Decoder (T10, T20, T21, T23)](#decoder-t10-t20-t21-t23) (8)
 - [System utilities (SU)](#system-utilities-su) (19)
 
 Status symbols are those of the [feature matrix](https://lu-fi.github.io/openimp/feature-matrix.html) (API coverage tables):
@@ -832,9 +832,9 @@ Tested (tool, date, camera, what was checked):
 
 **Difference from the vendor library:** The vendor library starts with no fields and prints everything it has; OpenIMP is quiet by default so a camera is not flooded.
 
-## Decoder (T23)
+## Decoder (T10, T20, T21, T23)
 
-A JPEG decoder on channel 0, implemented by OpenIMP on T23 only (the T40 and T41 vendor libraries export it too; OpenIMP does not). It decodes JPEG pictures into NV12, NV21 or YUV420P. The vendor library decodes on the VPU; OpenIMP decodes in its own software decoder (baseline JPEG, gray or YCbCr, 4:4:4, 4:2:2, 4:4:0 or 4:2:0, restart intervals; progressive and arithmetic-coded files are refused) in the calling thread. A build with the OEM helper process (`OPENIMP_T23_HELIX_BRIDGE=1`) uses the helper's VPU decoder instead and falls back to the software decoder when the helper cannot be started. The picture is always 4:2:0 with the width and height of the file (no alignment padding), the colour planes taken straight from the file's Cb and Cr.
+A JPEG decoder on channel 0, implemented by OpenIMP on T10, T20, T21 and T23 (the T40 and T41 vendor libraries do not export it; OpenIMP answers -1/ENOTSUP there). The vendor libimp of T10, T20 and T21 decodes in the VPU (ijpegd); OpenIMP builds of these SoCs use the software decoder only. It decodes JPEG pictures into NV12, NV21 or YUV420P. The vendor library decodes on the VPU; OpenIMP decodes in its own software decoder (baseline JPEG, gray or YCbCr, 4:4:4, 4:2:2, 4:4:0 or 4:2:0, restart intervals; progressive and arithmetic-coded files are refused) in the calling thread. A build with the OEM helper process (`OPENIMP_T23_HELIX_BRIDGE=1`) uses the helper's VPU decoder instead and falls back to the software decoder when the helper cannot be started. The picture is always 4:2:0 with the width and height of the file (no alignment padding), the colour planes taken straight from the file's Cb and Cr.
 
 ### IMP_Decoder_CreateChn
 
@@ -851,19 +851,19 @@ Creates the decoder channel 0 (software decoder, or the OEM helper when built in
 
 **Returns:** -1 for another channel, another payload type or pixel format, a zero size, an existing channel or when the worker cannot be started.
 
-**SoC:** Implemented by OpenIMP on T23. T10, T20 and T21 export the call as a stub that returns -1 with errno ENOTSUP (no JPEG decoder in OpenIMP there); T30 to T41 do not export it.
+**SoC:** Implemented by OpenIMP on T10, T20, T21 and T23 (software decoder). T30 does not export it; T40 and T41 export it as -1 with errno ENOTSUP (no vendor decoder there).
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ❌e | ❌e | ❌e | ❌e | ❌ | · | · | ❌e |
+| ✅ | ✅ | ✅ | ❌e | ❌ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
-- **T20**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
-- **T21**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
+- **T10**: apitest dec-t1x 2026-11-01 .31 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL in the case run; QEMU T10 first: 8/8, frames flow) ...
+- **T20**: apitest dec-t1x 2026-11-01 .107 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T20 first: 8/8, frames flow) ...
+- **T21**: apitest dec-t1x 2026-11-01 .24 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T21 first: 8/8, frames flow) ...
 - **T40**: vendor libimp T40 1.3.1 (uclibc and glibc libimp.so, libimp.a): no IMP_Decoder_* symbol exported (nm -D, strings); the names only exist in the SDK header imp_decoder.h, so the stock library answers a program with an unresolved symbol (checked 2026-10-31, #66)
-- **T41**: QEMU T41 2026-10-31 case dec 8/8
+- **T41**: apitest agg5y 2026-11-01 .34 (open-tx-isp next a84b6be2 + OpenIMP next 246bf938, full-order cases run): 8/8 PASS, every call -1/ENOTSUP, arguments untouched, frames still flow
 
 ### IMP_Decoder_DestroyChn
 
@@ -875,19 +875,19 @@ Destroys the channel (stops the helper when one is used) and releases all frames
 
 **Returns:** -1 for another channel or a channel that does not exist.
 
-**SoC:** Implemented by OpenIMP on T23. T10, T20 and T21 export the call as a stub that returns -1 with errno ENOTSUP (no JPEG decoder in OpenIMP there); T30 to T41 do not export it.
+**SoC:** Implemented by OpenIMP on T10, T20, T21 and T23 (software decoder). T30 does not export it; T40 and T41 export it as -1 with errno ENOTSUP (no vendor decoder there).
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ❌e | ❌e | ❌e | ❌e | ❌ | · | · | ❌e |
+| ✅ | ✅ | ✅ | ❌e | ❌ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
-- **T20**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
-- **T21**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
+- **T10**: apitest dec-t1x 2026-11-01 .31 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL in the case run; QEMU T10 first: 8/8, frames flow) ...
+- **T20**: apitest dec-t1x 2026-11-01 .107 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T20 first: 8/8, frames flow) ...
+- **T21**: apitest dec-t1x 2026-11-01 .24 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T21 first: 8/8, frames flow) ...
 - **T40**: vendor libimp T40 1.3.1 (uclibc and glibc libimp.so, libimp.a): no IMP_Decoder_* symbol exported (nm -D, strings); the names only exist in the SDK header imp_decoder.h, so the stock library answers a program with an unresolved symbol (checked 2026-10-31, #66)
-- **T41**: QEMU T41 2026-10-31 case dec 8/8
+- **T41**: apitest agg5y 2026-11-01 .34 (open-tx-isp next a84b6be2 + OpenIMP next 246bf938, full-order cases run): 8/8 PASS, every call -1/ENOTSUP, arguments untouched, frames still flow
 
 ### IMP_Decoder_StartRecvPic
 
@@ -899,19 +899,19 @@ Marks the channel as receiving.
 
 **Returns:** -1 for another channel or a channel that does not exist.
 
-**SoC:** Implemented by OpenIMP on T23. T10, T20 and T21 export the call as a stub that returns -1 with errno ENOTSUP (no JPEG decoder in OpenIMP there); T30 to T41 do not export it.
+**SoC:** Implemented by OpenIMP on T10, T20, T21 and T23 (software decoder). T30 does not export it; T40 and T41 export it as -1 with errno ENOTSUP (no vendor decoder there).
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ❌e | ❌e | ❌e | ❌e | ❌ | · | · | ❌e |
+| ✅ | ✅ | ✅ | ❌e | ❌ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
-- **T20**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
-- **T21**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
+- **T10**: apitest dec-t1x 2026-11-01 .31 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL in the case run; QEMU T10 first: 8/8, frames flow) ...
+- **T20**: apitest dec-t1x 2026-11-01 .107 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T20 first: 8/8, frames flow) ...
+- **T21**: apitest dec-t1x 2026-11-01 .24 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T21 first: 8/8, frames flow) ...
 - **T40**: vendor libimp T40 1.3.1 (uclibc and glibc libimp.so, libimp.a): no IMP_Decoder_* symbol exported (nm -D, strings); the names only exist in the SDK header imp_decoder.h, so the stock library answers a program with an unresolved symbol (checked 2026-10-31, #66)
-- **T41**: QEMU T41 2026-10-31 case dec 8/8
+- **T41**: apitest agg5y 2026-11-01 .34 (open-tx-isp next a84b6be2 + OpenIMP next 246bf938, full-order cases run): 8/8 PASS, every call -1/ENOTSUP, arguments untouched, frames still flow
 
 ### IMP_Decoder_StopRecvPic
 
@@ -923,19 +923,19 @@ Marks the channel as not receiving and wakes any waiting caller.
 
 **Returns:** -1 for another channel or a channel that does not exist.
 
-**SoC:** Implemented by OpenIMP on T23. T10, T20 and T21 export the call as a stub that returns -1 with errno ENOTSUP (no JPEG decoder in OpenIMP there); T30 to T41 do not export it.
+**SoC:** Implemented by OpenIMP on T10, T20, T21 and T23 (software decoder). T30 does not export it; T40 and T41 export it as -1 with errno ENOTSUP (no vendor decoder there).
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ❌e | ❌e | ❌e | ❌e | ❌ | · | · | ❌e |
+| ✅ | ✅ | ✅ | ❌e | ❌ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
-- **T20**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
-- **T21**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
+- **T10**: apitest dec-t1x 2026-11-01 .31 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL in the case run; QEMU T10 first: 8/8, frames flow) ...
+- **T20**: apitest dec-t1x 2026-11-01 .107 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T20 first: 8/8, frames flow) ...
+- **T21**: apitest dec-t1x 2026-11-01 .24 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T21 first: 8/8, frames flow) ...
 - **T40**: vendor libimp T40 1.3.1 (uclibc and glibc libimp.so, libimp.a): no IMP_Decoder_* symbol exported (nm -D, strings); the names only exist in the SDK header imp_decoder.h, so the stock library answers a program with an unresolved symbol (checked 2026-10-31, #66)
-- **T41**: QEMU T41 2026-10-31 case dec 8/8
+- **T41**: apitest agg5y 2026-11-01 .34 (open-tx-isp next a84b6be2 + OpenIMP next 246bf938, full-order cases run): 8/8 PASS, every call -1/ENOTSUP, arguments untouched, frames still flow
 
 ### IMP_Decoder_SendStreamTimeout
 
@@ -954,19 +954,19 @@ Decodes one JPEG picture. It waits up to the timeout for a free picture buffer, 
 
 Number of pictures that can be held at once is the `nrKeepStream` of the channel attribute (at least 1). Give every picture back with `ReleaseFrame`.
 
-**SoC:** Implemented by OpenIMP on T23. T10, T20 and T21 export the call as a stub that returns -1 with errno ENOTSUP (no JPEG decoder in OpenIMP there); T30 to T41 do not export it.
+**SoC:** Implemented by OpenIMP on T10, T20, T21 and T23 (software decoder). T30 does not export it; T40 and T41 export it as -1 with errno ENOTSUP (no vendor decoder there).
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ❌e | ❌e | ❌e | ❌e | ❌ | · | · | ❌e |
+| ✅ | ✅ | ✅ | ❌e | ❌ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
-- **T20**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
-- **T21**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
+- **T10**: apitest dec-t1x 2026-11-01 .31 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL in the case run; QEMU T10 first: 8/8, frames flow) ...
+- **T20**: apitest dec-t1x 2026-11-01 .107 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T20 first: 8/8, frames flow) ...
+- **T21**: apitest dec-t1x 2026-11-01 .24 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T21 first: 8/8, frames flow) ...
 - **T40**: vendor libimp T40 1.3.1 (uclibc and glibc libimp.so, libimp.a): no IMP_Decoder_* symbol exported (nm -D, strings); the names only exist in the SDK header imp_decoder.h, so the stock library answers a program with an unresolved symbol (checked 2026-10-31, #66)
-- **T41**: QEMU T41 2026-10-31 case dec 8/8
+- **T41**: apitest agg5y 2026-11-01 .34 (open-tx-isp next a84b6be2 + OpenIMP next 246bf938, full-order cases run): 8/8 PASS, every call -1/ENOTSUP, arguments untouched, frames still flow
 
 ### IMP_Decoder_PollingFrame
 
@@ -978,19 +978,19 @@ Waits until a decoded picture is ready.
 
 **Returns:** 0 when ready; -1 on timeout, for another channel or when the channel does not exist.
 
-**SoC:** Implemented by OpenIMP on T23. T10, T20 and T21 export the call as a stub that returns -1 with errno ENOTSUP (no JPEG decoder in OpenIMP there); T30 to T41 do not export it.
+**SoC:** Implemented by OpenIMP on T10, T20, T21 and T23 (software decoder). T30 does not export it; T40 and T41 export it as -1 with errno ENOTSUP (no vendor decoder there).
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ❌e | ❌e | ❌e | ❌e | ❌ | · | · | ❌e |
+| ✅ | ✅ | ✅ | ❌e | ❌ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
-- **T20**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
-- **T21**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
+- **T10**: apitest dec-t1x 2026-11-01 .31 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL in the case run; QEMU T10 first: 8/8, frames flow) ...
+- **T20**: apitest dec-t1x 2026-11-01 .107 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T20 first: 8/8, frames flow) ...
+- **T21**: apitest dec-t1x 2026-11-01 .24 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T21 first: 8/8, frames flow) ...
 - **T40**: vendor libimp T40 1.3.1 (uclibc and glibc libimp.so, libimp.a): no IMP_Decoder_* symbol exported (nm -D, strings); the names only exist in the SDK header imp_decoder.h, so the stock library answers a program with an unresolved symbol (checked 2026-10-31, #66)
-- **T41**: QEMU T41 2026-10-31 case dec 8/8
+- **T41**: apitest agg5y 2026-11-01 .34 (open-tx-isp next a84b6be2 + OpenIMP next 246bf938, full-order cases run): 8/8 PASS, every call -1/ENOTSUP, arguments untouched, frames still flow
 
 ### IMP_Decoder_GetFrame
 
@@ -1002,19 +1002,19 @@ Hands out the oldest decoded picture (a pointer to its frame info with address a
 
 **Returns:** -1 when none is ready, for another channel, NULL or when the channel does not exist.
 
-**SoC:** Implemented by OpenIMP on T23. T10, T20 and T21 export the call as a stub that returns -1 with errno ENOTSUP (no JPEG decoder in OpenIMP there); T30 to T41 do not export it.
+**SoC:** Implemented by OpenIMP on T10, T20, T21 and T23 (software decoder). T30 does not export it; T40 and T41 export it as -1 with errno ENOTSUP (no vendor decoder there).
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ❌e | ❌e | ❌e | ❌e | ❌ | · | · | ❌e |
+| ✅ | ✅ | ✅ | ❌e | ❌ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
-- **T20**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
-- **T21**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
+- **T10**: apitest dec-t1x 2026-11-01 .31 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL in the case run; QEMU T10 first: 8/8, frames flow) ...
+- **T20**: apitest dec-t1x 2026-11-01 .107 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T20 first: 8/8, frames flow) ...
+- **T21**: apitest dec-t1x 2026-11-01 .24 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T21 first: 8/8, frames flow) ...
 - **T40**: vendor libimp T40 1.3.1 (uclibc and glibc libimp.so, libimp.a): no IMP_Decoder_* symbol exported (nm -D, strings); the names only exist in the SDK header imp_decoder.h, so the stock library answers a program with an unresolved symbol (checked 2026-10-31, #66)
-- **T41**: QEMU T41 2026-10-31 case dec 8/8
+- **T41**: apitest agg5y 2026-11-01 .34 (open-tx-isp next a84b6be2 + OpenIMP next 246bf938, full-order cases run): 8/8 PASS, every call -1/ENOTSUP, arguments untouched, frames still flow
 
 ### IMP_Decoder_ReleaseFrame
 
@@ -1026,19 +1026,19 @@ Gives a picture back so the buffer can be reused.
 
 **Returns:** -1 for another channel, NULL, or a frame that was not handed out.
 
-**SoC:** Implemented by OpenIMP on T23. T10, T20 and T21 export the call as a stub that returns -1 with errno ENOTSUP (no JPEG decoder in OpenIMP there); T30 to T41 do not export it.
+**SoC:** Implemented by OpenIMP on T10, T20, T21 and T23 (software decoder). T30 does not export it; T40 and T41 export it as -1 with errno ENOTSUP (no vendor decoder there).
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ❌e | ❌e | ❌e | ❌e | ❌ | · | · | ❌e |
+| ✅ | ✅ | ✅ | ❌e | ❌ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
-- **T20**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
-- **T21**: apitest t2xbl 2026-10-31 QEMU (no camera): exported as a stub by design, all eight calls return -1 with errno ENOTSUP (no JPEG decoder in OpenIMP on this SoC)
+- **T10**: apitest dec-t1x 2026-11-01 .31 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL in the case run; QEMU T10 first: 8/8, frames flow) ...
+- **T20**: apitest dec-t1x 2026-11-01 .107 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T20 first: 8/8, frames flow) ...
+- **T21**: apitest dec-t1x 2026-11-01 .24 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T21 first: 8/8, frames flow) ...
 - **T40**: vendor libimp T40 1.3.1 (uclibc and glibc libimp.so, libimp.a): no IMP_Decoder_* symbol exported (nm -D, strings); the names only exist in the SDK header imp_decoder.h, so the stock library answers a program with an unresolved symbol (checked 2026-10-31, #66)
-- **T41**: QEMU T41 2026-10-31 case dec 8/8
+- **T41**: apitest agg5y 2026-11-01 .34 (open-tx-isp next a84b6be2 + OpenIMP next 246bf938, full-order cases run): 8/8 PASS, every call -1/ENOTSUP, arguments untouched, frames still flow
 
 ## System utilities (SU)
 
@@ -1231,12 +1231,12 @@ Opens the six ADC channel nodes `/dev/ingenic_adc_aux_0` to `_5`.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | · | 🔧h | 🔧a |
+| · | · | · | · | · | · | 🔧h | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
 - **T40**: host test tests/core/su_sysutils_test.c (fake ioctl and temp files, 2026-10-31); ported from the vendor libsysutils 1.3.1 disassembly; no camera run yet (the Eufy .184 may have no RTC / ADC / gpio_keys / LED, apitest reports N/A there)
-- **T41**: disassembly of libsysutils 1.2.5 and apitest su area, QEMU T41 2026-10-31 (N/A: no node)
+- **T41**: apitest agg5w 2026-11-01 .34 on a TEST image (kernel with CONFIG_MFD_INGENIC_SADC_V13/_AUX, not in any firmware PR): SU_ADC_Init/EnableChn/GetChnValue/DisableChn/Exit PASS, 6 reload cycles clean
 
 ### SU_ADC_Exit
 

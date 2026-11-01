@@ -892,11 +892,12 @@ The stock T41 libimp of the SDKs we hold does not export these names at all; use
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | · | · | ❌ |
+| · | · | · | · | · | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
 - **T40**: vendor libimp T40 1.3.1 (uclibc and glibc libimp.so, libimp.a): no IMP_EmuFrameSource_* symbol exported (nm -D, strings); the names only exist in the SDK header imp_emu_framesource.h ...
+- **T41**: apitest agg5y 2026-11-01 .34 (open-tx-isp next a84b6be2 + OpenIMP next 246bf938, full-order cases run): case emu 5/5 PASS, every call -1/ENOTSUP, attribute untouched, frames still flow
 
 ## Other
 

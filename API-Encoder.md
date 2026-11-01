@@ -689,11 +689,9 @@ Reads or sets the rate-control block of a channel through a generic pointer.
 
 OpenIMP does not implement these two calls on any SoC, so a program that uses them does not link. Use `SetChnAttrRcMode` and the other rate-control calls of this page.
 
-**SoC:** only in the vendor API of T10, T20
-
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ❌ | ❌ | · | · | · | · | · | · |
+| · | · | · | · | · | · | · | · |
 
 ### IMP_Encoder_SetChnBitRate
 
@@ -834,13 +832,13 @@ T10 and T20: a created H.264 channel hands the pair to the rate controller, whic
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅rt | ✅rt | ⚠c | ✅rt | ? | · | · | · |
+| ✅rt | ✅rt | ✅○ | ✅rt | ? | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest t2xcov 2026-10-29 .31 (API round trip, no visible effect expected)
 - **T20**: apitest t2xcov 2026-10-29 .107 (API round trip, no visible effect expected)
-- **T21**: apitest t2xcov 2026-10-29 .24 (return codes as stock: idle channel 0, channel 99 -1; the pair is kept, the T21 rate control has no trigger yet)
+- **T21**: apitest t2xcov 2026-10-29 .24 (return codes as stock: idle channel 0, channel 99 -1; the pair is kept; the vendor 1.0.33 controller never reads it, host oracle with five different pairs on seven scenarios: 0 differences ...
 - **T23**: apitest agg62 2026-10-31 .30 (API round trip, no visible effect expected)
 
 ### IMP_Encoder_GetChnAveBitrate
@@ -887,13 +885,13 @@ OpenIMP always returns each capture frame as soon as the hardware encoder has co
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | ✅○ | ✅○ | 🔧+ |
+| · | · | · | · | · | ✅○ | ✅○ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest agg59 2026-10-31 .184
-- **T41**: QEMU T41 2026-10-31 case framerel
+- **T41**: apitest agg5y 2026-11-01 .34 (open-tx-isp next a84b6be2 + OpenIMP next 246bf938, full-order cases run): case framerel PASS (0x80040008 uncreated, 0x80040001 channel 8, 1/2 and 1/1 on a running channel ret 0, 10 frames still pulled)
 
 **Difference from the vendor library:** Stored only; the early release of the vendor library is not needed here.
 
@@ -1119,6 +1117,8 @@ OpenIMP keeps the value; only the vendor encoder's reference-structure code read
 
 Tested (tool, date, camera, what was checked):
 
+- **T10**: apitest issue357 2026-11-01 .31 (vendor return codes and read-back, 0 FAIL; effect only in the closed vendor encoder)
+- **T20**: apitest issue357 2026-11-01 .107 (vendor return codes and read-back, 0 FAIL; effect only in the closed vendor encoder)
 - **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: FAIL apitest t30audit 2026-10-31 QEMU (no camera): Encoder_GetChangeRef: ret=-1 ChangeRef = 0; Encoder_SetChangeRef: ret=0 ChangeRef set 1, read back 0
@@ -1144,6 +1144,8 @@ On T21 and T23 the value is also used for the key frame period: the same-scene c
 
 Tested (tool, date, camera, what was checked):
 
+- **T10**: apitest issue357 2026-11-01 .31 (vendor return codes and read-back, 0 FAIL; effect only in the closed vendor encoder)
+- **T20**: apitest issue357 2026-11-01 .107 (vendor return codes and read-back, 0 FAIL; effect only in the closed vendor encoder)
 - **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
 
@@ -1167,6 +1169,9 @@ Vendor T21 1.0.33 hands the flag to its closed encoder (parameter 10, H.264 chan
 
 Tested (tool, date, camera, what was checked):
 
+- **T10**: apitest issue357 2026-11-01 .31 (vendor return codes and read-back, 0 FAIL; effect only in the closed vendor encoder)
+- **T20**: apitest issue357 2026-11-01 .107 (vendor return codes and read-back, 0 FAIL; effect only in the closed vendor encoder)
+- **T21**: apitest issue357 2026-11-01 .24 (vendor return codes and read-back, 0 FAIL; effect only in the closed vendor encoder)
 - **T23**: apitest agg47 2026-10-26 .30
 
 ### IMP_Encoder_Get/SetChnFrmUsedMode
@@ -1500,6 +1505,11 @@ Valid before and after `CreateChn`, which copies the same block in from the rate
 |---|---|---|---|---|---|---|---|
 | ⚠c | ⚠c | · | · | · | · | · | · |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest issue357 2026-11-01 .31 (vendor return codes and read-back, 0 FAIL; effect only in the closed vendor encoder)
+- **T20**: apitest issue357 2026-11-01 .107 (vendor return codes and read-back, 0 FAIL; effect only in the closed vendor encoder)
+
 ### IMP_Encoder_Get/SetChnCrop
 
 ```c
@@ -1517,13 +1527,13 @@ Get on a non-H.264 channel returns zero values. The window is passed to the runn
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| 🔧+ | 🔧+ | 🔧+ | ✅ | ❌ | · | · | · |
+| ✅ | ✅ | ✅ | ✅ | ❌ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest t2xbl 2026-10-31 QEMU (no camera)
-- **T20**: apitest t2xbl 2026-10-31 QEMU (no camera)
-- **T21**: apitest t2xbl 2026-10-31 QEMU (no camera)
+- **T10**: apitest issue357 2026-11-01 .31 (crop 16,16 576x320 read back, SPS visible size 576x320, misaligned/outside/NULL/bad channel -1, crop off restores; stream of the cropped window decodes clean with ffmpeg strict mode and VA-API, 45 frames ...
+- **T20**: apitest issue357 2026-11-01 .107 (crop 16,16 576x320 read back, SPS visible size 576x320, misaligned/outside/NULL/bad channel -1, crop off restores; stream of the cropped window decodes clean with ffmpeg strict mode and VA-API, 45 frames ...
+- **T21**: apitest issue357 2026-11-01 .24 (crop 16,16 576x320 read back, SPS visible size 576x320, misaligned/outside/NULL/bad channel -1, crop off restores; stream of the cropped window decodes clean with ffmpeg strict mode and VA-API, 45 frames ...
 - **T23**: apitest agg47 2026-10-26 .30
 
 **Difference from the vendor library:** T10, T20, T21: the vendor library hands the window to its closed encoder in macroblock units; OpenIMP crops through the SPS of its own Helix encoder (the stream decodes to the window size). The coded picture is still the whole macroblock-aligned picture.
@@ -1574,6 +1584,7 @@ The offset applies from the next IDR picture on (written into the picture parame
 
 Tested (tool, date, camera, what was checked):
 
+- **T10**: apitest issue357 2026-11-01 .31 (vendor return codes and read-back, 0 FAIL; effect only in the closed vendor encoder)
 - **T20**: apitest agg63 2026-10-31 .107
 - **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
@@ -2417,6 +2428,9 @@ Set it before the channel is created.
 
 Tested (tool, date, camera, what was checked):
 
+- **T10**: apitest issue357 2026-11-01 .31 (vendor return codes and read-back, 0 FAIL; effect only in the closed vendor encoder)
+- **T20**: apitest issue357 2026-11-01 .107 (vendor return codes and read-back, 0 FAIL; effect only in the closed vendor encoder)
+- **T21**: apitest issue357 2026-11-01 .24 (vendor return codes and read-back, 0 FAIL; effect only in the closed vendor encoder)
 - **T40**: apitest agg60 2026-10-31 .184: Set on a created channel refused (-1), idle channel 5 set 1 -> get 1, set 0 -> get 0 (API round trip as the vendor); vendor 1.3.1 disassembly match, see note
 
 ### IMP_Encoder_EnableAllNCUDenoise
