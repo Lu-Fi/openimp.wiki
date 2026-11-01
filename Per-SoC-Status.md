@@ -4,14 +4,14 @@
 
 | SoC | Streamer functions that work (RC3 gate) | Matrix, 45 features (✅ / ✅+ / ⚠️ / 🔧 / not applicable) | API functions working (all areas) | Notes |
 |---|---|---|---|---|
-| T10 | 228/228 | 31 / 10 / 0 / 0 / 4 | 272/333 | release SoC; RC3 streamer set complete; real ISP bypass refused (issue 129) |
-| T20 | 228/228 | 31 / 10 / 0 / 0 / 4 | 273/333 | release SoC; RC3 streamer set complete; real ISP bypass refused (issue 129) |
-| T21 | 252/252 | 17 / 25 / 0 / 0 / 3 | 288/333 | release SoC; RC3 streamer set complete; real ISP bypass refused (issue 129) |
-| T23 | 290/290 | 30 / 12 / 1 / 0 / 2 | 391/457 | release SoC; RC3 streamer set complete; real ISP bypass refused (issue 129), no real WDR |
-| T30 | not a gate SoC | 12 in progress, 31 unknown | 0/354 device-tested | no camera: host and QEMU evidence only |
-| T31 | 319/319 | 33 / 9 / 1 / 0 / 2 | 348/406 | release SoC; RC3 streamer set complete (DMIC at API round-trip level); real ISP bypass refused (issue 129); long-term stability still a defect (T31L reset after 52 h without a kernel trace, #94; the last panic record now survives a reset in the RTC scratch register, proven on the T31L and T31X); `isp_memopt=1` default proven 5 days on the T31X (#92) |
-| T40 | 217/217 | 32 / 6 / 0 / 2 / 5 | 330/402 | open driver usable end to end; RC3 streamer set complete (DMIC at API round-trip level); device runs 2026-10-31 and 2026-11-01 (image agg60: PASS 270 / FAIL 0; image agg63: apitest all areas PASS 279, 6/6 reload cycles clean; 0 oops); CPU load vendor-like (ISP busy 1.6 % against 1.4 %, encoder 0.71 % against 0.77 / 0.84 %); open: manual CCM effect, sharpness 4-5 % below the vendor, full vendor comparison pass (#84, paused) |
-| T41 | 253/253 | 34 / 5 / 0 / 0 / 6 | 341/449 | RC3 streamer set complete (DMIC at API round-trip level); ISP bypass: Set 0 works, Set 1 refused with -1, Get stays 0 (issue 125) |
+| T10 | 228/228 | 31 / 10 / 0 / 0 / 4 | 275/333 | release SoC; RC3 streamer set complete; encoder sleeps on the frame-ready event (#151, encoder thread CPU -30 %); real ISP bypass refused (issue 129) |
+| T20 | 228/228 | 31 / 10 / 0 / 0 / 4 | 276/333 | release SoC; RC3 streamer set complete; real ISP bypass refused (issue 129) |
+| T21 | 252/252 | 17 / 25 / 0 / 0 / 3 | 290/333 | release SoC; RC3 streamer set complete; real ISP bypass refused (issue 129) |
+| T23 | 290/290 | 30 / 12 / 1 / 0 / 2 | 399/457 | release SoC; RC3 streamer set complete; encoder sleeps on the frame-ready event (#151, encoder thread CPU -48 %); real ISP bypass refused (issue 129), no real WDR |
+| T30 | not a gate SoC | 12 in progress, 31 unknown | 0/350 device-tested | no camera: host and QEMU evidence only (2026-11-01: driver fixes #174 to #176 proven in QEMU) |
+| T31 | 319/319 | 33 / 9 / 1 / 0 / 2 | 365/406 | release SoC; RC3 streamer set complete (DMIC at API round-trip level); real ISP bypass refused (issue 129); long-term stability still a defect (T31L reset after 52 h without a kernel trace, #94; the last panic record now survives a reset in the RTC scratch register, proven on the T31L and T31X); `isp_memopt=1` default proven 5 days on the T31X (#92) |
+| T40 | 217/217 | 32 / 6 / 0 / 2 / 5 | 334/389 | open driver usable end to end; RC3 streamer set complete (DMIC at API round-trip level); device runs 2026-10-31 and 2026-11-01 (image agg60: PASS 270 / FAIL 0; image agg63: PASS 279, 6/6 reload cycles clean; images agg65b to agg65f: apitest all areas PASS 398 / FAIL 0, 6 reload cycles per image, 0 oops; top-block init #150 and clock teardown at rmmod #152 like the vendor; open: ISP privacy mask on channel 1 #186, ISP draw window #187); CPU load vendor-like (ISP busy 1.6 % against 1.4 %, encoder 0.71 % against 0.77 / 0.84 %); open: manual CCM effect, sharpness 4-5 % below the vendor, full vendor comparison pass (#84, paused) |
+| T41 | 253/253 | 34 / 5 / 0 / 0 / 6 | 358/440 | RC3 streamer set complete (DMIC at API round-trip level); 2026-11-01 camera runs: ISP controls #171/#180/#181 and backlog cells #75/#76/#79 proven, AF statistics (#179) only with the module parameter `t41_af=1` (default off, EPERM); ISP bypass: Set 0 works, Set 1 refused with -1, Get stays 0 (issue 125) |
 
 T32 (QEMU only, no camera) and T33 (planned) are in the matrix but have no OpenIMP build for T32 and no device evidence. The counts are generated from `docs/status/features.yaml` and `docs/FEATURE_MATRIX.md` (OpenIMP `next`).
 

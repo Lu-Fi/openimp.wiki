@@ -25,7 +25,7 @@ codes of that SDK generation instead (for example 0x80020001 for a bad group, 0x
 0x80020008 for a region that does not exist, 0x80020010 for a NULL pointer). Test for "not 0", not for -1, in code
 that runs on both families. The `_ISP` calls always return -1.
 
-Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-10-31. Part of the [API reference](API-Reference).
+Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-01. Part of the [API reference](API-Reference).
 
 ## Contents
 
@@ -83,7 +83,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg59 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -112,7 +112,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg59 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -164,7 +164,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg59 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -193,7 +193,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg59 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: raptor.
@@ -223,7 +223,7 @@ Set it after `CreateGroup` and before the frame source is enabled. The callback 
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest agg59 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 ## Regions
@@ -258,7 +258,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg59 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -289,7 +289,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg59 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -324,7 +324,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg59 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -355,7 +355,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg59 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: raptor.
@@ -382,7 +382,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg59 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor.
@@ -410,7 +410,7 @@ Tells whether a region handle is in use.
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest agg47 2026-10-26 .30
-- **T40**: apitest agg59 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 ### IMP_OSD_RgnRegister_Query
@@ -436,7 +436,7 @@ Tells whether a region is registered in a group.
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest agg47 2026-10-26 .30
-- **T40**: apitest agg59 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 ### IMP_OSD_SetPoolSize
@@ -467,7 +467,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg59 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -506,7 +506,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg59 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -535,7 +535,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg59 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -563,7 +563,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg59 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -596,7 +596,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg59 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -632,7 +632,7 @@ Reserves one of the 8 picture slots of a frame-source channel for an ISP-drawn p
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest isposd 2026-10-27 .30 (open-tx-isp 8cb942a7, #127): luma 111.3 -> 234.0, hide 111.2, destroy, frames flow; stock agg47 ko draws nothing
-- **T40**: apitest agg62 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest agg47 2026-10-28 .34
 
 ### IMP_OSD_SetRgnAttr_PicISP
@@ -661,7 +661,7 @@ On T40 and T41 the picture size of a slot cannot change after the first set; des
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest agg62 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest agg47 2026-10-28 .34
 
 **Difference from the vendor library:** On T23 an odd picture width is refused with -1 (the ISP stops on it; the vendor library accepts it). The vendor takes the picture as it is; OpenIMP copies it into rmem and flushes the cache before the driver sees it.
@@ -706,7 +706,7 @@ Reads back the stored attribute of a slot; `osd_enable` shows whether it is curr
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest isposd 2026-10-27 .30 (open-tx-isp 8cb942a7, #127): luma 111.3 -> 234.0, hide 111.2, destroy, frames flow; stock agg47 ko draws nothing
-- **T40**: apitest agg62 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest agg47 2026-10-28 .34
 
 ### IMP_OSD_ShowRgn_ISP
@@ -752,7 +752,7 @@ Hides the slot if needed, releases its picture memory and frees the slot.
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest isposd 2026-10-27 .30 (open-tx-isp 8cb942a7, #127): luma 111.3 -> 234.0, hide 111.2, destroy, frames flow; stock agg47 ko draws nothing
-- **T40**: apitest agg62 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest agg47 2026-10-28 .34
 
 ### IMP_OSD_SetPoolSize_ISP
@@ -780,7 +780,7 @@ On T40 and T41 the sum of all slot pictures is checked against this size and `Se
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest isposd 2026-10-27 .30 (open-tx-isp 8cb942a7, #127): luma 111.3 -> 234.0, hide 111.2, destroy, frames flow; stock agg47 ko draws nothing
-- **T40**: apitest agg62 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest agg47 2026-10-28 .34
 
 **Difference from the vendor library:** The vendor allocates the pool at `IMP_System_Init`; OpenIMP counts the slot sizes against the latest value instead.
@@ -855,12 +855,12 @@ T23 takes (attr, show) with `_Sec` for the second sensor and `MultiCamera_` vari
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | 🔧a | · | · | 🔧h | ❌e |
+| · | · | · | 🔧a | · | · | 🔧h | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
 - **T23**: picture type works (apitest isposd .30, #127); line/rect/cover draw blocks are stored only, no MSCA draw path yet
-- **T41**: QEMU T41 2026-10-31: vendor codes and the cover type (MaskBlock) work, the line/rect type and Get need DrawBlock (module route 0x80000a0 missing, EPERM)
+- **T41**: apitest agg5u 2026-11-01 .34 (open-tx-isp next e1c958c3 image): line/rect type draws (top edge luma 173.8 -> 0.0, back to 173.8), Get reads the draw block back, cover block 64x64 reads back, vendor error codes for NULL/picture/sensor 2
 
 Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_` prefix.
 
@@ -892,7 +892,7 @@ Every pixel of a cell takes the value of the cell's top-left pixel; chroma stays
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest agg47 2026-10-26 .30
-- **T40**: apitest agg59 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 ### IMP_OSD_Alloc

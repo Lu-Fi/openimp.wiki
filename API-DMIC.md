@@ -19,7 +19,7 @@ Limits: only device 0 and channel 0 exist; at most 4 microphones (T30: one); 16-
 driver's DMIC ioctls dereference a route that does not exist and the kernel oopses, which the vendor library
 does not guard against. Load the audio module with `dmic_enable=1` on a camera that has a DMIC.
 
-Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-10-31. Part of the [API reference](API-Reference).
+Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-01. Part of the [API reference](API-Reference).
 
 ## Contents
 

@@ -14,7 +14,7 @@ starts. At most 16 binds exist at a time.
 fallback test frame, are described on the [FrameSource page](API-FrameSource) and in
 [Beyond the Vendor](Beyond-the-Vendor).
 
-Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-10-31. Part of the [API reference](API-Reference).
+Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-01. Part of the [API reference](API-Reference).
 
 ## Contents
 
@@ -71,7 +71,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg62 2026-10-31 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest agg61 2026-10-31 .26
-- **T40**: apitest agg62 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest agg61 2026-10-31 .34
 
 Used by: prudynt, raptor, timps.
@@ -98,7 +98,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg62 2026-10-31 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest agg61 2026-10-31 .26
-- **T40**: apitest agg62 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest agg61 2026-10-31 .34
 
 Used by: prudynt, raptor, timps.
@@ -134,7 +134,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest rc3gaps2 2026-10-27 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg59 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -163,7 +163,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg59 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -195,7 +195,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg59 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: raptor.
@@ -228,7 +228,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest rc3gaps2 2026-10-27 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg59 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -259,7 +259,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest rc3gaps2 2026-10-27 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg59 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor.
@@ -288,7 +288,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest rc3gaps2 2026-10-27 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg59 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: raptor, timps.
@@ -321,7 +321,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest rc3gaps2 2026-10-27 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg59 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor.
@@ -358,7 +358,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest rc3gaps2 2026-10-27 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg59 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: raptor.
@@ -392,7 +392,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest rc3gaps2 2026-10-27 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg59 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: raptor.
@@ -430,7 +430,7 @@ Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest rc3gaps2 2026-10-27 .30
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg59 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 **Difference from the vendor library:** T41 reserves a real block in rmem, as the vendor library does. T23, T31 and T40 only record the request.
@@ -827,7 +827,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest agg47-cases 2026-10-26 .24
 - **T23**: apitest agg47-cases 2026-10-26 .30
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg47-cases 2026-10-26 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 **Difference from the vendor library:** The vendor library starts with no fields and prints everything it has; OpenIMP is quiet by default so a camera is not flooded.

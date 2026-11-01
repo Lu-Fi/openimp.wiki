@@ -23,7 +23,7 @@ few more calls (digital gain, raw capture, codec select).
 **Audio output tests** on cameras in the OpenIMP test fleet are silence-only; the play path was verified with
 zero-valued frames, not with audible sound.
 
-Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-10-31. Part of the [API reference](API-Reference).
+Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-01. Part of the [API reference](API-Reference).
 
 ## Contents
 
@@ -90,7 +90,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest rc3-cases 2026-10-27 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -119,7 +119,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest rc3-cases 2026-10-27 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -148,7 +148,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest rc3-cases 2026-10-27 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -175,7 +175,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest rc3-cases 2026-10-27 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -202,7 +202,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest rc3-cases 2026-10-27 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -232,7 +232,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest rc3-cases 2026-10-27 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -265,7 +265,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest rc3-cases 2026-10-27 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -301,7 +301,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest rc3-cases 2026-10-27 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -330,7 +330,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest rc3-cases 2026-10-27 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -364,7 +364,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest rc3-cases 2026-10-27 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -394,7 +394,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest rc3-cases 2026-10-27 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -451,7 +451,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest rc3-cases 2026-10-27 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: raptor.
@@ -477,7 +477,7 @@ It uses the same register as `AI_SetVol`; the call made last wins. A failing cod
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 ## AI effects
@@ -512,7 +512,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest rc3-cases 2026-10-27 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -539,7 +539,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest rc3-cases 2026-10-27 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -566,7 +566,7 @@ Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest rc3-cases 2026-10-27 .30
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor.
@@ -598,7 +598,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest rc3-cases 2026-10-27 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -625,7 +625,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest rc3-cases 2026-10-27 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -657,7 +657,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest rc3-cases 2026-10-27 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -684,7 +684,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest rc3-cases 2026-10-27 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -1498,7 +1498,7 @@ Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest rc3-cases 2026-10-27 .30
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: raptor.
@@ -1628,7 +1628,7 @@ Switches on howling suppression, run on every captured frame ahead of the other 
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest rc3-cases 2026-10-27 .30
-- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 ### IMP_AI_DisableHs
@@ -1650,7 +1650,7 @@ Switches howling suppression off.
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest rc3-cases 2026-10-27 .30
-- **T40**: apitest rc3-cases 2026-10-27 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 ### IMP_AI_IMPDBG_Init

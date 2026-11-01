@@ -13,7 +13,7 @@ OpenIMP also offers a fallback frame (a test image delivered while the sensor st
 environment variable `OPENIMP_FALLBACK_FRAME` and the OpenIMP extension `OpenIMP_FrameSource_SetFallback`, see
 [Beyond the Vendor](Beyond-the-Vendor).
 
-Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-10-31. Part of the [API reference](API-Reference).
+Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-01. Part of the [API reference](API-Reference).
 
 ## Contents
 
@@ -77,7 +77,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg62 2026-10-31 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest agg61 2026-10-31 .26
-- **T40**: apitest agg62 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest agg61 2026-10-31 .34
 
 Used by: prudynt, raptor, timps.
@@ -106,7 +106,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg62 2026-10-31 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest agg61 2026-10-31 .26
-- **T40**: apitest agg62 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest agg61 2026-10-31 .34
 
 Used by: prudynt, raptor, timps.
@@ -137,7 +137,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg62 2026-10-31 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest agg61 2026-10-31 .26
-- **T40**: apitest agg62 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest agg61 2026-10-31 .34
 
 Used by: prudynt, raptor, timps.
@@ -166,7 +166,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg62 2026-10-31 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest agg61 2026-10-31 .26
-- **T40**: apitest agg62 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest agg61 2026-10-31 .34
 
 Used by: prudynt, raptor, timps.
@@ -205,7 +205,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg59 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -275,7 +275,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg59 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest rc3gaps2 libimp swap 2026-10-27 .34 (depth semantics of the vendor 1.2.5 GetFrame: depth 0 -> no frame, N held, third waits 2 s -> 0x80012000)
 
 Used by: prudynt, raptor, timps.
@@ -311,7 +311,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg59 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: raptor, timps.
@@ -342,7 +342,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg59 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: raptor, timps.
@@ -367,7 +367,7 @@ Variant of `GetFrame` for T40 and T41 that takes a frame straight from the captu
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest agg59 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 See also: [`IMP_FrameSource_ReleaseFrameEx`](#imp_framesource_releaseframeex)
@@ -390,7 +390,7 @@ Gives back a frame obtained with `GetFrameEx`; it does the same as `ReleaseFrame
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest agg59 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 See also: [`IMP_FrameSource_GetFrameEx`](#imp_framesource_getframeex)
@@ -428,7 +428,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg59 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: raptor.
@@ -492,7 +492,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg59 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor.
@@ -531,7 +531,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg62 2026-10-31 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest agg61 2026-10-31 .26
-- **T40**: apitest agg62 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest agg61 2026-10-31 .34
 
 Used by: raptor.
@@ -568,7 +568,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg62 2026-10-31 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest agg61 2026-10-31 .26
-- **T40**: apitest agg62 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest agg61 2026-10-31 .34
 
 Used by: raptor.
@@ -607,7 +607,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg59 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: raptor.
@@ -675,7 +675,7 @@ The call only stores the attribute in the channel; `EnableChn` applies it, so a 
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest agg59 2026-10-31 .184
+- **T40**: apitest agg65e 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: raptor.
