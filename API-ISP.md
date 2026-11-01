@@ -80,7 +80,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg62 2026-10-31 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest agg61 2026-10-31 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest agg61 2026-10-31 .34
 
 Used by: prudynt, raptor, timps.
@@ -111,7 +111,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg62 2026-10-31 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest agg61 2026-10-31 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest agg61 2026-10-31 .34
 
 Used by: prudynt, raptor, timps.
@@ -146,7 +146,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg62 2026-10-31 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest agg61 2026-10-31 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest agg61 2026-10-31 .34
 
 Used by: prudynt, raptor, timps.
@@ -177,7 +177,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg62 2026-10-31 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest agg61 2026-10-31 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest agg61 2026-10-31 .34
 
 Used by: prudynt, raptor, timps.
@@ -208,7 +208,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg62 2026-10-31 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest agg61 2026-10-31 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest agg61 2026-10-31 .34
 
 Used by: prudynt, raptor, timps.
@@ -237,7 +237,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg62 2026-10-31 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest agg61 2026-10-31 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest agg61 2026-10-31 .34
 
 Used by: prudynt, raptor, timps.
@@ -268,7 +268,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg62 2026-10-31 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest agg61 2026-10-31 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest agg61 2026-10-31 .34
 
 Used by: prudynt, raptor, timps.
@@ -297,7 +297,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg62 2026-10-31 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest agg61 2026-10-31 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest agg61 2026-10-31 .34
 
 Used by: prudynt, raptor, timps.
@@ -332,7 +332,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: FAIL apitest t30audit 2026-10-31 QEMU (no camera): ret=-1 same 25/1 written, read back 25/1
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -363,7 +363,7 @@ Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: raptor, timps.
@@ -794,7 +794,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: FAIL apitest t30audit 2026-10-31 QEMU (no camera): ISP_Tuning_GetAntiFlickerAttr: ret=-1 attr 0; ISP_Tuning_SetAntiFlickerAttr: ret=0 same 0 written, read back 0
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -930,7 +930,7 @@ Pointer pass-through: the public structure goes to the ISP driver unchanged. Con
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 
 ### IMP_ISP_Tuning_Get/SetAeConvergeStep
 
@@ -1070,7 +1070,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: FAIL apitest t30audit 2026-10-31 QEMU (no camera): ISP_Tuning_GetAeWeight: ret=-1 weight[7][7] 0
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor.
@@ -1545,7 +1545,7 @@ Pointer pass-through: the public structure goes to the ISP driver unchanged. Ope
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 
 ### IMP_ISP_Tuning_Get/SetAwbWeight
 
@@ -1572,7 +1572,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: FAIL apitest t30audit 2026-10-31 QEMU (no camera): ISP_Tuning_GetAwbWeight: ret=-1 weight[7][7] 0
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor.
@@ -1819,7 +1819,7 @@ Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-26 .31
 - **T30**: FAIL apitest t30audit 2026-10-31 QEMU (no camera): ISP_Tuning_Awb_GetRgbCoefft: ret=-1 r 0 g 0 b 0; ISP_Tuning_Awb_SetRgbCoefft: ret=-1 rt: same value written (set ret -1), read back equal; R x1.5: V 129.10 -> 129.98 (AWB may pull it back) ...
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: raptor.
@@ -1988,7 +1988,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest agg47 2026-10-26 .34
 
 Used by: prudynt, raptor, timps.
@@ -2020,7 +2020,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: FAIL QEMU T30 2026-10-31 (no camera), see note
 - **T31**: apitest agg47 2026-10-26 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest agg47 2026-10-26 .34
 
 Used by: prudynt, raptor, timps.
@@ -2051,7 +2051,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: QEMU T30 2026-10-31 (no camera), see note
 - **T31**: apitest agg47 2026-10-26 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest agg47 2026-10-26 .34
 
 Used by: prudynt, raptor, timps.
@@ -2116,7 +2116,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: QEMU T30 2026-10-31 (no camera), see note
 - **T31**: apitest agg47 2026-10-26 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -2251,7 +2251,7 @@ T40 and T41. The table is passed to the driver as it is. On T40 the Get is devic
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor.
@@ -2342,7 +2342,7 @@ The library converts between the public floating-point matrix and the driver blo
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 ### IMP_ISP_Get/SetCsccrMode
@@ -2424,7 +2424,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest apitest-cov 2026-10-27 .24
 - **T23**: apitest apitest-cov 2026-10-27 .30
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: raptor.
@@ -2968,7 +2968,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: FAIL apitest t30audit 2026-10-31 QEMU (no camera): ISP_Tuning_GetISPRunningMode: ret=0 mode 0 (day requested at start); ISP_Tuning_SetISPRunningMode: ret=-1 set 1, read back 0
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -3202,7 +3202,7 @@ Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest agg47 stock 2026-10-27 .30 (API round trip, no visible effect expected)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26 (API round trip, no visible effect expected)
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest agg47 2026-10-26 .34
 
 Used by: raptor, timps.
@@ -3476,7 +3476,7 @@ The structure goes to the driver and back unchanged. T40 and T41 take the video 
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest rc3gaps2 2026-10-27 .30
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_` prefix.
@@ -3654,7 +3654,7 @@ Reads the WDR mode the library last set.
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: raptor.
@@ -3757,7 +3757,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: raptor.
@@ -3817,7 +3817,7 @@ Pointer pass-through: the block goes to the ISP driver unchanged and its layout 
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest agg5u 2026-11-01 .34: OpenIMP pass-through done (vendor codes, sizes checked); the open-tx-isp T41 module answers EPERM (-4090): the AF statistics path is not ported there (open-tx-isp #179, a separate stability item: AF block stays off)
 
 ### IMP_ISP_Tuning_GetAfStatistics
@@ -3845,7 +3845,7 @@ Pointer pass-through: control 0x8000031, 0x1518 bytes. T41 return codes: -4087 N
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest agg5u 2026-11-01 .34: OpenIMP pass-through done (vendor codes, sizes checked); the open-tx-isp T41 module answers EPERM (-4090): the AF statistics path is not ported there (open-tx-isp #179, a separate stability item: AF block stays off)
 
 ### IMP_ISP_Tuning_GetAfZone
@@ -3947,7 +3947,7 @@ The first word of the attribute is the timeout. The wait happens outside the lib
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 ### IMP_ISP_Tuning_GetAeLuma
@@ -4085,7 +4085,7 @@ Pointer pass-through: the public structure goes to the ISP driver unchanged. T40
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest issue-90 runtime swap 2026-10-27 .34 (open-tx-isp 42691882 + OpenIMP c34c0196): 256-bin sum = 2880x1620, 5-bin split follows histThresh, zones 1..226
 
 ### IMP_ISP_Tuning_GetAEEvList
@@ -4217,7 +4217,7 @@ Pointer pass-through: the public structure goes to the ISP driver unchanged. T40
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 ### IMP_ISP_Tuning_GetAwbStatistics
@@ -4245,7 +4245,7 @@ T40 and T41 only. The symbol `OpenIMP_Cap_AwbStatistics` (int, 1) exists in a li
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: timps.
@@ -4307,7 +4307,7 @@ Pointer pass-through: the public structure goes to the ISP driver unchanged. Con
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest issue-90 runtime swap 2026-10-27 .34 (open-tx-isp 42691882 + OpenIMP c34c0196): 256-bin sum = 2880x1620, 5-bin split follows histThresh, zones 1..226
 
 ## OSD, masks and drawing
@@ -4447,11 +4447,11 @@ Set converts the RGB colour of every enabled line, range or window unit to YUV i
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | · | ❌e | · |
+| · | · | · | · | · | · | ✅ | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: FAIL apitest agg65e 2026-11-01 .184: ISP_GetDrawAttr: set rc=0 get rc=0 (G=255 type=0) off rc=0; top edge Y/U/V before 89.1/188.6/184.1, drawn 89.1/188.6/184.2, off 89.1/188.6/184.1; ISP_SetDrawAttr: set rc=0 get rc=0 (G=255 type=0) off rc=0 ...
+- **T40**: apitest agg65k 2026-11-01 .184
 
 ### IMP_ISP_Get/SetOSDAttr
 
@@ -4665,7 +4665,7 @@ Reads back the attributes of an ISP OSD region; `osd_enable` shows whether it is
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest isposd 2026-10-27 .30 (open-tx-isp 8cb942a7, #127): luma 111.3 -> 234.0, hide 111.2, destroy, frames flow; stock agg47 ko draws nothing
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest agg47 2026-10-28 .34
 
 ### IMP_ISP_Tuning_ShowOsdRgn
@@ -4824,7 +4824,7 @@ T40: reads the bypass flag stored by `SetISPBypass` (0 before the first Set).
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 
 ### IMP_ISP_Bypass_Bind
 

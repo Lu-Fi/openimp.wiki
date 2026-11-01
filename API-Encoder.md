@@ -75,7 +75,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -104,7 +104,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -138,7 +138,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -169,7 +169,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -201,7 +201,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -228,7 +228,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -257,7 +257,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -286,7 +286,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -325,7 +325,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -368,7 +368,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -402,7 +402,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -438,7 +438,7 @@ Tested (tool, date, camera, what was checked):
 
 - **T21**: apitest agg63 2026-10-31 .24
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 
 ### IMP_Encoder_FlushStream
 
@@ -462,7 +462,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor.
@@ -491,7 +491,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: raptor.
@@ -528,7 +528,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: raptor, timps.
@@ -561,7 +561,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor.
@@ -603,7 +603,7 @@ Start from this and then change the fields you need.
 Tested (tool, date, camera, what was checked):
 
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest agg61 2026-10-31 .34
 
 Used by: timps.
@@ -632,7 +632,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: raptor.
@@ -667,7 +667,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: raptor, timps.
@@ -721,7 +721,7 @@ The bitrate fields of the attribute structures (`uTargetBitRate`, `outBitRate`) 
 Tested (tool, date, camera, what was checked):
 
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: timps.
@@ -928,7 +928,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor.
@@ -988,7 +988,7 @@ T23 and T30 only carry the GOP length (the maximum GOP of the rate-control attri
 Tested (tool, date, camera, what was checked):
 
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 ### IMP_Encoder_SetChnGopLength
@@ -1012,7 +1012,7 @@ On T41 the length is combined with the same-scene count of the GOP attribute (`u
 Tested (tool, date, camera, what was checked):
 
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 ### IMP_Encoder_RequestIDR
@@ -1039,7 +1039,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -1243,7 +1243,7 @@ On T41 the values are clamped to what the hardware accepts.
 Tested (tool, date, camera, what was checked):
 
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: timps.
@@ -1393,7 +1393,7 @@ On T40 the function can be switched off with `OPENIMP_T40_ROI=0`; see the status
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: docs/ROI.md T41 device tests (roitest .32/.34, 2026-10-18, FixQP 2026-10-24)
 
 **Difference from the vendor library:** Better than the vendor on T41.
@@ -1641,7 +1641,7 @@ A `userDataSize` above 128 is cut to 128 in your structure (and logged). The mod
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 
 **Difference from the vendor library:** On IDR pictures of T40 the SEI may be left out, because the header area holds the parameter sets twice.
 
@@ -1846,7 +1846,7 @@ On T40 and T41 the context runs the same codec as a bound channel, so rate contr
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest agg47 2026-10-26 .30
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: timps.
@@ -1881,7 +1881,7 @@ Use frame memory from `VbmAlloc` where possible. On T40/T41 a frame outside rese
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest agg47 2026-10-26 .30
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: timps.
@@ -1907,7 +1907,7 @@ Destroys the context and frees its resources.
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest agg47 2026-10-26 .30
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: timps.
@@ -2058,7 +2058,7 @@ Allocates a physically contiguous buffer from reserved memory that the YUV and J
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest agg47 2026-10-26 .30
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: timps.
@@ -2082,7 +2082,7 @@ Frees a buffer from `VbmAlloc`. A NULL pointer is ignored.
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest agg47 2026-10-26 .30
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: timps.
@@ -2106,7 +2106,7 @@ Converts a virtual address of such a buffer to its physical address. Returns 0 f
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest agg47 2026-10-26 .30
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: timps.
@@ -2130,7 +2130,7 @@ Converts the physical address of a `VbmAlloc` buffer back to the virtual one. Re
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest agg47 2026-10-26 .30
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 ### IMP_Encoder_VbmAlloc_Ex
@@ -2205,7 +2205,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: raptor.
@@ -2232,7 +2232,7 @@ Set it before `CreateChn`; it should hold several key frames at your bitrate.
 Tested (tool, date, camera, what was checked):
 
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 ### IMP_Encoder_SetbufshareChn
@@ -2260,7 +2260,7 @@ In OpenIMP the value is only stored; a channel always has its own buffers. When 
 Tested (tool, date, camera, what was checked):
 
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: prudynt, raptor.
@@ -2367,7 +2367,7 @@ Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg65e 2026-11-01 .184
+- **T40**: apitest agg65k 2026-11-01 .184
 - **T41**: apitest rc3gaps2 2026-10-27 .34
 
 Used by: raptor.
