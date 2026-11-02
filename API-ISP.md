@@ -1257,14 +1257,14 @@ Register before `IMP_ISP_EnableSensor`. `DisableSensor` unregisters the algorith
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | 🔧a | · | 🔧a | ❌e | ❌e |
+| · | · | · | 🔧a | · | 🔧a | ✅ | ❌e |
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest customalgo_t40 in QEMU T40 2026-10-31 (agg59 ko): open ioctl ok and init attribute delivered (max integration time 2241), handle() called 0 times in 3 s, DisableSensor -> AWB close ioctl 0xc0045426 oops in tx_isp_t40 ...
+- **T40**: apitest customalgo_t40 on the T40 test camera 2026-11-02 (runtime swap of the open-tx-isp module, dead-man armed): customalgo_ae_effect_t40 and customalgo_awb_effect_t40 PASS (numbers in the note), open/close 1 of 1, handle ~190 calls each, 0 oops ...
 - **T41**: QEMU T41 2026-10-31 case t41isp
 
-**Difference from the vendor library:** T40 takes the sensor number first, `IMP_ISP_SetAeAlgoFunc(IMPVI_NUM num, IMPISPAeAlgoFunc *)`; a NULL record or a sensor above 3 gives -1. The calls are switched off by default on T40 (-1 with errno ENOTSUP) and need `OPENIMP_ISP_ALGO_FUNC=1`: no statistics reached the callback in QEMU yet, so the feature is not offered until a camera run shows the callbacks working (the former AWB-close oops of the open driver is fixed, open-tx-isp #173). When on, EnableSensor registers the record with the driver, runs `open` with the init attribute the driver fills in, and starts one worker thread (sensors 0 and 1) that calls `handle` for each statistics event and returns the attribute; `SetSensorFPS` calls `notify`.
+**Difference from the vendor library:** T40 takes the sensor number first, `IMP_ISP_SetAeAlgoFunc(IMPVI_NUM num, IMPISPAeAlgoFunc *)`; a NULL record or a sensor above 3 gives -1. The calls are on by default on T40 (`OPENIMP_ISP_ALGO_FUNC=0` switches them off: -1 with errno ENOTSUP, nothing is registered); they need an open-tx-isp T40 module with the #65 fixes. The callback results are applied: on the T40 test camera an AE library requesting a short exposure time (1/6) darkened the picture to 0.4x, a 4x analog gain brightened it, and the previous exposure came back through the library; the open driver commits the result like its own exposure loop (integration time clamped to the sensor range, analog gain to the nearest ladder step, the remainder as ISP digital gain). EnableSensor registers the record with the driver, runs `open` with the init attribute the driver fills in, and starts one worker thread (sensors 0 and 1) that calls `handle` for each statistics event and returns the attribute; `SetSensorFPS` calls `notify`.
 
 ### IMP_ISP_Tuning_Get/SetFaceAe
 
@@ -1888,14 +1888,14 @@ Register before `IMP_ISP_EnableSensor`; `DisableSensor` unregisters it. T41: not
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | 🔧a | · | 🔧a | ❌e | ❌e |
+| · | · | · | 🔧a | · | 🔧a | ✅ | ❌e |
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest customalgo_t40 in QEMU T40 2026-10-31 (agg59 ko): open ioctl ok and init attribute delivered (max integration time 2241), handle() called 0 times in 3 s, DisableSensor -> AWB close ioctl 0xc0045426 oops in tx_isp_t40 ...
+- **T40**: apitest customalgo_t40 on the T40 test camera 2026-11-02 (runtime swap of the open-tx-isp module, dead-man armed): customalgo_ae_effect_t40 and customalgo_awb_effect_t40 PASS (numbers in the note), open/close 1 of 1, handle ~190 calls each, 0 oops ...
 - **T41**: QEMU T41 2026-10-31 case t41isp
 
-**Difference from the vendor library:** T40: `IMP_ISP_SetAwbAlgoFunc(IMPVI_NUM num, IMPISPAwbAlgoFunc *)`, switched off by default (-1 / ENOTSUP, `OPENIMP_ISP_ALGO_FUNC=1`), same reason as `SetAeAlgoFunc`.
+**Difference from the vendor library:** T40: `IMP_ISP_SetAwbAlgoFunc(IMPVI_NUM num, IMPISPAwbAlgoFunc *)`, on by default like `SetAeAlgoFunc` (`OPENIMP_ISP_ALGO_FUNC=0` switches it off). The returned R/B gains are applied as a manual white balance (strong red gain: Cb down / Cr up, strong blue gain the other way, measured on the T40 test camera in day mode) and held until `DisableSensor`, which gives the automatic white balance back; `handle` is still called every statistics event while the gains are held.
 
 ### IMP_ISP_Tuning_Get/SetFaceAwb
 

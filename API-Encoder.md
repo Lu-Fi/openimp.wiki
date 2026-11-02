@@ -1107,18 +1107,18 @@ Reads or sets the switch for changing the reference picture.
 
 **Returns:** The setter returns 0 for a created channel and -1 for one that does not exist (T20: -1 also for a started channel). The getter returns 0, also for a channel that does not exist (T20: -1).
 
-OpenIMP keeps the value; only the vendor encoder's reference-structure code reads it, so there is no visible effect on the Helix encoder.
+On T10 and T20 (skip types H1M_FALSE and H1M_TRUE) a base picture that the rate controller asks to code again is coded a second time with the previous picture as reference and the smaller of the two tries is kept, as the vendor (docs/T20_HSKIP.md); on T20 the new value counts from the next picture, on T10 from the next rate-control set-up. Other SoCs only keep the value.
 
 **SoC:** not in the vendor API of T31, T40, T41
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ⚠c | ⚠c | ✅ | ✅ | ❌e | · | · | · |
+| ✅ | ✅ | ✅ | ✅ | ❌e | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest issue357 2026-11-01 .31 (vendor return codes and read-back, 0 FAIL; effect only in the closed vendor encoder)
-- **T20**: apitest issue357 2026-11-01 .107 (vendor return codes and read-back, 0 FAIL; effect only in the closed vendor encoder)
+- **T10**: changeref 2026-11-02 .31: per-picture structure vs the vendor library on the same camera (SMART H1M_FALSE / H1M_TRUE, flag on and off, CBR): 7 / 8 list modifications against 7 / 8 (H1M_FALSE), 9+12 against 9+12 (H1M_TRUE) ...
+- **T20**: changeref 2026-11-02 .107: per-picture structure vs the vendor library on the same camera (SMART H1M_FALSE / H1M_TRUE, flag on and off, CBR): flag off and CBR identical ...
 - **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: FAIL apitest t30audit 2026-10-31 QEMU (no camera): Encoder_GetChangeRef: ret=-1 ChangeRef = 0; Encoder_SetChangeRef: ret=0 ChangeRef set 1, read back 0
@@ -1134,18 +1134,18 @@ Reads or sets the hierarchical skip attribute (skip type, same-scene count and r
 
 **Returns:** 0 on success, -1 for an invalid channel, a NULL pointer, a skip type above the channel's `maxHSkipType`, or (T20 and T10 only) a channel that was never created.
 
-On T21 and T23 the value is also used for the key frame period: the same-scene count sets the IDR period in GOPs for the skip types N1X and H1M, and a change makes the encoder code a new IDR and restart rate control. The skip reference structure itself is not coded on the Helix path of these SoCs. On T10, T20 and T30 the value is only stored. On an idle channel Get answers all zero (T21, T30). Reading before the channel exists is an error on T20.
+T10 and T20 code the vendor reference structure (skip types N2X, N4X, HN1, H1M): base pictures predict from a long-term picture, the pictures in between are drop-able (a client that drops them still decodes), and for N1X and H1M the same-scene count sets the IDR period in GOPs. A new value starts with the next IDR picture (as the vendor), the structure needs three picture buffers for the types above N2X, and with `bEnableScenecut` a base picture of the H1M types that is larger than the last IDR picture, at a whole second, is coded again as an IDR picture (docs/T20_HSKIP.md). On T21 and T23 the same-scene count sets the IDR period in GOPs for the skip types N1X and H1M, and a change makes the encoder code a new IDR and restart rate control; the skip reference structure itself is not coded there. On T30 the value is only stored. On an idle channel Get answers all zero (T21, T30). Reading before the channel exists is an error on T20.
 
 **SoC:** not in the vendor API of T31, T40, T41
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ⚠c | ⚠c | ✅ | ✅ | ⚠c | · | · | · |
+| ✅ | ✅ | ✅ | ✅ | ⚠c | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest issue357 2026-11-01 .31 (vendor return codes and read-back, 0 FAIL; effect only in the closed vendor encoder)
-- **T20**: apitest issue357 2026-11-01 .107 (vendor return codes and read-back, 0 FAIL; effect only in the closed vendor encoder)
+- **T10**: hskip 2026-11-02 .31: OEM reference structure coded (skip types 0..6, m/n, maxSameSceneCnt, run-time Set at the next IDR); per-picture structure (NAL ref_idc, slice type, frame_num, list modification, MMCO ...
+- **T20**: hskip 2026-11-02 .107: OEM reference structure coded (skip types 0..6, m/n, maxSameSceneCnt, run-time Set at the next IDR); per-picture structure (NAL ref_idc, slice type, frame_num, list modification, MMCO ...
 - **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
 
@@ -1157,20 +1157,20 @@ int IMP_Encoder_SetChnHSkipBlackEnhance(int encChn, const int bBlackEnhance);
 
 Sets the black enhancement flag of the skip mode.
 
-**Returns:** -1 for an invalid channel, otherwise 0 (the flag is kept; the Helix path codes no skip structure).
+**Returns:** -1 for an invalid channel, otherwise 0.
 
-Vendor T21 1.0.33 hands the flag to its closed encoder (parameter 10, H.264 channel only) and keeps a copy in the channel record; OpenIMP keeps the flag in the channel attribute only, because the Helix path codes no skip structure, so there is no visible effect.
+T10 and T20: with a skip structure running, the drop-able pictures are coded as all-skip slices at QP 0 (21 bytes at 640x360, the decoder repeats the reference picture), from the next picture on, as the vendor. Vendor T21 1.0.33 hands the flag to its closed encoder (parameter 10, H.264 channel only); on T21 and the other SoCs OpenIMP keeps the flag in the channel attribute only, because the Helix path codes no skip structure there.
 
 **SoC:** not in the vendor API of T31, T40, T41
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ⚠c | ⚠c | ⚠c | ✅ | ⚠c | · | · | · |
+| ✅ | ✅ | ⚠c | ✅ | ⚠c | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest issue357 2026-11-01 .31 (vendor return codes and read-back, 0 FAIL; effect only in the closed vendor encoder)
-- **T20**: apitest issue357 2026-11-01 .107 (vendor return codes and read-back, 0 FAIL; effect only in the closed vendor encoder)
+- **T10**: hskip 2026-11-02 .31: black enhancement as the vendor: the drop-able pictures are all-skip slices at QP 0, 21 bytes at 640x360 as the vendor (slice data byte-identical for 635 macroblock counts under the emulator, tests/hskip) ...
+- **T20**: hskip 2026-11-02 .107: black enhancement as the vendor: the drop-able pictures are all-skip slices at QP 0, 21 bytes at 640x360 as the vendor (slice data byte-identical for 635 macroblock counts under the emulator, tests/hskip) ...
 - **T21**: apitest issue357 2026-11-01 .24 (vendor return codes and read-back, 0 FAIL; effect only in the closed vendor encoder)
 - **T23**: apitest agg47 2026-10-26 .30
 
