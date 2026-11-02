@@ -23,7 +23,7 @@ few more calls (digital gain, raw capture, codec select).
 **Audio output tests** on cameras in the OpenIMP test fleet are silence-only; the play path was verified with
 zero-valued frames, not with audible sound.
 
-Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-01. Part of the [API reference](API-Reference).
+Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-02. Part of the [API reference](API-Reference).
 
 ## Contents
 

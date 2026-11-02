@@ -13,7 +13,7 @@ are `FIXQP`, `CBR`, `VBR`, `CAPPED_VBR` and `CAPPED_QUALITY` (some SoCs also `SM
 library (closed-loop capped modes, HEVC on T31, telemetry) is collected in [Beyond the Vendor](Beyond-the-Vendor).
 Calls whose status is `·` on a SoC do not exist in that SoC's vendor library.
 
-Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-01. Part of the [API reference](API-Reference).
+Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-02. Part of the [API reference](API-Reference).
 
 ## Contents
 
@@ -22,7 +22,7 @@ Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-01. Part of the [
 - [Channel attributes and defaults](#channel-attributes-and-defaults) (3)
 - [Rate control](#rate-control) (9)
 - [GOP, key frames and frame rate](#gop-key-frames-and-frame-rate) (11)
-- [Quantiser, regions and picture quality](#quantiser-regions-and-picture-quality) (14)
+- [Quantiser, regions and picture quality](#quantiser-regions-and-picture-quality) (16)
 - [H.264 and H.265 options](#h264-and-h265-options) (7)
 - [JPEG](#jpeg) (4)
 - [Unbound encoding of own frames (YUV interface)](#unbound-encoding-of-own-frames-yuv-interface) (15)
@@ -1107,7 +1107,7 @@ Reads or sets the switch for changing the reference picture.
 
 **Returns:** The setter returns 0 for a created channel and -1 for one that does not exist (T20: -1 also for a started channel). The getter returns 0, also for a channel that does not exist (T20: -1).
 
-On T10 and T20 (skip types H1M_FALSE and H1M_TRUE) a base picture that the rate controller asks to code again is coded a second time with the previous picture as reference and the smaller of the two tries is kept, as the vendor (docs/T20_HSKIP.md); on T20 the new value counts from the next picture, on T10 from the next rate-control set-up. Other SoCs only keep the value.
+On T10 and T20 (skip types H1M_FALSE and H1M_TRUE) a base picture that the rate controller asks to code again is coded a second time with the previous picture as reference and the smaller of the two tries is kept, as the vendor (docs/T20_HSKIP.md); on T20 the new value counts from the next picture, on T10 from the next rate-control set-up. On T21 the flag has no effect in the vendor either (the second try is never requested by its rate controller, docs/T21_HSKIP.md): the value is kept and read back with the vendor return codes. Other SoCs only keep the value.
 
 **SoC:** not in the vendor API of T31, T40, T41
 
@@ -1119,7 +1119,7 @@ Tested (tool, date, camera, what was checked):
 
 - **T10**: changeref 2026-11-02 .31: per-picture structure vs the vendor library on the same camera (SMART H1M_FALSE / H1M_TRUE, flag on and off, CBR): 7 / 8 list modifications against 7 / 8 (H1M_FALSE), 9+12 against 9+12 (H1M_TRUE) ...
 - **T20**: changeref 2026-11-02 .107: per-picture structure vs the vendor library on the same camera (SMART H1M_FALSE / H1M_TRUE, flag on and off, CBR): flag off and CBR identical ...
-- **T21**: apitest agg63 2026-10-31 .24
+- **T21**: hskip 2026-11-02 .24 vs the vendor libimp 1.0.33 on the same camera: SetChangeRef on/off identical streams in structure (0 differing pictures), as the vendor has no second try on T21 (oracle: flag never set over 6952 judge calls); apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: FAIL apitest t30audit 2026-10-31 QEMU (no camera): Encoder_GetChangeRef: ret=-1 ChangeRef = 0; Encoder_SetChangeRef: ret=0 ChangeRef set 1, read back 0
 
@@ -1134,7 +1134,7 @@ Reads or sets the hierarchical skip attribute (skip type, same-scene count and r
 
 **Returns:** 0 on success, -1 for an invalid channel, a NULL pointer, a skip type above the channel's `maxHSkipType`, or (T20 and T10 only) a channel that was never created.
 
-T10 and T20 code the vendor reference structure (skip types N2X, N4X, HN1, H1M): base pictures predict from a long-term picture, the pictures in between are drop-able (a client that drops them still decodes), and for N1X and H1M the same-scene count sets the IDR period in GOPs. A new value starts with the next IDR picture (as the vendor), the structure needs three picture buffers for the types above N2X, and with `bEnableScenecut` a base picture of the H1M types that is larger than the last IDR picture, at a whole second, is coded again as an IDR picture (docs/T20_HSKIP.md). On T21 and T23 the same-scene count sets the IDR period in GOPs for the skip types N1X and H1M, and a change makes the encoder code a new IDR and restart rate control; the skip reference structure itself is not coded there. On T30 the value is only stored. On an idle channel Get answers all zero (T21, T30). Reading before the channel exists is an error on T20.
+T10 and T20 code the vendor reference structure (skip types N2X, N4X, HN1, H1M): base pictures predict from a long-term picture, the pictures in between are drop-able (a client that drops them still decodes), and for N1X and H1M the same-scene count sets the IDR period in GOPs. A new value starts with the next IDR picture (as the vendor), the structure needs three picture buffers for the types above N2X, and with `bEnableScenecut` a base picture of the H1M types that is larger than the last IDR picture, at a whole second, is coded again as an IDR picture (docs/T20_HSKIP.md). T21 codes the same structure in SMART rate control only (as the vendor: every other mode clears the skip attributes and sets the same-scene count to 1); N1X and N2X use three picture buffers and the encoder leaves the shared reference ring for separate pictures when a structure starts (docs/T21_HSKIP.md). On T23 the same-scene count sets the IDR period in GOPs for the skip types N1X and H1M, and a change makes the encoder code a new IDR and restart rate control; the skip reference structure itself is not coded there. On T30 the value is only stored. On an idle channel Get answers all zero (T21, T30). Reading before the channel exists is an error on T20.
 
 **SoC:** not in the vendor API of T31, T40, T41
 
@@ -1146,7 +1146,7 @@ Tested (tool, date, camera, what was checked):
 
 - **T10**: hskip 2026-11-02 .31: OEM reference structure coded (skip types 0..6, m/n, maxSameSceneCnt, run-time Set at the next IDR); per-picture structure (NAL ref_idc, slice type, frame_num, list modification, MMCO ...
 - **T20**: hskip 2026-11-02 .107: OEM reference structure coded (skip types 0..6, m/n, maxSameSceneCnt, run-time Set at the next IDR); per-picture structure (NAL ref_idc, slice type, frame_num, list modification, MMCO ...
-- **T21**: apitest agg63 2026-10-31 .24
+- **T21**: hskip 2026-11-02 .24 vs the vendor libimp 1.0.33 on the same camera (LD_LIBRARY_PATH, FrameSource ch0 1920x1080 15 fps, SMART 200 kbit/s, 130 pictures per scenario): per-picture structure (NAL ref_idc, slice type, frame_num, list modification, MMCO ...
 - **T23**: apitest agg47 2026-10-26 .30
 
 ### IMP_Encoder_SetChnHSkipBlackEnhance
@@ -1159,19 +1159,19 @@ Sets the black enhancement flag of the skip mode.
 
 **Returns:** -1 for an invalid channel, otherwise 0.
 
-T10 and T20: with a skip structure running, the drop-able pictures are coded as all-skip slices at QP 0 (21 bytes at 640x360, the decoder repeats the reference picture), from the next picture on, as the vendor. Vendor T21 1.0.33 hands the flag to its closed encoder (parameter 10, H.264 channel only); on T21 and the other SoCs OpenIMP keeps the flag in the channel attribute only, because the Helix path codes no skip structure there.
+T10, T20 and T21: with a skip structure running, the drop-able pictures are coded as all-skip slices at QP 0 (21 bytes at 640x360, 71 bytes at 1920x1080, the decoder repeats the reference picture), from the next picture on, as the vendor; on T21 the structure runs in SMART rate control only and a black picture reaches neither the re-encode judge nor the rate controller's picture end (docs/T21_HSKIP.md). On the other SoCs OpenIMP keeps the flag in the channel attribute only, because the Helix path codes no skip structure there.
 
 **SoC:** not in the vendor API of T31, T40, T41
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ⚠c | ✅ | ⚠c | · | · | · |
+| ✅ | ✅ | ✅ | ✅ | ⚠c | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: hskip 2026-11-02 .31: black enhancement as the vendor: the drop-able pictures are all-skip slices at QP 0, 21 bytes at 640x360 as the vendor (slice data byte-identical for 635 macroblock counts under the emulator, tests/hskip) ...
 - **T20**: hskip 2026-11-02 .107: black enhancement as the vendor: the drop-able pictures are all-skip slices at QP 0, 21 bytes at 640x360 as the vendor (slice data byte-identical for 635 macroblock counts under the emulator, tests/hskip) ...
-- **T21**: apitest issue357 2026-11-01 .24 (vendor return codes and read-back, 0 FAIL; effect only in the closed vendor encoder)
+- **T21**: hskip 2026-11-02 .24: black ENHANCE pictures identical to the vendor libimp on the same camera (65 pictures of 71 bytes at 1080p, QP 0, structure 0 differing pictures); decode clean, drop test clean, 0 oopses
 - **T23**: apitest agg47 2026-10-26 .30
 
 ### IMP_Encoder_Get/SetChnFrmUsedMode
@@ -1468,7 +1468,7 @@ Reads or sets the encoder-side noise filter (type and the QP values for I and P 
 
 **Returns:** 0 on success. -1 for an invalid channel or a NULL pointer; the setter on T23 and the other SoCs also -1 for a channel that was not created (T20 and T21: 0). The setter on T30 returns -1 for a filter type other than 0 when the channel was created with denoise enabled.
 
-The on/off switch of the filter is the one given at channel creation; the setter changes only the type and the QP values. T20 and T21 check the combination of values in the same way as the vendor library.
+The on/off switch of the filter is the one given at channel creation; the setter changes only the type and the QP values. T20 and T21 check the combination of values in the same way as the vendor library. On T10 and T20 the 3.9.0 names `Get/SetChnH264Denoise` are the same functions.
 
 **SoC:** T10, T20, T21, T23
 
@@ -1493,22 +1493,70 @@ int IMP_Encoder_GetChnDemask(int encChn, IMPEncoderAttrDemask *attr);
 int IMP_Encoder_SetChnDemask(int encChn, const IMPEncoderAttrDemask *attr);
 ```
 
-Stores or reads the demask attribute (enable and auto flags, count, threshold). The values are stored in the channel attribute; the Helix path has no demask stage.
+Sets or reads the demask attribute (enable and auto flags, count, threshold): a control loop that lowers the ISP sharpness step by step while the encoder's QP is above the threshold and raises it again afterwards.
 
 **Returns:** 0 on success, -1 for an invalid channel or a NULL pointer.
 
-Valid before and after `CreateChn`, which copies the same block in from the rate-control attribute. The older 3.9.0 T10/T20 library also had `Get/SetChnH264Demask`, `Get/SetChnH264Denoise`, `Get/SetChnH264FrmUsedMode` and `Get/SetChnRcAttr`; the 3.12.0 library on the cameras dropped or renamed them (to this call, `ChnDenoise` and `ChnFrmUsedMode`), and OpenIMP follows 3.12.0, so those four pairs are not exported.
+Valid before and after `CreateChn`, which copies the same block in from the rate-control attribute. Every H.264 picture compares the QP of the previous picture with the threshold; while the strategy is active the ISP sharpness steps down by 0x14 per picture to 0, otherwise up to the application's own `IMP_ISP_Tuning_SetSharpness` value, with a hold of the count and a one-step hysteresis. Disabling at run time restores the application's sharpness at once. The auto flag is not supported (as the vendor). The 3.9.0 names `Get/SetChnH264Demask` are the same functions (docs/T20_DEMASK.md).
 
 **SoC:** T10, T20
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ⚠c | ⚠c | · | · | · | · | · | · |
+| ✅ | ✅ | · | · | · | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest issue357 2026-11-01 .31 (vendor return codes and read-back, 0 FAIL; effect only in the closed vendor encoder)
-- **T20**: apitest issue357 2026-11-01 .107 (vendor return codes and read-back, 0 FAIL; effect only in the closed vendor encoder)
+- **T10**: apitest case demask 2026-11-02 .31 (vendor library and OpenIMP, 7 scenarios, ioctl shim; OpenIMP 7/7)
+- **T20**: apitest case demask 2026-11-02 .107 (vendor library and OpenIMP, 7 scenarios + 3.9.0 names, ioctl shim; 7/7 EQUAL, 6 of 7 identical to the vendor per picture)
+
+### IMP_Encoder_Get/SetChnH264Demask
+
+```c
+int IMP_Encoder_GetChnH264Demask(int encChn, IMPEncoderAttrDemask *attr);
+int IMP_Encoder_SetChnH264Demask(int encChn, const IMPEncoderAttrDemask *attr);
+```
+
+The 3.9.0 names of `Get/SetChnDemask`: the same functions (one symbol), same attribute.
+
+**Returns:** As `Get/SetChnDemask`: 0 on success, -1 for an invalid channel or a NULL pointer.
+
+Exported by the older 3.9.0 vendor library only; OpenIMP exports them as aliases of `Get/SetChnDemask`. The 3.9.0 channel-attribute layout of `CreateChn` is not provided.
+
+**SoC:** T10, T20
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| ✅ | ✅ | · | · | · | · | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: same function as Set/GetChnDemask (alias; the T10 ran the ChnDemask name)
+- **T20**: apitest case demask DEMASK_OLDNAME=1 2026-11-02 .107 (36 controls equal, read-back ok)
+
+### IMP_Encoder_Get/SetChnH264Denoise
+
+```c
+/* IMP_Encoder_GetChnH264Denoise: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+/* IMP_Encoder_SetChnH264Denoise: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+The 3.9.0 names of `Get/SetChnDenoise`: the same functions (one symbol), same attribute.
+
+**Returns:** As `Get/SetChnDenoise`.
+
+Exported by the older 3.9.0 vendor library only; OpenIMP exports them as aliases of `Get/SetChnDenoise`. The 3.9.0 channel-attribute layout of `CreateChn` is not provided.
+
+**SoC:** T10, T20
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| ✅ | ✅ | · | · | · | · | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: alias of Set/GetChnDenoise (enc area 2026-11-01 .31)
+- **T20**: alias of Set/GetChnDenoise (enc area 2026-11-01 .107)
 
 ### IMP_Encoder_Get/SetChnCrop
 
@@ -2414,22 +2462,22 @@ int IMP_Encoder_GetFisheyeEnableStatus(int encChn, int *enable);
 int IMP_Encoder_SetFisheyeEnableStatus(int encChn, int enable);
 ```
 
-Stores a fisheye flag for a channel and returns it. The fisheye processing itself is not provided; the flag only lets the application read back what it set.
+Sets or reads the fisheye flag of a channel. On T10 and T20 the flag changes how the encoder treats its region of interest: the ROI table of every picture is cleared (an application ROI from `SetChnROI` is lost) and on IDR pictures and at every whole second of the frame rate the top-left 64x32 pixels are coded at QP 15 or better. On the other SoCs the flag is stored only.
 
 **Returns:** 0 on success, -1 for an invalid channel, a NULL pointer (Get), or (Set) a channel that has already been created.
 
-Set it before the channel is created.
+Set it before the channel is created; `CreateChn` hands it to the encoder. T10/T20 (docs/T20_FISHEYE.md): the region follows the vendor encoder; OpenIMP keeps the H.264 limit of 25 between neighbouring macroblock QPs, so at a slice QP above 40 the region QP is raised to the slice QP minus 25.
 
-**SoC:** T10 to T31 and T40; the T41 vendor library has no such call.
+**SoC:** T10 to T31 and T40 (effect on T10 and T20); the T41 vendor library has no such call.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ⚠c | ⚠c | ⚠c | ⚠c | ⚠c | ⚠c | ⚠c | · |
+| ✅ | ✅ | ⚠c | ⚠c | ⚠c | ⚠c | ⚠c | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest issue357 2026-11-01 .31 (vendor return codes and read-back, 0 FAIL; effect only in the closed vendor encoder)
-- **T20**: apitest issue357 2026-11-01 .107 (vendor return codes and read-back, 0 FAIL; effect only in the closed vendor encoder)
+- **T10**: apitest case fisheye 2026-11-02 .31 (vendor library and OpenIMP on the same camera, 6 scenarios of 100 pictures; region QPs equal per picture in the FixQP and ROI scenarios, see note)
+- **T20**: apitest case fisheye 2026-11-02 .107 (vendor library and OpenIMP on the same camera, 6 scenarios of 100 pictures and 2 of 225; see note)
 - **T21**: apitest issue357 2026-11-01 .24 (vendor return codes and read-back, 0 FAIL; effect only in the closed vendor encoder)
 - **T40**: apitest agg60 2026-10-31 .184: Set on a created channel refused (-1), idle channel 5 set 1 -> get 1, set 0 -> get 0 (API round trip as the vendor); vendor 1.3.1 disassembly match, see note
 

@@ -82,6 +82,7 @@ Stock-like defaults of RC1 (they ran overnight plus many application restarts). 
 | `isp_ae_log` | 0 | AE logging. |
 | `ae_freeze` | 0 | Freeze AE (debug). |
 | `isp_bypass_all`, `isp_bypass_override`, `force_bypass_{adr,defog,dpc,gib,lsc,mdns}` | 0 | Bypass pipeline blocks for image-quality bisection. |
+| `isp_bypass_graph` | 0 | T31: 1 enables the vendor ISP bypass graph (link config 1, raw frames from the VIC MDMA); used with `OPENIMP_T31_BYPASS_GRAPH` in the library. |
 | `force_identity_ccm`, `force_ccm_*` | 0 | Force an identity or custom colour matrix. |
 | `sensor_expo_catchups` | - | Sensor exposure catch-up behaviour. |
 | `csi_dump_enable`, `csi_dump_interval_ms`, `t31_runtime_trace` | 0 | CSI and runtime tracing. |

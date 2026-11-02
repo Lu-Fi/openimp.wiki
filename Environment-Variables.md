@@ -85,6 +85,7 @@ Behaviour switches (RC2/RC3 work, `next`):
 | `OPENIMP_T41_FIXQP_LDA` | `0` uses the integer lambda table instead of the vendor dynamic lambda under FixQP | on | debug-only |
 | `OPENIMP_T41_FIXQP_HWRC` | `1` keeps the hardware rate control under FixQP | off | debug-only |
 | `OPENIMP_HELIX_JPEG_BUSY_WAIT_MS` | Helix JPEG (T20/T21/T30): how long a JPEG that may be replaced by the last picture waits for the VPU before it is skipped (0 = never wait); used to force the path of `OpenIMP_Encoder_StreamIsReused` | 200 | debug-only |
+| `OPENIMP_T31_BYPASS_GRAPH` | T31: `IMP_ISP_Tuning_SetISPBypass(DISABLE)` runs the vendor link rebuild (needs the driver parameter `isp_bypass_graph=1`; raw frames, RG12) | off | optional |
 
 Test pattern (see [Test Pattern](Test-Pattern)): `OPENIMP_TEST_PATTERN` (start mode 1..3), `OPENIMP_TEST_PATTERN_CTL` (control socket for `tpctl`), `OPENIMP_TEST_PATTERN_STEP` (grid step), `OPENIMP_TEST_PATTERN_NOISE`, `OPENIMP_TEST_PATTERN_EVENTS` (event script of mode 3), `OPENIMP_TP_LOGO` (`0`/`1`). Mode 5 is entered through `OpenIMP_TestPattern_Set(OPENIMP_TP_ISP_MID, ...)` or `tpctl set 5`; it has no environment variable.
 
