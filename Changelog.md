@@ -26,6 +26,10 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 
 Status words such as "in branch, not yet in an aggregate" in the dated log are historic and describe the moment of writing. What RC1 contains is defined by the RC1 section below and its "Next" list.
 
+## 2026-11-03: T41 custom AWB algorithm (extra beyond the vendor, OpenIMP and open-tx-isp `next`, not released)
+
+- **T41 `IMP_ISP_SetAwbAlgoFunc` works (issue 195, closed, camera-tested):** the vendor T41 module has no AWB library ioctl (the call registers a record, the open fails, the library is never called); the open-tx-isp T41 module now answers 0xc0045423..26 and libimp's T40 protocol runs unchanged. The library's red/blue gains (hardware unit, 1024 = 1.0, 0x200..0x1800) take the white balance as manual gains, the application's white balance comes back at `DisableSensor`, `close` or a killed client. apitest `customalgo_t41` PASS 31 / FAIL 0 (chroma U/V 124/123 -> 118/130 -> 133/118 -> 124/123), race client (100 close races, killed clients, re-open) all ok, 6 of 6 reload cycles, 0 oopses. See [Beyond the Vendor](Beyond-the-Vendor).
+
 ## 2026-11-02: algorithm callbacks T40/T41, HSkip and ChangeRef on T10/T20, bypass reference, T40 module diet, T23 pass 5 (OpenIMP and open-tx-isp `next`, not released)
 
 - **T40 `SetAeAlgoFunc` / `SetAwbAlgoFunc` (#65, closed):** device-verified with a measured effect and on by default (`OPENIMP_ISP_ALGO_FUNC=0` switches them off). An AE library's request of 1/6 of the exposure time dropped the picture luma 88 to 36, a 4x analog gain gave 133, the starting exposure 85; an AWB library's red and blue gains moved the picture chroma (Cb/Cr 112/197 and 214/141) and the ISP gains followed exactly; after `DisableSensor` the normal AE and automatic white balance are back. Four driver faults fixed on the way (the custom-AWB result oopsed, the AE result went to stub sensor slots, held AWB gains stopped the library's statistics, the close ioctls freed the info block twice). Regression: apitest all areas PASS 398 / FAIL 0, 6 of 6 reload cycles, 0 oopses.

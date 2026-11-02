@@ -693,6 +693,12 @@ OpenIMP does not implement these two calls on any SoC, so a program that uses th
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | · | · | · | · |
 
+Tested (tool, date, camera, what was checked):
+
+- **T10**: the symbol is not exported by the real vendor library: nm -D of libimp 3.12.0 shows no Get/SetChnRcAttr; only the old 3.9.0 libimp exports it and no 3.9.0 binary was available to re-check
+- **T20**: the symbol is not exported by the real vendor library: nm -D of libimp 3.12.0 shows no Get/SetChnRcAttr; only the old 3.9.0 libimp exports it and no 3.9.0 binary was available to re-check
+- **T21**: the symbol is not exported by the real vendor library: nm -D of libimp 1.0.33 shows no Get/SetChnRcAttr; only the old 3.9.0 libimp exports it and no 3.9.0 binary was available to re-check
+
 ### IMP_Encoder_SetChnBitRate
 
 ```c
@@ -826,18 +832,18 @@ Sets the trigger level and mode (new maximum QP) of the rate controller's QP-cap
 
 **Returns:** 0 for a valid channel (also for one that was not created), -1 for a channel number of 6 or more (the vendor limit) or an invalid one.
 
-T10 and T20: a created H.264 channel hands the pair to the rate controller, which lifts the QP cap from the application's maximum QP to the new maximum while a GOP uses more than level times its budget (stock behaviour, mode clamped to 1 to 51). T21: the pair is stored with the stock return codes only; the T21 rate controller has no trigger yet.
+T10 and T20: a created H.264 channel hands the pair to the rate controller, which lifts the QP cap from the application's maximum QP to the new maximum while a GOP uses more than level times its budget (stock behaviour). The call only stores the pair: it counts from the next natural IDR, where the controller is set up again with it; the level is then rounded down to an integer from 2 to 10 and the mode is raised to the application's maximum QP and capped at 51, as the vendor does. Compared with the vendor library on cameras and against its controller code on the host. T21: the pair is stored with the stock return codes only; the vendor T21 controller has no trigger either.
 
 **SoC:** not in the vendor API of T31, T40, T41
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅rt | ✅rt | ✅○ | ✅rt | ? | · | · | · |
+| ✅ | ✅ | ✅○ | ✅rt | ? | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest t2xcov 2026-10-29 .31 (API round trip, no visible effect expected)
-- **T20**: apitest t2xcov 2026-10-29 .107 (API round trip, no visible effect expected)
+- **T10**: apitest case rctrig 2026-11-03 .31 (real A/B: vendor libimp 3.12.0 and OpenIMP next via LD_LIBRARY_PATH, library checked by md5 and log markers; starved CBR 640x360, 6 scenarios of 120/150 pictures ...
+- **T20**: apitest case rctrig 2026-11-03 .107 (real A/B: vendor libimp 3.12.0 and OpenIMP next via LD_LIBRARY_PATH, library checked by md5 and log markers; starved CBR 640x360, 6 scenarios of 120/150 pictures ...
 - **T21**: apitest t2xcov 2026-10-29 .24 (return codes as stock: idle channel 0, channel 99 -1; the pair is kept; the vendor 1.0.33 controller never reads it, host oracle with five different pairs on seven scenarios: 0 differences ...
 - **T23**: apitest agg62 2026-10-31 .30 (API round trip, no visible effect expected)
 
@@ -1509,6 +1515,7 @@ Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest case demask 2026-11-02 .31 (vendor library and OpenIMP, 7 scenarios, ioctl shim; OpenIMP 7/7)
 - **T20**: apitest case demask 2026-11-02 .107 (vendor library and OpenIMP, 7 scenarios + 3.9.0 names, ioctl shim; 7/7 EQUAL, 6 of 7 identical to the vendor per picture)
+- **T21**: the symbol is not exported by the real vendor library: nm -D of libimp 1.0.33 shows no Get/SetChnDemask; only the old 3.9.0 libimp exports it and no 3.9.0 binary was available to re-check
 
 ### IMP_Encoder_Get/SetChnH264Demask
 
@@ -1533,6 +1540,7 @@ Tested (tool, date, camera, what was checked):
 
 - **T10**: same function as Set/GetChnDemask (alias; the T10 ran the ChnDemask name)
 - **T20**: apitest case demask DEMASK_OLDNAME=1 2026-11-02 .107 (36 controls equal, read-back ok)
+- **T21**: the symbol is not exported by the real vendor library: nm -D of libimp 1.0.33 shows no Get/SetChnH264Demask; only the old 3.9.0 libimp exports it and no 3.9.0 binary was available to re-check
 
 ### IMP_Encoder_Get/SetChnH264Denoise
 
@@ -1557,6 +1565,7 @@ Tested (tool, date, camera, what was checked):
 
 - **T10**: alias of Set/GetChnDenoise (enc area 2026-11-01 .31)
 - **T20**: alias of Set/GetChnDenoise (enc area 2026-11-01 .107)
+- **T21**: the symbol is not exported by the real vendor library: nm -D of libimp 1.0.33 shows no Get/SetChnH264Denoise; only the old 3.9.0 libimp exports it and no 3.9.0 binary was available to re-check
 
 ### IMP_Encoder_Get/SetChnCrop
 
@@ -1622,23 +1631,25 @@ Reads or sets the H.264 chroma QP index offset.
 
 **Returns:** 0 on success, -1 for an invalid or not created channel, a NULL pointer or an offset outside -12 to 12. The T30 build accepts only an offset of 0.
 
-The offset applies from the next IDR picture on (written into the picture parameter set). Stored and read back on all SoCs of the legacy encoder API.
+The offset applies from the next IDR picture on (written into the picture parameter set). Stored and read back on T23 and T30; T10, T20 and T21 follow the vendor library (see the SoC notes).
 
 **SoC:** T10, T20, T21, T23
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ⚠c | ✅ | ✅ | ✅ | 🔧+ | · | · | · |
+| ✅+ | ✅ | ✅ | ✅ | 🔧+ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest issue357 2026-11-01 .31 (vendor return codes and read-back, 0 FAIL; effect only in the closed vendor encoder)
-- **T20**: apitest agg63 2026-10-31 .107
-- **T21**: apitest agg63 2026-10-31 .24
+- **T10**: apitest case transcfg 2026-11-02 .31 (vendor library 3.12.0 and OpenIMP on the same camera: return codes and read-backs equal; the vendor codes the offset in the PPS only and the picture shifts colour, OpenIMP keeps the PPS at 0; see note)
+- **T20**: apitest case transcfg 2026-11-02 .107 (vendor library 3.12.0 and OpenIMP on the same camera: return codes, read-backs and the PPS offsets of the streams equal; see note)
+- **T21**: apitest case transcfg 2026-11-02 .24 (vendor library 1.0.33 and OpenIMP on the same camera: return codes, read-backs and the PPS offsets of the streams equal; see note)
 - **T23**: apitest agg47 2026-10-26 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 
 Used by: raptor.
+
+**Difference from the vendor library:** T21 (docs/T21_H264TRANS.md, as the vendor library 1.0.33): a channel number of 6 or more is -1; a channel that does not exist (not created, destroyed, JPEG) answers 0 on Set (nothing happens) and 0 on Get with the structure zeroed; Get returns the offset the encoder codes with now, so a Set shows only after the next IDR picture; a value outside -12..12 is accepted (0) and coded as -12 or 12. T10 and T20 (docs/T21_H264TRANS.md, as the vendor library 3.12.0): the same Set semantics, but Get never shows the offset (zeroed structure with intraTransMode = interTransMode = 1, returns 0). T10: the PPS keeps offset 0 (the vendor T10 codes the offset in the PPS only and the decoded chroma shifts; the T10 hardware cannot apply it). Better than the vendor on T10.
 
 ### IMP_Encoder_Get/SetH265TransCfg
 
@@ -2468,18 +2479,20 @@ Sets or reads the fisheye flag of a channel. On T10 and T20 the flag changes how
 
 Set it before the channel is created; `CreateChn` hands it to the encoder. T10/T20 (docs/T20_FISHEYE.md): the region follows the vendor encoder; OpenIMP keeps the H.264 limit of 25 between neighbouring macroblock QPs, so at a slice QP above 40 the region QP is raised to the slice QP minus 25.
 
-**SoC:** T10 to T31 and T40 (effect on T10 and T20); the T41 vendor library has no such call.
+**SoC:** T10 to T31 and T40 (effect on T10 and T20, none by design on T21); the T41 vendor library has no such call.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ⚠c | ⚠c | ⚠c | ⚠c | ⚠c | · |
+| ✅ | ✅ | ✅ | ⚠c | ⚠c | ⚠c | ⚠c | · |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest case fisheye 2026-11-02 .31 (vendor library and OpenIMP on the same camera, 6 scenarios of 100 pictures; region QPs equal per picture in the FixQP and ROI scenarios, see note)
 - **T20**: apitest case fisheye 2026-11-02 .107 (vendor library and OpenIMP on the same camera, 6 scenarios of 100 pictures and 2 of 225; see note)
-- **T21**: apitest issue357 2026-11-01 .24 (vendor return codes and read-back, 0 FAIL; effect only in the closed vendor encoder)
+- **T21**: apitest case fisheye 2026-11-02 .24 (vendor library 1.0.33 and OpenIMP on the same camera, 7 scenarios of 100 pictures: no region and no ROI effect with the flag in either library; the vendor T21 hardware path never reads the i264e table, see note)
 - **T40**: apitest agg60 2026-10-31 .184: Set on a created channel refused (-1), idle channel 5 set 1 -> get 1, set 0 -> get 0 (API round trip as the vendor); vendor 1.3.1 disassembly match, see note
+
+**Difference from the vendor library:** T21 (docs/T21_FISHEYE.md): the vendor library builds the same table, but its T21 hardware path never reads it, so the stream shows no region; OpenIMP's T21 does the same: no region 0, and the application's ROI table is dropped while the flag is set. Channel numbers of 6 and above are -1 on T21, as the vendor.
 
 ### IMP_Encoder_EnableAllNCUDenoise
 

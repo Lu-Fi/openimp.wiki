@@ -213,6 +213,9 @@ Tested (tool, date, camera, what was checked):
 
 Used by: prudynt, raptor, timps.
 
+**Difference from the vendor library:** 
+See [Beyond the Vendor](Beyond-the-Vendor): [Behaviour that differs from the vendor (better or deviating on purpose)](Beyond-the-Vendor#behaviour-that-differs-from-the-vendor-better-or-deviating-on-purpose).
+
 See also: [`IMP_ISP_DisableSensor`](#imp_isp_disablesensor)
 
 ### IMP_ISP_DisableSensor
@@ -1882,20 +1885,21 @@ Registers an application-supplied auto white balance algorithm as a table of cal
 
 **Returns:** 0 on success, -1 for NULL or no memory.
 
-Register before `IMP_ISP_EnableSensor`; `DisableSensor` unregisters it. T41: the stock T41 module has no AWB library ioctl (answers ENOTTY): the record is registered, the open fails (message on stderr) and the library is never called, as with the vendor stack.
+Register before `IMP_ISP_EnableSensor`; `DisableSensor` unregisters it. T41: an extra beyond the vendor (#195), see diff.
 
 **SoC:** only in the vendor API of T23, T31, T40, T41
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | 🔧a | · | 🔧a | ✅ | ✅○ |
+| · | · | · | 🔧a | · | 🔧a | ✅ | ✅+ |
 
 Tested (tool, date, camera, what was checked):
 
 - **T40**: apitest customalgo_t40 on the T40 test camera 2026-11-02 (runtime swap of the open-tx-isp module, dead-man armed): customalgo_ae_effect_t40 and customalgo_awb_effect_t40 PASS (numbers in the note), open/close 1 of 1, handle ~190 calls each, 0 oops ...
-- **T41**: QEMU T41 2026-10-31 case t41isp
+- **T41**: apitest customalgo_t41 on the T41 test camera 2026-11-02 (runtime swap of the open-tx-isp module, dead-man armed): customalgo_awb_effect_t41 PASS, AWB open/close 1 of 1, 6 of 6 reload cycles, awbrace race client all ok, 0 oopses (#195)
 
-**Difference from the vendor library:** T40: `IMP_ISP_SetAwbAlgoFunc(IMPVI_NUM num, IMPISPAwbAlgoFunc *)`, on by default like `SetAeAlgoFunc` (`OPENIMP_ISP_ALGO_FUNC=0` switches it off). The returned R/B gains are applied as a manual white balance (strong red gain: Cb down / Cr up, strong blue gain the other way, measured on the T40 test camera in day mode) and held until `DisableSensor`, which gives the automatic white balance back; `handle` is still called every statistics event while the gains are held. T41 (#76): the stock T41 module has no AWB library ioctl, so the record is registered, the open at `EnableSensor` fails (message on stderr) and `handle` is never called, as with the vendor stack; the call itself returns 0.
+**Difference from the vendor library:** T40: `IMP_ISP_SetAwbAlgoFunc(IMPVI_NUM num, IMPISPAwbAlgoFunc *)`, on by default like `SetAeAlgoFunc` (`OPENIMP_ISP_ALGO_FUNC=0` switches it off). The returned R/B gains are applied as a manual white balance (strong red gain: Cb down / Cr up, strong blue gain the other way, measured on the T40 test camera in day mode) and held until `DisableSensor`, which gives the automatic white balance back; `handle` is still called every statistics event while the gains are held. T41 (#195): the vendor is a no-op (the stock T41 module has no AWB library ioctl: the open at `EnableSensor` fails and `handle` is never called); OpenIMP serves the custom algorithm with the T40 protocol. `info->cur_r_gain` / `cur_b_gain` are the gains in the white-balance registers (hardware unit, 1024 = 1.0, also while the AWB is automatic), the global and zone statistics come from the native AWB; an answer with `change = 1` and both gains in 0x200..0x1800 (the range of `IMP_ISP_Tuning_SetWB`) holds them as manual hardware gains, other values and `ct` are ignored; `DisableSensor`, `close` or a crash of the process give the application's white balance back. Needs an open-tx-isp T41 module with the AWB library path (an older module answers ENOTTY to the open: a message on stderr, the library is not called, frames flow). Better than the vendor on T41.
+See [Beyond the Vendor](Beyond-the-Vendor): [Behaviour that differs from the vendor (better or deviating on purpose)](Beyond-the-Vendor#behaviour-that-differs-from-the-vendor-better-or-deviating-on-purpose).
 
 ### IMP_ISP_Tuning_Get/SetFaceAwb
 
@@ -3161,17 +3165,17 @@ Starts the sensor in night mode: call it after `IMP_ISP_Open` and before `IMP_IS
 
 - `num`: Sensor number, below 4.
 
-**Returns:** T40: 0 on success; -4 for a sensor number of 4 or more; -8 when the ISP device is not open; -1 when the driver call fails. T41: 0; -4084 for a sensor number of 2 or more; -4088 when the ISP device is not open; -4095 when the module refuses (ioctl 0xc004542e).
+**Returns:** T40: 0 on success; -4 for a sensor number of 4 or more; -8 when the ISP device is not open; -1 when the driver call fails. T41: 0; -4084 for a sensor number of 2 or more; -4088 when the ISP device is not open; -4095 when the module refuses (ioctl 0xc004542e, which stores the night-start word of the stock module).
 
 **SoC:** T40 and T41.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | · | ✅ | ❌e |
+| · | · | · | · | · | · | ✅ | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
-- **T41**: QEMU T41 2026-10-31 case t41isp (APITEST_RISKY=1 where it reprograms the ISP): OpenIMP pass-through done (vendor codes, sizes checked); the open-tx-isp T41 module has no handler for the ISP-device ioctl 0xc004542e (ENOTTY), so the call returns -4095
+- **T41**: apitest 2026-11-02 .32 (Vanhua T55A T41 gc5603, runtime swap of open-tx-isp next + c30c00ff and a test libimp, case t41isp with APITEST_RISKY=1, dead-man armed): returns 0, frames flow ...
 
 ## Flip, crop and zoom
 
@@ -3689,17 +3693,17 @@ Tested (tool, date, camera, what was checked):
 
 Opens the WDR path (T40 and T41 form with a sensor number). For the linear running mode the sensor and input mode go to the driver; for the WDR running mode WDR is enabled in the driver.
 
-**Returns:** T40: 0 on success, -8 for a NULL attribute or when the ISP is not open, -1 when the driver refuses, -9 for another running mode. T41: 0; -4087 for a NULL attribute or an unknown running mode, -4084 for a sensor number of 2 or more, -4088 when the ISP is not open, -4090 when the module refuses (ioctl 0xc004548d, linear start mode).
+**Returns:** T40: 0 on success, -8 for a NULL attribute or when the ISP is not open, -1 when the driver refuses, -9 for another running mode. T41: 0; -4087 for a NULL attribute or an unknown running mode, -4084 for a sensor number of 2 or more, -4088 when the ISP is not open, -4090 when the module refuses (ioctl 0xc004548d, linear start mode; the stock module and open-tx-isp refuse mode 0).
 
 **SoC:** only in the vendor API of T40, T41
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | · | 🔧h | ❌e |
+| · | · | · | · | · | · | 🔧h | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
-- **T41**: QEMU T41 2026-10-31 case t41isp (APITEST_RISKY=1 where it reprograms the ISP): OpenIMP pass-through done (vendor codes, sizes checked); the open-tx-isp T41 module has no handler for the ISP-device ioctl 0xc004548d (ENOTTY), so the call returns -4090
+- **T41**: apitest 2026-11-02 .32 (Vanhua T55A T41 gc5603, runtime swap of open-tx-isp next + c30c00ff and a test libimp, case t41isp with APITEST_RISKY=1, dead-man armed): linear start with imode DOL returns 0, frames flow ...
 
 ## Autofocus statistics
 
@@ -4915,17 +4919,17 @@ Reads or sets the lens distortion correction attributes (a T41 vendor call).
 
 **Returns:** 0 on success; -4087 NULL, -4084 sensor 2 or more, -4088 ISP not open, -4095 module error.
 
-T41: ioctl 0xc004547a (set) and 0xc004547b (get) with the public attribute. Whether the module serves them is shown by the matrix cell.
+T41: ioctl 0xc004547a (set) and 0xc004547b (get) with the public attribute. The stock module has no handler and answers 0 without any effect, and so does open-tx-isp: a vendor no-op, there is no lens distortion function behind the call.
 
 **SoC:** T41.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | · | · | ❌e |
+| · | · | · | · | · | · | · | ✅○ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T41**: QEMU T41 2026-10-31 case t41isp (APITEST_RISKY=1 where it reprograms the ISP): OpenIMP pass-through done (vendor codes, sizes checked); the open-tx-isp T41 module has no handler for the ISP-device ioctl 0xc004547a / 0xc004547b (ENOTTY) ...
+- **T41**: apitest 2026-11-02 .32 (Vanhua T55A T41 gc5603, runtime swap of open-tx-isp next + c30c00ff and a test libimp, case t41isp with APITEST_RISKY=1, dead-man armed): returns 0 (frames flow, no oopses, stock module restored); QEMU T41 the same ...
 
 ### IMP_ISP_LDC_INIT
 
@@ -4937,17 +4941,17 @@ Initialises the lens distortion correction (a T41 vendor call).
 
 **Returns:** 0 on success; -4087 NULL, -4084 sensor 2 or more, -4088 ISP not open, -4095 module error.
 
-T41: the 3612-byte initialisation block goes to the ISP module (ioctl 0xc0045479). The vendor library keeps the block until the ISP is opened; OpenIMP needs the ISP open. Whether the module serves it is shown by the matrix cell.
+T41: the 3612-byte initialisation block goes to the ISP module (ioctl 0xc0045479). The vendor library keeps the block until the ISP is opened; OpenIMP needs the ISP open. The stock module has no handler and answers 0 without any effect, and so does open-tx-isp: a vendor no-op, there is no lens distortion function behind the call.
 
 **SoC:** T41.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | · | · | ❌e |
+| · | · | · | · | · | · | · | ✅○ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T41**: QEMU T41 2026-10-31 case t41isp (APITEST_RISKY=1 where it reprograms the ISP): OpenIMP pass-through done (vendor codes, sizes checked); the open-tx-isp T41 module has no handler for the ISP-device ioctl 0xc0045479 (ENOTTY), so the call returns -4095
+- **T41**: apitest 2026-11-02 .32 (Vanhua T55A T41 gc5603, runtime swap of open-tx-isp next + c30c00ff and a test libimp, case t41isp with APITEST_RISKY=1, dead-man armed): returns 0 (frames flow, no oopses, stock module restored); QEMU T41 the same ...
 
 ## Board hooks and internals
 
@@ -5121,19 +5125,19 @@ Exported for compatibility with the vendor library; applications call `SetAwbAlg
 
 Hands a GPIO description (an int array) to the driver, which claims or releases the pin.
 
-**Returns:** 0 on success; T23/T40: -1 for NULL or when the ISP is not open, otherwise the driver result. T41: -4087 NULL, -4084 sensor 2 or more, -4088 ISP not open, -4090 when the module refuses (the vendor logs that and returns 0).
+**Returns:** 0 on success; T23/T40: -1 for NULL or when the ISP is not open, otherwise the driver result. T41: -4087 NULL, -4084 sensor 2 or more, -4088 ISP not open, 0 when the module refuses (the vendor logs that and returns 0).
 
-T41: ioctl 0xc004548e with the 42-byte list of GPIO numbers (ended by 0xff) and levels.
+T41: ioctl 0xc004548e with the 42-byte list of GPIO numbers (ended by 0xff) and levels. The stock module has no handler and answers 0 without any effect, and so does open-tx-isp: a vendor no-op, no GPIO is claimed.
 
 **SoC:** only in the vendor API of T23, T31, T41
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | 🔧a | · | 🔧a | · | ❌e |
+| · | · | · | 🔧a | · | 🔧a | · | ✅○ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T41**: QEMU T41 2026-10-31 case t41isp (APITEST_RISKY=1 where it reprograms the ISP): OpenIMP pass-through done (vendor codes, sizes checked); the open-tx-isp T41 module has no handler for the ISP-device ioctl 0xc004548e (ENOTTY), so the call returns -4090
+- **T41**: apitest 2026-11-02 .32 (Vanhua T55A T41 gc5603, runtime swap of open-tx-isp next + c30c00ff and a test libimp, case t41isp with APITEST_RISKY=1, dead-man armed): returns 0 (frames flow, no oopses, stock module restored); QEMU T41 the same ...
 
 ### IMP_ISP_SET_GPIO_STA
 
@@ -5143,17 +5147,17 @@ Tested (tool, date, camera, what was checked):
 
 Hands a GPIO description (an int array) to the driver, which sets the pin level.
 
-**Returns:** 0 on success; T23/T40: -1 for NULL or when the ISP is not open, otherwise the driver result. T41: as `SET_GPIO_INIT_OR_FREE` (ioctl 0xc004548f).
+**Returns:** 0 on success; T23/T40: -1 for NULL or when the ISP is not open, otherwise the driver result. T41: as `SET_GPIO_INIT_OR_FREE` (ioctl 0xc004548f, vendor no-op, no GPIO level is set).
 
 **SoC:** only in the vendor API of T23, T31, T41
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | 🔧a | · | 🔧a | · | ❌e |
+| · | · | · | 🔧a | · | 🔧a | · | ✅○ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T41**: QEMU T41 2026-10-31 case t41isp (APITEST_RISKY=1 where it reprograms the ISP): OpenIMP pass-through done (vendor codes, sizes checked); the open-tx-isp T41 module has no handler for the ISP-device ioctl 0xc004548f (ENOTTY), so the call returns -4090
+- **T41**: apitest 2026-11-02 .32 (Vanhua T55A T41 gc5603, runtime swap of open-tx-isp next + c30c00ff and a test libimp, case t41isp with APITEST_RISKY=1, dead-man armed): returns 0 (frames flow, no oopses, stock module restored); QEMU T41 the same ...
 
 ### IMP_ISP_SetSwitchgpio
 
@@ -5290,7 +5294,7 @@ The vendor library allocates rmem buffers and runs a frame-done thread on a tuni
 
 Tested (tool, date, camera, what was checked):
 
-- **T41**: QEMU T41 2026-10-31 case t41isp
+- **T41**: apitest 2026-11-02 .32 (Vanhua T55A T41 gc5603, runtime swap of open-tx-isp next + c30c00ff and a test libimp, case t41isp with APITEST_RISKY=1, dead-man armed): -1 with errno ENOTSUP, frames still flow ...
 
 ### IMP_ISP_SetVicDoneCbFunc
 
@@ -5312,4 +5316,4 @@ The vendor library runs a callback thread fed by the ISP module (ioctl 0xc004543
 
 Tested (tool, date, camera, what was checked):
 
-- **T41**: QEMU T41 2026-10-31 case t41isp
+- **T41**: apitest 2026-11-02 .32 (Vanhua T55A T41 gc5603, runtime swap of open-tx-isp next + c30c00ff and a test libimp, case t41isp with APITEST_RISKY=1, dead-man armed): -1 with errno ENOTSUP, frames still flow ...

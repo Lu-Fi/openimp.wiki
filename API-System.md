@@ -1062,7 +1062,7 @@ The request is the one of the vendor libsysutils: a three-word block {0, 0x2c, m
 
 Tested (tool, date, camera, what was checked):
 
-- **T41**: host test tests/core/su_base_wkup_test.c; QEMU T41 2026-10-31 mode 0 refusal
+- **T41**: host test (tests/core/su_base_wkup_test.c: the exact vendor request {0, 0x2c, 0xd2ad2d28/29} with a fake open/ioctl) and QEMU T41 (mode 0 refused by libimp.so). NOT proven on the camera: the function itself was not run there. Separate camera fact ...
 
 **Difference from the vendor library:** The board's libsysutils writes the mode number into `/sys/power/state`, which the kernel rejects; OpenIMP sends the vendor request instead. The symbol is in `libimp.so`, so it wins only where libimp is resolved first.
 
@@ -1174,6 +1174,7 @@ Tested (tool, date, camera, what was checked):
 
 - **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
 - **T40**: host test tests/core/su_sysutils_test.c (fake ioctl and temp files, 2026-10-31); ported from the vendor libsysutils 1.3.1 disassembly; no camera run yet (the Eufy .184 may have no RTC / ADC / gpio_keys / LED, apitest reports N/A there)
+- **T41**: board limit: no RTC clock (no 32 kHz oscillator; RTC registers write/read back, counter does not tick, alarm never fires)
 
 ### SU_Base_Reboot
 
