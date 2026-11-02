@@ -13,7 +13,7 @@ The open stack is a replacement for the vendor camera media stack on Ingenic T-s
 
 It is used in [thingino](https://github.com/themactep/thingino-firmware) firmware, selected with `BR2_PACKAGE_THINGINO_ISP_OPEN=y`. The packages live in the upstream branch `aperto` (pull request #1756) and are pinned to a revision of OpenIMP and open-tx-isp; with RC1 they can pin the tag `v2026.10.11-rc1` of both repositories. The goal is behavioural equivalence with the vendor stack, plus fixes and extras where the vendor stack is weak (see [Beyond the Vendor](Beyond-the-Vendor)).
 
-## Status: RC2 tagged, RC3 in progress (2026-11-01)
+## Status: RC2 tagged, RC3 in progress (2026-11-02)
 
 - **RC2 `v2026.10.25-rc2`** (OpenIMP `e4d11eee`, open-tx-isp `e4c2b1da`): T41 complete against the matrix, T40 usable end to end on the open driver, T31 MXU2 AWB. Release note and upgrade notes: [Release Scheme](Release-Scheme).
 - **RC3 (in progress, `next`):** every vendor function a streamer calls works on the seven gate SoCs: all 1787 streamer-function cells work (T40 CPU load is vendor-like, #84 is paused and the resets #94 and #108 are unexplained), and the RC3 gate is RED while any critical/high severity issue or RC3-milestone issue is open (3 blocking issues (2 critical, 1 high; as of 2026-11-01); see the generated Release gates section). Newest device evidence (2026-11-01): T40 images agg65b to agg65f apitest PASS 398 / FAIL 0 with 6 reload cycles each, T41 camera runs for the ISP controls, T10/T23 encoder CPU -30 %/-48 %, T30 driver fixes in QEMU only. **Release 1:** RC3 published plus 14 days fleet soak. See [Release Gates](Release-Gates) and [Per-SoC Status](Per-SoC-Status).

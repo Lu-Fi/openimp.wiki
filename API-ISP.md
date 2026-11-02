@@ -1251,20 +1251,20 @@ Registers an application-supplied auto exposure algorithm as a table of callback
 
 **Returns:** 0 on success, -1 for NULL or no memory.
 
-Register before `IMP_ISP_EnableSensor`. `DisableSensor` unregisters the algorithm again, so register it once per run of the sensor. T41: not provided by the open stack: -1 with errno ENOTSUP (the open ISP module runs its own AE and has no event path for user algorithms).
+Register before `IMP_ISP_EnableSensor`. `DisableSensor` unregisters the algorithm again, so register it once per run of the sensor. T41: as the vendor (#76): the record is registered at `EnableSensor` and a worker thread runs the library on every statistics event of the vendor AE (`t41_vendor_ae=1`, default); needs an open-tx-isp T41 module with the #76 path.
 
 **SoC:** only in the vendor API of T23, T31, T40, T41
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | 🔧a | · | 🔧a | ✅ | ❌e |
+| · | · | · | 🔧a | · | 🔧a | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
 - **T40**: apitest customalgo_t40 on the T40 test camera 2026-11-02 (runtime swap of the open-tx-isp module, dead-man armed): customalgo_ae_effect_t40 and customalgo_awb_effect_t40 PASS (numbers in the note), open/close 1 of 1, handle ~190 calls each, 0 oops ...
 - **T41**: QEMU T41 2026-10-31 case t41isp
 
-**Difference from the vendor library:** T40 takes the sensor number first, `IMP_ISP_SetAeAlgoFunc(IMPVI_NUM num, IMPISPAeAlgoFunc *)`; a NULL record or a sensor above 3 gives -1. The calls are on by default on T40 (`OPENIMP_ISP_ALGO_FUNC=0` switches them off: -1 with errno ENOTSUP, nothing is registered); they need an open-tx-isp T40 module with the #65 fixes. The callback results are applied: on the T40 test camera an AE library requesting a short exposure time (1/6) darkened the picture to 0.4x, a 4x analog gain brightened it, and the previous exposure came back through the library; the open driver commits the result like its own exposure loop (integration time clamped to the sensor range, analog gain to the nearest ladder step, the remainder as ISP digital gain). EnableSensor registers the record with the driver, runs `open` with the init attribute the driver fills in, and starts one worker thread (sensors 0 and 1) that calls `handle` for each statistics event and returns the attribute; `SetSensorFPS` calls `notify`.
+**Difference from the vendor library:** T40 takes the sensor number first, `IMP_ISP_SetAeAlgoFunc(IMPVI_NUM num, IMPISPAeAlgoFunc *)`; a NULL record or a sensor above 3 gives -1. The calls are on by default on T40 (`OPENIMP_ISP_ALGO_FUNC=0` switches them off: -1 with errno ENOTSUP, nothing is registered); they need an open-tx-isp T40 module with the #65 fixes. The callback results are applied: on the T40 test camera an AE library requesting a short exposure time (1/6) darkened the picture to 0.4x, a 4x analog gain brightened it, and the previous exposure came back through the library; the open driver commits the result like its own exposure loop (integration time clamped to the sensor range, analog gain to the nearest ladder step, the remainder as ISP digital gain). EnableSensor registers the record with the driver, runs `open` with the init attribute the driver fills in, and starts one worker thread (sensors 0 and 1) that calls `handle` for each statistics event and returns the attribute; `SetSensorFPS` calls `notify`. T41 (#76): the same protocol (the vendor T41 libimp uses the same ioctls), one AE channel, `SetSensorFPS` notifies the library; the results are applied through the vendor-AE chain of the open module (T41 test camera: a short integration time darkened the picture to 0.4x, 8x analog gain brightened it, the base exposure came back, the internal AE controls again after `DisableSensor`). Needs an open-tx-isp T41 module with the #76 path (an older module answers ENOTTY to the open: a message on stderr and the library is not called).
 
 ### IMP_ISP_Tuning_Get/SetFaceAe
 
@@ -1882,20 +1882,20 @@ Registers an application-supplied auto white balance algorithm as a table of cal
 
 **Returns:** 0 on success, -1 for NULL or no memory.
 
-Register before `IMP_ISP_EnableSensor`; `DisableSensor` unregisters it. T41: not provided by the open stack: -1 with errno ENOTSUP (the open ISP module runs its own AWB).
+Register before `IMP_ISP_EnableSensor`; `DisableSensor` unregisters it. T41: the stock T41 module has no AWB library ioctl (answers ENOTTY): the record is registered, the open fails (message on stderr) and the library is never called, as with the vendor stack.
 
 **SoC:** only in the vendor API of T23, T31, T40, T41
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | 🔧a | · | 🔧a | ✅ | ❌e |
+| · | · | · | 🔧a | · | 🔧a | ✅ | ✅○ |
 
 Tested (tool, date, camera, what was checked):
 
 - **T40**: apitest customalgo_t40 on the T40 test camera 2026-11-02 (runtime swap of the open-tx-isp module, dead-man armed): customalgo_ae_effect_t40 and customalgo_awb_effect_t40 PASS (numbers in the note), open/close 1 of 1, handle ~190 calls each, 0 oops ...
 - **T41**: QEMU T41 2026-10-31 case t41isp
 
-**Difference from the vendor library:** T40: `IMP_ISP_SetAwbAlgoFunc(IMPVI_NUM num, IMPISPAwbAlgoFunc *)`, on by default like `SetAeAlgoFunc` (`OPENIMP_ISP_ALGO_FUNC=0` switches it off). The returned R/B gains are applied as a manual white balance (strong red gain: Cb down / Cr up, strong blue gain the other way, measured on the T40 test camera in day mode) and held until `DisableSensor`, which gives the automatic white balance back; `handle` is still called every statistics event while the gains are held.
+**Difference from the vendor library:** T40: `IMP_ISP_SetAwbAlgoFunc(IMPVI_NUM num, IMPISPAwbAlgoFunc *)`, on by default like `SetAeAlgoFunc` (`OPENIMP_ISP_ALGO_FUNC=0` switches it off). The returned R/B gains are applied as a manual white balance (strong red gain: Cb down / Cr up, strong blue gain the other way, measured on the T40 test camera in day mode) and held until `DisableSensor`, which gives the automatic white balance back; `handle` is still called every statistics event while the gains are held. T41 (#76): the stock T41 module has no AWB library ioctl, so the record is registered, the open at `EnableSensor` fails (message on stderr) and `handle` is never called, as with the vendor stack; the call itself returns 0.
 
 ### IMP_ISP_Tuning_Get/SetFaceAwb
 
@@ -4786,7 +4786,7 @@ Switches the ISP bypass. T10 and T20 pass the mode to the driver (`ENABLE` = pro
 
 **Returns:** T10 and T20: 0 when the driver took the value, -1 on failure or without a tuning session. T21, T23, T31: 0 for `ENABLE`; -1 for `DISABLE`. T40: 0 on success, -1 for a video input other than `IMPVI_MAIN` or NULL.
 
-T10 and T20 (one vendor binary for both): one tuning control (0x98e907) with the mode, like the vendor library. The driver switches the ISP core registers: `DISABLE` sets the raw bypass (the picture of a running channel turns dark and flat, a camera test measured SSIM 0.37 against the processed picture) and the frame channels then offer only the raw format; `ENABLE` restores the processed pipeline (SSIM 0.98 against the picture before). A FrameSource created while the bypass is on has to ask for the raw format; OpenIMP does not build that raw capture channel yet, so use the call only at run time and end with `ENABLE` (issue 129). T21, T23 and T31: `ENABLE` is what a streamer calls at start-up; it is a no-op returning 0 and the running pipeline keeps streaming. `DISABLE` (the real bypass) is refused with -1 and nothing is touched, like the vendor T21 library; the open drivers have no bypass graph (issues 119 and 126; a working real bypass is issue 129). T40 only stores the flag in the library and sends nothing to the driver. Not in the T41 library under this name (see `ISP_Get/SetISPBypass`).
+T10 and T20 (one vendor binary for both): one tuning control (0x98e907) with the mode, like the vendor library. The driver switches the ISP core registers: `DISABLE` sets the raw bypass (the picture of a running channel turns dark and flat, a camera test measured SSIM 0.37 against the processed picture) and the frame channels then offer only the raw format; `ENABLE` restores the processed pipeline (SSIM 0.98 against the picture before). A FrameSource created while the bypass is on has to ask for the raw format; OpenIMP does not build that raw capture channel yet, so use the call only at run time and end with `ENABLE` (issue 129). T21, T23 and T31: `ENABLE` is what a streamer calls at start-up; it is a no-op returning 0 and the running pipeline keeps streaming. `DISABLE` (the real bypass) is refused with -1 and nothing is touched, like the vendor T21 library; the open drivers have no bypass graph (issues 119 and 126; a working real bypass is issue 129; a vendor reference on a T31 camera shows what it would have to do: with the vendor library and module `DISABLE` before the raw channel is set up delivers raw frames that bypass the ISP core, at run time on a running channel `DISABLE` stops the frames and `ENABLE` does not bring them back until the channel is created again; a bypass graph is an optional, large, long-term item without a consumer). T40 only stores the flag in the library and sends nothing to the driver. Not in the T41 library under this name (see `ISP_Get/SetISPBypass`).
 
 **SoC:** not in the vendor API of T41
 
