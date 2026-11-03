@@ -148,7 +148,7 @@ Many `enable_*`, `ae_soft_*`, `awb_*`, `bcsh_*`, `ccm_*` parameters used while t
 | `t31_mxu2_cpm` | T31 | 0444 | Information only: CPM 0x10000034 read by the selftest (not an MXU2 gate). |
 | `fcrop_upscale_pct` | T23, T31 | T31 100, T23 0 (0644) | Front-crop upscale tolerance, clamped to 100 (2.0x per axis); larger windows are refused with `-EINVAL`. |
 
-Removed: `t40_oem_ae` (the lifted OEM AE is gone). T32 (new, QEMU-tested only) has its own small set (`isp_irq`, `vic_irq`, `listen_timeout_ms`, `t32_trace`, `isp_memopt`); it is not a release SoC.
+Removed: `t40_oem_ae` (the lifted OEM AE is gone); since 2026-11-02 also the T40 bring-up parameters `enable_clm`, `clm_ct`, `clm_ct_now`, `clm_ct_region`, `clm_defer_trig`, `clm_last_ret`, `clm_stage_limit`, `clm_stage_reached`, `isp_block_init_clm_ret`, `enable_oem_isr_lit`, `oem_isr_lit_cut` (the CLM chain and the ISR literal had run 0 instructions in a QEMU trace and are gone, issue 85), `t40_vawb` and `t40_vendor_awb_process` (the old AWB path is plain C now). Opt-in, default off: `t41_af` (T41 AF statistics, issue 179 closed, stays off) and `isp_bypass_graph` (T31). T32 (new, QEMU-tested only) has its own small set (`isp_irq`, `vic_irq`, `listen_timeout_ms`, `t32_trace`, `isp_memopt`); it is not a release SoC.
 
 ## Reading values on the camera
 
