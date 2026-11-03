@@ -119,6 +119,7 @@ Many `enable_*`, `ae_soft_*`, `awb_*`, `bcsh_*`, `ccm_*` parameters used while t
 | `t40_dmsc_follow` | 1 | The demosaic block follows the night bank and total gain (night mid-tone lift like the vendor). |
 | `bcsh_user_full` | T40 | 1 | CSC gamut 4 (user tables) and the BCSH user CCM copy the whole tables into both WDR halves (the vendor module copies only the first word of each). `0` = vendor behaviour. Host-tested, not yet run on a camera. |
 | `t40_ev_follow` | 1 | The AE exposure value is fanned out to defog, ADR, CCM and BCSH like the OEM; 0 restores the frozen parameters (A/B). |
+| `t40_clm` | T40 | 1 | CLM colour LUT (TOP bit 16) from the bank flag with the vendor colour-temperature follow-up; 0 = CLM bypassed. |
 | `t40_adr_ev_shift` | 0 | Scales the EV fed to the ADR chain (diagnosis only). |
 | `t40_c2_flip` | 0 | Sensor flip through the sensor register profile; off like the vendor, which ignores the sensor flip on the sc830ai. |
 | `t40_csc_unsafe` | 0 | 1 re-enables the lifted 92-byte CSC path that overran a stack slot (do not use). |

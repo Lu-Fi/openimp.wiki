@@ -10,13 +10,13 @@ Where to look:
 
 ## Gate SoCs
 
-T10, T20, T21, T23, T31, T40, T41. T30 (no camera), T32 and T33 are not part of RC3 or Release 1.
+T10, T20, T21, T23, T30, T31, T40, T41. T32 and T33 are not part of RC3 or Release 1. T30 joined the gate on 2026-11-03 (a T30X lab camera exists now; every T30 cell must be verified on the device).
 
 ## RC3
 
 **Every vendor function that a streamer (timps, prudynt, raptor) calls works on every gate SoC.** "Works" means the API matrix cell is `dev`, `dev+`, `run`, `rt` or a vendor no-op that OpenIMP matches (see [Testing](Testing) for the evidence levels). The streamer call sets are the "Used by" data of `docs/api_evidence.json`; fleet runs are in `docs/api_run.json`.
 
-State of `next` on 2026-11-03: all 1787 streamer-function cells work (T40 `SetScalerLv` #169 and `SetGammaAttr` #167 passed again in the agg59 and agg60 device runs; the blockers left are #84 (paused until the light measurement box exists) and the unexplained resets #94 and #108), and since 2026-10-30 the RC3 gate has two more conditions: **no open issue with severity critical or high and no open issue in the RC3 milestone. The gate is RED (3 blocking issues (2 critical, 1 high; as of 2026-11-03))**; the generated list is in the "Release gates" section of the [feature matrix](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md).
+State of `next` on 2026-11-03 (evening): with T30 in the gate, 1907 of 2017 streamer-function cells work and 110 are missing, all on T30 (device-verified so far: 120 of 230); the other seven SoCs are complete. Before T30 joined: all 1787 streamer-function cells worked (T40 `SetScalerLv` #169 and `SetGammaAttr` #167 passed again in the agg59 and agg60 device runs; the blockers left are #84 (paused until the light measurement box exists) and the unexplained resets #94 and #108), and since 2026-10-30 the RC3 gate has two more conditions: **no open issue with severity critical or high and no open issue in the RC3 milestone. The gate is RED (3 blocking issues (2 critical, 1 high; as of 2026-11-03))**; the generated list is in the "Release gates" section of the [feature matrix](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md).
 
 | SoC | works | missing |
 |---|--:|--:|
