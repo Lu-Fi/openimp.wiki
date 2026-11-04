@@ -8,6 +8,7 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 
 ## Contents
 
+- [2026-11-04: API evidence passes, T30 device batches, findings 205 and 206, fleet image, QEMU (OpenIMP and open-tx-isp `next`, not released)](#2026-11-04-api-evidence-passes-t30-device-batches-findings-205-and-206-fleet-image-qemu-openimp-and-open-tx-isp-next-not-released)
 - [2026-11-03: T41 algorithm extras, T10/T20 encoder follow-ups, T30 format form, T32 stage S4, module diet (OpenIMP and open-tx-isp `next`, not released)](#2026-11-03-t41-algorithm-extras-t10t20-encoder-follow-ups-t30-format-form-t32-stage-s4-module-diet-openimp-and-open-tx-isp-next-not-released)
 - [2026-11-02: algorithm callbacks T40/T41, HSkip and ChangeRef on T10/T20, bypass reference, T40 module diet, T23 pass 5 (OpenIMP and open-tx-isp `next`, not released)](#2026-11-02-algorithm-callbacks-t40t41-hskip-and-changeref-on-t10t20-bypass-reference-t40-module-diet-t23-pass-5-openimp-and-open-tx-isp-next-not-released)
 - [2026-11-01: backlog rounds merged, T40 agg63 camera proof (OpenIMP and open-tx-isp `next`, not released)](#2026-11-01-backlog-rounds-merged-t40-agg63-camera-proof-openimp-and-open-tx-isp-next-not-released)
@@ -26,6 +27,16 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 - Dated log of the campaign, newest first (2026-10-10 back to 2026-09-30)
 
 Status words such as "in branch, not yet in an aggregate" in the dated log are historic and describe the moment of writing. What RC1 contains is defined by the RC1 section below and its "Next" list.
+
+## 2026-11-04: API evidence passes, T30 device batches, findings 205 and 206, fleet image, QEMU (OpenIMP and open-tx-isp `next`, not released)
+
+- **API evidence passes on the T10, T20, T21 and T40 cameras:** T10 300 -> 304 of 329, T20 299 -> 304 of 329, T21 304 -> 308 of 333, T40 338 -> 349 of 389 API functions working; cells without hardware or action on the camera stay with the reason written down. No feature symbol moved.
+- **T30 (T30X lab camera, batches b10 to b19):** encoder ROI and super-frame as the vendor, IVS-only capture no longer stalls (IVS still fails on the device, issue 19 open), `GetWB` / `GetExpr` through the system table, gain ceilings 130 / 125, calibration SET reaches the gamma registers, antifog control, RawDRC mode and attribute in the driver and library, picture cases in the test app. T30 API 146 -> 164 of 350 working; the T30 part of the RC3 gate is 134 of 230 (all gate: 1921 of 2017, 96 missing, all T30).
+- **T40 CDNS day mode (issue 203, closed), issues 199 (closed) and 204 part 1; T32 clocks and BCSH from the IQ bin (issue 97, QEMU only):** see the [driver changelog](https://github.com/Lu-Fi/open-tx-isp/wiki/Changelog).
+- **T31 defog tables from the active tuning bin** (device-proven on the T31X light-box camera) take effect only with a firmware image built after the change; fleet image agg67 (15 cameras, flashed 2026-11-04) pins the driver of 2026-11-03 and still has the old tables.
+- **Findings, open:** issue 206 (`SU_Base_Shutdown`: the vendor libsysutils sends signal 17 = SIGUSR2 on MIPS, a poweroff; the OpenIMP default keeps its reboot behaviour, `OPENIMP_SU_SHUTDOWN=poweroff` is vendor-equal; never called on a camera) and issue 205 (T21 `IMP_FrameSource_SetFrameDepth` sends an ioctl the T21 driver rejects with a kernel stack dump per call; the call still returns 0).
+- **QEMU:** new tree (T32 and T33 devices, T40/T41 statistics-off fix); T40, T30 and T31 reload runs give the same results as before, 0 oopses.
+- **Rate control:** the I-aware P budget for CBR stays on by default (decision 2026-11-04).
 
 ## 2026-11-03: T41 algorithm extras, T10/T20 encoder follow-ups, T30 format form, T32 stage S4, module diet (OpenIMP and open-tx-isp `next`, not released)
 
