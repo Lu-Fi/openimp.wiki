@@ -1,6 +1,6 @@
 # OpenIMP: open libimp for Ingenic SoCs
 
-> **Status: RC2 (v2026.10.25-rc2) tagged, RC3 in progress.** Gate SoCs: T10, T20, T21, T23, T31, T40, T41 (T30 experimental, no camera). Rules: [Release Gates](Release-Gates); live matrix: https://lu-fi.github.io/openimp/feature-matrix.html; board: https://github.com/users/Lu-Fi/projects/1. RC1 releases (kept for history): Releases: [openimp](https://github.com/Lu-Fi/openimp/releases/tag/v2026.10.11-rc1), [open-tx-isp](https://github.com/Lu-Fi/open-tx-isp/releases/tag/v2026.10.11-rc1). Feature matrix: [Feature Matrix](Feature-Matrix). Branches and tags: [Release Scheme](Release-Scheme).
+> **Status: RC3 (v2026.11.07-rc3) released, RC3 gate green.** Gate SoCs: T10, T20, T21, T23, T30, T31, T40, T41 (T32/T33 planned). Release note: [RC3](https://github.com/Lu-Fi/openimp/releases/tag/v2026.11.07-rc3). Rules: [Release Gates](Release-Gates); live matrix: https://lu-fi.github.io/openimp/feature-matrix.html; board: https://github.com/users/Lu-Fi/projects/1. RC1 releases (kept for history): Releases: [openimp](https://github.com/Lu-Fi/openimp/releases/tag/v2026.10.11-rc1), [open-tx-isp](https://github.com/Lu-Fi/open-tx-isp/releases/tag/v2026.10.11-rc1). Feature matrix: [Feature Matrix](Feature-Matrix). Branches and tags: [Release Scheme](Release-Scheme).
 
 OpenIMP is an open implementation of Ingenic's `libimp` video API (framesource, ISP tuning, encoder, JPEG, OSD, IVS, audio I/O). This wiki documents the whole open stack; the kernel-driver view is in the companion wiki.
 
@@ -11,13 +11,14 @@ The open stack is a replacement for the vendor camera media stack on Ingenic T-s
 | **open-tx-isp** | vendor kernel driver `tx-isp-<soc>.ko` | https://github.com/Lu-Fi/open-tx-isp |
 | **OpenIMP** | vendor userspace `libimp.so` | https://github.com/Lu-Fi/openimp |
 
-It is used in [thingino](https://github.com/themactep/thingino-firmware) firmware, selected with `BR2_PACKAGE_THINGINO_ISP_OPEN=y`. The packages live in the upstream branch `aperto` (pull request #1756) and are pinned to a revision of OpenIMP and open-tx-isp; with RC1 they can pin the tag `v2026.10.11-rc1` of both repositories. The goal is behavioural equivalence with the vendor stack, plus fixes and extras where the vendor stack is weak (see [Beyond the Vendor](Beyond-the-Vendor)).
+It is used in [thingino](https://github.com/themactep/thingino-firmware) firmware, selected with `BR2_PACKAGE_THINGINO_ISP_OPEN=y`. The packages live in the upstream branch `aperto` (pull request #1756) and are pinned to a revision of OpenIMP and open-tx-isp; they pin the tag `v2026.11.07-rc3` (RC3) of both repositories. The goal is behavioural equivalence with the vendor stack, plus fixes and extras where the vendor stack is weak (see [Beyond the Vendor](Beyond-the-Vendor)).
 
-## Status: RC2 tagged, RC3 in progress (2026-11-02)
+## Status: RC3 released (2026-11-07)
 
-- **RC2 `v2026.10.25-rc2`** (OpenIMP `e4d11eee`, open-tx-isp `e4c2b1da`): T41 complete against the matrix, T40 usable end to end on the open driver, T31 MXU2 AWB. Release note and upgrade notes: [Release Scheme](Release-Scheme).
-- **RC3 (in progress, `next`):** every vendor function a streamer calls works on the seven gate SoCs: all 1787 streamer-function cells work (T40 CPU load is vendor-like, #84 is paused and the resets #94 and #108 are unexplained), and the RC3 gate is RED while any critical/high severity issue or RC3-milestone issue is open (3 blocking issues (2 critical, 1 high; as of 2026-11-01); see the generated Release gates section). Newest device evidence (2026-11-01): T40 images agg65b to agg65f apitest PASS 398 / FAIL 0 with 6 reload cycles each, T41 camera runs for the ISP controls, T10/T23 encoder CPU -30 %/-48 %, T30 driver fixes in QEMU only. **Release 1:** RC3 published plus 14 days fleet soak. See [Release Gates](Release-Gates) and [Per-SoC Status](Per-SoC-Status).
-- New since RC2 (all in [Changelog](Changelog), user-visible items in [Beyond the Vendor](Beyond-the-Vendor)): fallback frame "NO SENSOR SIGNAL" on by default on T40/T41, JPEG reuse marker, T40 3A without client, T21/T20/T23/T41 ISP fixes, one device test app per SoC ([Testing](Testing)).
+- **RC3 `v2026.11.07-rc3`** (same tag in OpenIMP and open-tx-isp; timps v1.12.0): RC3 gate green: every vendor function a streamer calls works on the eight gate SoCs (2017 of 2017 cells), no open critical/high issue, RC3 milestone empty. Release note with all changes since RC2, known limitations and upgrade notes: [docs/releases/RC3.md](https://github.com/Lu-Fi/openimp/blob/next/docs/releases/RC3.md) / [GitHub release](https://github.com/Lu-Fi/openimp/releases/tag/v2026.11.07-rc3).
+- Highlights: T30 on the lab camera (H.264, H.265 with live rate control, OEM picture rate controller, calm first stream window, ISP bypass RAW); T40 vendor-equal picture in a fair light-box comparison (AE target and metering, night floor, AWB bank refresh, CPU 0.34 % vs 2.26 %); driver reviews T10/T20/T21/T23/T31.
+- Next: **Release 1** = the image built from RC3 runs 14 days without an unplanned reset on at least one camera per gate SoC, plus the fair vendor comparison on every SoC ([Release Gates](Release-Gates)).
+- **RC2 `v2026.10.25-rc2`** (previous): T41 complete against the matrix, T40 usable end to end on the open driver, T31 MXU2 AWB ([Release Scheme](Release-Scheme)).
 
 ## Status of RC1 (v2026.10.11-rc1, 2026-10-11)
 
