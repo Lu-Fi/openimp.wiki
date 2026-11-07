@@ -39,7 +39,7 @@ The table below is the RC1 state. `next` has moved on (build and host tests only
 
 ## How to read it
 
-Release SoCs: **T10, T20, T21, T23, T31**. **T30, T40 and T41 are experimental** and not part of the release promise. The T30 and T40 columns were added on 2026-10-10 from host and build evidence only (no T30 camera in the lab; T40 has had one first device run, see [Per-SoC Status](Per-SoC-Status)), so no T30 cell is better than "in progress".
+RC3 gate SoCs (v2026.11.07-rc3): **T10, T20, T21, T23, T30, T31, T40, T41**; T32/T33 are planned. Older note (RC1): The T30 and T40 columns were added on 2026-10-10 from host and build evidence only (no T30 camera in the lab; T40 has had one first device run, see [Per-SoC Status](Per-SoC-Status)), so no T30 cell is better than "in progress".
 
 | Symbol | Meaning |
 |---|---|

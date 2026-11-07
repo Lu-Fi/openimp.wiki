@@ -1,6 +1,6 @@
 # Supported SoCs and sensors
 
-**RC1 (v2026.10.11-rc1):** release SoCs T10, T20, T21, T23 and T31; T30, T40 and T41 are experimental. Per-SoC detail: [Per-SoC Status](Per-SoC-Status); per-feature detail: [Feature Matrix](Feature-Matrix).
+**RC3 (v2026.11.07-rc3):** gate SoCs T10, T20, T21, T23, T30 (lab camera), T31, T40 and T41; T32/T33 planned (QEMU only). Per-SoC detail: [Per-SoC Status](Per-SoC-Status); per-feature detail: [Feature Matrix](Feature-Matrix).
 
 The open stack consists of **open-tx-isp** (kernel driver) and **OpenIMP** (userspace `libimp.so`), used in thingino firmware. Camera names in these pages are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-E (T10), cam-F (T41), cam-K (T40).
 
