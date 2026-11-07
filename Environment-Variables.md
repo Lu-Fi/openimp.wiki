@@ -85,6 +85,14 @@ Behaviour switches (RC2/RC3 work, `next`):
 | `OPENIMP_T41_FIXQP_LDA` | `0` uses the integer lambda table instead of the vendor dynamic lambda under FixQP | on | debug-only |
 | `OPENIMP_T41_FIXQP_HWRC` | `1` keeps the hardware rate control under FixQP | off | debug-only |
 | `OPENIMP_HELIX_JPEG_BUSY_WAIT_MS` | Helix JPEG (T20/T21/T30): how long a JPEG that may be replaced by the last picture waits for the VPU before it is skipped (0 = never wait); used to force the path of `OpenIMP_Encoder_StreamIsReused` | 200 | debug-only |
+| `OPENIMP_T30_START_QP` | T30 H.264 first-IDR QP: unset/`auto` = from bits per pixel (map fitted on the SC4236), `10`..`51` fixed, `vendor` = 26 (#216) | auto | user-facing |
+| `OPENIMP_T30_BLACK_START` | T30 H.264: black pictures until the open AE settled (at most 8 pictures / 0.5 s), then a live IDR with a fresh controller; `0` = live from picture 0 | on | user-facing |
+| `OPENIMP_T30_START_FLOOR` | T30 H.264: the controller's min QP is the start QP for the first GOP after a controller start; `0` off | on | user-facing |
+| `OPENIMP_T30_H265` | T30: `0` disables the Radix H.265 path (`PT_H265` refused, `OpenIMP_Cap_H265` = 0) | on | user-facing |
+| `OPENIMP_T30_EPRC` | T30: `0` = the old GOP controller instead of the OEM picture rate controller (CBR/VBR) | on | debug-only |
+| `OPENIMP_T30_EPRC_STATS` | T30: seconds between OEM rate-controller statistics lines (0 = none) | 0 | debug-only |
+| `OPENIMP_T30_BYPASS_GRAPH`, `OPENIMP_T23_BYPASS_GRAPH`, `OPENIMP_T41_BYPASS_GRAPH` | `SetISPBypass(DISABLE)` runs the vendor link rebuild with a RAW channel (T23/T41 with the driver parameter `isp_bypass_graph=1`); without it `DISABLE` is refused | off | user-facing |
+| `OPENIMP_FS_ROTATE_SPARES` | `1`/`2`: rotate into a spare buffer instead of copying back (one consumer per channel; `VBMLockFrame` does not see spare-backed records) | off | user-facing (opt-in) |
 | `OPENIMP_T31_BYPASS_GRAPH` | T31: `IMP_ISP_Tuning_SetISPBypass(DISABLE)` runs the vendor link rebuild (needs the driver parameter `isp_bypass_graph=1`; raw frames, RG12) | off | optional |
 
 Test pattern (see [Test Pattern](Test-Pattern)): `OPENIMP_TEST_PATTERN` (start mode 1..3), `OPENIMP_TEST_PATTERN_CTL` (control socket for `tpctl`), `OPENIMP_TEST_PATTERN_STEP` (grid step), `OPENIMP_TEST_PATTERN_NOISE`, `OPENIMP_TEST_PATTERN_EVENTS` (event script of mode 3), `OPENIMP_TP_LOGO` (`0`/`1`). Mode 5 is entered through `OpenIMP_TestPattern_Set(OPENIMP_TP_ISP_MID, ...)` or `tpctl set 5`; it has no environment variable.

@@ -38,6 +38,12 @@ Collect first: `dmesg`, the application log (OpenIMP prints to stderr, optionall
 | `IMP_FrameSource_SetPool` returns 0x80010040 / 0x80010020 / 0x80010001 (T41) | No pool with that id (`IMP_System_MemPoolRequest` first), the channel is already bound to a pool, or the channel number is 33 or more. | Request the pool, set it once per channel before `EnableChn`. A pool smaller than the capture buffers makes `EnableChn` fail. |
 | T31 `GetChnEvalInfo` fields look wrong / shifted by 4 bytes | The record follows `IMPEncoderStreamInfo` (`iNumBytes` first). Code written against the vendor library undid the vendor's one-word shift. | Read the record with the header struct; remove the compensation. |
 | `FrameSource_GetFrame` returns 0x80012000 after 2 s (T41) | Frame depth N: N frames are held by the application and not released. | Release frames; with depth 0 the call returns 0 and leaves `*frame` untouched (vendor 1.2.5 semantics). |
+| T30 H.265: a live bitrate change has no effect, the stream stays at about 361 kbit/s | Older libimp read the H.265 rate-control attribute in the H.264 layout (#228). | Update OpenIMP (`next` since 2026-11-07). |
+| T30 H.264 stream starts with up to 0.5 s of black pictures | Intended: the black start hides the settling AE (the vendor stack also starts dark). | `OPENIMP_T30_BLACK_START=0` for a live start. |
+| T30 `IMP_ISP_Tuning_SetISPBypass(DISABLE)` returns -1 | The bypass graph is opt-in. | Set `OPENIMP_T30_BYPASS_GRAPH=1`; RAW frames are 12-bit Bayer MSB-aligned in 16 bits. |
+| T10/T20 module refuses to load: unknown parameter `t20_trace` / `t10_runtime_trace` / `t20_runtime_trace` / `t20_trace_events` | Bring-up trace parameters are no longer built by default; the 3.10 kernel refuses unknown parameters. | Remove them from the load script, or build with `TX_ISP_TRACE=y`. |
+| T40: `ae_compensation` acts far stronger than on the vendor | Older driver metered the NV12 picture (#232). | Update open-tx-isp (`next` since 2026-11-07); `t40_ae_api` line `oem` shows `hw=1`. |
+| T23 resets when a test program uses MXU2 instructions | T23N has no MXU2; the kernel's coprocessor-2 handler faults (#229). | Never run MXU2 code on T23; current OpenIMP never probes it there. |
 
 ## Telling kernel from userspace problems
 

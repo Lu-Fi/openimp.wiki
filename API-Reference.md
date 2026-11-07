@@ -22,6 +22,7 @@ Status symbols are those of the [feature matrix](https://lu-fi.github.io/openimp
 - `✅rt` API round trip on device, no visible effect expected
 - `✅r` works: called by the streamer on fleet cameras of this SoC that passed the fleet soak
 - `✅○` vendor no-op, OpenIMP matches that
+- `✅?` counted as done by user decision, not verified on hardware (the lab board lacks the hardware)
 - `🔧h` implemented, host tests only (no camera run yet)
 - `🔧a` really connected per static audit, no device test tracked
 - `🔧+` API round trip in QEMU, no camera

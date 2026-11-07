@@ -25,7 +25,7 @@ codes of that SDK generation instead (for example 0x80020001 for a bad group, 0x
 0x80020008 for a region that does not exist, 0x80020010 for a NULL pointer). Test for "not 0", not for -1, in code
 that runs on both families. The `_ISP` calls always return -1.
 
-Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-02. Part of the [API reference](API-Reference).
+Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-03. Part of the [API reference](API-Reference).
 
 ## Contents
 
@@ -42,6 +42,7 @@ Status symbols are those of the [feature matrix](https://lu-fi.github.io/openimp
 - `✅rt` API round trip on device, no visible effect expected
 - `✅r` works: called by the streamer on fleet cameras of this SoC that passed the fleet soak
 - `✅○` vendor no-op, OpenIMP matches that
+- `✅?` counted as done by user decision, not verified on hardware (the lab board lacks the hardware)
 - `🔧h` implemented, host tests only (no camera run yet)
 - `🔧a` really connected per static audit, no device test tracked
 - `🔧+` API round trip in QEMU, no camera
@@ -73,18 +74,18 @@ Creating a group that already exists succeeds and keeps it as it is.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg47 2026-10-26 .107
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30lab 2026-11-03 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -102,18 +103,18 @@ Removes a group.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg47 2026-10-26 .107
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30lab 2026-11-03 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -138,7 +139,15 @@ Do it before the encoder channel starts, since the encoder looks its OSD group u
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| 🔧h | 🔧h | 🔧h | 🔧a | 🔧a | 🔧a | 🔧h | 🔧a |
+| ✅ | ✅ | ✅ | ✅ | 🔧a | 🔧a | 🔧h | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T10**: apitest t10wrench 2026-11-03 .31
+- **T20**: apitest t20pass 2026-11-04 .107
+- **T21**: apitest t21pass 2026-11-04 .24
+- **T23**: apitest t23pass 2026-11-04 .30
+- **T41**: apitest t41pass 2026-11-04 .34 .32
 
 See also: [`IMP_System_Bind`](#imp_system_bind), [`IMP_OSD_Start`](#imp_osd_start)
 
@@ -154,18 +163,18 @@ Lets the group draw on every frame that passes it.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg47 2026-10-26 .107
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30lab 2026-11-03 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -183,18 +192,18 @@ Stops drawing; frames pass the group unchanged. Region state is kept.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg47 2026-10-26 .107
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30lab 2026-11-03 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: raptor.
 
@@ -223,8 +232,8 @@ Set it after `CreateGroup` and before the frame source is enabled. The callback 
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 ## Regions
 
@@ -248,18 +257,18 @@ A destroyed handle is reused. A bitmap or picture is converted and kept in rmem 
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg47 2026-10-26 .107
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30lab 2026-11-03 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -279,18 +288,18 @@ Call `UnRegisterRgn` first. On T23, T40 and T41 the call does not check this.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg47 2026-10-26 .107
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30lab 2026-11-03 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -314,18 +323,18 @@ Setting reloads the picture or bitmap, so it is slower than `UpdateRgnAttrData` 
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg47 2026-10-26 .107
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30lab 2026-11-03 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -345,18 +354,18 @@ OpenIMP does not track a frame time window, the attribute applies from the next 
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg47 2026-10-26 .107
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30lab 2026-11-03 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: raptor.
 
@@ -372,18 +381,18 @@ Replaces only the data part of the region attribute (the picture or bitmap point
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg47 2026-10-26 .107
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30lab 2026-11-03 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor.
 
@@ -410,8 +419,8 @@ Tells whether a region handle is in use.
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest agg47 2026-10-26 .30
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 ### IMP_OSD_RgnRegister_Query
 
@@ -436,8 +445,8 @@ Tells whether a region is registered in a group.
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest agg47 2026-10-26 .30
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 ### IMP_OSD_SetPoolSize
 
@@ -457,18 +466,18 @@ OpenIMP allocates each picture separately from rmem, so the value is only stored
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg47 2026-10-26 .107
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30lab 2026-11-03 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -496,18 +505,18 @@ On T10 to T31 a region belongs to one group, T23, T40 and T41 allow registering 
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg47 2026-10-26 .107
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30lab 2026-11-03 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -525,18 +534,18 @@ Takes a region out of a group.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg47 2026-10-26 .107
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30lab 2026-11-03 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -553,18 +562,18 @@ Writes or reads the per-group attribute of a registered region (visibility, offs
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg47 2026-10-26 .107
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30lab 2026-11-03 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -586,18 +595,18 @@ For ISP line and cover regions on T23, T40 and T41 the call also switches the IS
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg47 2026-10-26 .107
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30lab 2026-11-03 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -632,8 +641,8 @@ Reserves one of the 8 picture slots of a frame-source channel for an ISP-drawn p
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest isposd 2026-10-27 .30 (open-tx-isp 8cb942a7, #127): luma 111.3 -> 234.0, hide 111.2, destroy, frames flow; stock agg47 ko draws nothing
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest agg47 2026-10-28 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 ### IMP_OSD_SetRgnAttr_PicISP
 
@@ -657,12 +666,13 @@ On T40 and T41 the picture size of a slot cannot change after the first set; des
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | 🔧a | · | · | ✅ | ✅ |
+| · | · | · | ✅ | · | · | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest agg47 2026-10-28 .34
+- **T23**: apitest t23pass 2026-11-04 .30
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 **Difference from the vendor library:** On T23 an odd picture width is refused with -1 (the ISP stops on it; the vendor library accepts it). The vendor takes the picture as it is; OpenIMP copies it into rmem and flushes the cache before the driver sees it.
 See [Beyond the Vendor](Beyond-the-Vendor): [Behaviour that differs from the vendor (better or deviating on purpose)](Beyond-the-Vendor#behaviour-that-differs-from-the-vendor-better-or-deviating-on-purpose).
@@ -681,11 +691,11 @@ Exchanges the picture bytes of a slot that already has a picture of the same siz
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | ❌e | · | · | · | · |
+| · | · | · | ✅ | · | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T23**: FAIL apitest agg62 2026-10-31 .30: ret=0 handle 0 white 128x64 at (256,128): luma 115.0 -> 115.0; updated to black: 115.0; other size -> -1, NULL -> -1
+- **T23**: apitest t23pass 2026-11-04 .30
 
 ### IMP_OSD_GetRgnAttr_ISPPic
 
@@ -706,8 +716,8 @@ Reads back the stored attribute of a slot; `osd_enable` shows whether it is curr
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest isposd 2026-10-27 .30 (open-tx-isp 8cb942a7, #127): luma 111.3 -> 234.0, hide 111.2, destroy, frames flow; stock agg47 ko draws nothing
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest agg47 2026-10-28 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 ### IMP_OSD_ShowRgn_ISP
 
@@ -731,7 +741,7 @@ Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest isposd 2026-10-27 .30 (open-tx-isp 8cb942a7, #127): luma 111.3 -> 234.0, hide 111.2, destroy, frames flow; stock agg47 ko draws nothing
 - **T40**: apitest agg62 2026-10-31 .184
-- **T41**: apitest agg47 2026-10-28 .34
+- **T41**: apitest t41pass 2026-11-04 .34
 
 ### IMP_OSD_DestroyRgn_ISP
 
@@ -752,8 +762,8 @@ Hides the slot if needed, releases its picture memory and frees the slot.
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest isposd 2026-10-27 .30 (open-tx-isp 8cb942a7, #127): luma 111.3 -> 234.0, hide 111.2, destroy, frames flow; stock agg47 ko draws nothing
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest agg47 2026-10-28 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 ### IMP_OSD_SetPoolSize_ISP
 
@@ -780,8 +790,8 @@ On T40 and T41 the sum of all slot pictures is checked against this size and `Se
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest isposd 2026-10-27 .30 (open-tx-isp 8cb942a7, #127): luma 111.3 -> 234.0, hide 111.2, destroy, frames flow; stock agg47 ko draws nothing
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest agg47 2026-10-28 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 **Difference from the vendor library:** The vendor allocates the pool at `IMP_System_Init`; OpenIMP counts the slot sizes against the latest value instead.
 
@@ -801,13 +811,13 @@ T23 clears its picture slots; the pictures get their own rmem buffers, so `SetPo
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | ✅ | · | · | 🔧+ | 🔧a |
+| · | · | · | ✅ | · | · | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest isposd 2026-10-27 .30 (open-tx-isp 8cb942a7, #127): luma 111.3 -> 234.0, hide 111.2, destroy, frames flow; stock agg47 ko draws nothing
-- **T40**: apitest isposdapi in QEMU T40 2026-10-31 (open-tx-isp agg59 ko, OpenIMP claude/t40-backlog): Init returns 0 twice in a row, region create/set/get/destroy follow, frames flow, 0 oops ...
-- **T41**: OpenIMP claude/t4x-api-gaps (2026-10-26): static audit against the vendor libimp.a, no host test of its own; no camera run yet
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34 .32
 
 **Difference from the vendor library:** The T40 vendor function (1.3.1, 0xc3f14) allocates the picture pool from the latest pool size and builds the table of 6 channels x 8 pictures, and returns -1 when the pool allocation fails; it has no check for a second call. OpenIMP builds the table lazily (also on the first `CreateRgn_ISP`), never fails and may be called again (extra: idempotent).
 
@@ -827,12 +837,13 @@ T23 first hides the slots that are shown, then frees their pictures. T40 and T41
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | ✅ | · | · | 🔧h | 🔧h |
+| · | · | · | ✅ | · | · | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest isposd 2026-10-27 .30 (open-tx-isp 8cb942a7, #127): luma 111.3 -> 234.0, hide 111.2, destroy, frames flow; stock agg47 ko draws nothing
-- **T41**: OpenIMP claude/t4x-api-gaps (2026-10-26): host test; no camera run yet
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34 .32
 
 ### IMP_OSD_Get/SetRgnAttr_ISP
 
@@ -855,12 +866,12 @@ T23 takes (attr, show) with `_Sec` for the second sensor and `MultiCamera_` vari
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | 🔧a | · | · | 🔧h | ✅ |
+| · | · | · | ✅ | · | · | 🔧h | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T23**: picture type works (apitest isposd .30, #127); line/rect/cover draw blocks are stored only, no MSCA draw path yet
-- **T41**: apitest agg5u 2026-11-01 .34 (open-tx-isp next e1c958c3 image): line/rect type draws (top edge luma 173.8 -> 0.0, back to 173.8), Get reads the draw block back, cover block 64x64 reads back, vendor error codes for NULL/picture/sensor 2
+- **T23**: apitest t23pass 2026-11-04 .30
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_` prefix.
 
@@ -892,8 +903,8 @@ Every pixel of a cell takes the value of the cell's top-left pixel; chroma stays
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest agg47 2026-10-26 .30
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 ### IMP_OSD_Alloc
 

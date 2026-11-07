@@ -16,7 +16,7 @@ T10, T20, T21, T23, T30, T31, T40, T41. T32 and T33 are not part of RC3 or Relea
 
 **Every vendor function that a streamer (timps, prudynt, raptor) calls works on every gate SoC.** "Works" means the API matrix cell is `dev`, `dev+`, `run`, `rt` or a vendor no-op that OpenIMP matches (see [Testing](Testing) for the evidence levels). The streamer call sets are the "Used by" data of `docs/api_evidence.json`; fleet runs are in `docs/api_run.json`.
 
-State of `next` on 2026-11-04 (evening): with T30 in the gate, 1925 of 2017 streamer-function cells work and 92 are missing, all on T30 (device-verified so far: 138 of 230; on 2026-11-03 evening it was 1907 of 2017); the other seven SoCs are complete. Before T30 joined: all 1787 streamer-function cells worked (T40 `SetScalerLv` #169 and `SetGammaAttr` #167 passed again in the agg59 and agg60 device runs; the blockers left are #84 (paused until the light measurement box exists) and the unexplained resets #94 and #108), and since 2026-10-30 the RC3 gate has two more conditions: **no open issue with severity critical or high and no open issue in the RC3 milestone. The gate is RED (3 blocking issues (2 critical, 1 high; as of 2026-11-03))**; the generated list is in the "Release gates" section of the [feature matrix](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md).
+State of `next` on 2026-11-07: **the RC3 gate is GREEN**: 2017 of 2017 streamer-function cells work (T30 230/230 since the T30X lab-camera batches), no open issue with severity critical or high, and the RC3 milestone is empty. The last blockers were closed on 2026-11-07: #84 (T40 fair comparison pass, vendor-equal), #94 and #108 (unexplained resets, closed after 3 h of debug-kernel stress without a reset by user rule; a recurrence re-opens them), #213 and #219. The generated list is in the "Release gates" section of the [feature matrix](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md).
 
 | SoC | works | missing |
 |---|--:|--:|
@@ -24,11 +24,12 @@ State of `next` on 2026-11-04 (evening): with T30 in the gate, 1925 of 2017 stre
 | T20 | 228/228 | 0 |
 | T21 | 252/252 | 0 |
 | T23 | 290/290 | 0 |
+| T30 | 230/230 | 0 |
 | T31 | 319/319 | 0 |
 | T40 | 217/217 | 0 |
 | T41 | 253/253 | 0 |
 
-**RC3 is not tagged yet.** Next steps: build an RC3 candidate image, run it for one night of soak, then tag RC3. Some cells count as working at the evidence level "API round trip" (for example `DMIC_*` on T31, T40 and T41) or as a matched vendor no-op; the matrix shows which. The ISP bypass is one of the matched cases: on T21, T23 and T31 `SetISPBypass(ENABLE)` (full ISP, the streamer's start-up call) is a no-op returning 0 and `DISABLE` (the real bypass) is refused with -1 like the vendor T21 library (issues 119 and 126); on T10 and T20 the mode goes to the driver like the vendor library (camera-proven); on T41 Set 0 works and Set 1 is refused with -1 (issue 125). A working real bypass on T21, T23 and T31 is issue 129: a vendor reference from a T31L camera shows it works there (raw frames bypass the ISP core when `DISABLE` precedes the channel setup), the bypass graph is an optional, large, long-term item without a consumer. State 2026-11-02: #65 and #76 (AE / AWB algorithm callbacks on T40 and T41) are closed.
+**RC3 is not tagged yet** (gate green 2026-11-07; the tag and the release note follow, draft `docs/releases/RC3.md` in OpenIMP). Release 1 counts 14 days from the image built from the RC3 tag. Some cells count as working at the evidence level "API round trip" (for example `DMIC_*` on T31, T40 and T41) or as a matched vendor no-op; the matrix shows which. The ISP bypass is one of the matched cases: on T21, T23 and T31 `SetISPBypass(ENABLE)` (full ISP, the streamer's start-up call) is a no-op returning 0 and `DISABLE` (the real bypass) is refused with -1 like the vendor T21 library (issues 119 and 126); on T10 and T20 the mode goes to the driver like the vendor library (camera-proven); on T41 Set 0 works and Set 1 is refused with -1 (issue 125). A working real bypass on T21, T23 and T31 is issue 129: a vendor reference from a T31L camera shows it works there (raw frames bypass the ISP core when `DISABLE` precedes the channel setup), the bypass graph is an optional, large, long-term item without a consumer. State 2026-11-02: #65 and #76 (AE / AWB algorithm callbacks on T40 and T41) are closed.
 
 ## Board statuses
 

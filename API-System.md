@@ -14,7 +14,7 @@ starts. At most 16 binds exist at a time.
 fallback test frame, are described on the [FrameSource page](API-FrameSource) and in
 [Beyond the Vendor](Beyond-the-Vendor).
 
-Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-02. Part of the [API reference](API-Reference).
+Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-03. Part of the [API reference](API-Reference).
 
 ## Contents
 
@@ -34,6 +34,7 @@ Status symbols are those of the [feature matrix](https://lu-fi.github.io/openimp
 - `✅rt` API round trip on device, no visible effect expected
 - `✅r` works: called by the streamer on fleet cameras of this SoC that passed the fleet soak
 - `✅○` vendor no-op, OpenIMP matches that
+- `✅?` counted as done by user decision, not verified on hardware (the lab board lacks the hardware)
 - `🔧h` implemented, host tests only (no camera run yet)
 - `🔧a` really connected per static audit, no device test tracked
 - `🔧+` API round trip in QEMU, no camera
@@ -61,18 +62,18 @@ Call it once, before any other module call.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg63 2026-10-31 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg63 2026-10-31 .107
 - **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg62 2026-10-31 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b30 2026-11-05 .231
 - **T31**: apitest agg61 2026-10-31 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest agg61 2026-10-31 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -88,18 +89,18 @@ Shuts the parts down in the reverse order.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg63 2026-10-31 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg63 2026-10-31 .107
 - **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg62 2026-10-31 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b30 2026-11-05 .231
 - **T31**: apitest agg61 2026-10-31 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest agg61 2026-10-31 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -124,7 +125,7 @@ Typical binds are FrameSource -> encoder, FrameSource -> IVS, FrameSource -> OSD
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -132,10 +133,10 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest agg63 2026-10-31 .107
 - **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest T30X lab 2026-11-03 .231
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest rc3gaps2 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -153,7 +154,7 @@ Removes a bind.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -161,10 +162,10 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest agg63 2026-10-31 .107
 - **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest T30X lab 2026-11-03 .231
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest rc3gaps2 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -185,7 +186,7 @@ Finds the source cell that feeds a destination cell.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -193,10 +194,10 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest agg63 2026-10-31 .107
 - **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest T30X lab 2026-11-03 .231
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest rc3gaps2 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: raptor.
 
@@ -218,7 +219,7 @@ Writes the version text of the library into a buffer.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -226,10 +227,10 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3gaps2 2026-10-27 .107
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30lab 2026-11-03 .231
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest rc3gaps2 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -249,7 +250,7 @@ The variant is read from the SoC when possible; otherwise a default of the famil
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -257,10 +258,10 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3gaps2 2026-10-27 .107
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30lab 2026-11-03 .231
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest rc3gaps2 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor.
 
@@ -278,7 +279,7 @@ FrameSource frame timestamps are on this timeline.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -286,10 +287,10 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3gaps2 2026-10-27 .107
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30lab 2026-11-03 .231
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest rc3gaps2 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: raptor, timps.
 
@@ -311,7 +312,7 @@ Use it to align the timeline with an external clock (for example the first RTP t
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -319,10 +320,10 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3gaps2 2026-10-27 .107
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30lab 2026-11-03 .231
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest rc3gaps2 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor.
 
@@ -348,7 +349,7 @@ The access maps one page of `/dev/mem` per call. It was tested by reading and wr
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -356,10 +357,10 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3gaps2 2026-10-27 .107
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30lab 2026-11-03 .231
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest rc3gaps2 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: raptor.
 
@@ -382,7 +383,7 @@ Writing the wrong register can hang the SoC.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -390,10 +391,10 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3gaps2 2026-10-27 .107
 - **T21**: apitest rc3gaps2 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30lab 2026-11-03 .231
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest rc3gaps2 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: raptor.
 
@@ -430,8 +431,8 @@ Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest rc3gaps2 2026-10-27 .30
 - **T31**: apitest rc3gaps2 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest rc3gaps2 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 **Difference from the vendor library:** T41 reserves a real block in rmem, as the vendor library does. T23, T31 and T40 only record the request.
 See [Beyond the Vendor](Beyond-the-Vendor): [Behaviour that differs from the vendor (better or deviating on purpose)](Beyond-the-Vendor#behaviour-that-differs-from-the-vendor-better-or-deviating-on-purpose).
@@ -725,13 +726,13 @@ Converts a physical address inside an `IMP_Alloc` buffer to the virtual address 
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| 🔧+ | 🔧+ | 🔧+ | ✅ | 🔧+ | ✅ | · | · |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | · | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest t2xbl 2026-10-31 QEMU (no camera)
-- **T20**: apitest t2xbl 2026-10-31 QEMU (no camera)
-- **T21**: apitest t2xbl 2026-10-31 QEMU (no camera)
+- **T10**: apitest t10wrench 2026-11-03 .31
+- **T20**: apitest t20pass 2026-11-04 .107
+- **T21**: apitest t21pass 2026-11-04 .24
 - **T23**: apitest agg62 2026-10-31 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest agg61 2026-10-31 .26
@@ -752,13 +753,13 @@ Converts a virtual address inside an `IMP_Alloc` buffer to the physical address.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| 🔧+ | 🔧+ | 🔧+ | ✅ | 🔧+ | ✅ | · | · |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | · | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest t2xbl 2026-10-31 QEMU (no camera)
-- **T20**: apitest t2xbl 2026-10-31 QEMU (no camera)
-- **T21**: apitest t2xbl 2026-10-31 QEMU (no camera)
+- **T10**: apitest t10wrench 2026-11-03 .31
+- **T20**: apitest t20pass 2026-11-04 .107
+- **T21**: apitest t21pass 2026-11-04 .24
 - **T23**: apitest agg62 2026-10-31 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest agg61 2026-10-31 .26
@@ -782,13 +783,13 @@ T10, T20, T21: `phys` is the physical address of a buffer from `IMP_Alloc` (exac
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| 🔧+ | 🔧+ | 🔧+ | ✅ | 🔧+ | ✅ | · | · |
+| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | · | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest t2xbl 2026-10-31 QEMU (no camera)
-- **T20**: apitest t2xbl 2026-10-31 QEMU (no camera)
-- **T21**: apitest t2xbl 2026-10-31 QEMU (no camera)
+- **T10**: apitest t10wrench 2026-11-03 .31
+- **T20**: apitest t20pass 2026-11-04 .107
+- **T21**: apitest t21pass 2026-11-04 .24
 - **T23**: apitest agg62 2026-10-31 .30
 - **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
 - **T31**: apitest agg61 2026-10-31 .26
@@ -827,8 +828,8 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest agg47-cases 2026-10-26 .24
 - **T23**: apitest agg47-cases 2026-10-26 .30
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 **Difference from the vendor library:** The vendor library starts with no fields and prints everything it has; OpenIMP is quiet by default so a camera is not flooded.
 
@@ -855,13 +856,14 @@ Creates the decoder channel 0 (software decoder, or the OEM helper when built in
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ❌e | ❌ | · | · | · |
+| ✅ | ✅ | ✅ | ✅ | ❌ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest dec-t1x 2026-11-01 .31 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL in the case run; QEMU T10 first: 8/8, frames flow) ...
 - **T20**: apitest dec-t1x 2026-11-01 .107 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T20 first: 8/8, frames flow) ...
 - **T21**: apitest dec-t1x 2026-11-01 .24 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T21 first: 8/8, frames flow) ...
+- **T23**: apitest t23pass 2026-11-04 .30 (case decoder_t23, 8/8 PASS; software decode, small known test picture, no host-decode comparison on this SoC yet)
 - **T40**: vendor libimp T40 1.3.1 (uclibc and glibc libimp.so, libimp.a): no IMP_Decoder_* symbol exported (nm -D, strings); the names only exist in the SDK header imp_decoder.h, so the stock library answers a program with an unresolved symbol (checked 2026-10-31, #66)
 - **T41**: apitest agg5y 2026-11-01 .34 (open-tx-isp next a84b6be2 + OpenIMP next 246bf938, full-order cases run): 8/8 PASS, every call -1/ENOTSUP, arguments untouched, frames still flow
 
@@ -879,13 +881,14 @@ Destroys the channel (stops the helper when one is used) and releases all frames
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ❌e | ❌ | · | · | · |
+| ✅ | ✅ | ✅ | ✅ | ❌ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest dec-t1x 2026-11-01 .31 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL in the case run; QEMU T10 first: 8/8, frames flow) ...
 - **T20**: apitest dec-t1x 2026-11-01 .107 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T20 first: 8/8, frames flow) ...
 - **T21**: apitest dec-t1x 2026-11-01 .24 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T21 first: 8/8, frames flow) ...
+- **T23**: apitest t23pass 2026-11-04 .30 (case decoder_t23, 8/8 PASS; software decode, small known test picture, no host-decode comparison on this SoC yet)
 - **T40**: vendor libimp T40 1.3.1 (uclibc and glibc libimp.so, libimp.a): no IMP_Decoder_* symbol exported (nm -D, strings); the names only exist in the SDK header imp_decoder.h, so the stock library answers a program with an unresolved symbol (checked 2026-10-31, #66)
 - **T41**: apitest agg5y 2026-11-01 .34 (open-tx-isp next a84b6be2 + OpenIMP next 246bf938, full-order cases run): 8/8 PASS, every call -1/ENOTSUP, arguments untouched, frames still flow
 
@@ -903,13 +906,14 @@ Marks the channel as receiving.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ❌e | ❌ | · | · | · |
+| ✅ | ✅ | ✅ | ✅ | ❌ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest dec-t1x 2026-11-01 .31 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL in the case run; QEMU T10 first: 8/8, frames flow) ...
 - **T20**: apitest dec-t1x 2026-11-01 .107 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T20 first: 8/8, frames flow) ...
 - **T21**: apitest dec-t1x 2026-11-01 .24 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T21 first: 8/8, frames flow) ...
+- **T23**: apitest t23pass 2026-11-04 .30 (case decoder_t23, 8/8 PASS; software decode, small known test picture, no host-decode comparison on this SoC yet)
 - **T40**: vendor libimp T40 1.3.1 (uclibc and glibc libimp.so, libimp.a): no IMP_Decoder_* symbol exported (nm -D, strings); the names only exist in the SDK header imp_decoder.h, so the stock library answers a program with an unresolved symbol (checked 2026-10-31, #66)
 - **T41**: apitest agg5y 2026-11-01 .34 (open-tx-isp next a84b6be2 + OpenIMP next 246bf938, full-order cases run): 8/8 PASS, every call -1/ENOTSUP, arguments untouched, frames still flow
 
@@ -927,13 +931,14 @@ Marks the channel as not receiving and wakes any waiting caller.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ❌e | ❌ | · | · | · |
+| ✅ | ✅ | ✅ | ✅ | ❌ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest dec-t1x 2026-11-01 .31 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL in the case run; QEMU T10 first: 8/8, frames flow) ...
 - **T20**: apitest dec-t1x 2026-11-01 .107 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T20 first: 8/8, frames flow) ...
 - **T21**: apitest dec-t1x 2026-11-01 .24 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T21 first: 8/8, frames flow) ...
+- **T23**: apitest t23pass 2026-11-04 .30 (case decoder_t23, 8/8 PASS; software decode, small known test picture, no host-decode comparison on this SoC yet)
 - **T40**: vendor libimp T40 1.3.1 (uclibc and glibc libimp.so, libimp.a): no IMP_Decoder_* symbol exported (nm -D, strings); the names only exist in the SDK header imp_decoder.h, so the stock library answers a program with an unresolved symbol (checked 2026-10-31, #66)
 - **T41**: apitest agg5y 2026-11-01 .34 (open-tx-isp next a84b6be2 + OpenIMP next 246bf938, full-order cases run): 8/8 PASS, every call -1/ENOTSUP, arguments untouched, frames still flow
 
@@ -958,13 +963,14 @@ Number of pictures that can be held at once is the `nrKeepStream` of the channel
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ❌e | ❌ | · | · | · |
+| ✅ | ✅ | ✅ | ✅ | ❌ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest dec-t1x 2026-11-01 .31 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL in the case run; QEMU T10 first: 8/8, frames flow) ...
 - **T20**: apitest dec-t1x 2026-11-01 .107 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T20 first: 8/8, frames flow) ...
 - **T21**: apitest dec-t1x 2026-11-01 .24 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T21 first: 8/8, frames flow) ...
+- **T23**: apitest t23pass 2026-11-04 .30 (case decoder_t23, 8/8 PASS; software decode, small known test picture, no host-decode comparison on this SoC yet)
 - **T40**: vendor libimp T40 1.3.1 (uclibc and glibc libimp.so, libimp.a): no IMP_Decoder_* symbol exported (nm -D, strings); the names only exist in the SDK header imp_decoder.h, so the stock library answers a program with an unresolved symbol (checked 2026-10-31, #66)
 - **T41**: apitest agg5y 2026-11-01 .34 (open-tx-isp next a84b6be2 + OpenIMP next 246bf938, full-order cases run): 8/8 PASS, every call -1/ENOTSUP, arguments untouched, frames still flow
 
@@ -982,13 +988,14 @@ Waits until a decoded picture is ready.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ❌e | ❌ | · | · | · |
+| ✅ | ✅ | ✅ | ✅ | ❌ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest dec-t1x 2026-11-01 .31 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL in the case run; QEMU T10 first: 8/8, frames flow) ...
 - **T20**: apitest dec-t1x 2026-11-01 .107 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T20 first: 8/8, frames flow) ...
 - **T21**: apitest dec-t1x 2026-11-01 .24 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T21 first: 8/8, frames flow) ...
+- **T23**: apitest t23pass 2026-11-04 .30 (case decoder_t23, 8/8 PASS; software decode, small known test picture, no host-decode comparison on this SoC yet)
 - **T40**: vendor libimp T40 1.3.1 (uclibc and glibc libimp.so, libimp.a): no IMP_Decoder_* symbol exported (nm -D, strings); the names only exist in the SDK header imp_decoder.h, so the stock library answers a program with an unresolved symbol (checked 2026-10-31, #66)
 - **T41**: apitest agg5y 2026-11-01 .34 (open-tx-isp next a84b6be2 + OpenIMP next 246bf938, full-order cases run): 8/8 PASS, every call -1/ENOTSUP, arguments untouched, frames still flow
 
@@ -1006,13 +1013,14 @@ Hands out the oldest decoded picture (a pointer to its frame info with address a
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ❌e | ❌ | · | · | · |
+| ✅ | ✅ | ✅ | ✅ | ❌ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest dec-t1x 2026-11-01 .31 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL in the case run; QEMU T10 first: 8/8, frames flow) ...
 - **T20**: apitest dec-t1x 2026-11-01 .107 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T20 first: 8/8, frames flow) ...
 - **T21**: apitest dec-t1x 2026-11-01 .24 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T21 first: 8/8, frames flow) ...
+- **T23**: apitest t23pass 2026-11-04 .30 (case decoder_t23, 8/8 PASS; software decode, small known test picture, no host-decode comparison on this SoC yet)
 - **T40**: vendor libimp T40 1.3.1 (uclibc and glibc libimp.so, libimp.a): no IMP_Decoder_* symbol exported (nm -D, strings); the names only exist in the SDK header imp_decoder.h, so the stock library answers a program with an unresolved symbol (checked 2026-10-31, #66)
 - **T41**: apitest agg5y 2026-11-01 .34 (open-tx-isp next a84b6be2 + OpenIMP next 246bf938, full-order cases run): 8/8 PASS, every call -1/ENOTSUP, arguments untouched, frames still flow
 
@@ -1030,13 +1038,14 @@ Gives a picture back so the buffer can be reused.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ❌e | ❌ | · | · | · |
+| ✅ | ✅ | ✅ | ✅ | ❌ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest dec-t1x 2026-11-01 .31 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL in the case run; QEMU T10 first: 8/8, frames flow) ...
 - **T20**: apitest dec-t1x 2026-11-01 .107 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T20 first: 8/8, frames flow) ...
 - **T21**: apitest dec-t1x 2026-11-01 .24 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T21 first: 8/8, frames flow) ...
+- **T23**: apitest t23pass 2026-11-04 .30 (case decoder_t23, 8/8 PASS; software decode, small known test picture, no host-decode comparison on this SoC yet)
 - **T40**: vendor libimp T40 1.3.1 (uclibc and glibc libimp.so, libimp.a): no IMP_Decoder_* symbol exported (nm -D, strings); the names only exist in the SDK header imp_decoder.h, so the stock library answers a program with an unresolved symbol (checked 2026-10-31, #66)
 - **T41**: apitest agg5y 2026-11-01 .34 (open-tx-isp next a84b6be2 + OpenIMP next 246bf938, full-order cases run): 8/8 PASS, every call -1/ENOTSUP, arguments untouched, frames still flow
 
@@ -1438,14 +1447,14 @@ Tested (tool, date, camera, what was checked):
 int SU_Base_Shutdown(void);
 ```
 
-Syncs the file systems and tells the init process to reboot (or power off).
+Syncs the file systems and tells the init process to power off.
 
 **Returns:** 0 when the signal reached init, -1 (with `errno`) when it could not be sent.
 
-The call returns before the shutdown has finished. The environment variable `OPENIMP_SU_SHUTDOWN` selects what init is asked to do: unset or `reboot` sends SIGTERM (reboot on busybox init), `poweroff` sends SIGUSR2 (power off), `vendor` sends SIGCHLD like the vendor library.
+The call returns before the shutdown has finished. Like the vendor library it sends SIGUSR2 (signal 17 on MIPS) to init after the sync, which powers off on busybox init. The environment variable `OPENIMP_SU_SHUTDOWN=reboot` sends SIGTERM instead (reboot); unset, `poweroff` and `vendor` mean the vendor behaviour.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | 🔧h | 🔧h | 🔧h | 🔧h | 🔧h | 🔧h | 🔧h | 🔧h |
 
-**Difference from the vendor library:** The vendor library only sends SIGCHLD, which busybox init ignores, so on such a system the camera keeps running. OpenIMP's default sends the signal busybox acts on.
+**Difference from the vendor library:** Same as the vendor library (sync, kill(1, 17)); OpenIMP returns -1 with errno when the signal could not be sent, the vendor always returns 0.

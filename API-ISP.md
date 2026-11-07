@@ -20,7 +20,7 @@ to the value; check the vendor header of the SoC you build for. On T10 to T31 a 
 return their own negative codes for some failures (for example -4 for a video input number that is out of range).
 On T10 to T31 every `Tuning` call made outside the `EnableTuning` / `DisableTuning` window returns -1.
 
-Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-02. Part of the [API reference](API-Reference).
+Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-03. Part of the [API reference](API-Reference).
 
 ## Contents
 
@@ -45,6 +45,7 @@ Status symbols are those of the [feature matrix](https://lu-fi.github.io/openimp
 - `✅rt` API round trip on device, no visible effect expected
 - `✅r` works: called by the streamer on fleet cameras of this SoC that passed the fleet soak
 - `✅○` vendor no-op, OpenIMP matches that
+- `✅?` counted as done by user decision, not verified on hardware (the lab board lacks the hardware)
 - `🔧h` implemented, host tests only (no camera run yet)
 - `🔧a` really connected per static audit, no device test tracked
 - `🔧+` API round trip in QEMU, no camera
@@ -70,18 +71,18 @@ Opens the ISP device (`/dev/tx-isp`, on T20 `/dev/v4l-subdev0`). Has to be the f
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg63 2026-10-31 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg63 2026-10-31 .107
 - **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg62 2026-10-31 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b30 2026-11-05 .231
 - **T31**: apitest agg61 2026-10-31 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest agg61 2026-10-31 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -101,18 +102,18 @@ On T40 and T41 the call returns -1 while a sensor is still added or enabled or w
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg63 2026-10-31 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg63 2026-10-31 .107
 - **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg62 2026-10-31 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b30 2026-11-05 .231
 - **T31**: apitest agg61 2026-10-31 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest agg61 2026-10-31 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -136,18 +137,18 @@ The sensor driver module has to be loaded first. Dual-sensor SoCs also have `IMP
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg63 2026-10-31 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg63 2026-10-31 .107
 - **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg62 2026-10-31 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b30 2026-11-05 .231
 - **T31**: apitest agg61 2026-10-31 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest agg61 2026-10-31 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -167,18 +168,18 @@ On T40 the call only deselects the input, since the sensor kernel module owns th
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg63 2026-10-31 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg63 2026-10-31 .107
 - **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg62 2026-10-31 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b30 2026-11-05 .231
 - **T31**: apitest agg61 2026-10-31 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest agg61 2026-10-31 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -198,18 +199,18 @@ Do it before `IMP_System_Init`, as in the typical order above. The `_VI` form se
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg63 2026-10-31 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg63 2026-10-31 .107
 - **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg62 2026-10-31 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b30 2026-11-05 .231
 - **T31**: apitest agg61 2026-10-31 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest agg61 2026-10-31 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -230,18 +231,18 @@ Stops the sensor and unlinks it from the ISP data path.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg63 2026-10-31 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg63 2026-10-31 .107
 - **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg62 2026-10-31 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b30 2026-11-05 .231
 - **T31**: apitest agg61 2026-10-31 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest agg61 2026-10-31 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -261,18 +262,18 @@ The vendor samples call it after the FrameSource channels are enabled. On T10 to
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg63 2026-10-31 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg63 2026-10-31 .107
 - **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg62 2026-10-31 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b30 2026-11-05 .231
 - **T31**: apitest agg61 2026-10-31 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest agg61 2026-10-31 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -290,18 +291,18 @@ Ends the tuning session.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg63 2026-10-31 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg63 2026-10-31 .107
 - **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg62 2026-10-31 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b30 2026-11-05 .231
 - **T31**: apitest agg61 2026-10-31 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest agg61 2026-10-31 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -325,18 +326,18 @@ On T40 and T41 the arguments are the video input and, on T41, a frame-rate struc
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ❌e | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg47 2026-10-26 .107
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: FAIL apitest t30audit 2026-10-31 QEMU (no camera): ret=-1 same 25/1 written, read back 25/1
+- **T30**: apitest T30X lab 2026-11-03 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -366,8 +367,8 @@ Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: raptor, timps.
 
@@ -391,7 +392,7 @@ OpenIMP counts the frames its FrameSource hands out, and only while a channel is
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅rt | ✅rt | ✅rt | ✅rt | 🔧+ | ✅rt | ✅rt | ✅rt |
+| ✅rt | ✅rt | ✅rt | ✅rt | ✅rt | ✅rt | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
@@ -399,7 +400,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest agg47-cases 2026-10-26 .107 (API round trip, no visible effect expected)
 - **T21**: apitest agg47-cases 2026-10-26 .24 (API round trip, no visible effect expected)
 - **T23**: apitest agg47-cases 2026-10-26 .30 (API round trip, no visible effect expected)
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b28 2026-11-05 .231 (API round trip, no visible effect expected)
 - **T31**: apitest agg47-cases 2026-10-26 .26 (API round trip, no visible effect expected)
 - **T40**: apitest agg47-cases 2026-10-26 .184 (API round trip, no visible effect expected)
 - **T41**: apitest agg47-cases 2026-10-26 .34 (API round trip, no visible effect expected)
@@ -456,10 +457,11 @@ Switches the ISP tuning binary while running: with `enable` 1 it loads the file 
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | ❌e | · | · | ✅ | ✅rt |
+| · | · | · | ✅rt | · | · | ✅ | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
+- **T23**: apitest t23pass 2026-11-04 .30
 - **T41**: apitest rc3-cases 2026-10-26 .34 (API round trip, no visible effect expected)
 
 Used by: prudynt.
@@ -511,7 +513,7 @@ For debugging and tuning only; the sensor driver does not know about changes mad
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅rt | ✅rt | ✅rt | ✅rt | ❌e | ✅ | ✅rt | ✅ |
+| ✅rt | ✅rt | ✅rt | ✅rt | ✅rt | ✅ | ✅rt | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -519,7 +521,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest agg47-cases 2026-10-26 .107 (API round trip, no visible effect expected)
 - **T21**: apitest agg47-cases 2026-10-26 .24 (API round trip, no visible effect expected)
 - **T23**: apitest agg47-cases 2026-10-26 .30 (API round trip, no visible effect expected)
-- **T30**: FAIL QEMU T30 2026-10-31 (no camera), see note
+- **T30**: apitest t30b28 2026-11-05 .231 (API round trip, no visible effect expected)
 - **T31**: apitest issue-113 2026-10-26 .26 (open-tx-isp 3e9a5d2c + OpenIMP 662b0d8c): chip id 0xcb3a read, same-value write round trip PASS; QEMU T31 equal
 - **T40**: apitest agg47-cases 2026-10-26 .184 (API round trip, no visible effect expected)
 
@@ -581,15 +583,15 @@ Use it for telemetry; to see how bright the scene is, read `GetTotalGain` or `Ge
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ❌e | ✅ | · | · |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | · | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg47 2026-10-26 .107
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: FAIL apitest t30audit 2026-10-31 QEMU (no camera): ret=-1 ev 0 expr 0 us again 0 dgain 0
+- **T30**: apitest T30X lab 2026-11-03 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
 
 Used by: prudynt, raptor, timps.
@@ -617,14 +619,14 @@ The AE reacts slowly: on T31 allow about 30 seconds after a change. The vendor T
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | · | ✅ | ❌e | ✅ | · | · |
+| ✅ | ✅ | · | ✅ | ✅ | ✅ | · | · |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-26 .31
 - **T20**: apitest rc3-cases 2026-10-26 .107
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: FAIL apitest t30audit 2026-10-31 QEMU (no camera): ISP_Tuning_GetAeComp: ret=-1 value 0; ISP_Tuning_SetAeComp: ret=0 rt: same value 0 written, read back 0; 20 written, read back 0, frames flow 1; restored, no measurable picture effect in this scene
+- **T30**: apitest t30b24 2026-11-04 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
 
 Used by: prudynt, raptor, timps.
@@ -655,15 +657,15 @@ Lowering it reduces noise in the dark at the price of a darker picture or longer
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | · | · |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | · | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg47 2026-10-26 .107
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: QEMU T30 2026-10-31 (no camera), see note
+- **T30**: apitest T30X lab 2026-11-03 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
 
 Used by: prudynt, raptor, timps.
@@ -685,15 +687,15 @@ Sets or reads the ceiling of the digital gain the auto exposure may use.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | · | · |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | · | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg47 2026-10-26 .107
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: QEMU T30 2026-10-31 (no camera), see note
+- **T30**: apitest T30X lab 2026-11-03 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
 
 Used by: prudynt, raptor, timps.
@@ -753,7 +755,7 @@ Sets or reads how strongly very bright areas are held down.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ❌e | ✅ | · | · |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | · | · |
 
 Tested (tool, date, camera, what was checked):
 
@@ -761,7 +763,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest agg47-cases 2026-10-26 .107
 - **T21**: apitest rc3-cases 2026-10-27 .24
 - **T23**: apitest agg47-cases 2026-10-26 .30
-- **T30**: FAIL apitest t30audit 2026-10-31 QEMU (no camera): ISP_Tuning_GetHiLightDepress: ret=0 readback equals the value set (3, 6, 10); ISP_Tuning_SetHiLightDepress: ret=-1 strength 3:Y136.4/H1.84 6:Y137.3/H2.20 10:Y136.7/H1.99 vs base Y137.3/H2.20 (orig 0): alive ...
+- **T30**: apitest t30b19 2026-11-04 .231
 - **T31**: apitest agg47-cases 2026-10-26 .26
 
 Used by: prudynt, raptor, timps.
@@ -787,18 +789,18 @@ Set it to the frequency of the local mains so the integration time is a multiple
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ❌e | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg47 2026-10-26 .107
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: FAIL apitest t30audit 2026-10-31 QEMU (no camera): ISP_Tuning_GetAntiFlickerAttr: ret=-1 attr 0; ISP_Tuning_SetAntiFlickerAttr: ret=0 same 0 written, read back 0
+- **T30**: apitest T30X lab 2026-11-03 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -825,14 +827,14 @@ Mode 1 fixes the integration time; mode 2 sets the maximum the auto exposure may
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | · | ❌e | · | · | · |
+| ✅ | ✅ | ✅ | · | ✅rt | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest agg47-cases 2026-10-26 .31
 - **T20**: apitest inttime 2026-10-27 .107, night (open-tx-isp 4e961167, #128): 30 -> 240 lines Y 5.6 -> 37.3, readback 30/240; AE no longer overrides the manual time
 - **T21**: apitest issue-110 2026-10-27 .24 (open-tx-isp 28b26d20, stock libimp): Get mode/it/max 0/1350/2246, manual 30 read back; Set 30->240 lines Y 16.1->78.9; QEMU T21 equal (beyond vendor: stock T21 ignores the block)
-- **T30**: FAIL apitest t30audit 2026-10-31 QEMU (no camera): ISP_Tuning_GetIntegrationTime: ret=-1 mode 0 it 0 max 0; ISP_Tuning_SetIntegrationTime: ret=0 (gain caps not pinned) 30 lines Y 137.5 -> 240 lines Y 136.9 via SetExpr manual + FWFreeze (AE out of the loop ...
+- **T30**: apitest t30b26 2026-11-05 .231 (API round trip, no visible effect expected)
 
 Used by: timps.
 
@@ -883,7 +885,11 @@ Pointer pass-through: the public structure goes to the ISP driver unchanged. T40
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | · | ✅ | 🔧a |
+| · | · | · | · | · | · | ✅ | ✅rt |
+
+Tested (tool, date, camera, what was checked):
+
+- **T41**: apitest t41pass 2026-11-04 .34 .32 (API round trip, no visible effect expected)
 
 ### IMP_ISP_Tuning_Get/SetAeScenceAttr
 
@@ -906,7 +912,11 @@ Pointer pass-through: the public structure goes to the ISP driver unchanged. T40
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | · | ✅ | 🔧a |
+| · | · | · | · | · | · | ✅ | ✅rt |
+
+Tested (tool, date, camera, what was checked):
+
+- **T41**: apitest t41pass 2026-11-04 .34 .32 (API round trip, no visible effect expected)
 
 ### IMP_ISP_Tuning_Get/SetAeSpeed
 
@@ -933,7 +943,7 @@ Pointer pass-through: the public structure goes to the ISP driver unchanged. Con
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest agg65k 2026-11-01 .184
+- **T40**: apitest t40pass 2026-11-04 .184
 
 ### IMP_ISP_Tuning_Get/SetAeConvergeStep
 
@@ -1063,18 +1073,18 @@ The grid size and weight range are defined by the driver.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ❌e | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅rt | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg47 2026-10-26 .107
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: FAIL apitest t30audit 2026-10-31 QEMU (no camera): ISP_Tuning_GetAeWeight: ret=-1 weight[7][7] 0
+- **T30**: apitest t30b28 2026-11-05 .231 (API round trip, no visible effect expected)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor.
 
@@ -1097,15 +1107,15 @@ Not on T40 and T41.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ❌e | ✅ | · | · |
+| ✅ | ✅ | ✅ | ✅ | ✅rt | ✅ | · | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg47 2026-10-26 .107
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: FAIL apitest t30audit 2026-10-31 QEMU (no camera): ISP_Tuning_GetAeHist: ret=-1 hist 0 0 0 0 0, nodes 0x0
+- **T30**: apitest t30b28 2026-11-05 .231 (API round trip, no visible effect expected)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
 
 Used by: prudynt, raptor.
@@ -1134,10 +1144,11 @@ Pointer pass-through: the public structure goes to the ISP driver unchanged. T41
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | · | 🔧h | ✅rt |
+| · | · | · | · | · | · | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
+- **T40**: apitest t40pass 2026-11-04 .184 (API round trip, no visible effect expected)
 - **T41**: apitest issue-90 runtime swap 2026-10-27 .34 (open-tx-isp 42691882 + OpenIMP c34c0196): mode on/off with the calibration list reads back, frames flow, mode 7 refused
 
 ### IMP_ISP_Tuning_AE_Get/SetROI
@@ -1157,12 +1168,12 @@ On T20 the 4-byte region is handed to the driver by value instead of through a p
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅rt | ✅ | ✅ | ✅ | ❌e | ✅ | · | · |
+| ✅rt | ✅ | ✅ | ✅ | ✅rt | ✅ | · | · |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
-- **T30**: FAIL apitest t30audit 2026-10-31 QEMU (no camera): ISP_Tuning_AE_GetROI: ret=-1 roi 0x00000000
+- **T30**: apitest t30b28 2026-11-05 .231 (API round trip, no visible effect expected)
 
 Used by: prudynt, raptor.
 
@@ -1211,7 +1222,11 @@ Only on T23 and T31. On the other T-series SoCs use `SetIntegrationTime` in mode
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | 🔧a | · | 🔧a | · | · |
+| · | · | · | ✅rt | · | 🔧a | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T23**: apitest t23pass 2026-11-04 .30
 
 Used by: prudynt, timps.
 
@@ -1268,6 +1283,7 @@ Tested (tool, date, camera, what was checked):
 - **T41**: apitest customalgo_t41 on the T41 test camera 2026-11-03 (runtime swap of the open-tx-isp module, dead-man armed): AE and AWB effect PASS, 31 of 31 cases, AE/AWB open/close 1 of 1 ...
 
 **Difference from the vendor library:** T40 takes the sensor number first, `IMP_ISP_SetAeAlgoFunc(IMPVI_NUM num, IMPISPAeAlgoFunc *)`; a NULL record or a sensor above 3 gives -1. The calls are on by default on T40 (`OPENIMP_ISP_ALGO_FUNC=0` switches them off: -1 with errno ENOTSUP, nothing is registered); they need an open-tx-isp T40 module with the #65 fixes. The callback results are applied: on the T40 test camera an AE library requesting a short exposure time (1/6) darkened the picture to 0.4x, a 4x analog gain brightened it, and the previous exposure came back through the library; the open driver commits the result like its own exposure loop (integration time clamped to the sensor range, analog gain to the nearest ladder step, the remainder as ISP digital gain). EnableSensor registers the record with the driver, runs `open` with the init attribute the driver fills in, and starts one worker thread (sensors 0 and 1) that calls `handle` for each statistics event and returns the attribute; `SetSensorFPS` calls `notify`. T41 (#76): the same protocol (the vendor T41 libimp uses the same ioctls), one AE channel, `SetSensorFPS` notifies the library; the results are applied through the vendor-AE chain of the open module (T41 test camera: a short integration time darkened the picture to 0.4x, 8x analog gain brightened it, the base exposure came back, the internal AE controls again after `DisableSensor`). Needs an open-tx-isp T41 module with the #76 path (an older module answers ENOTTY to the open: a message on stderr and the library is not called). Better than the vendor on T41.
+See [Beyond the Vendor](Beyond-the-Vendor): [Behaviour that differs from the vendor (better or deviating on purpose)](Beyond-the-Vendor#behaviour-that-differs-from-the-vendor-better-or-deviating-on-purpose).
 
 ### IMP_ISP_Tuning_Get/SetFaceAe
 
@@ -1296,7 +1312,7 @@ Pointer pass-through: the public structure goes to the ISP driver unchanged. T41
 Tested (tool, date, camera, what was checked):
 
 - **T40**: apitest agg47z-combo 2026-10-29 .184 (open-tx-isp #139): GetFaceAe/SetFaceAe round trip, frames flow, 0 oops
-- **T41**: apitest issue-90 runtime swap 2026-10-27 .34 (open-tx-isp 42691882 + OpenIMP c34c0196): target 40 Y 98.2->88.4, target 180 ->105.8, off restores; Get returns the request (beyond vendor)
+- **T41**: apitest t41pass 2026-11-04 .34
 
 ### IMP_ISP_Tuning_Get/SetFaceAeWeiget
 
@@ -1341,7 +1357,7 @@ T41: the structure goes to the ISP module unchanged (tuning control 0x8000037, t
 
 Tested (tool, date, camera, what was checked):
 
-- **T41**: apitest agg5u 2026-11-01 .34 (open-tx-isp next e1c958c3 image): global 68 roi 83 (control 0x8000037)
+- **T41**: apitest t41pass 2026-11-04 .34
 
 ### IMP_ISP_Tuning_GetAEFlickerFlag
 
@@ -1363,7 +1379,7 @@ T41: the structure goes to the ISP module unchanged (tuning control 0x800003a, o
 
 Tested (tool, date, camera, what was checked):
 
-- **T41**: apitest agg5u 2026-11-01 .34 (open-tx-isp next e1c958c3 image): flag read (control 0x800003a)
+- **T41**: apitest t41pass 2026-11-04 .34
 
 ### IMP_ISP_Tuning_GetAeBv
 
@@ -1385,7 +1401,7 @@ T41: the structure goes to the ISP module unchanged (tuning control 0x80000b3, o
 
 Tested (tool, date, camera, what was checked):
 
-- **T41**: apitest agg5u 2026-11-01 .34 (open-tx-isp next e1c958c3 image): bv read (control 0x80000b3, libimp 1.2.6 only)
+- **T41**: apitest t41pass 2026-11-04 .34
 
 ### IMP_ISP_Tuning_SetTmoFaceae
 
@@ -1432,11 +1448,12 @@ Manual mode needs the gains in the structure; auto mode ignores them. OpenIMP's 
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| 🔧a | ✅ | ✅ | ✅ | ❌e | ✅ | · | · |
+| ✅ | ✅ | ✅ | ✅ | ✅rt | ✅ | · | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T30**: FAIL apitest t30audit 2026-10-31 QEMU (no camera): ISP_Tuning_GetWB: ret=-1 mode 0 rgain 0 bgain 0
+- **T10**: apitest t10wrench 2026-11-03 .31
+- **T30**: apitest t30b28 2026-11-05 .231 (API round trip, no visible effect expected)
 
 Used by: prudynt, raptor, timps.
 
@@ -1458,15 +1475,15 @@ Reads the colour temperature and gains that the AWB currently uses.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ❌e | ✅ | · | · |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | · | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg47 2026-10-26 .107
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: FAIL apitest t30audit 2026-10-31 QEMU (no camera): ret=-1 rgain 0 bgain 0
+- **T30**: apitest T30X lab 2026-11-03 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
 
 Used by: raptor.
@@ -1519,10 +1536,11 @@ T23 and T31; the value goes to the driver as the control value. T31: the driver 
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | ❌e | · | ✅ | · | · |
+| · | · | · | ✅rt | · | ✅ | · | · |
 
 Tested (tool, date, camera, what was checked):
 
+- **T23**: apitest t23pass 2026-11-04 .30
 - **T31**: apitest agg47 2026-10-26 .26
 
 Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_` prefix.
@@ -1544,11 +1562,12 @@ Pointer pass-through: the public structure goes to the ISP driver unchanged. Ope
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | · | ✅ | 🔧a |
+| · | · | · | · | · | · | ✅ | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest agg65k 2026-11-01 .184
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34 .32 (API round trip, no visible effect expected)
 
 ### IMP_ISP_Tuning_Get/SetAwbWeight
 
@@ -1565,18 +1584,18 @@ On T23 and T31 the stock driver treats this as a no-op, and OpenIMP matches that
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅○ | ❌e | ✅○ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅○ | ✅rt | ✅○ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg47 2026-10-26 .107
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: FAIL apitest t30audit 2026-10-31 QEMU (no camera): ISP_Tuning_GetAwbWeight: ret=-1 weight[7][7] 0
+- **T30**: apitest t30b28 2026-11-05 .231 (API round trip, no visible effect expected)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor.
 
@@ -1624,15 +1643,15 @@ A no-op on T23 and T31, like the stock driver.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅○ | ❌e | ✅○ | · | · |
+| ✅ | ✅ | ✅ | ✅○ | ✅rt | ✅○ | · | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg47 2026-10-26 .107
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: FAIL apitest t30audit 2026-10-31 QEMU (no camera): ISP_Tuning_GetAwbHist: ret=-1 stat r 0 b 0 sum 0, nodes 0x0
+- **T30**: apitest t30b28 2026-11-05 .231 (API round trip, no visible effect expected)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
 
 Used by: prudynt, raptor.
@@ -1720,7 +1739,7 @@ Pointer pass-through: the public structure goes to the ISP driver unchanged. Con
 
 Tested (tool, date, camera, what was checked):
 
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T41**: apitest t41pass 2026-11-04 .34
 
 ### IMP_ISP_Tuning_Get/SetAwbConvergeStep
 
@@ -1743,7 +1762,7 @@ Pointer pass-through: the public structure goes to the ISP driver unchanged. Con
 
 Tested (tool, date, camera, what was checked):
 
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T41**: apitest t41pass 2026-11-04 .34
 
 ### IMP_ISP_Tuning_GetAWBCt
 
@@ -1816,14 +1835,14 @@ Reads or sets the red, green and blue correction coefficients of the white balan
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ❌e | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅rt | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-26 .31
-- **T30**: FAIL apitest t30audit 2026-10-31 QEMU (no camera): ISP_Tuning_Awb_GetRgbCoefft: ret=-1 r 0 g 0 b 0; ISP_Tuning_Awb_SetRgbCoefft: ret=-1 rt: same value written (set ret -1), read back equal; R x1.5: V 129.10 -> 129.98 (AWB may pull it back) ...
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T30**: apitest t30b28 2026-11-05 .231 (API round trip, no visible effect expected)
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: raptor.
 
@@ -1961,7 +1980,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
 - **T40**: apitest rc3-cases 2026-10-26 .184 (API round trip, no visible effect expected)
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -1982,7 +2001,7 @@ The byte goes unchanged to the ISP driver. On T40 and T41 the call takes the vid
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -1990,9 +2009,9 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3-cases 2026-10-26 .107
 - **T21**: apitest rc3-cases 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b26 2026-11-05 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
+- **T40**: apitest t40pass 2026-11-04 .184
 - **T41**: apitest agg47 2026-10-26 .34
 
 Used by: prudynt, raptor, timps.
@@ -2014,7 +2033,7 @@ The byte goes unchanged to the ISP driver; below 128 reduces the colour. On T40 
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅rt | ✅ | ✅rt | ✅ | ❌e | ✅ | ✅ | ✅ |
+| ✅rt | ✅ | ✅rt | ✅ | ✅rt | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -2022,9 +2041,9 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3-cases 2026-10-26 .107
 - **T21**: apitest agg47 2026-10-26 .24 (API round trip, no visible effect expected)
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: FAIL QEMU T30 2026-10-31 (no camera), see note
+- **T30**: apitest t30b26 2026-11-05 .231 (API round trip, no visible effect expected)
 - **T31**: apitest agg47 2026-10-26 .26
-- **T40**: apitest agg65k 2026-11-01 .184
+- **T40**: apitest t40pass 2026-11-04 .184
 - **T41**: apitest agg47 2026-10-26 .34
 
 Used by: prudynt, raptor, timps.
@@ -2045,7 +2064,7 @@ The byte goes unchanged to the ISP driver. On T40 and T41 the call takes the vid
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅+ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅+ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -2053,9 +2072,9 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3-cases 2026-10-26 .107
 - **T21**: apitest rc3-cases 2026-10-27 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: QEMU T30 2026-10-31 (no camera), see note
+- **T30**: apitest t30b26 2026-11-05 .231
 - **T31**: apitest agg47 2026-10-26 .26
-- **T40**: apitest agg65k 2026-11-01 .184
+- **T40**: apitest t40pass 2026-11-04 .184
 - **T41**: apitest agg47 2026-10-26 .34
 
 Used by: prudynt, raptor, timps.
@@ -2078,7 +2097,7 @@ On T40 and T41 the getter returns the value the application set last (default 12
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ❌e | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -2086,7 +2105,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3-cases 2026-10-26 .107
 - **T21**: apitest rc3-cases 2026-10-27 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: FAIL QEMU T30 2026-10-31 (no camera), see note
+- **T30**: apitest t30b26 2026-11-05 .231
 - **T31**: apitest agg47 2026-10-26 .26
 - **T41**: apitest agg47 2026-10-26 .34
 
@@ -2110,7 +2129,7 @@ The byte goes unchanged to the ISP driver. On T40 and T41 the call takes the vid
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅○ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅○ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -2118,9 +2137,9 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3-cases 2026-10-26 .107
 - **T21**: apitest rc3-cases 2026-10-27 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: QEMU T30 2026-10-31 (no camera), see note
+- **T30**: apitest t30b26 2026-11-05 .231
 - **T31**: apitest agg47 2026-10-26 .26
-- **T40**: apitest agg65k 2026-11-01 .184
+- **T40**: apitest t40pass 2026-11-04 .184
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
 Used by: prudynt, raptor, timps.
@@ -2143,7 +2162,7 @@ On T40 and T41 the getter returns the value the application set last (default 12
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -2151,7 +2170,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3-cases 2026-10-26 .107
 - **T21**: apitest rc3-cases 2026-10-27 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: QEMU T30 2026-10-31 (no camera), see note
+- **T30**: apitest t30b26 2026-11-05 .231
 - **T31**: apitest agg47 2026-10-26 .26
 - **T41**: apitest next+ko/libimp swap 2026-10-27 .34
 
@@ -2180,14 +2199,14 @@ Implemented as a V4L2 control of the ISP video device on T10, T20, T21 (and T31 
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅+ | · | ❌e | · | · | · |
+| ✅ | ✅ | ✅+ | · | ✅rt | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest agg47-cases 2026-10-26 .31
 - **T20**: apitest agg47-cases 2026-10-26 .107
 - **T21**: apitest agg47-cases 2026-10-26 .24
-- **T30**: FAIL apitest t30audit 2026-10-31 QEMU (no camera): ISP_Tuning_GetColorfxMode: ret=-1 mode 0, readback of the 4 modes set WRONG; ISP_Tuning_SetColorfxMode: ret=-1 rt: bw no (C30.4 U128.6 V128.5 Y136.8) negative no (Y136.8 vs inv. base 118.4) vivid no (C30.4 vs ...
+- **T30**: apitest t30b28 2026-11-05 .231 (API round trip, no visible effect expected)
 
 Used by: timps.
 
@@ -2212,7 +2231,7 @@ A curve that falls anywhere is rejected. On T23 the new curve is applied at once
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅+ | ❌e | ✅ | · | · |
+| ✅ | ✅ | ✅ | ✅+ | ✅ | ✅ | · | · |
 
 Tested (tool, date, camera, what was checked):
 
@@ -2220,7 +2239,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest issue-121 2026-10-27 .107 (open-tx-isp b4d8eae0): Get returns the active curve (128/129 points, was all 0); same curve written back: luma unchanged; x^0.3 vs linear Y 131.6 vs 42.3
 - **T21**: apitest rc3-cases 2026-10-27 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: FAIL apitest t30audit 2026-10-31 QEMU (no camera): ISP_Tuning_GetGamma: ret=-1 g[0]=0 g[64]=0 g[128]=0 (0 of 129 points non-zero)
+- **T30**: apitest t30b26 2026-11-05 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
 
 Used by: prudynt, raptor.
@@ -2255,8 +2274,8 @@ T40 and T41. The table is passed to the driver as it is. On T40 the Get is devic
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor.
 
@@ -2346,8 +2365,8 @@ The library converts between the public floating-point matrix and the driver blo
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 ### IMP_ISP_Get/SetCsccrMode
 
@@ -2428,8 +2447,8 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest apitest-cov 2026-10-27 .24
 - **T23**: apitest apitest-cov 2026-10-27 .30
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: raptor.
 
@@ -2527,7 +2546,7 @@ The percentage is scaled to the driver's 0 to 255 range (percent times 128 / 100
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest rc3-cases 2026-10-26 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg47 2026-10-26 .107
 - **T21**: apitest agg47 2026-10-26 .24
 
@@ -2638,13 +2657,13 @@ T10, T20 and T21 send the mode and (in manual mode) the strength to the driver, 
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅rt | ✅○ | · | ⚠c | · | · | · |
+| ✅ | ✅rt | ✅○ | · | ✅ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-26 .31
 - **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: T30X lab: b21 2026-11-04 (RawDRC works, Iridix 0x3dc 0x100, manual/off/unlimit strength 54/45/222, picture effect Y 48 vs 102) and t30pass_rawdrc PASS in b26 and b28 2026-11-05 (mode round trip off 5 / manual 0 / unlimit 1 read back, frames flow) ...
 
 Used by: prudynt.
 
@@ -2732,13 +2751,14 @@ Accepted, no picture change on T21 in our tests, as with the vendor library.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅○ | · | 🔧h | · | · | · |
+| ✅ | ✅ | ✅○ | · | ✅ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest rc3-cases 2026-10-26 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest rc3-cases 2026-10-26 .107
 - **T21**: apitest agg47 2026-10-26 .24
+- **T30**: apitest t30b21 2026-11-04 .231
 
 ### IMP_ISP_Tuning_Get/SetSinterDnsAttr
 
@@ -2761,14 +2781,14 @@ T10 and T20 write the setting into the driver's shared tuning table; T21 sends a
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | · | 🔧+ | · | · | · |
+| ✅ | ✅ | ✅ | · | ✅rt | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest agg47-cases 2026-10-26 .31
 - **T20**: apitest agg47-cases 2026-10-26 .107
 - **T21**: apitest agg47-cases 2026-10-26 .24
-- **T30**: apitest agg47-cases 2026-10-26 QEMU (no camera)
+- **T30**: apitest t30b28 2026-11-05 .231 (API round trip, no visible effect expected)
 
 Used by: prudynt.
 
@@ -2793,14 +2813,14 @@ T10 and T20 write into the shared tuning table; the Set is ignored (returns 0) w
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | · | 🔧+ | · | · | · |
+| ✅ | ✅ | ✅ | · | ✅rt | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest agg47-cases 2026-10-26 .31
 - **T20**: apitest agg47-cases 2026-10-26 .107
 - **T21**: apitest agg47-cases 2026-10-26 .24
-- **T30**: apitest agg47-cases 2026-10-26 QEMU (no camera)
+- **T30**: apitest t30b28 2026-11-05 .231 (API round trip, no visible effect expected)
 
 Used by: prudynt.
 
@@ -2845,14 +2865,15 @@ On T21 the strength is converted to the sinter block of the driver. On T20 it is
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | 🔧a | ✅ | ✅ | ❌e | ✅ | · | · |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | · | · |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-26 .31
+- **T20**: apitest t20pass 2026-11-04 .107
 - **T21**: apitest rc3-cases 2026-10-27 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: FAIL QEMU T30 2026-10-31 (no camera), see note
+- **T30**: apitest t30b26 2026-11-05 .231
 - **T31**: apitest agg47 2026-10-26 .26
 
 Used by: prudynt, raptor, timps.
@@ -2876,12 +2897,15 @@ On T20 the strength is scaled to a percentage of the table (capped at 200 percen
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | 🔧a | 🔧a | 🔧a | ❌e | 🔧a | · | · |
+| ✅ | ✅ | ✅ | ✅rt | ✅rt | 🔧a | · | · |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-26 .31
-- **T30**: FAIL QEMU T30 2026-10-31 (no camera), see note
+- **T20**: apitest t20pass 2026-11-04 .107
+- **T21**: apitest t21pass 2026-11-04 .24
+- **T23**: apitest t23pass 2026-11-04 .30
+- **T30**: apitest t30b28 2026-11-05 .231 (API round trip, no visible effect expected)
 
 Used by: prudynt, raptor, timps.
 
@@ -2907,11 +2931,12 @@ Control 0x80000a3, which writes the scale field of the shading register in the o
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | 🔧h | · | · | · | · | · | · |
+| ✅ | ✅ | · | · | · | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-26 .31
+- **T20**: apitest t20pass 2026-11-04 .107
 
 ### IMP_ISP_Tuning_Get/SetTmoCurve
 
@@ -2939,7 +2964,7 @@ Pointer pass-through: the block goes to the ISP driver unchanged.
 
 Tested (tool, date, camera, what was checked):
 
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T41**: apitest t41pass 2026-11-04 .34
 
 ## Day/night, scene and running mode
 
@@ -2962,18 +2987,18 @@ The library does not switch the IR-cut filter or the IR LEDs; the application dr
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ❌e | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg47 2026-10-26 .107
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: FAIL apitest t30audit 2026-10-31 QEMU (no camera): ISP_Tuning_GetISPRunningMode: ret=0 mode 0 (day requested at start); ISP_Tuning_SetISPRunningMode: ret=-1 set 1, read back 0
+- **T30**: apitest T30X lab 2026-11-03 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -3028,14 +3053,14 @@ Selects a scene preset (auto, indoor, outdoor and so on).
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅○ | · | ❌e | · | · | · |
+| ✅ | ✅ | ✅○ | · | ✅rt | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest agg47-cases 2026-10-26 .31
 - **T20**: apitest agg47-cases 2026-10-26 .107
 - **T21**: apitest scene 2026-10-27 .24 (#120): ret 0, NIGHT/AUTO no picture change on the open and the stock stack (stock oem-t21 handler returns 0 without effect)
-- **T30**: FAIL apitest t30audit 2026-10-31 QEMU (no camera): ret=-1 readback WRONG; base Y136.8 H1.84 C30.4; mode 8: Y137.3 H2.20 C30.5, back to mode 0 ok (Y136.9); mode 13: Y137.3 H2.12 C30.5, back to mode 0 ok (Y136.8); mode 11: Y136.9 H1.96 C30.5 ...
+- **T30**: apitest t30b28 2026-11-05 .231 (API round trip, no visible effect expected)
 
 Used by: timps.
 
@@ -3059,14 +3084,14 @@ On T23 a value equal to the last one is not sent again. T20 and T21 use the olde
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅rt | ✅rt | ✅rt | · | ❌e | · | · | · |
+| ✅rt | ✅rt | ✅rt | · | ✅rt | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest agg47-cases 2026-10-26 .31 (API round trip, no visible effect expected)
 - **T20**: apitest agg47-cases 2026-10-26 .107 (API round trip, no visible effect expected)
 - **T21**: apitest agg47-cases 2026-10-26 .24 (API round trip, no visible effect expected)
-- **T30**: FAIL apitest t30audit 2026-10-31 QEMU (no camera): ret=-1 rt: freeze on/off, frames flow (1/1), Y 136.9 -> 136.8 frozen
+- **T30**: apitest t30b28 2026-11-05 .231 (API round trip, no visible effect expected)
 
 ### IMP_ISP_Tuning_SetISPProcess
 
@@ -3109,14 +3134,14 @@ The stock T31 driver ignores the control, so there the visible effects are a key
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅rt | ✅rt | ✅ | ✅○ | 🔧+ | ✅rt | · | · |
+| ✅rt | ✅rt | ✅ | ✅○ | ✅rt | ✅rt | · | · |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest issue-109 2026-10-27 .31 + QEMU: ret 0 (was -1); vendor 3.12.0 logic (SYSTEM_TAB block, same as T31), picture effect not measured, no move.txt in the image (vendor alike)
 - **T20**: apitest issue-109 2026-10-27 .107 + QEMU: ret 0 (was -1); vendor 3.12.0 logic (SYSTEM_TAB block, same as T31), picture effect not measured, no move.txt in the image (vendor alike)
 - **T21**: apitest movestate 2026-10-27 .24 (movestate-t21-t30, in next): IT max 2246 -> 1347 -> 2246, frames flow
-- **T30**: QEMU T30 2026-10-27 (movestate-t21-t30): IT max 1916 -> 1149 -> 1916 (no T30 camera)
+- **T30**: apitest t30b28 2026-11-05 .231 (API round trip, no visible effect expected)
 - **T31**: apitest agg47-cases 2026-10-26 .26 (API round trip, no visible effect expected)
 
 Used by: raptor.
@@ -3139,14 +3164,14 @@ T10, T20 and T31 run the vendor library logic (captured block of control 0x80000
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅rt | ✅rt | ✅ | ✅○ | 🔧+ | ✅rt | · | · |
+| ✅rt | ✅rt | ✅ | ✅○ | ✅rt | ✅rt | · | · |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest issue-109 2026-10-27 .31 + QEMU: ret 0 (was -1); vendor 3.12.0 logic (SYSTEM_TAB block, same as T31), picture effect not measured, no move.txt in the image (vendor alike)
 - **T20**: apitest issue-109 2026-10-27 .107 + QEMU: ret 0 (was -1); vendor 3.12.0 logic (SYSTEM_TAB block, same as T31), picture effect not measured, no move.txt in the image (vendor alike)
 - **T21**: apitest movestate 2026-10-27 .24 (movestate-t21-t30, in next): IT max 2246 -> 1347 -> 2246, frames flow
-- **T30**: QEMU T30 2026-10-27 (movestate-t21-t30): IT max 1916 -> 1149 -> 1916 (no T30 camera)
+- **T30**: apitest t30b28 2026-11-05 .231 (API round trip, no visible effect expected)
 - **T31**: apitest agg47-cases 2026-10-26 .26 (API round trip, no visible effect expected)
 
 Used by: raptor.
@@ -3206,7 +3231,7 @@ Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest agg47 stock 2026-10-27 .30 (API round trip, no visible effect expected)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26 (API round trip, no visible effect expected)
-- **T40**: apitest agg65k 2026-11-01 .184
+- **T40**: apitest t40pass 2026-11-04 .184
 - **T41**: apitest agg47 2026-10-26 .34
 
 Used by: raptor, timps.
@@ -3260,7 +3285,7 @@ On T23 every set restarts the frame source change wait.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ❌e | ✅rt | · | · |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅rt | · | · |
 
 Tested (tool, date, camera, what was checked):
 
@@ -3268,7 +3293,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3-cases 2026-10-26 .107
 - **T21**: apitest rc3-cases 2026-10-27 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: FAIL apitest t30audit 2026-10-31 QEMU (no camera): ISP_Tuning_GetISPHflip: ret=-1 hflip 0; ISP_Tuning_SetISPHflip: ret=-1 rt: same value 0 written (ret -1), read back 0, frames flow
+- **T30**: apitest t30b26 2026-11-05 .231
 - **T31**: apitest rc3-cases 2026-10-26 .26 (API round trip, no visible effect expected)
 
 Used by: prudynt, timps.
@@ -3296,7 +3321,7 @@ On T23 every set restarts the frame source change wait.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ❌e | ✅rt | · | · |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅rt | · | · |
 
 Tested (tool, date, camera, what was checked):
 
@@ -3304,7 +3329,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3-cases 2026-10-26 .107
 - **T21**: apitest rc3-cases 2026-10-27 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: FAIL apitest t30audit 2026-10-31 QEMU (no camera): ISP_Tuning_GetISPVflip: ret=-1 vflip 0; ISP_Tuning_SetISPVflip: ret=-1 rt: same value 0 written (ret -1), read back 0, frames flow
+- **T30**: apitest t30b26 2026-11-05 .231
 - **T31**: apitest rc3-cases 2026-10-26 .26 (API round trip, no visible effect expected)
 
 Used by: prudynt, timps.
@@ -3333,12 +3358,13 @@ The library applies the two flips one after the other, as `SetISPHflip` followed
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | · | · | 🔧h | · | · | · |
+| ✅ | ✅ | · | · | ✅ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest rc3-cases 2026-10-26 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg47 2026-10-26 .107
+- **T30**: apitest t30b26 2026-11-05 .231
 
 ### IMP_ISP_Tuning_Get/SetSensorHflip
 
@@ -3480,8 +3506,8 @@ The structure goes to the driver and back unchanged. T40 and T41 take the video 
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest rc3gaps2 2026-10-27 .30
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_` prefix.
 
@@ -3530,7 +3556,7 @@ T40/T41 name of the scaler-level call, without `Tuning`; sends the same driver c
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest agg59 2026-10-31 .184
+- **T40**: apitest t40pass 2026-11-04 .184
 
 ## Wide dynamic range
 
@@ -3559,7 +3585,7 @@ The library remembers the last mode. Set returns 0 without a driver call when th
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg47 2026-10-26 .107
 
 ### IMP_ISP_Tuning_Get/SetWdrOutputMode
@@ -3658,8 +3684,8 @@ Reads the WDR mode the library last set.
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: raptor.
 
@@ -3724,15 +3750,15 @@ The AF statistics chain is off by default on T23.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ❌e | ✅ | · | · |
+| ✅ | ✅ | ✅ | ✅ | ✅rt | ✅ | · | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg47 2026-10-26 .107
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: FAIL apitest t30audit 2026-10-31 QEMU (no camera): ISP_Tuning_GetAfHist: ret=-1 nodes 0x0
+- **T30**: apitest t30b28 2026-11-05 .231 (API round trip, no visible effect expected)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
 
 Used by: raptor.
@@ -3761,8 +3787,8 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: raptor.
 
@@ -3784,12 +3810,13 @@ T21, T23 and T31. The block layout is the vendor's and is not interpreted by the
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | ✅ | ✅ | ? | ✅ | · | · |
+| · | · | ✅ | ✅ | ✅rt | ✅ | · | · |
 
 Tested (tool, date, camera, what was checked):
 
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
+- **T30**: apitest t30b30 2026-11-05 .231 (API round trip, no visible effect expected)
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
 
 Used by: raptor.
@@ -3821,7 +3848,7 @@ Pointer pass-through: the block goes to the ISP driver unchanged and its layout 
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest agg65k 2026-11-01 .184
+- **T40**: apitest t40pass 2026-11-04 .184
 - **T41**: apitest agg5v 2026-11-01 .34 (open-tx-isp next ac1913e3, module loaded with t41_af=1): PASS, 30 min soak with a read every 10 s (180/180 ret 0, metric follows the scene), 6 reload cycles, 0 oopses; open-tx-isp #179
 
 ### IMP_ISP_Tuning_GetAfStatistics
@@ -3849,7 +3876,7 @@ Pointer pass-through: control 0x8000031, 0x1518 bytes. T41 return codes: -4087 N
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest agg65k 2026-11-01 .184
+- **T40**: apitest t40pass 2026-11-04 .184
 - **T41**: apitest agg5v 2026-11-01 .34 (open-tx-isp next ac1913e3, module loaded with t41_af=1): PASS, 30 min soak with a read every 10 s (180/180 ret 0, metric follows the scene), 6 reload cycles, 0 oopses; open-tx-isp #179
 
 ### IMP_ISP_Tuning_GetAfZone
@@ -3917,7 +3944,7 @@ Blocks until the ISP has finished a frame or the timeout has expired, and report
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ⚠s | ✅ | · | · |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | · | · |
 
 Tested (tool, date, camera, what was checked):
 
@@ -3925,6 +3952,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest agg47-cases 2026-10-26 .107
 - **T21**: apitest issue-110 2026-10-27 .24 (open-tx-isp 28b26d20): frame count 49->50, -ETIMEDOUT on timeout; QEMU 96->97
 - **T23**: apitest agg47-cases 2026-10-26 .30
+- **T30**: apitest t30b30 2026-11-05 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
 
 Used by: raptor.
@@ -3951,8 +3979,8 @@ The first word of the attribute is the timeout. The wait happens outside the lib
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 ### IMP_ISP_Tuning_GetAeLuma
 
@@ -4089,8 +4117,8 @@ Pointer pass-through: the public structure goes to the ISP driver unchanged. T40
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest issue-90 runtime swap 2026-10-27 .34 (open-tx-isp 42691882 + OpenIMP c34c0196): 256-bin sum = 2880x1620, 5-bin split follows histThresh, zones 1..226
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 ### IMP_ISP_Tuning_GetAEEvList
 
@@ -4116,7 +4144,7 @@ Pointer pass-through: the public structure goes to the ISP driver unchanged. Con
 
 Tested (tool, date, camera, what was checked):
 
-- **T41**: apitest agg47 2026-10-28 .34
+- **T41**: apitest t41pass 2026-11-04 .34
 
 See also: [`IMP_ISP_Tuning_GetAeEvList`](#imp_isp_tuning_getaeevlist)
 
@@ -4144,7 +4172,7 @@ Pointer pass-through: the public structure goes to the ISP driver unchanged. Con
 
 Tested (tool, date, camera, what was checked):
 
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T41**: apitest t41pass 2026-11-04 .34
 
 See also: [`IMP_ISP_Tuning_GetAEEvList`](#imp_isp_tuning_getaeevlist)
 
@@ -4172,7 +4200,7 @@ Pointer pass-through: the public structure goes to the ISP driver unchanged. Con
 
 Tested (tool, date, camera, what was checked):
 
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T41**: apitest t41pass 2026-11-04 .34
 
 ### IMP_ISP_Tuning_GetAwbZone
 
@@ -4192,7 +4220,7 @@ Reads the per-zone white balance statistics (`IMPISPAWBZone`: 225 red, 225 green
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg47 2026-10-26 .107
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
@@ -4221,8 +4249,8 @@ Pointer pass-through: the public structure goes to the ISP driver unchanged. T40
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 ### IMP_ISP_Tuning_GetAwbStatistics
 
@@ -4249,8 +4277,8 @@ T40 and T41 only. The symbol `OpenIMP_Cap_AwbStatistics` (int, 1) exists in a li
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: timps.
 
@@ -4270,15 +4298,15 @@ On T23 the call does not check the tuning session and stores the value only on s
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | · | · |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | · | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg47 2026-10-26 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg47 2026-10-26 .107
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest T30X lab 2026-11-03 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
 
 Used by: prudynt, raptor, timps.
@@ -4311,8 +4339,8 @@ Pointer pass-through: the public structure goes to the ISP driver unchanged. Con
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest issue-90 runtime swap 2026-10-27 .34 (open-tx-isp 42691882 + OpenIMP c34c0196): 256-bin sum = 2880x1620, 5-bin split follows histThresh, zones 1..226
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 ## OSD, masks and drawing
 
@@ -4365,10 +4393,11 @@ An enabled RGB mask is converted to YUV in your structure first. The library als
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | 🔧h | · | · | · | ✅ |
+| · | · | · | ✅ | · | · | · | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
+- **T23**: apitest t23pass 2026-11-04 .30
 - **T41**: apitest agg47 2026-10-26 .34
 
 Used by: raptor.
@@ -4396,7 +4425,12 @@ After the driver call the library puts back the mask type and the colour that `S
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | 🔧h | · | · | · | 🔧h |
+| · | · | · | ✅ | · | · | · | ✅rt |
+
+Tested (tool, date, camera, what was checked):
+
+- **T23**: apitest t23pass 2026-11-04 .30
+- **T41**: apitest t41pass 2026-11-04 .34 .32 (API round trip, no visible effect expected)
 
 Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_` prefix.
 
@@ -4421,11 +4455,12 @@ T23: Set converts an RGB colour of an enabled block of the first three types to 
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | ❌e | · | · | · | ✅ |
+| · | · | · | ✅ | · | · | · | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T41**: apitest agg5u 2026-11-01 .34 (open-tx-isp next e1c958c3 image): 24 px window frame at (720,405): top edge luma 165.3 -> 0.0 drawn, back to 165.3 disabled; Get reads the block back; frames flow (control 0x80000a0, #171)
+- **T23**: apitest t23pass 2026-11-04 .30
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_` prefix.
 
@@ -4455,7 +4490,7 @@ Set converts the RGB colour of every enabled line, range or window unit to YUV i
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest agg65k 2026-11-01 .184
+- **T40**: apitest t40pass 2026-11-04 .184
 
 ### IMP_ISP_Get/SetOSDAttr
 
@@ -4559,7 +4594,7 @@ T23 and T41 only; the 20-byte block is passed to the driver unchanged. Normally 
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest isposd 2026-10-27 .30 (open-tx-isp 8cb942a7, #127): luma 111.3 -> 234.0, hide 111.2, destroy, frames flow; stock agg47 ko draws nothing
-- **T41**: apitest agg47 2026-10-28 .34
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_` prefix.
 
@@ -4591,7 +4626,7 @@ Part of the ISP-drawn picture OSD (T23, T40, T41): the picture is copied to medi
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest isposd 2026-10-27 .30 (open-tx-isp 8cb942a7, #127): luma 111.3 -> 234.0, hide 111.2, destroy, frames flow; stock agg47 ko draws nothing
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34: isposd: picture visible in FS ch0 (Y 111 -> 234), hide/destroy back to the background, frames flow; needs open-tx-isp next 8d3504c8 (ISP OSD) and the OpenIMP next libimp; stock agg47 ko draws nothing
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: raptor.
 
@@ -4614,7 +4649,7 @@ Removes an ISP OSD region: hides it, frees its picture memory and gives the slot
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest isposd 2026-10-27 .30 (open-tx-isp 8cb942a7, #127): luma 111.3 -> 234.0, hide 111.2, destroy, frames flow; stock agg47 ko draws nothing
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34: isposd: picture visible in FS ch0 (Y 111 -> 234), hide/destroy back to the background, frames flow; needs open-tx-isp next 8d3504c8 (ISP OSD) and the OpenIMP next libimp; stock agg47 ko draws nothing
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: raptor.
 
@@ -4643,7 +4678,7 @@ The picture memory comes from the OpenIMP rmem allocator, one block per region, 
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest isposd 2026-10-27 .30 (open-tx-isp 8cb942a7, #127): luma 111.3 -> 234.0, hide 111.2, destroy, frames flow; stock agg47 ko draws nothing
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: raptor.
 
@@ -4669,8 +4704,8 @@ Reads back the attributes of an ISP OSD region; `osd_enable` shows whether it is
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest isposd 2026-10-27 .30 (open-tx-isp 8cb942a7, #127): luma 111.3 -> 234.0, hide 111.2, destroy, frames flow; stock agg47 ko draws nothing
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest agg47 2026-10-28 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 ### IMP_ISP_Tuning_ShowOsdRgn
 
@@ -4697,7 +4732,7 @@ Needs a picture set with `SetOsdRgnAttr` first. T40 and T41 re-send all regions 
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest isposd 2026-10-27 .30 (open-tx-isp 8cb942a7, #127): luma 111.3 -> 234.0, hide 111.2, destroy, frames flow; stock agg47 ko draws nothing
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34: isposd: picture visible in FS ch0 (Y 111 -> 234), hide/destroy back to the background, frames flow; needs open-tx-isp next 8d3504c8 (ISP OSD) and the OpenIMP next libimp; stock agg47 ko draws nothing
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: raptor.
 
@@ -4722,7 +4757,7 @@ T23 starts with a pool of 1 MB. OpenIMP counts the sizes of the created regions 
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest isposd 2026-10-27 .30 (open-tx-isp 8cb942a7, #127): luma 111.3 -> 234.0, hide 111.2, destroy, frames flow; stock agg47 ko draws nothing
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34: isposd: picture visible in FS ch0 (Y 111 -> 234), hide/destroy back to the background, frames flow; needs open-tx-isp next 8d3504c8 (ISP OSD) and the OpenIMP next libimp; stock agg47 ko draws nothing
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: raptor.
 
@@ -4762,7 +4797,7 @@ T41 form of the ISP bypass: reads or sets the bypass of the ISP for one video in
 
 **Returns:** 0 on success; -4087 for NULL, -4084 for an input number of 2 or more; -1 when the driver refuses the value.
 
-T41 only. Set sends the bypass ioctl of the ISP device (0x80085418) and remembers the value for the Get. Setting 0 (full ISP) works. Setting 1 (the real bypass) is refused by the open driver and the call returns -1, so the value is not remembered and Get keeps returning 0 (issue 125). Without an open ISP device the value is only remembered.
+T41 only. Set sends the bypass ioctl of the ISP device (0x80085418) and remembers the value for the Get. Setting 0 (full ISP) works. Setting 1 (the real bypass, `IMPISP_TUNING_OPS_MODE_ENABLE` in the vendor raw sample) is refused by the open driver by default and the call returns -1, so the value is not remembered and Get keeps returning 0. Optional path (issue 125), with the driver loaded with `isp_bypass_graph=1` and the environment variable `OPENIMP_T41_BYPASS_GRAPH` set, Set 1 routes frame channel 0 to the VIC MDMA and a `PIX_FMT_RAW` channel delivers RAW16 frames (T41 camera with sc5336, 10 of 10 frames, 2880x1620, 9331200 bytes, 10-bit data MSB-aligned); Set 0 and a new channel give NV12 again (25 of 25). The vendor 1.2.6 module and library hang the board in the same sequence (no vendor raw frame on that board). Without an open ISP device the value is only remembered.
 
 **SoC:** T41.
 
@@ -4772,7 +4807,7 @@ T41 only. Set sends the bypass ioctl of the ISP device (0x80085418) and remember
 
 Tested (tool, date, camera, what was checked):
 
-- **T41**: apitest ispbypass 2026-10-27 .34 (#125 branch, in next): Set 0 ret 0 (was -4095), Set 1 refused -1, Get stays 0, frames flow; real bypass needs the VIC MDMA path (#125)
+- **T41**: apitest ispbypass 2026-10-27 .34 (#125 branch, in next): Set 0 ret 0 (was -4095), Set 1 refused -1, Get stays 0, frames flow; real bypass needs the VIC MDMA path (#125); 2026-11-03 T41 camera (open-tx-isp isp_bypass_graph=1 + OPENIMP_T41_BYPASS_GRAPH ...
 
 Used by: prudynt.
 
@@ -4790,21 +4825,21 @@ Switches the ISP bypass. T10 and T20 pass the mode to the driver (`ENABLE` = pro
 
 **Returns:** T10 and T20: 0 when the driver took the value, -1 on failure or without a tuning session. T21, T23, T31: 0 for `ENABLE`; -1 for `DISABLE`. T40: 0 on success, -1 for a video input other than `IMPVI_MAIN` or NULL.
 
-T10 and T20 (one vendor binary for both): one tuning control (0x98e907) with the mode, like the vendor library. The driver switches the ISP core registers: `DISABLE` sets the raw bypass (the picture of a running channel turns dark and flat, a camera test measured SSIM 0.37 against the processed picture) and the frame channels then offer only the raw format; `ENABLE` restores the processed pipeline (SSIM 0.98 against the picture before). A FrameSource created while the bypass is on has to ask for the raw format; OpenIMP does not build that raw capture channel yet, so use the call only at run time and end with `ENABLE` (issue 129). T21, T23 and T31: `ENABLE` is what a streamer calls at start-up; it is a no-op returning 0 and the running pipeline keeps streaming. `DISABLE` (the real bypass) is refused with -1 and nothing is touched, like the vendor T21 library; the open drivers have no bypass graph (issues 119 and 126; a working real bypass is issue 129; a vendor reference on a T31 camera shows what it would have to do: with the vendor library and module `DISABLE` before the raw channel is set up delivers raw frames that bypass the ISP core, at run time on a running channel `DISABLE` stops the frames and `ENABLE` does not bring them back until the channel is created again; the T31 bypass graph is implemented as an optional path: with the environment variable `OPENIMP_T31_BYPASS_GRAPH` set and the driver loaded with `isp_bypass_graph=1`, `DISABLE` runs the vendor five-step link rebuild and the raw channel delivers frames (T31L camera: 10 of 10 raw frames, as the vendor; default off, so `DISABLE` stays refused). The graph on T21 and T23 is an optional, large, long-term item without a consumer). T40 only stores the flag in the library and sends nothing to the driver. Not in the T41 library under this name (see `ISP_Get/SetISPBypass`).
+T10 and T20 (one vendor binary for both): one tuning control (0x98e907) with the mode, like the vendor library. The driver switches the ISP core registers: `DISABLE` sets the raw bypass (the picture of a running channel turns dark and flat, a camera test measured SSIM 0.37 against the processed picture) and the frame channels then offer only the raw format; `ENABLE` restores the processed pipeline (SSIM 0.98 against the picture before). A FrameSource created while the bypass is on has to ask for the raw format; OpenIMP does not build that raw capture channel yet, so use the call only at run time and end with `ENABLE` (issue 129). T21, T23 and T31: `ENABLE` is what a streamer calls at start-up; it is a no-op returning 0 and the running pipeline keeps streaming. `DISABLE` (the real bypass) is refused with -1 and nothing is touched, like the vendor T21 library; the open drivers have no bypass graph (issues 119 and 126; a working real bypass is issue 129; a vendor reference on a T31 camera shows what it would have to do: with the vendor library and module `DISABLE` before the raw channel is set up delivers raw frames that bypass the ISP core, at run time on a running channel `DISABLE` stops the frames and `ENABLE` does not bring them back until the channel is created again; the T31 bypass graph is implemented as an optional path: with the environment variable `OPENIMP_T31_BYPASS_GRAPH` set and the driver loaded with `isp_bypass_graph=1`, `DISABLE` runs the vendor five-step link rebuild and the raw channel delivers frames (T31L camera: 10 of 10 raw frames, as the vendor; default off, so `DISABLE` stays refused). T21 has no real bypass at all: on a T21 camera running the vendor module and library the vendor `DISABLE` returns -1 as well (the vendor driver has one link set and logs that link 1 is invalid, so the link rebuild of the vendor library fails and leaves the links destroyed), so the refusal here is vendor-equal, and it does not tear the links down. T23: the vendor module and library support it (`DISABLE` before the raw channel is set up returns 0 and the channel delivers 10 of 10 raw frames, 1280x720 RG12, 2 bytes per pixel), and so does the open stack as an optional path: with the environment variable `OPENIMP_T23_BYPASS_GRAPH` set and the driver loaded with `isp_bypass_graph=1`, `DISABLE` runs the same five-step link rebuild and the raw channel delivers 10 of 10 frames, 1280x720 RG12, 1843200 bytes (T23 camera, as the vendor); default off, so `DISABLE` stays refused (issue 129)). T40 only stores the flag in the library and sends nothing to the driver. Not in the T41 library under this name (see `ISP_Get/SetISPBypass`).
 
 **SoC:** not in the vendor API of T41
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅rt | ✅rt | ✅rt | ✅rt | ⚠s | ✅rt | ✅rt | · |
+| ✅rt | ✅rt | ✅○ | ✅rt | ✅rt | ✅rt | ✅rt | · |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: OpenIMP claude/issue-129-t20-bypass 2026-11-01 .31 (open-tx-isp next, own process with the new libimp, timps stopped; #129): ENABLE ret 0 ...
 - **T20**: OpenIMP claude/issue-129-t20-bypass 2026-11-01 .107 (open-tx-isp next, own process with the new libimp, timps stopped; #129): ENABLE ret 0 ...
-- **T21**: apitest ispbypass_old 2026-10-27 .24 (open-tx-isp + OpenIMP next, #119/#126): ENABLE (full ISP, the streamer call) ret 0, DISABLE (real bypass) refused with -1 like the vendor T21, nothing touched, frames flow; real bypass = #129
-- **T23**: apitest ispbypass_old 2026-10-27 .30 (open-tx-isp + OpenIMP next, #119/#126): ENABLE (full ISP, the streamer call) ret 0, DISABLE (real bypass) refused with -1 like the vendor T21, nothing touched, frames flow; real bypass = #129
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T21**: vendor stack on a T21 test camera 2026-11-03 (vendor tx-isp-t21 module and vendor libimp 1.0.33 loaded at run time, no flash; #129): after the vendor sample order (CreateChn ...
+- **T23**: apitest ispbypass_old 2026-10-27 .30 (open-tx-isp + OpenIMP next, #119/#126): ENABLE (full ISP, the streamer call) ret 0, DISABLE refused with -1, nothing touched ...
+- **T30**: T30X lab camera 2026-11-07 .231 (#218; open-tx-isp next with the direct raw writer, OpenIMP next, module and library at run time, no flash): OPENIMP_T30_BYPASS_GRAPH=1, vendor sample order: DISABLE ret 0, RAW channel 10/10 frames 2048x1536 BG12 ...
 - **T31**: apitest ispbypass_old 2026-10-27 .26 (open-tx-isp + OpenIMP next, #119/#126): ENABLE (full ISP, the streamer call) ret 0, DISABLE (real bypass) refused with -1 like the vendor T21, nothing touched, frames flow; real bypass = #129
 - **T40**: apitest rc3-cases 2026-10-26 .184 (API round trip, no visible effect expected)
 
@@ -4828,7 +4863,7 @@ T40: reads the bypass flag stored by `SetISPBypass` (0 before the first Set).
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest agg65k 2026-11-01 .184
+- **T40**: apitest t40pass 2026-11-04 .184
 
 ### IMP_ISP_Bypass_Bind
 

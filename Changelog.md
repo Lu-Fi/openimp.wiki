@@ -1,6 +1,6 @@
 # Changelog
 
-Newest release candidate: **RC2 (v2026.10.25-rc2)**; **RC3 is in progress** (see [Release Gates](Release-Gates)). Work merged into `next` after RC2 is listed first (not released); the RC1 summary and the full dated log of the campaign follow. Release pages: [openimp](https://github.com/Lu-Fi/openimp/releases/tag/v2026.10.11-rc1), [open-tx-isp](https://github.com/Lu-Fi/open-tx-isp/releases/tag/v2026.10.11-rc1) (the same tag exists in the Lu-Fi forks and in the opensensor repositories).
+Newest release candidate: **RC2 (v2026.10.25-rc2)**; **the RC3 gate is green since 2026-11-07, the RC3 tag is pending** (see [Release Gates](Release-Gates)). Work merged into `next` after RC2 is listed first (not released); the RC1 summary and the full dated log of the campaign follow. Release pages: [openimp](https://github.com/Lu-Fi/openimp/releases/tag/v2026.10.11-rc1), [open-tx-isp](https://github.com/Lu-Fi/open-tx-isp/releases/tag/v2026.10.11-rc1) (the same tag exists in the Lu-Fi forks and in the opensensor repositories).
 
 This page contains the **complete** open-stack changelog: the RC1 summary first, then the state by camera and area, then the full dated log of the test campaign (since 2026-09-30) for OpenIMP, open-tx-isp and the thingino integration. The same text is kept in the repository as [`docs/OPEN_STACK_CHANGELOG.md`](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/OPEN_STACK_CHANGELOG.md) (pinned to the RC1 tag).
 
@@ -8,6 +8,7 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 
 ## Contents
 
+- [2026-11-05 to 2026-11-07: RC3 gate green, T30 H.264/H.265 and first window, T40 vendor-equal picture, driver reviews, reset issues closed](#2026-11-05-to-2026-11-07-rc3-gate-green-t30-h264h265-and-first-window-t40-vendor-equal-picture-driver-reviews-reset-issues-closed-openimp-and-open-tx-isp-next-not-released)
 - [2026-11-04: API evidence passes, T30 device batches, findings 205 and 206, fleet image, QEMU (OpenIMP and open-tx-isp `next`, not released)](#2026-11-04-api-evidence-passes-t30-device-batches-findings-205-and-206-fleet-image-qemu-openimp-and-open-tx-isp-next-not-released)
 - [2026-11-03: T41 algorithm extras, T10/T20 encoder follow-ups, T30 format form, T32 stage S4, module diet (OpenIMP and open-tx-isp `next`, not released)](#2026-11-03-t41-algorithm-extras-t10t20-encoder-follow-ups-t30-format-form-t32-stage-s4-module-diet-openimp-and-open-tx-isp-next-not-released)
 - [2026-11-02: algorithm callbacks T40/T41, HSkip and ChangeRef on T10/T20, bypass reference, T40 module diet, T23 pass 5 (OpenIMP and open-tx-isp `next`, not released)](#2026-11-02-algorithm-callbacks-t40t41-hskip-and-changeref-on-t10t20-bypass-reference-t40-module-diet-t23-pass-5-openimp-and-open-tx-isp-next-not-released)
@@ -27,6 +28,16 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 - Dated log of the campaign, newest first (2026-10-10 back to 2026-09-30)
 
 Status words such as "in branch, not yet in an aggregate" in the dated log are historic and describe the moment of writing. What RC1 contains is defined by the RC1 section below and its "Next" list.
+
+## 2026-11-05 to 2026-11-07: RC3 gate green, T30 H.264/H.265 and first window, T40 vendor-equal picture, driver reviews, reset issues closed (OpenIMP and open-tx-isp `next`, not released)
+
+- **RC3 gate green (2026-11-07):** 2017 of 2017 streamer-function cells work (T30 230/230), no open critical/high issue, RC3 milestone empty. Tag pending; draft release note `docs/releases/RC3.md` in OpenIMP. Matrix: T30 H.264 ✅ -> ✅+, T23 and T31 long-term stability ⚠️ -> ✅ (✅ 211 -> 212, ✅+ 78 -> 79, ⚠️ 2 -> 0). T30 API 286/350 works.
+- **T30 (T30X lab camera):** H.264 2048x1536 / 1080p / 720p plus a 640x360 sub-stream, heights not a multiple of 16 encode (#209); OEM picture rate controller, bit-exact against the stock library (#210); H.265 on the Radix encoder, CBR within 0.1-2.4 % of the vendor, 2048x1536 where the vendor delivers nothing, `OpenIMP_Cap_H265` (#208); live H.265 rate-control change vendor-equal (was stuck at 361 kbit/s; live 3000 -> 3109-3114 vs vendor 3115-3121 kbit/s) (#228); software rotation through `SetChnRotate` (extra, #212); ISP bypass graph device-proven (RAW 2048x1536 12-bit in 16 bits, then NV12 again, `OPENIMP_T30_BYPASS_GRAPH=1`, #218).
+- **T30 first stream window (extra beyond vendor, default on, #216):** start QP from bits per pixel (`OPENIMP_T30_START_QP`), black pictures until the open AE settled (`OPENIMP_T30_BLACK_START`), start QP floor for the first GOP (`OPENIMP_T30_START_FLOOR`). First-2 s peak at CBR 2000: 1080p15 1787 (vendor stack 2671), 1080p25 1522 (2475).
+- **T40 (open driver, Eufy T40 camera, light box):** the fair pass is vendor-equal for brightness, AWB, luma noise and the night pipeline (#84 closed): AE target, metering and exposure split as the OEM (#225), the frame AE meters the hardware AE statistics (#232), AeTargetComp like the vendor (comp 40..200: Y 94.0..137.4 vs 92.2..141.9), antiflicker rung trade in the applied sensor gain (#219), AWB bank refreshed on day/night (thresholds bit-exact), chroma noise vendor-equal (#213), gamma EV follow-up a no-op on sc830ai (#204). Streamer CPU 0.34 % vs 2.26 %.
+- **Driver reviews (#220-#223, #231):** T10/T20/T21/T31 module RAM down (T10/T20 about -20 KB, T31 -16 KB), no idle IRQ threads on T23/T31, T10/T20 IQ bin checked before it replaces the tables (extra), T21 `warn_stack` (no vendor stack dump after warnings, extra), T23 AWB luminance threshold per AWB interrupt like stock; device-proven by runtime module swap. Open: the T23 AWB cadence (#233).
+- **Rotation:** T23 software rotation up to 1280x720 (extra), T10/T20 rotation envelope = T21, cheaper rotation kernel, optional no-copy-back spares (`OPENIMP_FS_ROTATE_SPARES`, one consumer per channel).
+- **Resets:** #94 (T31L) and #108 (T23) closed after 3 h of debug-kernel stress with a day/night toggle every 10 s and no reset (user rule 2026-11-07; the 24 h run continues, a reset re-opens them); #229 (T23 reset) was our own MXU2 test on a T23N without MXU2, fixed (T23 never probes MXU2).
 
 ## 2026-11-04: API evidence passes, T30 device batches, findings 205 and 206, fleet image, QEMU (OpenIMP and open-tx-isp `next`, not released)
 

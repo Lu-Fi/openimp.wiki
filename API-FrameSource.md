@@ -13,7 +13,7 @@ OpenIMP also offers a fallback frame (a test image delivered while the sensor st
 environment variable `OPENIMP_FALLBACK_FRAME` and the OpenIMP extension `OpenIMP_FrameSource_SetFallback`, see
 [Beyond the Vendor](Beyond-the-Vendor).
 
-Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-02. Part of the [API reference](API-Reference).
+Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-03. Part of the [API reference](API-Reference).
 
 ## Contents
 
@@ -33,6 +33,7 @@ Status symbols are those of the [feature matrix](https://lu-fi.github.io/openimp
 - `✅rt` API round trip on device, no visible effect expected
 - `✅r` works: called by the streamer on fleet cameras of this SoC that passed the fleet soak
 - `✅○` vendor no-op, OpenIMP matches that
+- `✅?` counted as done by user decision, not verified on hardware (the lab board lacks the hardware)
 - `🔧h` implemented, host tests only (no camera run yet)
 - `🔧a` really connected per static audit, no device test tracked
 - `🔧+` API round trip in QEMU, no camera
@@ -67,18 +68,18 @@ The width must be a multiple of 16 unless the format is raw, and channel 0 has t
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg63 2026-10-31 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg63 2026-10-31 .107
 - **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg62 2026-10-31 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b30 2026-11-05 .231
 - **T31**: apitest agg61 2026-10-31 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest agg61 2026-10-31 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -96,18 +97,18 @@ Releases a channel and its buffers. The channel has to be disabled and unbound f
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg63 2026-10-31 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg63 2026-10-31 .107
 - **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg62 2026-10-31 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b30 2026-11-05 .231
 - **T31**: apitest agg61 2026-10-31 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest agg61 2026-10-31 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -127,18 +128,18 @@ Create the channel and set `SetFrameDepth` / `SetMaxDelay` first; both are read 
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg63 2026-10-31 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg63 2026-10-31 .107
 - **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg62 2026-10-31 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b30 2026-11-05 .231
 - **T31**: apitest agg61 2026-10-31 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest agg61 2026-10-31 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -156,18 +157,18 @@ Stops the channel and releases its capture buffers.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg63 2026-10-31 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg63 2026-10-31 .107
 - **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg62 2026-10-31 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b30 2026-11-05 .231
 - **T31**: apitest agg61 2026-10-31 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest agg61 2026-10-31 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -195,7 +196,7 @@ On T20 a picture or scaler output height that is not a multiple of 8 is rounded 
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -203,10 +204,10 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest agg47 2026-10-26 .107
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30lab 2026-11-03 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest rc3gaps2 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -231,11 +232,11 @@ Asks for the YUV frames to be padded so that width and height are multiples of 8
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | · | · | 🔧a |
+| · | · | · | · | · | · | · | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
-- **T41**: OpenIMP claude/t4x-api-gaps (2026-10-26): static audit against the vendor libimp.a, no host test of its own; no camera run yet
+- **T41**: apitest t41pass 2026-11-04 .34 .32 (API round trip, no visible effect expected)
 
 **Difference from the vendor library:** Refuses padding that the channel would need; the open frame channel cannot pad.
 
@@ -265,7 +266,7 @@ On T41 a depth of 0 makes `GetFrame` return 0 without a frame, and with the dept
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -273,10 +274,10 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest agg47 2026-10-26 .107
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30lab 2026-11-03 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest rc3gaps2 libimp swap 2026-10-27 .34 (depth semantics of the vendor 1.2.5 GetFrame: depth 0 -> no frame, N held, third waits 2 s -> 0x80012000)
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -301,7 +302,7 @@ Give the frame back with `ReleaseFrame`. Frame data is NV12 for the YUV formats;
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -309,10 +310,10 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest agg47 2026-10-26 .107
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30lab 2026-11-03 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest rc3gaps2 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: raptor, timps.
 
@@ -332,7 +333,7 @@ Gives a frame obtained with `GetFrame` back to the channel. Release every frame,
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -340,10 +341,10 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest agg47 2026-10-26 .107
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30lab 2026-11-03 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest rc3gaps2 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: raptor, timps.
 
@@ -367,8 +368,8 @@ Variant of `GetFrame` for T40 and T41 that takes a frame straight from the captu
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest rc3gaps2 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 See also: [`IMP_FrameSource_ReleaseFrameEx`](#imp_framesource_releaseframeex)
 
@@ -390,8 +391,8 @@ Gives back a frame obtained with `GetFrameEx`; it does the same as `ReleaseFrame
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest rc3gaps2 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 See also: [`IMP_FrameSource_GetFrameEx`](#imp_framesource_getframeex)
 
@@ -418,7 +419,7 @@ The channel needs no frame depth for this call. The output is packed NV12 withou
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -426,10 +427,10 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest agg47 2026-10-26 .107
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30lab 2026-11-03 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest rc3gaps2 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: raptor.
 
@@ -482,7 +483,7 @@ A `maxdepth` of 0 is accepted in every state; it clears the delay FIFO while the
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -490,10 +491,10 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest agg47 2026-10-26 .107
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30lab 2026-11-03 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest rc3gaps2 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor.
 
@@ -521,18 +522,18 @@ The delay can be changed while the channel is running. Each kept frame occupies 
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg63 2026-10-31 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg63 2026-10-31 .107
 - **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg62 2026-10-31 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b30 2026-11-05 .231
 - **T31**: apitest agg61 2026-10-31 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest agg61 2026-10-31 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: raptor.
 
@@ -558,18 +559,18 @@ Call it between `CreateChn` and `EnableChn`. The default is 0, which keeps no fr
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: apitest agg63 2026-10-31 .31
+- **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg63 2026-10-31 .107
 - **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg62 2026-10-31 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b30 2026-11-05 .231
 - **T31**: apitest agg61 2026-10-31 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest agg61 2026-10-31 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: raptor.
 
@@ -597,7 +598,7 @@ Used for pre-event recording. T40 and T41 keep the delay frames as copies, which
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -605,10 +606,10 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest agg47 2026-10-26 .107
 - **T21**: apitest agg47 2026-10-26 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30lab 2026-11-03 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest rc3gaps2 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: raptor.
 
@@ -675,8 +676,8 @@ The call only stores the attribute in the channel; `EnableChn` applies it, so a 
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest rc3gaps2 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: raptor.
 
@@ -710,7 +711,7 @@ Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest agg47 2026-10-26 .30
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T41**: apitest fspool 2026-10-27 .34 (OpenIMP 5270cc46): real rmem pool from MemPoolRequest, ch1 capture buffers inside the pool, 3 cycles, pool free after Destroy, too-small pool refused at EnableChn
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: raptor.
 
@@ -754,12 +755,12 @@ Takes a free buffer of an injection channel (T40 and T41); the application then 
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | · | 🔧h | 🔧h |
+| · | · | · | · | · | · | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: OpenIMP claude/t4x-api-gaps (2026-10-26): host test; no camera run yet
-- **T41**: OpenIMP claude/t4x-api-gaps (2026-10-26): host test; no camera run yet
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34 .32
 
 See also: [`IMP_FrameSource_QueueBuffer`](#imp_framesource_queuebuffer)
 
@@ -777,12 +778,12 @@ Hands a filled buffer of an injection channel to its consumers. The CPU cache is
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | · | 🔧h | 🔧h |
+| · | · | · | · | · | · | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: OpenIMP claude/t4x-api-gaps (2026-10-26): host test; no camera run yet
-- **T41**: OpenIMP claude/t4x-api-gaps (2026-10-26): host test; no camera run yet
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34 .32
 
 See also: [`IMP_FrameSource_DequeueBuffer`](#imp_framesource_dequeuebuffer)
 
@@ -800,12 +801,12 @@ Creates an injection channel (T40 and T41): a channel without sensor that is fed
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | · | 🔧h | 🔧h |
+| · | · | · | · | · | · | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: OpenIMP claude/t4x-api-gaps (2026-10-26): host test; no camera run yet
-- **T41**: OpenIMP claude/t4x-api-gaps (2026-10-26): host test; no camera run yet
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34 .32
 
 See also: [`IMP_FrameSource_DequeueBuffer`](#imp_framesource_dequeuebuffer)
 
@@ -823,12 +824,12 @@ Destroys an injection channel. Disable it first.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | · | 🔧h | 🔧h |
+| · | · | · | · | · | · | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: OpenIMP claude/t4x-api-gaps (2026-10-26): host test; no camera run yet
-- **T41**: OpenIMP claude/t4x-api-gaps (2026-10-26): host test; no camera run yet
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34 .32
 
 ### IMP_FrameSource_ExternInject_EnableChn
 
@@ -844,12 +845,12 @@ Starts the injection channel and allocates its buffers (`nrVBs`, 3 if unset, at 
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | · | 🔧h | 🔧h |
+| · | · | · | · | · | · | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: OpenIMP claude/t4x-api-gaps (2026-10-26): host test; no camera run yet
-- **T41**: OpenIMP claude/t4x-api-gaps (2026-10-26): host test; no camera run yet
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34 .32
 
 ### IMP_FrameSource_ExternInject_DisableChn
 
@@ -865,12 +866,12 @@ Stops the injection channel and frees its buffers.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | · | 🔧h | 🔧h |
+| · | · | · | · | · | · | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: OpenIMP claude/t4x-api-gaps (2026-10-26): host test; no camera run yet
-- **T41**: OpenIMP claude/t4x-api-gaps (2026-10-26): host test; no camera run yet
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34 .32
 
 ### IMP_EmuFrameSource_*
 

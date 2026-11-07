@@ -19,7 +19,7 @@ Limits: only device 0 and channel 0 exist; at most 4 microphones (T30: one); 16-
 driver's DMIC ioctls dereference a route that does not exist and the kernel oopses, which the vendor library
 does not guard against. Load the audio module with `dmic_enable=1` on a camera that has a DMIC.
 
-Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-02. Part of the [API reference](API-Reference).
+Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-03. Part of the [API reference](API-Reference).
 
 ## Contents
 
@@ -35,6 +35,7 @@ Status symbols are those of the [feature matrix](https://lu-fi.github.io/openimp
 - `✅rt` API round trip on device, no visible effect expected
 - `✅r` works: called by the streamer on fleet cameras of this SoC that passed the fleet soak
 - `✅○` vendor no-op, OpenIMP matches that
+- `✅?` counted as done by user decision, not verified on hardware (the lab board lacks the hardware)
 - `🔧h` implemented, host tests only (no camera run yet)
 - `🔧a` really connected per static audit, no device test tracked
 - `🔧+` API round trip in QEMU, no camera
@@ -65,10 +66,11 @@ Set it before `Enable`.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | 🔧a | ✅rt | ✅rt | ✅rt |
+| · | · | · | · | ✅? | ✅rt | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
+- **T30**: 2026-11-05, user decision (RC3 gate): counted as done but NOT verified on hardware: the T30X lab board has no DMIC node (b27/b28 probe: only /dev/dsp with the vendor audio module) ...
 - **T31**: apitest dmic 2026-10-27 .26 + QEMU T31: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
 - **T40**: apitest dmic 2026-10-27 .184 + QEMU T40: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
 - **T41**: apitest dmic 2026-10-27 .34 + QEMU T41: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
@@ -91,10 +93,11 @@ On T40 and T41 also -1 when the audio module runs without `dmic_enable=1` (see t
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | 🔧a | ✅rt | ✅rt | ✅rt |
+| · | · | · | · | ✅? | ✅rt | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
+- **T30**: 2026-11-05, user decision (RC3 gate): counted as done but NOT verified on hardware: the T30X lab board has no DMIC node (b27/b28 probe: only /dev/dsp with the vendor audio module) ...
 - **T31**: apitest dmic 2026-10-27 .26 + QEMU T31: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
 - **T40**: apitest dmic 2026-10-27 .184 + QEMU T40: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
 - **T41**: apitest dmic 2026-10-27 .34 + QEMU T41: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
@@ -118,10 +121,11 @@ Stops the channel if needed and closes the device.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | 🔧a | ✅rt | ✅rt | ✅rt |
+| · | · | · | · | ✅? | ✅rt | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
+- **T30**: 2026-11-05, user decision (RC3 gate): counted as done but NOT verified on hardware: the T30X lab board has no DMIC node (b27/b28 probe: only /dev/dsp with the vendor audio module) ...
 - **T31**: apitest dmic 2026-10-27 .26 + QEMU T31: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
 - **T40**: apitest dmic 2026-10-27 .184 + QEMU T40: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
 - **T41**: apitest dmic 2026-10-27 .34 + QEMU T41: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
@@ -142,10 +146,11 @@ Starts the record thread that fills the frame queue; when the application falls 
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | 🔧a | ✅rt | ✅rt | ✅rt |
+| · | · | · | · | ✅? | ✅rt | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
+- **T30**: 2026-11-05, user decision (RC3 gate): counted as done but NOT verified on hardware: the T30X lab board has no DMIC node (b27/b28 probe: only /dev/dsp with the vendor audio module) ...
 - **T31**: apitest dmic 2026-10-27 .26 + QEMU T31: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
 - **T40**: apitest dmic 2026-10-27 .184 + QEMU T40: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
 - **T41**: apitest dmic 2026-10-27 .34 + QEMU T41: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
@@ -166,10 +171,11 @@ Stops the record thread.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | 🔧a | ✅rt | ✅rt | ✅rt |
+| · | · | · | · | ✅? | ✅rt | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
+- **T30**: 2026-11-05, user decision (RC3 gate): counted as done but NOT verified on hardware: the T30X lab board has no DMIC node (b27/b28 probe: only /dev/dsp with the vendor audio module) ...
 - **T31**: apitest dmic 2026-10-27 .26 + QEMU T31: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
 - **T40**: apitest dmic 2026-10-27 .184 + QEMU T40: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
 - **T41**: apitest dmic 2026-10-27 .34 + QEMU T41: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
@@ -197,10 +203,11 @@ Call Set between `Enable` and `EnableChn`. Get fills the whole structure with ze
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | 🔧a | ✅rt | ✅rt | ✅rt |
+| · | · | · | · | ✅? | ✅rt | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
+- **T30**: 2026-11-05, user decision (RC3 gate): counted as done but NOT verified on hardware: the T30X lab board has no DMIC node (b27/b28 probe: only /dev/dsp with the vendor audio module) ...
 - **T31**: apitest dmic 2026-10-27 .26 + QEMU T31: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
 - **T40**: apitest dmic 2026-10-27 .184 + QEMU T40: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
 - **T41**: apitest dmic 2026-10-27 .34 + QEMU T41: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
@@ -227,10 +234,11 @@ Waits until a frame is queued.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | 🔧a | ✅rt | ✅rt | ✅rt |
+| · | · | · | · | ✅? | ✅rt | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
+- **T30**: 2026-11-05, user decision (RC3 gate): counted as done but NOT verified on hardware: the T30X lab board has no DMIC node (b27/b28 probe: only /dev/dsp with the vendor audio module) ...
 - **T31**: apitest dmic 2026-10-27 .26 + QEMU T31: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
 - **T40**: apitest dmic 2026-10-27 .184 + QEMU T40: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
 - **T41**: apitest dmic 2026-10-27 .34 + QEMU T41: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
@@ -259,10 +267,11 @@ Give every frame back with `ReleaseFrame`.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | 🔧a | ✅rt | ✅rt | ✅rt |
+| · | · | · | · | ✅? | ✅rt | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
+- **T30**: 2026-11-05, user decision (RC3 gate): counted as done but NOT verified on hardware: the T30X lab board has no DMIC node (b27/b28 probe: only /dev/dsp with the vendor audio module) ...
 - **T31**: apitest dmic 2026-10-27 .26 + QEMU T31: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
 - **T40**: apitest dmic 2026-10-27 .184 + QEMU T40: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
 - **T41**: apitest dmic 2026-10-27 .34 + QEMU T41: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
@@ -285,10 +294,11 @@ Gives a frame back to the queue.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | 🔧a | ✅rt | ✅rt | ✅rt |
+| · | · | · | · | ✅? | ✅rt | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
+- **T30**: 2026-11-05, user decision (RC3 gate): counted as done but NOT verified on hardware: the T30X lab board has no DMIC node (b27/b28 probe: only /dev/dsp with the vendor audio module) ...
 - **T31**: apitest dmic 2026-10-27 .26 + QEMU T31: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
 - **T40**: apitest dmic 2026-10-27 .184 + QEMU T40: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
 - **T41**: apitest dmic 2026-10-27 .34 + QEMU T41: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
@@ -312,10 +322,11 @@ Software volume, half decibels, -30 to 120, 60 = unity (the same curve as AI).
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | 🔧a | ✅rt | ✅rt | ✅rt |
+| · | · | · | · | ✅? | ✅rt | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
+- **T30**: 2026-11-05, user decision (RC3 gate): counted as done but NOT verified on hardware: the T30X lab board has no DMIC node (b27/b28 probe: only /dev/dsp with the vendor audio module) ...
 - **T31**: apitest dmic 2026-10-27 .26 + QEMU T31: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
 - **T40**: apitest dmic 2026-10-27 .184 + QEMU T40: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
 - **T41**: apitest dmic 2026-10-27 .34 + QEMU T41: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
@@ -337,10 +348,11 @@ Gain of the digital microphone in the codec, 0 to 31.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | 🔧a | ✅rt | ✅rt | ✅rt |
+| · | · | · | · | ✅? | ✅rt | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
+- **T30**: 2026-11-05, user decision (RC3 gate): counted as done but NOT verified on hardware: the T30X lab board has no DMIC node (b27/b28 probe: only /dev/dsp with the vendor audio module) ...
 - **T31**: apitest dmic 2026-10-27 .26 + QEMU T31: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
 - **T40**: apitest dmic 2026-10-27 .184 + QEMU T40: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
 - **T41**: apitest dmic 2026-10-27 .34 + QEMU T41: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
@@ -368,10 +380,11 @@ Chooses which microphone of the array is used for echo cancellation and whether 
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | 🔧a | ✅rt | ✅rt | ✅rt |
+| · | · | · | · | ✅? | ✅rt | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
+- **T30**: 2026-11-05, user decision (RC3 gate): counted as done but NOT verified on hardware: the T30X lab board has no DMIC node (b27/b28 probe: only /dev/dsp with the vendor audio module) ...
 - **T31**: apitest dmic 2026-10-27 .26 + QEMU T31: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
 - **T40**: apitest dmic 2026-10-27 .184 + QEMU T40: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
 - **T41**: apitest dmic 2026-10-27 .34 + QEMU T41: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
@@ -392,10 +405,11 @@ Takes the oldest frame together with the playback reference frame (silence when 
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | 🔧a | ✅rt | ✅rt | ✅rt |
+| · | · | · | · | ✅? | ✅rt | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
+- **T30**: 2026-11-05, user decision (RC3 gate): counted as done but NOT verified on hardware: the T30X lab board has no DMIC node (b27/b28 probe: only /dev/dsp with the vendor audio module) ...
 - **T31**: apitest dmic 2026-10-27 .26 + QEMU T31: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
 - **T40**: apitest dmic 2026-10-27 .184 + QEMU T40: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
 - **T41**: apitest dmic 2026-10-27 .34 + QEMU T41: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
@@ -416,10 +430,11 @@ Starts echo cancellation on the microphone chosen with `SetUserInfo`, using the 
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | 🔧a | ✅rt | ✅rt | ✅rt |
+| · | · | · | · | ✅? | ✅rt | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
+- **T30**: 2026-11-05, user decision (RC3 gate): counted as done but NOT verified on hardware: the T30X lab board has no DMIC node (b27/b28 probe: only /dev/dsp with the vendor audio module) ...
 - **T31**: apitest dmic 2026-10-27 .26 + QEMU T31: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
 - **T40**: apitest dmic 2026-10-27 .184 + QEMU T40: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
 - **T41**: apitest dmic 2026-10-27 .34 + QEMU T41: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
@@ -440,10 +455,11 @@ Stops echo cancellation.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | 🔧a | ✅rt | ✅rt | ✅rt |
+| · | · | · | · | ✅? | ✅rt | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
+- **T30**: 2026-11-05, user decision (RC3 gate): counted as done but NOT verified on hardware: the T30X lab board has no DMIC node (b27/b28 probe: only /dev/dsp with the vendor audio module) ...
 - **T31**: apitest dmic 2026-10-27 .26 + QEMU T31: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
 - **T40**: apitest dmic 2026-10-27 .184 + QEMU T40: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
 - **T41**: apitest dmic 2026-10-27 .34 + QEMU T41: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
@@ -464,10 +480,11 @@ Delivers the playback reference with each frame for `GetFrameAndRef`.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | 🔧a | ✅rt | ✅rt | ✅rt |
+| · | · | · | · | ✅? | ✅rt | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
+- **T30**: 2026-11-05, user decision (RC3 gate): counted as done but NOT verified on hardware: the T30X lab board has no DMIC node (b27/b28 probe: only /dev/dsp with the vendor audio module) ...
 - **T31**: apitest dmic 2026-10-27 .26 + QEMU T31: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
 - **T40**: apitest dmic 2026-10-27 .184 + QEMU T40: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
 - **T41**: apitest dmic 2026-10-27 .34 + QEMU T41: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
@@ -490,10 +507,11 @@ The AO device and channel arguments are accepted and ignored.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | 🔧a | · | ✅rt | ✅rt |
+| · | · | · | · | ✅? | · | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
+- **T30**: 2026-11-05, user decision (RC3 gate): counted as done but NOT verified on hardware: the T30X lab board has no DMIC node (b27/b28 probe: only /dev/dsp with the vendor audio module) ...
 - **T40**: apitest dmic 2026-10-27 .184 + QEMU T40: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
 - **T41**: apitest dmic 2026-10-27 .34 + QEMU T41: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
 

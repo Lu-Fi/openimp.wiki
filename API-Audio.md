@@ -23,7 +23,7 @@ few more calls (digital gain, raw capture, codec select).
 **Audio output tests** on cameras in the OpenIMP test fleet are silence-only; the play path was verified with
 zero-valued frames, not with audible sound.
 
-Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-02. Part of the [API reference](API-Reference).
+Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-03. Part of the [API reference](API-Reference).
 
 ## Contents
 
@@ -47,6 +47,7 @@ Status symbols are those of the [feature matrix](https://lu-fi.github.io/openimp
 - `✅rt` API round trip on device, no visible effect expected
 - `✅r` works: called by the streamer on fleet cameras of this SoC that passed the fleet soak
 - `✅○` vendor no-op, OpenIMP matches that
+- `✅?` counted as done by user decision, not verified on hardware (the lab board lacks the hardware)
 - `🔧h` implemented, host tests only (no camera run yet)
 - `🔧a` really connected per static audit, no device test tracked
 - `🔧+` API round trip in QEMU, no camera
@@ -80,7 +81,7 @@ Set it before `AI_Enable`.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -88,10 +89,10 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3-cases 2026-10-26 .107
 - **T21**: apitest rc3-cases 2026-10-27 .24
 - **T23**: apitest rc3-cases 2026-10-27 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b29 2026-11-05 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -109,7 +110,7 @@ Opens the sound device for recording and programs the format into the codec driv
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -117,10 +118,10 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3-cases 2026-10-26 .107
 - **T21**: apitest rc3-cases 2026-10-27 .24
 - **T23**: apitest rc3-cases 2026-10-27 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b29 2026-11-05 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -138,7 +139,7 @@ Stops capture, closes the sound device and drops AEC state.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -146,10 +147,10 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3-cases 2026-10-26 .107
 - **T21**: apitest rc3-cases 2026-10-27 .24
 - **T23**: apitest rc3-cases 2026-10-27 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b29 2026-11-05 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -165,7 +166,7 @@ Starts the capture thread; captured audio collects in a queue until `GetFrame` t
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -173,10 +174,10 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3-cases 2026-10-26 .107
 - **T21**: apitest rc3-cases 2026-10-27 .24
 - **T23**: apitest rc3-cases 2026-10-27 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b29 2026-11-05 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -192,7 +193,7 @@ Stops the capture thread and clears the queue.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -200,10 +201,10 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3-cases 2026-10-26 .107
 - **T21**: apitest rc3-cases 2026-10-27 .24
 - **T23**: apitest rc3-cases 2026-10-27 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b29 2026-11-05 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -222,7 +223,7 @@ OpenIMP only keeps the values (`usrFrmDepth` does not change the capture queue).
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -230,10 +231,10 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3-cases 2026-10-26 .107
 - **T21**: apitest rc3-cases 2026-10-27 .24
 - **T23**: apitest rc3-cases 2026-10-27 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b29 2026-11-05 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -255,7 +256,7 @@ Waits until one complete frame is available.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -263,10 +264,10 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3-cases 2026-10-26 .107
 - **T21**: apitest rc3-cases 2026-10-27 .24
 - **T23**: apitest rc3-cases 2026-10-27 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b29 2026-11-05 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -291,7 +292,7 @@ Only one frame may be outstanding; release it before the next call. The timestam
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -299,10 +300,10 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3-cases 2026-10-26 .107
 - **T21**: apitest rc3-cases 2026-10-27 .24
 - **T23**: apitest rc3-cases 2026-10-27 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b29 2026-11-05 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -320,7 +321,7 @@ Gives the frame back.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -328,10 +329,10 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3-cases 2026-10-26 .107
 - **T21**: apitest rc3-cases 2026-10-27 .24
 - **T23**: apitest rc3-cases 2026-10-27 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b29 2026-11-05 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -354,7 +355,7 @@ T10 to T31 apply the value to the samples in `AI_GetFrame`. T40 and T41 convert 
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -362,10 +363,10 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3-cases 2026-10-26 .107
 - **T21**: apitest rc3-cases 2026-10-27 .24
 - **T23**: apitest rc3-cases 2026-10-27 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b29 2026-11-05 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -384,7 +385,7 @@ Takes effect on the codec at once if the device is enabled, otherwise it is kept
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -392,10 +393,10 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3-cases 2026-10-26 .107
 - **T21**: apitest rc3-cases 2026-10-27 .24
 - **T23**: apitest rc3-cases 2026-10-27 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b29 2026-11-05 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -441,7 +442,7 @@ Software mute, the codec is not touched; captured frames are silent while muted.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -449,10 +450,10 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3-cases 2026-10-26 .107
 - **T21**: apitest rc3-cases 2026-10-27 .24
 - **T23**: apitest rc3-cases 2026-10-27 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b29 2026-11-05 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: raptor.
 
@@ -477,8 +478,8 @@ It uses the same register as `AI_SetVol`; the call made last wins. A failing cod
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 ## AI effects
 
@@ -502,7 +503,7 @@ Set the cut-off with `AI_SetHpfCoFrequency` first; with 0 a default is used (300
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -510,10 +511,10 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3-cases 2026-10-26 .107
 - **T21**: apitest rc3-cases 2026-10-27 .24
 - **T23**: apitest rc3-cases 2026-10-27 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b29 2026-11-05 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -529,7 +530,7 @@ Switches the filter off.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -537,10 +538,10 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3-cases 2026-10-26 .107
 - **T21**: apitest rc3-cases 2026-10-27 .24
 - **T23**: apitest rc3-cases 2026-10-27 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b29 2026-11-05 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -566,8 +567,8 @@ Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest rc3-cases 2026-10-27 .30
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor.
 
@@ -588,7 +589,7 @@ Switches on noise suppression.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -596,10 +597,10 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3-cases 2026-10-26 .107
 - **T21**: apitest rc3-cases 2026-10-27 .24
 - **T23**: apitest rc3-cases 2026-10-27 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b29 2026-11-05 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -615,7 +616,7 @@ Switches noise suppression off.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -623,10 +624,10 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3-cases 2026-10-26 .107
 - **T21**: apitest rc3-cases 2026-10-27 .24
 - **T23**: apitest rc3-cases 2026-10-27 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b29 2026-11-05 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -647,7 +648,7 @@ Switches on automatic gain control with a target level and a compression gain.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -655,10 +656,10 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3-cases 2026-10-26 .107
 - **T21**: apitest rc3-cases 2026-10-27 .24
 - **T23**: apitest rc3-cases 2026-10-27 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b29 2026-11-05 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -674,7 +675,7 @@ Switches AGC off.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -682,10 +683,10 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3-cases 2026-10-26 .107
 - **T21**: apitest rc3-cases 2026-10-27 .24
 - **T23**: apitest rc3-cases 2026-10-27 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b29 2026-11-05 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
 
@@ -733,7 +734,7 @@ Needs `AI_EnableAecRefFrame` first. The application can then run its own echo ca
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅rt | ✅rt | ✅rt | ✅rt | 🔧+ | ✅rt | ✅rt | ✅rt |
+| ✅rt | ✅rt | ✅rt | ✅rt | ✅rt | ✅rt | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
@@ -741,7 +742,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
 - **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
 - **T23**: apitest rc3-cases 2026-10-27 .30 (API round trip, no visible effect expected)
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b27 2026-11-05 .231 (API round trip, no visible effect expected)
 - **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
 - **T40**: apitest rc3-cases 2026-10-27 .184 (API round trip, no visible effect expected)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
@@ -767,11 +768,11 @@ Enable the AI device (and the AO device whose playback is to be cancelled) first
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅rt | ✅rt |
+| ✅ | ✅ | ✅ | ✅ | ✅rt | ✅ | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b27 2026-11-05 .231 (API round trip, no visible effect expected)
 - **T40**: apitest rc3-cases/T40-audio 2026-10-27 .184 (API round trip, no visible effect expected; muted, volume at the minimum, zero-filled PCM only; the audible effect and the echo cancellation are not tested by the no-sound rule)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
 
@@ -793,7 +794,7 @@ Stops echo cancellation and, if nobody uses reference frames, the driver's playb
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅rt | ✅rt | ✅rt | ✅rt | 🔧+ | ✅rt | ✅rt | ✅rt |
+| ✅rt | ✅rt | ✅rt | ✅rt | ✅rt | ✅rt | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
@@ -801,7 +802,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
 - **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
 - **T23**: apitest rc3-cases 2026-10-27 .30 (API round trip, no visible effect expected)
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b27 2026-11-05 .231 (API round trip, no visible effect expected)
 - **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
 - **T40**: apitest rc3-cases/T40-audio 2026-10-27 .184 (API round trip, no visible effect expected; muted, volume at the minimum, zero-filled PCM only; the audible effect and the echo cancellation are not tested by the no-sound rule)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
@@ -820,7 +821,7 @@ Lets the application receive the playback reference frame with `AI_GetFrameAndRe
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅rt | ✅rt | ✅rt | ✅rt | 🔧+ | ✅rt | ✅rt | ✅rt |
+| ✅rt | ✅rt | ✅rt | ✅rt | ✅rt | ✅rt | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
@@ -828,7 +829,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
 - **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
 - **T23**: apitest rc3-cases 2026-10-27 .30 (API round trip, no visible effect expected)
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b27 2026-11-05 .231 (API round trip, no visible effect expected)
 - **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
 - **T40**: apitest rc3-cases 2026-10-27 .184 (API round trip, no visible effect expected)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
@@ -847,7 +848,7 @@ Stops delivering reference frames.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅rt | ✅rt | ✅rt | ✅rt | 🔧+ | ✅rt | ✅rt | ✅rt |
+| ✅rt | ✅rt | ✅rt | ✅rt | ✅rt | ✅rt | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
@@ -855,7 +856,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
 - **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
 - **T23**: apitest rc3-cases 2026-10-27 .30 (API round trip, no visible effect expected)
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b27 2026-11-05 .231 (API round trip, no visible effect expected)
 - **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
 - **T40**: apitest rc3-cases 2026-10-27 .184 (API round trip, no visible effect expected)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
@@ -879,14 +880,14 @@ Set it before `AO_Enable`. `numPerFrm` times the channel count sets the size of 
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅rt | ✅rt | ✅rt | ✅ | 🔧+ | ✅rt | ✅rt | ✅rt |
+| ✅rt | ✅rt | ✅rt | ✅ | ✅rt | ✅rt | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
 - **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
 - **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b27 2026-11-05 .231 (API round trip, no visible effect expected)
 - **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
 - **T40**: apitest rc3-cases/T40-audio 2026-10-27 .184 (API round trip, no visible effect expected; muted, volume at the minimum, zero-filled PCM only; the audible effect and the echo cancellation are not tested by the no-sound rule)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
@@ -905,11 +906,11 @@ Opens the sound device for playback and programs the format.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅rt | ✅rt |
+| ✅ | ✅ | ✅ | ✅ | ✅rt | ✅ | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b27 2026-11-05 .231 (API round trip, no visible effect expected)
 - **T40**: apitest rc3-cases/T40-audio 2026-10-27 .184 (API round trip, no visible effect expected; muted, volume at the minimum, zero-filled PCM only; the audible effect and the echo cancellation are not tested by the no-sound rule)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
 
@@ -927,14 +928,14 @@ Plays out what the cache still holds, then stops and closes the device.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅rt | ✅rt | ✅rt | ✅ | 🔧+ | ✅rt | ✅rt | ✅rt |
+| ✅rt | ✅rt | ✅rt | ✅ | ✅rt | ✅rt | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
 - **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
 - **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b27 2026-11-05 .231 (API round trip, no visible effect expected)
 - **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
 - **T40**: apitest rc3-cases/T40-audio 2026-10-27 .184 (API round trip, no visible effect expected; muted, volume at the minimum, zero-filled PCM only; the audible effect and the echo cancellation are not tested by the no-sound rule)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
@@ -953,11 +954,11 @@ Opens the channel for `SendFrame`.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅rt | ✅rt |
+| ✅ | ✅ | ✅ | ✅ | ✅rt | ✅ | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b27 2026-11-05 .231 (API round trip, no visible effect expected)
 - **T40**: apitest rc3-cases/T40-audio 2026-10-27 .184 (API round trip, no visible effect expected; muted, volume at the minimum, zero-filled PCM only; the audible effect and the echo cancellation are not tested by the no-sound rule)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
 
@@ -975,14 +976,14 @@ Closes the channel, writing out cached data first.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅rt | ✅rt | ✅rt | ✅ | 🔧+ | ✅rt | ✅rt | ✅rt |
+| ✅rt | ✅rt | ✅rt | ✅ | ✅rt | ✅rt | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
 - **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
 - **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b27 2026-11-05 .231 (API round trip, no visible effect expected)
 - **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
 - **T40**: apitest rc3-cases/T40-audio 2026-10-27 .184 (API round trip, no visible effect expected; muted, volume at the minimum, zero-filled PCM only; the audible effect and the echo cancellation are not tested by the no-sound rule)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
@@ -1010,11 +1011,11 @@ On T10 to T31 volume, mute and the high-pass/AGC effects are applied to each blo
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅rt | ✅rt |
+| ✅ | ✅ | ✅ | ✅ | ✅rt | ✅ | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b27 2026-11-05 .231 (API round trip, no visible effect expected)
 - **T40**: apitest rc3-cases/T40-audio 2026-10-27 .184 (API round trip, no visible effect expected; muted, volume at the minimum, zero-filled PCM only; the audible effect and the echo cancellation are not tested by the no-sound rule)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
 
@@ -1034,14 +1035,14 @@ Throws away audio that has been queued but not played.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅rt | ✅rt | ✅rt | ✅ | 🔧+ | ✅rt | ✅rt | ✅rt |
+| ✅rt | ✅rt | ✅rt | ✅ | ✅rt | ✅rt | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
 - **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
 - **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b27 2026-11-05 .231 (API round trip, no visible effect expected)
 - **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
 - **T40**: apitest rc3-cases/T40-audio 2026-10-27 .184 (API round trip, no visible effect expected; muted, volume at the minimum, zero-filled PCM only; the audible effect and the echo cancellation are not tested by the no-sound rule)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
@@ -1060,14 +1061,14 @@ Pads the pending partial block with silence, writes everything held, and waits u
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅rt | ✅rt | ✅rt | ✅ | 🔧+ | ✅rt | ✅rt | ✅rt |
+| ✅rt | ✅rt | ✅rt | ✅ | ✅rt | ✅rt | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
 - **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
 - **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b27 2026-11-05 .231 (API round trip, no visible effect expected)
 - **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
 - **T40**: apitest rc3-cases/T40-audio 2026-10-27 .184 (API round trip, no visible effect expected; muted, volume at the minimum, zero-filled PCM only; the audible effect and the echo cancellation are not tested by the no-sound rule)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
@@ -1086,14 +1087,14 @@ Pauses playback; `SendFrame` fails with -1 while paused.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅rt | ✅rt | ✅rt | ✅ | 🔧+ | ✅rt | ✅rt | ✅rt |
+| ✅rt | ✅rt | ✅rt | ✅ | ✅rt | ✅rt | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
 - **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
 - **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b27 2026-11-05 .231 (API round trip, no visible effect expected)
 - **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
 - **T40**: apitest rc3-cases 2026-10-27 .184 (API round trip, no visible effect expected)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
@@ -1112,14 +1113,14 @@ Resumes a paused channel.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅rt | ✅rt | ✅rt | ✅ | 🔧+ | ✅rt | ✅rt | ✅rt |
+| ✅rt | ✅rt | ✅rt | ✅ | ✅rt | ✅rt | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
 - **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
 - **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b27 2026-11-05 .231 (API round trip, no visible effect expected)
 - **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
 - **T40**: apitest rc3-cases 2026-10-27 .184 (API round trip, no visible effect expected)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
@@ -1138,14 +1139,14 @@ Reports the buffer count (`chnTotalNum`, `chnFreeNum`). In OpenIMP both equal th
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅rt | ✅rt | ✅rt | ✅ | 🔧+ | ✅rt | ✅rt | ✅rt |
+| ✅rt | ✅rt | ✅rt | ✅ | ✅rt | ✅rt | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
 - **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
 - **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b27 2026-11-05 .231 (API round trip, no visible effect expected)
 - **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
 - **T40**: apitest rc3-cases 2026-10-27 .184 (API round trip, no visible effect expected)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
@@ -1170,14 +1171,14 @@ Switches the play cache. With the cache on, the first data is held until two blo
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅rt | ✅rt | ✅rt | ✅ | 🔧+ | ✅rt | ✅rt | ✅rt |
+| ✅rt | ✅rt | ✅rt | ✅ | ✅rt | ✅rt | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
 - **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
 - **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b27 2026-11-05 .231 (API round trip, no visible effect expected)
 - **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
 - **T40**: apitest rc3-cases 2026-10-27 .184 (API round trip, no visible effect expected)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
@@ -1203,14 +1204,14 @@ T10 to T31 apply the value to the samples before the driver write. T40 and T41 c
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅rt | ✅rt | ✅rt | ✅ | 🔧+ | ✅rt | ✅rt | ✅rt |
+| ✅rt | ✅rt | ✅rt | ✅ | ✅rt | ✅rt | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
 - **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
 - **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b27 2026-11-05 .231 (API round trip, no visible effect expected)
 - **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
 - **T40**: apitest rc3-cases/T40-audio 2026-10-27 .184 (API round trip, no visible effect expected; muted, volume at the minimum, zero-filled PCM only; the audible effect and the echo cancellation are not tested by the no-sound rule)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
@@ -1230,14 +1231,14 @@ Analog gain of the speaker output, 0 to 31.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅rt | ✅rt | ✅rt | ✅ | 🔧+ | ✅rt | ✅rt | ✅rt |
+| ✅rt | ✅rt | ✅rt | ✅ | ✅rt | ✅rt | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
 - **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
 - **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b27 2026-11-05 .231 (API round trip, no visible effect expected)
 - **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
 - **T40**: apitest rc3-cases/T40-audio 2026-10-27 .184 (API round trip, no visible effect expected; muted, volume at the minimum, zero-filled PCM only; the audible effect and the echo cancellation are not tested by the no-sound rule)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
@@ -1256,14 +1257,14 @@ Mutes or unmutes the playback in software; while muted `SendFrame` plays silence
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅rt | ✅rt | ✅rt | ✅ | 🔧+ | ✅rt | ✅rt | ✅rt |
+| ✅rt | ✅rt | ✅rt | ✅ | ✅rt | ✅rt | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
 - **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
 - **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b27 2026-11-05 .231 (API round trip, no visible effect expected)
 - **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
 - **T40**: apitest rc3-cases 2026-10-27 .184 (API round trip, no visible effect expected)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
@@ -1282,14 +1283,14 @@ Same as `AO_SetVolMute(…, 1)`.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅rt | ✅rt | ✅rt | ✅ | 🔧+ | ✅rt | ✅rt | ✅rt |
+| ✅rt | ✅rt | ✅rt | ✅ | ✅rt | ✅rt | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
 - **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
 - **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b27 2026-11-05 .231 (API round trip, no visible effect expected)
 - **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
 - **T40**: apitest rc3-cases 2026-10-27 .184 (API round trip, no visible effect expected)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
@@ -1308,14 +1309,14 @@ Same as `AO_SetVolMute(…, 0)`.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅rt | ✅rt | ✅rt | ✅ | 🔧+ | ✅rt | ✅rt | ✅rt |
+| ✅rt | ✅rt | ✅rt | ✅ | ✅rt | ✅rt | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
 - **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
 - **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b27 2026-11-05 .231 (API round trip, no visible effect expected)
 - **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
 - **T40**: apitest rc3-cases 2026-10-27 .184 (API round trip, no visible effect expected)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
@@ -1360,14 +1361,14 @@ Switches on a high-pass filter on the playback signal.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅rt | ✅rt | ✅rt | ✅ | 🔧+ | ✅rt | ✅rt | ✅rt |
+| ✅rt | ✅rt | ✅rt | ✅ | ✅rt | ✅rt | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
 - **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
 - **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b27 2026-11-05 .231 (API round trip, no visible effect expected)
 - **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
 - **T40**: apitest rc3-cases 2026-10-27 .184 (API round trip, no visible effect expected)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
@@ -1386,14 +1387,14 @@ Switches the filter off.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅rt | ✅rt | ✅rt | ✅ | 🔧+ | ✅rt | ✅rt | ✅rt |
+| ✅rt | ✅rt | ✅rt | ✅ | ✅rt | ✅rt | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
 - **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
 - **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b27 2026-11-05 .231 (API round trip, no visible effect expected)
 - **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
 - **T40**: apitest rc3-cases 2026-10-27 .184 (API round trip, no visible effect expected)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
@@ -1436,14 +1437,14 @@ Switches on automatic gain control of the playback signal.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅rt | ✅rt | ✅rt | ✅ | 🔧+ | ✅rt | ✅rt | ✅rt |
+| ✅rt | ✅rt | ✅rt | ✅ | ✅rt | ✅rt | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
 - **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
 - **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b27 2026-11-05 .231 (API round trip, no visible effect expected)
 - **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
 - **T40**: apitest rc3-cases 2026-10-27 .184 (API round trip, no visible effect expected)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
@@ -1462,14 +1463,14 @@ Switches AGC off.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅rt | ✅rt | ✅rt | ✅ | 🔧+ | ✅rt | ✅rt | ✅rt |
+| ✅rt | ✅rt | ✅rt | ✅ | ✅rt | ✅rt | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
 - **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
 - **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b27 2026-11-05 .231 (API round trip, no visible effect expected)
 - **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
 - **T40**: apitest rc3-cases 2026-10-27 .184 (API round trip, no visible effect expected)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
@@ -1498,8 +1499,8 @@ Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest rc3-cases 2026-10-27 .30
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: raptor.
 
@@ -1521,7 +1522,7 @@ Allows `AI_GetFrameAndRaw` to deliver the capture before echo cancellation and e
 
 Tested (tool, date, camera, what was checked):
 
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T41**: apitest t41pass 2026-11-04 .34
 
 ### IMP_AI_DisableGetRaw
 
@@ -1541,7 +1542,7 @@ Switches raw delivery off again.
 
 Tested (tool, date, camera, what was checked):
 
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T41**: apitest t41pass 2026-11-04 .34
 
 ### IMP_AI_GetFrameAndRaw
 
@@ -1563,7 +1564,7 @@ One `AI_ReleaseFrame` of the first frame releases both.
 
 Tested (tool, date, camera, what was checked):
 
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T41**: apitest t41pass 2026-11-04 .34
 
 ### IMP_AI_EnableAlgo
 
@@ -1586,7 +1587,7 @@ The file is looked up in the directory set with `AI_Set_WebrtcProfileIni_Path` (
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest rc3-cases 2026-10-27 .30
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T41**: apitest t41pass 2026-11-04 .34
 
 ### IMP_AI_DisableAlgo
 
@@ -1607,7 +1608,7 @@ Switches high-pass filter, noise suppression and AGC off.
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest rc3-cases 2026-10-27 .30
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T41**: apitest t41pass 2026-11-04 .34
 
 ### IMP_AI_EnableHs
 
@@ -1628,8 +1629,8 @@ Switches on howling suppression, run on every captured frame ahead of the other 
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest rc3-cases 2026-10-27 .30
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 ### IMP_AI_DisableHs
 
@@ -1650,8 +1651,8 @@ Switches howling suppression off.
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest rc3-cases 2026-10-27 .30
-- **T40**: apitest agg65k 2026-11-01 .184
-- **T41**: apitest next+ko/libimp swap 2026-10-27 .34
+- **T40**: apitest t40pass 2026-11-04 .184
+- **T41**: apitest t41pass 2026-11-04 .34
 
 ### IMP_AI_IMPDBG_Init
 
@@ -1783,12 +1784,12 @@ Registers a codec of the application and returns its slot (6 to 10).
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-27 .31 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b29 2026-11-05 .231: audio area 92 PASS / 0 FAIL with the silent PCM-copy codec (OpenIMP claude/t30-audio-codec): AENC/ADEC CreateChn/DestroyChn/SendFrame/SendStream/GetStream/PollingStream/ReleaseStream/ClearChnBuf and Register/UnRegisterEncoder/De ...
 - **T40**: apitest rc3-cases 2026-10-27 .184 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
 
@@ -1806,12 +1807,12 @@ Frees a user slot.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-27 .31 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b29 2026-11-05 .231: audio area 92 PASS / 0 FAIL with the silent PCM-copy codec (OpenIMP claude/t30-audio-codec): AENC/ADEC CreateChn/DestroyChn/SendFrame/SendStream/GetStream/PollingStream/ReleaseStream/ClearChnBuf and Register/UnRegisterEncoder/De ...
 - **T40**: apitest rc3-cases 2026-10-27 .184 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
 
@@ -1831,12 +1832,12 @@ The buffer size follows the AI frame size (800 bytes when AI has no attributes y
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-27 .31 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b29 2026-11-05 .231: audio area 92 PASS / 0 FAIL with the silent PCM-copy codec (OpenIMP claude/t30-audio-codec): AENC/ADEC CreateChn/DestroyChn/SendFrame/SendStream/GetStream/PollingStream/ReleaseStream/ClearChnBuf and Register/UnRegisterEncoder/De ...
 - **T40**: apitest rc3-cases 2026-10-27 .184 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
 
@@ -1854,12 +1855,12 @@ Frees the channel.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-27 .31 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b29 2026-11-05 .231: audio area 92 PASS / 0 FAIL with the silent PCM-copy codec (OpenIMP claude/t30-audio-codec): AENC/ADEC CreateChn/DestroyChn/SendFrame/SendStream/GetStream/PollingStream/ReleaseStream/ClearChnBuf and Register/UnRegisterEncoder/De ...
 - **T40**: apitest rc3-cases 2026-10-27 .184 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
 
@@ -1879,12 +1880,12 @@ Release streams with `ReleaseStream`, otherwise the buffers run out. User codecs
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-27 .31 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b29 2026-11-05 .231: audio area 92 PASS / 0 FAIL with the silent PCM-copy codec (OpenIMP claude/t30-audio-codec): AENC/ADEC CreateChn/DestroyChn/SendFrame/SendStream/GetStream/PollingStream/ReleaseStream/ClearChnBuf and Register/UnRegisterEncoder/De ...
 - **T40**: apitest rc3-cases 2026-10-27 .184 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
 
@@ -1902,12 +1903,12 @@ Waits until an encoded stream is available.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-27 .31 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b29 2026-11-05 .231: audio area 92 PASS / 0 FAIL with the silent PCM-copy codec (OpenIMP claude/t30-audio-codec): AENC/ADEC CreateChn/DestroyChn/SendFrame/SendStream/GetStream/PollingStream/ReleaseStream/ClearChnBuf and Register/UnRegisterEncoder/De ...
 - **T40**: apitest rc3-cases 2026-10-27 .184 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
 
@@ -1929,12 +1930,12 @@ Takes the oldest encoded frame.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-27 .31 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b29 2026-11-05 .231: audio area 92 PASS / 0 FAIL with the silent PCM-copy codec (OpenIMP claude/t30-audio-codec): AENC/ADEC CreateChn/DestroyChn/SendFrame/SendStream/GetStream/PollingStream/ReleaseStream/ClearChnBuf and Register/UnRegisterEncoder/De ...
 - **T40**: apitest rc3-cases 2026-10-27 .184 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
 
@@ -1952,12 +1953,12 @@ Gives the encoded buffer back.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-27 .31 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b29 2026-11-05 .231: audio area 92 PASS / 0 FAIL with the silent PCM-copy codec (OpenIMP claude/t30-audio-codec): AENC/ADEC CreateChn/DestroyChn/SendFrame/SendStream/GetStream/PollingStream/ReleaseStream/ClearChnBuf and Register/UnRegisterEncoder/De ...
 - **T40**: apitest rc3-cases 2026-10-27 .184 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
 
@@ -1979,12 +1980,12 @@ Registers a decoder of the application and returns its slot (6 to 10).
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-27 .31 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b29 2026-11-05 .231: audio area 92 PASS / 0 FAIL with the silent PCM-copy codec (OpenIMP claude/t30-audio-codec): AENC/ADEC CreateChn/DestroyChn/SendFrame/SendStream/GetStream/PollingStream/ReleaseStream/ClearChnBuf and Register/UnRegisterEncoder/De ...
 - **T40**: apitest rc3-cases 2026-10-27 .184 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
 
@@ -2002,12 +2003,12 @@ Frees a user slot.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-27 .31 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b29 2026-11-05 .231: audio area 92 PASS / 0 FAIL with the silent PCM-copy codec (OpenIMP claude/t30-audio-codec): AENC/ADEC CreateChn/DestroyChn/SendFrame/SendStream/GetStream/PollingStream/ReleaseStream/ClearChnBuf and Register/UnRegisterEncoder/De ...
 - **T40**: apitest rc3-cases 2026-10-27 .184 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
 
@@ -2025,12 +2026,12 @@ Creates one of the six decoder channels.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-27 .31 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b29 2026-11-05 .231: audio area 92 PASS / 0 FAIL with the silent PCM-copy codec (OpenIMP claude/t30-audio-codec): AENC/ADEC CreateChn/DestroyChn/SendFrame/SendStream/GetStream/PollingStream/ReleaseStream/ClearChnBuf and Register/UnRegisterEncoder/De ...
 - **T40**: apitest rc3-cases 2026-10-27 .184 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
 
@@ -2048,12 +2049,12 @@ Frees the channel.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-27 .31 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b29 2026-11-05 .231: audio area 92 PASS / 0 FAIL with the silent PCM-copy codec (OpenIMP claude/t30-audio-codec): AENC/ADEC CreateChn/DestroyChn/SendFrame/SendStream/GetStream/PollingStream/ReleaseStream/ClearChnBuf and Register/UnRegisterEncoder/De ...
 - **T40**: apitest rc3-cases 2026-10-27 .184 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
 
@@ -2077,12 +2078,12 @@ The built-in decoders never write beyond their buffer.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-27 .31 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b29 2026-11-05 .231: audio area 92 PASS / 0 FAIL with the silent PCM-copy codec (OpenIMP claude/t30-audio-codec): AENC/ADEC CreateChn/DestroyChn/SendFrame/SendStream/GetStream/PollingStream/ReleaseStream/ClearChnBuf and Register/UnRegisterEncoder/De ...
 - **T40**: apitest rc3-cases 2026-10-27 .184 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
 
@@ -2100,12 +2101,12 @@ Waits until decoded PCM is available.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-27 .31 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b29 2026-11-05 .231: audio area 92 PASS / 0 FAIL with the silent PCM-copy codec (OpenIMP claude/t30-audio-codec): AENC/ADEC CreateChn/DestroyChn/SendFrame/SendStream/GetStream/PollingStream/ReleaseStream/ClearChnBuf and Register/UnRegisterEncoder/De ...
 - **T40**: apitest rc3-cases 2026-10-27 .184 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
 
@@ -2123,12 +2124,12 @@ Takes the oldest decoded block.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-27 .31 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b29 2026-11-05 .231: audio area 92 PASS / 0 FAIL with the silent PCM-copy codec (OpenIMP claude/t30-audio-codec): AENC/ADEC CreateChn/DestroyChn/SendFrame/SendStream/GetStream/PollingStream/ReleaseStream/ClearChnBuf and Register/UnRegisterEncoder/De ...
 - **T40**: apitest rc3-cases 2026-10-27 .184 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
 
@@ -2146,12 +2147,12 @@ Gives the decoded buffer back.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-27 .31 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b29 2026-11-05 .231: audio area 92 PASS / 0 FAIL with the silent PCM-copy codec (OpenIMP claude/t30-audio-codec): AENC/ADEC CreateChn/DestroyChn/SendFrame/SendStream/GetStream/PollingStream/ReleaseStream/ClearChnBuf and Register/UnRegisterEncoder/De ...
 - **T40**: apitest rc3-cases 2026-10-27 .184 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
 
@@ -2169,12 +2170,12 @@ Drops all decoded blocks that have not been taken.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-27 .31 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest t30b29 2026-11-05 .231: audio area 92 PASS / 0 FAIL with the silent PCM-copy codec (OpenIMP claude/t30-audio-codec): AENC/ADEC CreateChn/DestroyChn/SendFrame/SendStream/GetStream/PollingStream/ReleaseStream/ClearChnBuf and Register/UnRegisterEncoder/De ...
 - **T40**: apitest rc3-cases 2026-10-27 .184 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
 
