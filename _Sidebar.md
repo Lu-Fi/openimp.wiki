@@ -23,4 +23,4 @@
 * [Live feature matrix](https://lu-fi.github.io/openimp/feature-matrix.html)
 * [Project board](https://github.com/users/Lu-Fi/projects/1)
 
-**Current: RC2 (v2026.10.25-rc2); RC3 in progress**
+**Current: RC3 (v2026.11.07-rc3), released 2026-11-07**

@@ -13,7 +13,7 @@ OpenIMP also offers a fallback frame (a test image delivered while the sensor st
 environment variable `OPENIMP_FALLBACK_FRAME` and the OpenIMP extension `OpenIMP_FrameSource_SetFallback`, see
 [Beyond the Vendor](Beyond-the-Vendor).
 
-Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-03. Part of the [API reference](API-Reference).
+Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-07. Part of the [API reference](API-Reference).
 
 ## Contents
 

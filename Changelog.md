@@ -1,22 +1,22 @@
 # Changelog
 
-Newest release candidate: **RC2 (v2026.10.25-rc2)**; **the RC3 gate is green since 2026-11-07, the RC3 tag is pending** (see [Release Gates](Release-Gates)). Work merged into `next` after RC2 is listed first (not released); the RC1 summary and the full dated log of the campaign follow. Release pages: [openimp](https://github.com/Lu-Fi/openimp/releases/tag/v2026.10.11-rc1), [open-tx-isp](https://github.com/Lu-Fi/open-tx-isp/releases/tag/v2026.10.11-rc1) (the same tag exists in the Lu-Fi forks and in the opensensor repositories).
+Newest release candidate: **RC3 (v2026.11.07-rc3)**, tagged and released on 2026-11-07, RC3 gate green (see [Release Gates](Release-Gates)). The work since RC2 (all of it in RC3) is listed first; the RC1 summary and the full dated log of the campaign follow. Release pages: RC3 [openimp](https://github.com/Lu-Fi/openimp/releases/tag/v2026.11.07-rc3), [open-tx-isp](https://github.com/Lu-Fi/open-tx-isp/releases/tag/v2026.11.07-rc3); RC1 [openimp](https://github.com/Lu-Fi/openimp/releases/tag/v2026.10.11-rc1), [open-tx-isp](https://github.com/Lu-Fi/open-tx-isp/releases/tag/v2026.10.11-rc1) (the same tags exist in the Lu-Fi forks and in the opensensor repositories).
 
-This page contains the **complete** open-stack changelog: the RC1 summary first, then the state by camera and area, then the full dated log of the test campaign (since 2026-09-30) for OpenIMP, open-tx-isp and the thingino integration. The same text is kept in the repository as [`docs/OPEN_STACK_CHANGELOG.md`](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/OPEN_STACK_CHANGELOG.md) (pinned to the RC1 tag).
+This page contains the **complete** open-stack changelog: the RC1 summary first, then the state by camera and area, then the full dated log of the test campaign (since 2026-09-30) for OpenIMP, open-tx-isp and the thingino integration. The repository keeps the campaign log as [`docs/OPEN_STACK_CHANGELOG.md`](https://github.com/Lu-Fi/openimp/blob/next/docs/OPEN_STACK_CHANGELOG.md) (full until 2026-10-24, condensed for 2026-10-25 to 2026-11-07); the per-day detail since RC2 is on this page and in `CHANGELOG.md` of both repositories.
 
 Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-E (T10), cam-F (T41), cam-G and cam-H (T23, other sensors), cam-I (T20), cam-J (T21), cam-K (T40). Branch names (`claude/...`) are historic: the branches were merged into `next` and deleted. Later sections of the log use their own camera letters where stated.
 
 ## Contents
 
-- [2026-11-05 to 2026-11-07: RC3 gate green, T30 H.264/H.265 and first window, T40 vendor-equal picture, driver reviews, reset issues closed](#2026-11-05-to-2026-11-07-rc3-gate-green-t30-h264h265-and-first-window-t40-vendor-equal-picture-driver-reviews-reset-issues-closed-openimp-and-open-tx-isp-next-not-released)
-- [2026-11-04: API evidence passes, T30 device batches, findings 205 and 206, fleet image, QEMU (OpenIMP and open-tx-isp `next`, not released)](#2026-11-04-api-evidence-passes-t30-device-batches-findings-205-and-206-fleet-image-qemu-openimp-and-open-tx-isp-next-not-released)
-- [2026-11-03: T41 algorithm extras, T10/T20 encoder follow-ups, T30 format form, T32 stage S4, module diet (OpenIMP and open-tx-isp `next`, not released)](#2026-11-03-t41-algorithm-extras-t10t20-encoder-follow-ups-t30-format-form-t32-stage-s4-module-diet-openimp-and-open-tx-isp-next-not-released)
-- [2026-11-02: algorithm callbacks T40/T41, HSkip and ChangeRef on T10/T20, bypass reference, T40 module diet, T23 pass 5 (OpenIMP and open-tx-isp `next`, not released)](#2026-11-02-algorithm-callbacks-t40t41-hskip-and-changeref-on-t10t20-bypass-reference-t40-module-diet-t23-pass-5-openimp-and-open-tx-isp-next-not-released)
-- [2026-11-01: backlog rounds merged, T40 agg63 camera proof (OpenIMP and open-tx-isp `next`, not released)](#2026-11-01-backlog-rounds-merged-t40-agg63-camera-proof-openimp-and-open-tx-isp-next-not-released)
-- [2026-10-31, late evening: agg60 T40 device run, CPU vendor-like, nine issues closed (OpenIMP and open-tx-isp `next`, not released)](#2026-10-31-late-evening-agg60-t40-device-run-cpu-vendor-like-nine-issues-closed-openimp-and-open-tx-isp-next-not-released)
-- [2026-10-31, evening: agg59 T40 device run, #167/#168/#169 closed (OpenIMP and open-tx-isp `next`, not released)](#2026-10-31-evening-agg59-t40-device-run-167168169-closed-openimp-and-open-tx-isp-next-not-released)
-- [2026-10-31: merge round agg57, T40 device run (OpenIMP and open-tx-isp `next`, not released)](#2026-10-31-merge-round-agg57-t40-device-run-openimp-and-open-tx-isp-next-not-released)
-- [2026-10-27: RC3 in progress, API test app, issue fixes](#2026-10-27-rc3-in-progress-api-test-app-on-every-soc-issue-fixes-openimp-and-open-tx-isp-next-not-released)
+- [2026-11-05 to 2026-11-07: RC3 gate green, T30 H.264/H.265 and first window, T40 vendor-equal picture, driver reviews, reset issues closed](#2026-11-05-to-2026-11-07-rc3-gate-green-t30-h264h265-and-first-window-t40-vendor-equal-picture-driver-reviews-reset-issues-closed-openimp-and-open-tx-isp-next-released-in-rc3)
+- [2026-11-04: API evidence passes, T30 device batches, findings 205 and 206, fleet image, QEMU (OpenIMP and open-tx-isp `next`, released in RC3)](#2026-11-04-api-evidence-passes-t30-device-batches-findings-205-and-206-fleet-image-qemu-openimp-and-open-tx-isp-next-released-in-rc3)
+- [2026-11-03: T41 algorithm extras, T10/T20 encoder follow-ups, T30 format form, T32 stage S4, module diet (OpenIMP and open-tx-isp `next`, released in RC3)](#2026-11-03-t41-algorithm-extras-t10t20-encoder-follow-ups-t30-format-form-t32-stage-s4-module-diet-openimp-and-open-tx-isp-next-released-in-rc3)
+- [2026-11-02: algorithm callbacks T40/T41, HSkip and ChangeRef on T10/T20, bypass reference, T40 module diet, T23 pass 5 (OpenIMP and open-tx-isp `next`, released in RC3)](#2026-11-02-algorithm-callbacks-t40t41-hskip-and-changeref-on-t10t20-bypass-reference-t40-module-diet-t23-pass-5-openimp-and-open-tx-isp-next-released-in-rc3)
+- [2026-11-01: backlog rounds merged, T40 agg63 camera proof (OpenIMP and open-tx-isp `next`, released in RC3)](#2026-11-01-backlog-rounds-merged-t40-agg63-camera-proof-openimp-and-open-tx-isp-next-released-in-rc3)
+- [2026-10-31, late evening: agg60 T40 device run, CPU vendor-like, nine issues closed (OpenIMP and open-tx-isp `next`, released in RC3)](#2026-10-31-late-evening-agg60-t40-device-run-cpu-vendor-like-nine-issues-closed-openimp-and-open-tx-isp-next-released-in-rc3)
+- [2026-10-31, evening: agg59 T40 device run, #167/#168/#169 closed (OpenIMP and open-tx-isp `next`, released in RC3)](#2026-10-31-evening-agg59-t40-device-run-167168169-closed-openimp-and-open-tx-isp-next-released-in-rc3)
+- [2026-10-31: merge round agg57, T40 device run (OpenIMP and open-tx-isp `next`, released in RC3)](#2026-10-31-merge-round-agg57-t40-device-run-openimp-and-open-tx-isp-next-released-in-rc3)
+- [2026-10-27: RC3 in progress, API test app, issue fixes](#2026-10-27-rc3-in-progress-api-test-app-on-every-soc-issue-fixes-openimp-and-open-tx-isp-next-released-in-rc3)
 - [2026-10-26: fallback frame, T41 ISP OSD, T40 3A without client, API gaps](#2026-10-26-fallback-frame-t41-isp-osd-t40-3a-without-client-t4x-api-gaps-openimp-and-open-tx-isp-next)
 - [2026-10-25: RC2 and first post-RC2 changes](#2026-10-25-rc2-v20261025-rc2-and-the-first-post-rc2-changes)
 - [2026-10-24 evening: T40 reload, picture and tuning controls; T41 RC parameters; T31 front crop; QEMU findings](#2026-10-24-evening-newest-t40-reload-picture-and-tuning-controls-t41-rc-parameters-t31-front-crop-qemu-findings-openimp-next-f55f620f-open-tx-isp-next-e5030fd4)
@@ -29,7 +29,7 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 
 Status words such as "in branch, not yet in an aggregate" in the dated log are historic and describe the moment of writing. What RC1 contains is defined by the RC1 section below and its "Next" list.
 
-## 2026-11-05 to 2026-11-07: RC3 gate green, T30 H.264/H.265 and first window, T40 vendor-equal picture, driver reviews, reset issues closed (OpenIMP and open-tx-isp `next`, not released)
+## 2026-11-05 to 2026-11-07: RC3 gate green, T30 H.264/H.265 and first window, T40 vendor-equal picture, driver reviews, reset issues closed (OpenIMP and open-tx-isp `next`, released in RC3)
 
 - **RC3 gate green (2026-11-07):** 2017 of 2017 streamer-function cells work (T30 230/230), no open critical/high issue, RC3 milestone empty. Tag pending; draft release note `docs/releases/RC3.md` in OpenIMP. Matrix: T30 H.264 ✅ -> ✅+, T23 and T31 long-term stability ⚠️ -> ✅ (✅ 211 -> 212, ✅+ 78 -> 79, ⚠️ 2 -> 0). T30 API 286/350 works.
 - **T30 (T30X lab camera):** H.264 2048x1536 / 1080p / 720p plus a 640x360 sub-stream, heights not a multiple of 16 encode (#209); OEM picture rate controller, bit-exact against the stock library (#210); H.265 on the Radix encoder, CBR within 0.1-2.4 % of the vendor, 2048x1536 where the vendor delivers nothing, `OpenIMP_Cap_H265` (#208); live H.265 rate-control change vendor-equal (was stuck at 361 kbit/s; live 3000 -> 3109-3114 vs vendor 3115-3121 kbit/s) (#228); software rotation through `SetChnRotate` (extra, #212); ISP bypass graph device-proven (RAW 2048x1536 12-bit in 16 bits, then NV12 again, `OPENIMP_T30_BYPASS_GRAPH=1`, #218).
@@ -39,7 +39,7 @@ Status words such as "in branch, not yet in an aggregate" in the dated log are h
 - **Rotation:** T23 software rotation up to 1280x720 (extra), T10/T20 rotation envelope = T21, cheaper rotation kernel, optional no-copy-back spares (`OPENIMP_FS_ROTATE_SPARES`, one consumer per channel).
 - **Resets:** #94 (T31L) and #108 (T23) closed after 3 h of debug-kernel stress with a day/night toggle every 10 s and no reset (user rule 2026-11-07; the 24 h run continues, a reset re-opens them); #229 (T23 reset) was our own MXU2 test on a T23N without MXU2, fixed (T23 never probes MXU2).
 
-## 2026-11-04: API evidence passes, T30 device batches, findings 205 and 206, fleet image, QEMU (OpenIMP and open-tx-isp `next`, not released)
+## 2026-11-04: API evidence passes, T30 device batches, findings 205 and 206, fleet image, QEMU (OpenIMP and open-tx-isp `next`, released in RC3)
 
 - **Docs round 13 (evening):** T41 API 392/427 and T23 API 419/457 cells work after the camera passes, T30 170/350 (batch b20, ISP mirror); the T30 b21 evidence is not merged and not counted. T31 defog: the 29 defog tables now come from the active tuning-bin bank like the vendor (device-proven on a T31X camera; needs an image built after the change). T30 CSC presets are an opt-in extra without a device result. Finding #207: on T23 the ISP picture OSD sits at the mirrored position when the ISP flips both axes (not classified as a bug yet).
 - **API evidence passes on the T10, T20, T21 and T40 cameras:** T10 300 -> 304 of 329, T20 299 -> 304 of 329, T21 304 -> 308 of 333, T40 338 -> 349 of 389 API functions working; cells without hardware or action on the camera stay with the reason written down. No feature symbol moved.
@@ -50,7 +50,7 @@ Status words such as "in branch, not yet in an aggregate" in the dated log are h
 - **QEMU:** new tree (T32 and T33 devices, T40/T41 statistics-off fix); T40, T30 and T31 reload runs give the same results as before, 0 oopses.
 - **Rate control:** the I-aware P budget for CBR stays on by default (decision 2026-11-04).
 
-## 2026-11-03: T41 algorithm extras, T10/T20 encoder follow-ups, T30 format form, T32 stage S4, module diet (OpenIMP and open-tx-isp `next`, not released)
+## 2026-11-03: T41 algorithm extras, T10/T20 encoder follow-ups, T30 format form, T32 stage S4, module diet (OpenIMP and open-tx-isp `next`, released in RC3)
 
 - **T41 `IMP_ISP_SetAwbAlgoFunc` works (issue 195, closed, camera-tested):** the vendor T41 module has no AWB library ioctl (the call registers a record, the open fails, the library is never called); the open-tx-isp T41 module now answers 0xc0045423..26 and libimp's T40 protocol runs unchanged. The library's red/blue gains (hardware unit, 1024 = 1.0, 0x200..0x1800) take the white balance as manual gains, the application's white balance comes back at `DisableSensor`, `close` or a killed client. apitest `customalgo_t41` PASS 31 / FAIL 0 (chroma U/V 124/123 -> 118/130 -> 133/118 -> 124/123), race client (100 close races, killed clients, re-open) all ok, 6 of 6 reload cycles, 0 oopses. See [Beyond the Vendor](Beyond-the-Vendor).
 - **T41 custom AE library is released when its client dies (issue 197, closed, camera-tested, extra beyond the vendor):** with the vendor module a killed application leaves the library registered and the next open answers EBUSY until the module is reloaded; the open-tx-isp T41 module unregisters it when the registering file is released, and a get without a library answers EINVAL at once (the vendor module oopses). Camera: kill of an idle client and of a client with a worker thread in get, 100 close races, 50 re-open cycles all ok, apitest `customalgo_t41` PASS 31 / FAIL 0, 6 of 6 reload cycles, 0 oopses. See [Beyond the Vendor](Beyond-the-Vendor).
@@ -67,7 +67,7 @@ Status words such as "in branch, not yet in an aggregate" in the dated log are h
 - **T33 (planning):** desk analysis `docs/T33_DESK_ANALYSIS.md` (SoC facts, library exports, driver layout, reuse of the T32 work, staged plan); every function of the T33 backlog is exported by the vendor library, so none is `n.a.`.
 - **Hygiene (issue 196, closed):** public documentation uses neutral wording, library check script, environment variables instead of hard-coded paths.
 
-## 2026-11-02: algorithm callbacks T40/T41, HSkip and ChangeRef on T10/T20, bypass reference, T40 module diet, T23 pass 5 (OpenIMP and open-tx-isp `next`, not released)
+## 2026-11-02: algorithm callbacks T40/T41, HSkip and ChangeRef on T10/T20, bypass reference, T40 module diet, T23 pass 5 (OpenIMP and open-tx-isp `next`, released in RC3)
 
 - **T40 `SetAeAlgoFunc` / `SetAwbAlgoFunc` (#65, closed):** device-verified with a measured effect and on by default (`OPENIMP_ISP_ALGO_FUNC=0` switches them off). An AE library's request of 1/6 of the exposure time dropped the picture luma 88 to 36, a 4x analog gain gave 133, the starting exposure 85; an AWB library's red and blue gains moved the picture chroma (Cb/Cr 112/197 and 214/141) and the ISP gains followed exactly; after `DisableSensor` the normal AE and automatic white balance are back. Four driver faults fixed on the way (the custom-AWB result oopsed, the AE result went to stub sensor slots, held AWB gains stopped the library's statistics, the close ioctls freed the info block twice). Regression: apitest all areas PASS 398 / FAIL 0, 6 of 6 reload cycles, 0 oopses.
 - **T41 `SetAeAlgoFunc` / `SetAwbAlgoFunc` (#76, closed):** `SetAeAlgoFunc` follows the vendor protocol (same as T40) and is device-verified (luma 65.4 to 26.4 for a short exposure, 73.5 with 8x gain, 66.3 back at the base); `SetAwbAlgoFunc` is a vendor no-op, because the stock T41 module has no AWB library path (the vendor AWB open fails there as well). A callback beyond the vendor is not built.
@@ -80,7 +80,7 @@ Status words such as "in branch, not yet in an aggregate" in the dated log are h
 - **T40 module size (#85, open):** the opt-in colour chains and 49 bring-up parameters left the default build (1,221,560 to 1,075,212 bytes stripped, -146 KB), then two groups of the translated AWB chain became C (about -51 KB `.text`, bit-exact on the host over about 700,000 compared calls, camera apitest 398 / 0, 6 of 6 reloads).
 - **T23 pass 5 (#189, open):** vendor-compared triage of the lifted entries (3 fixed, 19 dead); default image apitest 420 / 11 against 399 / 32 on the previous image (no function worse), 6 of 6 reloads, 0 oopses. The bring-up mode `source_core_start=0` resets the camera on this tree and on its parent alike (cause unexplained), so two of the three fixes have no verified effect. Camera runs of T41 (apitest 266 / 3, 13 FrameSource cycles, 7 reloads) were clean.
 
-## 2026-11-01: backlog rounds merged, T40 agg63 camera proof (OpenIMP and open-tx-isp `next`, not released)
+## 2026-11-01: backlog rounds merged, T40 agg63 camera proof (OpenIMP and open-tx-isp `next`, released in RC3)
 
 **Round 7 (later on 2026-11-01):**
 
@@ -113,7 +113,7 @@ Status words such as "in branch, not yet in an aggregate" in the dated log are h
 - **Reset diagnostics:** new page [Reset Diagnostics](Reset-Diagnostics).
 - **Open:** RC3 blockers #84 (waits for the light measurement box), #94, #108 (unexplained resets); #65 (T40 AE/AWB algorithm callbacks, off by default; the driver bug #173 is fixed, the `customalgo_t40` case has not run on a camera yet); #3 #5 #7 (T10/T20/T21 stored-only stubs); #171 (T41 ISP routes: merged, `GetAFMetricesInfo`/`GetAfStatistics` opt-in via `t41_af=1`, `SetInternalChnAttr` types 3 to 5 refused); #189 (typed-pointer audit of lifted code: two T40 paths not reached on a camera, T41 not compared); #174 to #176 (T30, QEMU level); T32/T33 backlog. A fleet image needs the next modules (T23 ISP OSD pictures, SU CIPHER in libimp).
 
-## 2026-10-31, late evening: agg60 T40 device run, CPU vendor-like, nine issues closed (OpenIMP and open-tx-isp `next`, not released)
+## 2026-10-31, late evening: agg60 T40 device run, CPU vendor-like, nine issues closed (OpenIMP and open-tx-isp `next`, released in RC3)
 
 Device proof on the T40XP test camera (image agg60 = all #140 batches incl. 19 sensor/WDR ioctl sites and 2 AE sites): apitest all areas plus 28 cases PASS 270 / FAIL 0, 0 oopses, 0 `unresolved jalr`; the lost-argument call counters stay 0; raw ioctl probe ok.
 
@@ -124,7 +124,7 @@ Device proof on the T40XP test camera (image agg60 = all #140 batches incl. 19 s
 - **Reboot diagnostics:** the RTC scratch register keeps the last panic record across a reset (proven on the T31L and the T31X); the T23 has no store that survives a reset (load sampler and reset-cause register only); DRAM pstore is useless; the kernel symbol table (KALLSYMS) must match the module ABI; SD-card autoupdate recovery of a boot-looping camera is proven.
 - RC3 gate: red, 3 blocking issues; all 1787 streamer-function cells work. See [Feature Matrix](Feature-Matrix), [Release Gates](Release-Gates).
 
-## 2026-10-31, evening: agg59 T40 device run, #167/#168/#169 closed (OpenIMP and open-tx-isp `next`, not released)
+## 2026-10-31, evening: agg59 T40 device run, #167/#168/#169 closed (OpenIMP and open-tx-isp `next`, released in RC3)
 
 Device proof on the T40XP test camera (image agg59, open-tx-isp `next` 71d00b99, OpenIMP `next` 10d3fe59, ko 176f0f5b): apitest all areas plus 28 cases PASS 270 / FAIL 0, 0 oopses, 0 `unresolved jalr` (agg58: 268 / 2).
 
@@ -134,7 +134,7 @@ Device proof on the T40XP test camera (image agg59, open-tx-isp `next` 71d00b99,
 - **Reboot class (#94, #108):** no panic text reached the syslog host before the three unplanned resets of one T23; DRAM pstore proved useless on a T31L (the pattern is lost on reset); the second diagnostic uses RTCSAR, which survives a reset (proven on the T31L); the first runs on the T31L, the second is pending on the T31L and the T23.
 - RC3 gate: red, 12 blocking issues; all 1787 streamer-function cells work. See [Feature Matrix](Feature-Matrix), [Release Gates](Release-Gates).
 
-## 2026-10-31: merge round agg57, T40 device run (OpenIMP and open-tx-isp `next`, not released)
+## 2026-10-31: merge round agg57, T40 device run (OpenIMP and open-tx-isp `next`, released in RC3)
 
 Device proof on the T40XP test camera (image agg57, open-tx-isp `next` 24c2c556, OpenIMP `next` 772614e1): apitest all areas plus 28 cases PASS 262 / FAIL 8, 0 oopses, with real sensor frames. The test app now sends the board information first; the earlier runs of agg54-56 without it saw only fallback frames, so their PASS counts are void.
 
@@ -143,7 +143,7 @@ Device proof on the T40XP test camera (image agg57, open-tx-isp `next` 24c2c556,
 - **Still failing on the T40 (open):** `SetGammaAttr` without picture effect (#167, fix on a branch, QEMU only), stale frame after a pause in the full run (#168), `SetScalerLv` channel 1 without effect (#169). New: #170 (review leftovers).
 - **Closed:** #134, #137, #138, #142, #143, #145, #147, #154, #155, #156, #157, #159. RC3 gate: red, 15 blocking issues; matrix and gate text: [Feature Matrix](Feature-Matrix), [Release Gates](Release-Gates).
 
-## 2026-10-27: RC3 in progress, API test app on every SoC, issue fixes (OpenIMP and open-tx-isp `next`, not released)
+## 2026-10-27: RC3 in progress, API test app on every SoC, issue fixes (OpenIMP and open-tx-isp `next`, released in RC3)
 
 Release gates are now machine-readable (see [Release Gates](Release-Gates)); RC3 means every vendor function a streamer calls works on T10, T20, T21, T23, T31, T40 and T41. Count of the generated matrix: **1713 of 1787 streamer-function cells work** (T10 227/228, T20 227/228, T21 252/252, T23 289/290, T31 296/319, T40 195/217, T41 227/253). Fixes were tested in QEMU of their SoC and on a camera of that SoC (ko or libimp swapped in at run time, stock restored); the driver changelog names the test per entry.
 

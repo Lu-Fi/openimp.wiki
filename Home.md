@@ -11,7 +11,7 @@ The open stack is a replacement for the vendor camera media stack on Ingenic T-s
 | **open-tx-isp** | vendor kernel driver `tx-isp-<soc>.ko` | https://github.com/Lu-Fi/open-tx-isp |
 | **OpenIMP** | vendor userspace `libimp.so` | https://github.com/Lu-Fi/openimp |
 
-It is used in [thingino](https://github.com/themactep/thingino-firmware) firmware, selected with `BR2_PACKAGE_THINGINO_ISP_OPEN=y`. The packages live in the upstream branch `aperto` (pull request #1756) and are pinned to a revision of OpenIMP and open-tx-isp; they pin the tag `v2026.11.07-rc3` (RC3) of both repositories. The goal is behavioural equivalence with the vendor stack, plus fixes and extras where the vendor stack is weak (see [Beyond the Vendor](Beyond-the-Vendor)).
+It is used in [thingino](https://github.com/themactep/thingino-firmware) firmware, selected with `BR2_PACKAGE_THINGINO_ISP_OPEN=y`. The packages live in thingino's branch `aperto` (upstream since pull request #1756) and are pinned to a release tag of OpenIMP and open-tx-isp: the Lu-Fi `aperto` branch of thingino-firmware pins the tag `v2026.11.07-rc3` (RC3) of both repositories and timps v1.12.0; the upstream pull request for RC3 is [themactep/thingino-firmware#1945](https://github.com/themactep/thingino-firmware/pull/1945) (until it is merged, upstream `aperto` pins `v2026.10.25-rc2`). The goal is behavioural equivalence with the vendor stack, plus fixes and extras where the vendor stack is weak (see [Beyond the Vendor](Beyond-the-Vendor)).
 
 ## Status: RC3 released (2026-11-07)
 
@@ -20,14 +20,16 @@ It is used in [thingino](https://github.com/themactep/thingino-firmware) firmwar
 - Next: **Release 1** = the image built from RC3 runs 14 days without an unplanned reset on at least one camera per gate SoC, plus the fair vendor comparison on every SoC ([Release Gates](Release-Gates)).
 - **RC2 `v2026.10.25-rc2`** (previous): T41 complete against the matrix, T40 usable end to end on the open driver, T31 MXU2 AWB ([Release Scheme](Release-Scheme)).
 
-## Status of RC1 (v2026.10.11-rc1, 2026-10-11)
+## Status of RC1 (v2026.10.11-rc1, 2026-10-11; history)
+
+This section is the state at RC1 and is kept for history; everything in it is superseded by RC2 and RC3 above.
 
 - **Release SoCs:** T10, T20, T21, T23, T31. **Experimental** (not part of the release promise): T30 (no device in the lab, host/build evidence only), T40 (first device run only) and T41 (channel 1 and night colour open). Per SoC: [Per-SoC Status](Per-SoC-Status).
 - **Code:** OpenIMP agg-35 (687a68e4, plus documentation) and open-tx-isp 6e464ac7. The agg-35 soak ran on 10 cameras from 2026-10-10 18:04 to 2026-10-11 08:00 (about 14 h): 0 kernel oopses, 0 unexplained reboots, 0 application restarts.
 - **Known issues:** T41 channel 1 colour at night; one unexplained T31 black picture of about 80 s; T23 day/night flapping at dusk (day/night is decided by the application; the library and driver report sensor values); T40 CBR at about 20 % of the target rate and no H.265. Full list: [Changelog](Changelog#rc1-v20261011-rc1).
-- **After RC1 (`next`, agg-36 to agg-38, not released):** build and host tests only, no soak yet. Device-tested on their branches: T40 rate control, H.265, ISP OSD, night-mode calls, AWB statistics (T23/T31/T40/T41), seven T41 ISP tuning calls, T41 reload fixes. In progress, not in `next`: the open T40 kernel driver (real frames on the T40XP/sc830ai board). See [Changelog](Changelog).
+- **After RC1 (`next`, agg-36 to agg-38, at that time not released; released in RC2):** build and host tests only, no soak yet. Device-tested on their branches: T40 rate control, H.265, ISP OSD, night-mode calls, AWB statistics (T23/T31/T40/T41), seven T41 ISP tuning calls, T41 reload fixes. At that time in progress, not in `next`: the open T40 kernel driver (real frames on the T40XP/sc830ai board; released since RC2). See [Changelog](Changelog).
 - **Where to look:** [Feature Matrix](Feature-Matrix) (open versus vendor, per SoC, with the tag-pinned full matrix and HTML version), [Changelog](Changelog), release pages linked above.
-- Image tuning is not yet vendor-equivalent on every sensor. Stability of the kernel driver comes before new features.
+- At RC1, image tuning was not yet vendor-equivalent on every sensor (since then: T40 vendor-equal in the fair light-box pass #84; the fair pass on every SoC is a Release 1 item, #230). Stability of the kernel driver comes before new features.
 
 ## Pages
 
@@ -46,7 +48,7 @@ It is used in [thingino](https://github.com/themactep/thingino-firmware) firmwar
 - [Feature Matrix](Feature-Matrix) - open versus vendor feature matrix (link to the generated, filterable page)
 - [Per-SoC Status](Per-SoC-Status) - one row per SoC (current counts)
 - [Changelog](Changelog) - newest changes first, RC1 summary and the full dated log
-- [Release Scheme](Release-Scheme) - main, next, aperto, tags (RC1, RC2)
+- [Release Scheme](Release-Scheme) - main, next, aperto, tags (RC1, RC2, RC3)
 - [Release Gates](Release-Gates) - RC3 and Release 1 rules, current counts, matrix and board links
 - [Test Pattern](Test-Pattern) - synthetic test pictures, modes 1-5
 

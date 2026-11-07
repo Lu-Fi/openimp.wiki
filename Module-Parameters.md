@@ -71,7 +71,7 @@ Stock-like defaults of RC1 (they ran overnight plus many application restarts). 
 
 ## T30
 
-`isp_clk`, `print_level`, `isp_m1_bufs`, `isp_m2_bufs` (number of buffers on channels 1 and 2), `simple_3a`, `simple_awb`, and geometry overrides (`ispw`, `isph`, `ispleft`, `isptop`, `ispcrop*`, `ispscaler*`).
+`isp_clk`, `print_level`, `isp_m1_bufs`, `isp_m2_bufs` (number of buffers on channels 1 and 2), `simple_3a`, `simple_awb`, and geometry overrides (`ispw`, `isph`, `ispleft`, `isptop`, `ispcrop`, `ispcroptl`, `ispcropwh`, `ispscaler`, `ispscalerwh`). This is the complete list of the RC3 T30 driver (`v2026.11.07-rc3`). The T30 ISP bypass graph has no module parameter: the direct raw writer is always built in, and the library variable `OPENIMP_T30_BYPASS_GRAPH=1` enables the graph (default off; device-proven on the T30X, #218).
 
 ## T31
 
@@ -87,7 +87,7 @@ Stock-like defaults of RC1 (they ran overnight plus many application restarts). 
 | `sensor_expo_catchups` | - | Sensor exposure catch-up behaviour. |
 | `csi_dump_enable`, `csi_dump_interval_ms`, `t31_runtime_trace` | 0 | CSI and runtime tracing. |
 
-## T41 (experimental)
+## T41
 
 Build switches (not parameters): `TX_ISP_T41_BRINGUP_PARAMS` and `TX_ISP_T41_TMO_SELFTEST` default to `n` since 2026-10-24 (smaller module); the bring-up parameters and `t41_tmo_map_selftest` exist only in a build with `=y`.
 

@@ -1,6 +1,6 @@
 # Reset diagnostics
 
-An unplanned reboot (watchdog reset) usually leaves no panic text: the kernel log is forwarded by a user-space process and the machine restarts within seconds. This page is the short version; the full write-up with all measurements is [docs/RESET_DIAGNOSTICS.md](https://github.com/Lu-Fi/openimp/blob/next/docs/RESET_DIAGNOSTICS.md). It belongs to the open RC3 blockers #94 (T31L reset after 52 h) and #108 (T23 reset).
+An unplanned reboot (watchdog reset) usually leaves no panic text: the kernel log is forwarded by a user-space process and the machine restarts within seconds. This page is the short version; the full write-up with all measurements is [docs/RESET_DIAGNOSTICS.md](https://github.com/Lu-Fi/openimp/blob/next/docs/RESET_DIAGNOSTICS.md). It was written for the RC3 blockers #94 (T31L reset after 52 h) and #108 (T23 reset); both were closed on 2026-11-07 after a 3 h debug-kernel stress without a reset (their causes stay unexplained and a recurrence re-opens them; later resets during power outages were power-on resets). The T23 reset of 2026-11-05 (#229, closed) was our own rotation test running the MXU2 selftest on a T23N without MXU2; OpenIMP never probes MXU2 on T23 since 2026-11-06.
 
 ## What survives a watchdog reset
 

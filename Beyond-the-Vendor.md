@@ -8,9 +8,9 @@ Audience: developers of applications that use the IMP API. For what each functio
 
 There is deliberately **no runtime capability query**; a query call was prototyped and withdrawn. Applications that also build against the vendor SDK should put every call that the vendor headers lack behind a compile-time switch and declare the OpenIMP prototype themselves. OpenIMP's own `imp_isp.h` declares all ISP setters on every platform; vendor headers lack some (for example `SetDPC_Strength`, `SetDefog_Strength`, `SetDRC_Strength`, `SetBcshHue`, `SetBacklightComp`, `SetFrontCrop` on T10/T20/T30).
 
-## New since RC1: RC2 (v2026.10.25-rc2) and RC3 work in `next`
+## New since RC1: RC2 (v2026.10.25-rc2) and RC3 (v2026.11.07-rc3)
 
-State: RC2 is tagged (`v2026.10.25-rc2`); **RC3 is in progress** (`next`, not released, see [Release Gates](Release-Gates)). The items below are merged in `next`; "device" means run on a camera of that SoC, "QEMU/host" means the evidence is a QEMU or host test only. Details per item are in the repository file `docs/OPENIMP_BEYOND_VENDOR.md` (branch `next`).
+State: **RC3 (`v2026.11.07-rc3`) is tagged and released** (2026-11-07, see [Release Gates](Release-Gates)). The items below are in RC3 (and `next`); "device" means run on a camera of that SoC, "QEMU/host" means the evidence is a QEMU or host test only. Details per item are in the repository file `docs/OPENIMP_BEYOND_VENDOR.md` (branch `next`).
 
 ### Extensions an application can use or detect
 
@@ -79,7 +79,7 @@ Where to find the status of a single function: the generated matrix https://lu-f
 - **Frame source and encoder API:** a JPEG channel feeds itself from the frame source when its video channel is not polled (snapshot-only use needs no H.264 reader); `IMP_Encoder_GetFd` returns a pollable pipe (use only for `select`/`poll`); `GetFrame`/`SnapFrame` wait up to 2 s like the vendor library.
 - **Audio:** `IMP_AO` enable/`SendFrame`/`SetVol`, `IMP_AI` enable/`GetFrame`/`SetVol`/`SetGain` and `EnableAec` (OpenIMP AECM, mono 16 kHz) are device-tested on T10, T20, T21, T23 and T31 (ERLE on a speech segment 19 to 25 dB; AECM does not cancel pure tones). On T21 a microphone gain above 0 raises the noise floor.
 - **Robustness:** T31 WDR statistics ring persistent across STREAMOFF (100 stop/start cycles and 20 reloads without anomaly); T23 MSCA scratch buffer and frame-source parking (no write into freed buffers after a channel stop).
-- **Experimental SoCs:** T41 gamma, CCM, CSC presets, manual exposure readback, frame drop, sensor register, WDR enable and AF weight (device-tested, see the matrix); T40 first device run (H.264 on two channels, OSD, IVS; CBR about 20 % of target, no H.265).
+- **T40/T41 (RC1 list; both are RC3 gate SoCs now):** T41 gamma, CCM, CSC presets, manual exposure readback, frame drop, sensor register, WDR enable and AF weight (device-tested, see the matrix). T40 (then a first device run with CBR at about 20 % of target and no H.265) has H.264, H.265 and a working CBR on the open driver since RC2; current state: [Per-SoC Status](Per-SoC-Status).
 
 ## Encoder and rate control
 

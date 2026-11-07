@@ -8,6 +8,11 @@ The open stack is selected through the "ISP stack" choice:
 Thingino Firmware -> System Packages -> ISP stack -> Open ISP stack (experimental)
 ```
 
+("experimental" is thingino's menu text; the open stack is at release candidate RC3 `v2026.11.07-rc3`.)
+
+```
+```
+
 or in a scoped `local.fragment` / defconfig:
 
 ```

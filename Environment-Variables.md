@@ -1,6 +1,6 @@
 # Environment variables of OpenIMP
 
-OpenIMP reads many `OPENIMP_*` variables; this page lists the ones documented for **RC1 (v2026.10.11-rc1)** (checked against `src/` and `docs/OPENIMP_BEYOND_VENDOR.md` at the tag). Switches that exist only in later work (agg-36) are not listed. They are read by `libimp.so` inside the application process, so set them in the application's init script or environment, not in your login shell.
+OpenIMP reads many `OPENIMP_*` variables; this page lists the documented ones up to **RC3 (v2026.11.07-rc3)**: the first table was checked against `src/` and `docs/OPENIMP_BEYOND_VENDOR.md` at RC1, the section "Added after RC1" against `getenv` in `src/` of `next` (RC2/RC3 switches, including the T30 variables). Capability symbols that an application can probe are listed at the end. They are read by `libimp.so` inside the application process, so set them in the application's init script or environment, not in your login shell.
 
 Class: **user-facing** means safe to set in production. **debug-only** means diagnostics or A/B rollback; do not set in production.
 
@@ -98,3 +98,14 @@ Behaviour switches (RC2/RC3 work, `next`):
 Test pattern (see [Test Pattern](Test-Pattern)): `OPENIMP_TEST_PATTERN` (start mode 1..3), `OPENIMP_TEST_PATTERN_CTL` (control socket for `tpctl`), `OPENIMP_TEST_PATTERN_STEP` (grid step), `OPENIMP_TEST_PATTERN_NOISE`, `OPENIMP_TEST_PATTERN_EVENTS` (event script of mode 3), `OPENIMP_TP_LOGO` (`0`/`1`). Mode 5 is entered through `OpenIMP_TestPattern_Set(OPENIMP_TP_ISP_MID, ...)` or `tpctl set 5`; it has no environment variable.
 
 Many further `OPENIMP_T23_*` (Helix bring-up), `OPENIMP_T40_*`, `OPENIMP_T41_DUMP_*`, `OPENIMP_QBUF_*`, `OPENIMP_REF_SHARE_*`, `OPENIMP_PERSIST_TRACE_FILE`, `OPENIMP_DEBUG_ROI`, `OPENIMP_DEBUG_CHROMA_QP` variables exist in `src/` as bring-up or trace switches; treat them as internal.
+
+## Capability symbols (not variables)
+
+An application can probe these exported symbols with a weak `extern` to learn what the loaded libimp does (details: [Beyond the Vendor](Beyond-the-Vendor), `docs/OPENIMP_BEYOND_VENDOR.md`):
+
+| Symbol | Meaning | SoCs |
+|---|---|---|
+| `OpenIMP_Cap_H265` (int) | 1 = H.265 on the Radix encoder; 0 when `OPENIMP_T30_H265=0` | T30 |
+| `OpenIMP_Cap_T23HelixRoi` (const) | the native T23 encoder applies ROI regions | T23 |
+| `OpenIMP_Cap_FsRotate` (const int 1) | `SetChnRotate` rotates in software in this build | T10, T20, T21, T23, T30, T31 |
+| `int OpenIMP_FS_RotateLimits(int chn, int *max_w, int *max_h, int *max_fps, int *align)` | 0 and the envelope `SetChnRotate` accepts (T10/T20/T21 704x576 pixels, T23/T30 1280x720 pixels, align 16; T31 4096x4096, align 2; `max_fps` 0 = no cap), -1 for a bad channel | same as above |
