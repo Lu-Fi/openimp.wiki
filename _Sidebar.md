@@ -20,6 +20,7 @@
 * [Changelog](Changelog)
 * [Release Scheme](Release-Scheme)
 * [Release Gates](Release-Gates)
+* [Website: status and light-box protocols](https://lu-fi.github.io/openimp/)
 * [Live feature matrix](https://lu-fi.github.io/openimp/feature-matrix.html)
 * [Project board](https://github.com/users/Lu-Fi/projects/1)
 
