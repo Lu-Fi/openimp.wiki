@@ -3738,6 +3738,9 @@ Tested (tool, date, camera, what was checked):
 - **T40**: apitest t40dev 1000 2026-11-11 (Eufy T40XP sc830ai, runtime swap of open-tx-isp claude/t40-fix 66dcbe8f + test libimp, then vendor 1.3.1 on the vendor module ...
 - **T41**: apitest 2026-11-02 .32 (Vanhua T55A T41 gc5603, runtime swap of open-tx-isp next + c30c00ff and a test libimp, case t41isp with APITEST_RISKY=1, dead-man armed): linear start with imode DOL returns 0, frames flow ...
 
+**Difference from the vendor library:** 
+See [Beyond the Vendor](Beyond-the-Vendor): [Behaviour that differs from the vendor (better or deviating on purpose)](Beyond-the-Vendor#behaviour-that-differs-from-the-vendor-better-or-deviating-on-purpose).
+
 ## Autofocus statistics
 
 ### IMP_ISP_Tuning_Get/SetAfHist
@@ -5245,6 +5248,9 @@ Tested (tool, date, camera, what was checked):
 
 - **T40**: apitest t40dev 2000000 2026-11-11 (Eufy T40XP sc830ai, runtime swap of open-tx-isp claude/t40-fix 66dcbe8f + test libimp, then vendor 1.3.1 libimp on the vendor tx-isp-t40.ko; dead-man, sysrq back): num 4 -4, NULL -9, dqtime 0 rc 0 on both, 21 frames/s after ...
 
+**Difference from the vendor library:** 
+See [Beyond the Vendor](Beyond-the-Vendor): [Behaviour that differs from the vendor (better or deviating on purpose)](Beyond-the-Vendor#behaviour-that-differs-from-the-vendor-better-or-deviating-on-purpose).
+
 ### IMP_ISP_SetStreamOut
 
 ```c
@@ -5340,11 +5346,11 @@ The vendor library allocates rmem buffers and runs a frame-done thread on a tuni
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | · | · | ❌e |
+| · | · | · | · | · | · | · | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T41**: apitest 2026-11-02 .32 (Vanhua T55A T41 gc5603, runtime swap of open-tx-isp next + c30c00ff and a test libimp, case t41isp with APITEST_RISKY=1, dead-man armed): -1 with errno ENOTSUP, frames still flow ...
+- **T41**: apitest 2026-11-11 .32 (Vanhua T55A T41 gc5603, runtime swap of open-tx-isp claude/t41-320b and the OpenIMP #320 libimp, APITEST_CASES=rawvic_t41): codes -4087/-4084/-4091/-4092 and RAW16x2 -4094 as the vendor, RAW8 x1 enable/disable 0 ...
 
 ### IMP_ISP_SetVicDoneCbFunc
 
