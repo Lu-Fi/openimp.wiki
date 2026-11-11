@@ -4,13 +4,13 @@ Reference of the public OpenIMP API for people who build streamers and tools on 
 
 | Module | Entries | Described |
 |---|---|---|
-| [ISP (including ISP tuning)](API-ISP) | 194 | 194 |
-| [FrameSource](API-FrameSource) | 35 | 35 |
+| [ISP (including ISP tuning)](API-ISP) | 204 | 204 |
+| [FrameSource](API-FrameSource) | 38 | 38 |
 | [Encoder](API-Encoder) | 98 | 98 |
 | [OSD](API-OSD) | 32 | 32 |
 | [IVS](API-IVS) | 17 | 17 |
-| [Audio (AI, AO, AENC, ADEC)](API-Audio) | 82 | 82 |
-| [DMIC](API-DMIC) | 17 | 17 |
+| [Audio (AI, AO, AENC, ADEC)](API-Audio) | 93 | 93 |
+| [DMIC](API-DMIC) | 24 | 24 |
 | [System](API-System) | 55 | 55 |
 
 One entry covers a Get/Set pair. Entries that are marked "not yet verified" are described from the function name and a quick look at the implementation; they are being checked one by one.

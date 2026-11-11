@@ -25,18 +25,18 @@ Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-07. Part of the [
 ## Contents
 
 - [Open, sensor and tuning session](#open-sensor-and-tuning-session) (15)
-- [Exposure (AE)](#exposure-ae) (31)
-- [White balance (AWB)](#white-balance-awb) (19)
-- [Colour, contrast and sharpness](#colour-contrast-and-sharpness) (19)
+- [Exposure (AE)](#exposure-ae) (35)
+- [White balance (AWB)](#white-balance-awb) (20)
+- [Colour, contrast and sharpness](#colour-contrast-and-sharpness) (20)
 - [Noise reduction, defog and dynamic range](#noise-reduction-defog-and-dynamic-range) (15)
-- [Day/night, scene and running mode](#daynight-scene-and-running-mode) (8)
+- [Day/night, scene and running mode](#daynight-scene-and-running-mode) (9)
 - [Flip, crop and zoom](#flip-crop-and-zoom) (12)
 - [Wide dynamic range](#wide-dynamic-range) (7)
 - [Autofocus statistics](#autofocus-statistics) (7)
-- [Statistics and reading the ISP state](#statistics-and-reading-the-isp-state) (15)
+- [Statistics and reading the ISP state](#statistics-and-reading-the-isp-state) (17)
 - [OSD, masks and drawing](#osd-masks-and-drawing) (16)
 - [Lens correction, bypass and raw](#lens-correction-bypass-and-raw) (9)
-- [Board hooks and internals](#board-hooks-and-internals) (21)
+- [Board hooks and internals](#board-hooks-and-internals) (22)
 
 Status symbols are those of the [feature matrix](https://lu-fi.github.io/openimp/feature-matrix.html) (API coverage tables):
 
@@ -1433,6 +1433,102 @@ Tested (tool, date, camera, what was checked):
 
 - **T41**: apitest agg5u 2026-11-01 .34 (open-tx-isp next e1c958c3 image): set/clear of one brighten region, frames flow; registers 0x1e040..0x1e07c read back equal with a diagnostic ko (open-tx-isp #180) ...
 
+### IMP_ISP_Tuning_Get/SetAeLightCompensation
+
+```c
+/* IMP_ISP_Tuning_GetAeLightCompensation: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+/* IMP_ISP_Tuning_SetAeLightCompensation: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Writes or reads the AE light compensation setting. The structure is handed to the T32 ISP driver unchanged (T32).
+
+**Parameters**
+
+- `num`: Sensor (VI) number, 0 to 3.
+- `attr`: Light compensation structure (`IMPISPAeLightCompensationAttr`).
+
+**Returns:** 0 on success; 0xfffff008 when tuning is not enabled, 0xfffff009 for a NULL pointer, 0xfffff00c for a VI number of 4 or more; otherwise the driver's result.
+
+OpenIMP does not check the fields; the driver decides which values it accepts.
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_ISP_Tuning_Get/SetAeTargetAttr
+
+```c
+/* IMP_ISP_Tuning_GetAeTargetAttr: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+/* IMP_ISP_Tuning_SetAeTargetAttr: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Writes or reads the target the AE steers the picture brightness to. The structure is handed to the T32 ISP driver unchanged (T32).
+
+**Parameters**
+
+- `num`: Sensor (VI) number, 0 to 3.
+- `attr`: Target structure (`IMPISPAeTargetAttr`).
+
+**Returns:** 0 on success; 0xfffff008 when tuning is not enabled, 0xfffff009 for a NULL pointer, 0xfffff00c for a VI number of 4 or more; otherwise the driver's result.
+
+OpenIMP does not check the fields.
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_ISP_Tuning_Get/SetAeStartAttr
+
+```c
+/* IMP_ISP_Tuning_GetAeStartAttr: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+/* IMP_ISP_Tuning_SetAeStartAttr: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Sets or reads the 8-byte structure that controls how the AE starts at stream start (`IMPISPAeStartAttr`, T32).
+
+**Parameters**
+
+- `num`: Sensor (VI) number, 0 to 3.
+- `attr`: Start structure.
+
+**Returns:** 0 on success; 0xfffff008 when the ISP device is not open or the pointer is NULL, 0xfffff005 for a VI number of 4 or more or a sensor that is not set up, 0xfffff001 when the driver refuses the call.
+
+It goes to the ISP device directly and works without `ISP_EnableTuning`.
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_ISP_Tuning_Get/SetMultiSensorAeEffect
+
+```c
+/* IMP_ISP_Tuning_GetMultiSensorAeEffect: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+/* IMP_ISP_Tuning_SetMultiSensorAeEffect: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Sets or reads how the AE of one sensor follows the other in a two-sensor setup (`IMPISPSensorSyncEffect`, T32).
+
+**Parameters**
+
+- `num`: `Get` only: sensor (VI) number. `Set` has no number and always addresses sensor 0.
+- `attr`: Synchronisation structure.
+
+**Returns:** 0 on success; 0xfffff008 when tuning is not enabled, 0xfffff009 for a NULL pointer; otherwise the driver's result.
+
+`Get` does not check the VI number; the driver decides.
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
 ## White balance (AWB)
 
 ### IMP_ISP_Tuning_Get/SetWB
@@ -1956,6 +2052,30 @@ Pointer pass-through: the public structure goes to the ISP driver unchanged. Con
 Tested (tool, date, camera, what was checked):
 
 - **T40**: apitest agg47z-combo 2026-10-29 .184 (open-tx-isp #138): GetFaceAwb returns the stored attribute (enable, window, target as set; no kernel pointers), SetFaceAwb round trip; no effect on AWB, like the vendor
+
+### IMP_ISP_Tuning_Get/SetMultiSensorAWBEffect
+
+```c
+/* IMP_ISP_Tuning_GetMultiSensorAWBEffect: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+/* IMP_ISP_Tuning_SetMultiSensorAWBEffect: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Sets or reads how the white balance of one sensor follows the other in a two-sensor setup (`IMPISPSensorSyncEffect`, T32).
+
+**Parameters**
+
+- `num`: `Get` only: sensor (VI) number. `Set` has no number and always addresses sensor 0.
+- `attr`: Synchronisation structure.
+
+**Returns:** 0 on success; 0xfffff008 when tuning is not enabled, 0xfffff009 for a NULL pointer; otherwise the driver's result.
+
+`Get` does not check the VI number; the driver decides.
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
 
 ## Colour, contrast and sharpness
 
@@ -2528,6 +2648,28 @@ On T23 the call goes to the sensor-0 form of the multi-camera call. On T10, T20,
 | · | · | · | ✅ | · | ✅ | · | · |
 
 Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_` prefix.
+
+### IMP_ISP_Tuning_Get/SetBcshRGBOffsetAttr
+
+```c
+/* IMP_ISP_Tuning_GetBcshRGBOffsetAttr: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+/* IMP_ISP_Tuning_SetBcshRGBOffsetAttr: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Writes or reads the RGB offsets of the brightness/contrast/saturation/hue stage. The structure is handed to the T32 ISP driver unchanged (T32).
+
+**Parameters**
+
+- `num`: Sensor (VI) number, 0 to 3.
+- `attr`: Offset structure (`IMPISPBCSHRGBOffsetAttr`).
+
+**Returns:** 0 on success; 0xfffff008 when tuning is not enabled, 0xfffff009 for a NULL pointer, 0xfffff00c for a VI number of 4 or more; otherwise the driver's result.
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
 
 ## Noise reduction, defog and dynamic range
 
@@ -3212,6 +3354,30 @@ Starts the sensor in night mode: call it after `IMP_ISP_Open` and before `IMP_IS
 Tested (tool, date, camera, what was checked):
 
 - **T41**: apitest 2026-11-02 .32 (Vanhua T55A T41 gc5603, runtime swap of open-tx-isp next + c30c00ff and a test libimp, case t41isp with APITEST_RISKY=1, dead-man armed): returns 0, frames flow ...
+
+### IMP_ISP_Tuning_Get/SetMultiSensorEffect
+
+```c
+/* IMP_ISP_Tuning_GetMultiSensorEffect: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+/* IMP_ISP_Tuning_SetMultiSensorEffect: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Sets or reads the general synchronisation between the two sensors of a two-sensor setup (`IMPISPSensorSyncEffect`, T32).
+
+**Parameters**
+
+- `num`: `Get` only: sensor (VI) number. `Set` has no number and always addresses sensor 0.
+- `attr`: Synchronisation structure.
+
+**Returns:** 0 on success; 0xfffff008 when tuning is not enabled, 0xfffff009 for a NULL pointer; otherwise the driver's result.
+
+`Get` does not check the VI number; the driver decides.
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
 
 ## Flip, crop and zoom
 
@@ -4358,6 +4524,52 @@ Tested (tool, date, camera, what was checked):
 - **T40**: apitest t40pass 2026-11-04 .184
 - **T41**: apitest t41pass 2026-11-04 .34
 
+### IMP_ISP_Tuning_GetAeOnlyReadAttr
+
+```c
+/* IMP_ISP_Tuning_GetAeOnlyReadAttr: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Reads the read-only AE state block that the T32 ISP driver fills (T32).
+
+**Parameters**
+
+- `num`: Sensor (VI) number, 0 to 3.
+- `attr`: Receives the structure (`IMPISPAeOnlyReadAttr`).
+
+**Returns:** 0 on success; 0xfffff008 when tuning is not enabled, 0xfffff009 for a NULL pointer, 0xfffff00c for a VI number of 4 or more; otherwise the driver's result.
+
+There is no Set counterpart.
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_ISP_Tuning_GetAwbOnlyReadAttr
+
+```c
+/* IMP_ISP_Tuning_GetAwbOnlyReadAttr: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Reads the read-only AWB state block that the T32 ISP driver fills (T32).
+
+**Parameters**
+
+- `num`: Sensor (VI) number, 0 to 3.
+- `attr`: Receives the structure (`IMPISPAwbOnlyReadAttr`).
+
+**Returns:** 0 on success; 0xfffff008 when tuning is not enabled, 0xfffff009 for a NULL pointer, 0xfffff00c for a VI number of 4 or more; otherwise the driver's result.
+
+There is no Set counterpart.
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
 ## OSD, masks and drawing
 
 Overlays that the ISP or the mscaler draws into the picture. The software OSD of the `IMP_OSD` module is the usual choice; these calls are the lower level used on some SoCs.
@@ -5379,3 +5591,27 @@ The vendor library runs a callback thread fed by the ISP module (ioctl 0xc004543
 Tested (tool, date, camera, what was checked):
 
 - **T41**: apitest 2026-11-11 .32 (Vanhua T55A T41 gc5603, runtime swap of open-tx-isp claude/t41-320 and OpenIMP claude/t41-320 libimp, APITEST_CASES=rawvic_t41, #320): 250 callbacks in 10.00 s at 25 fps (250 expected), second call -4091, frames flow ...
+
+### IMP_ISP_HB_Get/SetAttr
+
+```c
+/* IMP_ISP_HB_GetAttr: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+/* IMP_ISP_HB_SetAttr: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Writes or reads one 16-bit value that the T32 ISP driver keeps under its own control id. OpenIMP passes the value through and gives it no meaning of its own (T32).
+
+**Parameters**
+
+- `num`: Sensor (VI) number, 0 to 3.
+- `attr`: Pointer to a 16-bit value.
+
+**Returns:** 0 on success; 0xfffff008 when tuning is not enabled, 0xfffff009 for a NULL pointer, 0xfffff00c for a VI number of 4 or more; otherwise the driver's result.
+
+Call `ISP_EnableTuning` first.
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |

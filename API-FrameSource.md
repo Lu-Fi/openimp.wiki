@@ -24,7 +24,7 @@ Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-07. Part of the [
 - [Rotate, flip and mirror](#rotate-flip-and-mirror) (2)
 - [Buffer memory](#buffer-memory) (2)
 - [External injection (T40 and T41)](#external-injection-t40-and-t41) (7)
-- [Other](#other) (7)
+- [Other](#other) (10)
 
 Status symbols are those of the [feature matrix](https://lu-fi.github.io/openimp/feature-matrix.html) (API coverage tables):
 
@@ -1017,3 +1017,65 @@ Sets a frame offset for the channel. Accepted and ignored, returns 0.
 Sets the flag that turns off the per-frame NCU information of the buffer manager. Internal helper of the vendor library, kept for compatibility.
 
 **Returns:** 0 on success, -1 when the buffer manager does not exist yet.
+
+### IMP_FrameSource_GetDirectMode
+
+```c
+int IMP_FrameSource_GetDirectMode(int *direct_mode);
+```
+
+Reads the direct (online) mode the system was started in: 0 means frames go through memory, 1 to 4 select a direct mode (T32).
+
+**Parameters**
+
+- `direct_mode`: Receives the mode.
+
+**Returns:** 0 on success, -1 for a NULL pointer or when `System_Init` has not run yet.
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_FrameSource_SetDirectMode
+
+```c
+int IMP_FrameSource_SetDirectMode(int direct_mode);
+```
+
+Chooses the direct mode the kernel uses at the next `System_Init`: 0 for memory, 1 to 4 for the direct modes (T32).
+
+**Parameters**
+
+- `direct_mode`: Mode, 0 to 4.
+
+**Returns:** -1 for a value outside 0 to 4, when the IVDC device cannot be opened or when the driver refuses; otherwise 0.
+
+Call it before `System_Init`; it does not change a running system. Read the active mode with `FrameSource_GetDirectMode`.
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_FrameSource_SetIvdcMemLine
+
+```c
+int IMP_FrameSource_SetIvdcMemLine(int ivdc_mem_line);
+```
+
+Sets how many picture lines the IVDC keeps in memory in the single-sensor direct mode (T32).
+
+**Parameters**
+
+- `ivdc_mem_line`: Number of lines, 0 to 6480.
+
+**Returns:** -1 for a value outside 0 to 6480, when the system is not in direct mode 1, or when the driver refuses; otherwise 0.
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |

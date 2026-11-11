@@ -30,13 +30,13 @@ Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-07. Part of the [
 - [AI device and channel](#ai-device-and-channel) (6)
 - [AI frames](#ai-frames) (3)
 - [AI volume and gain](#ai-volume-and-gain) (5)
-- [AI effects](#ai-effects) (8)
+- [AI effects](#ai-effects) (13)
 - [Echo cancellation](#echo-cancellation) (5)
 - [AO device and channel](#ao-device-and-channel) (5)
 - [AO playback](#ao-playback) (7)
 - [AO volume and gain](#ao-volume-and-gain) (6)
-- [AO effects](#ao-effects) (5)
-- [Profile-driven effects, debug hooks, extras](#profile-driven-effects-debug-hooks-extras) (15)
+- [AO effects](#ao-effects) (10)
+- [Profile-driven effects, debug hooks, extras](#profile-driven-effects-debug-hooks-extras) (16)
 - [Audio encoder (AENC)](#audio-encoder-aenc) (8)
 - [Audio decoder (ADEC)](#audio-decoder-adec) (9)
 
@@ -709,6 +709,103 @@ Chooses the AGC mode (1 to 3, anything else becomes 2) used by the next `EnableA
 Tested (tool, date, camera, what was checked):
 
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
+
+### IMP_AI_EnableLpf
+
+```c
+int IMP_AI_EnableLpf(IMPAudioIOAttr *attr);
+```
+
+Switches on a low-pass filter on the microphone signal; it removes content above the cut-off frequency (T32).
+
+**Parameters**
+
+- `attr`: The capture format (16 bit, block length a multiple of 10 ms).
+
+**Returns:** 0 on success and when already on. -1 for an invalid attribute, a cut-off above the sample rate or negative, or when the audio processing library lacks the filter.
+
+Set the cut-off with `AI_SetLpfCoFrequency` first. When the AI device is not enabled yet the call returns 0 but the filter stays off. It runs after DRC/EQ.
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_AI_DisableLpf
+
+```c
+int IMP_AI_DisableLpf(void);
+```
+
+Switches the low-pass filter off (T32).
+
+**Returns:** 0.
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_AI_SetLpfCoFrequency
+
+```c
+int IMP_AI_SetLpfCoFrequency(int cofrequency);
+```
+
+Stores the cut-off frequency in Hz that the next `AI_EnableLpf` uses (T32).
+
+**Returns:** 0; when the AI device is not enabled the value is dropped and an error is logged.
+
+It does not change a filter that is already running.
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_AI_EnableDrcAndEq
+
+```c
+int IMP_AI_EnableDrcAndEq(IMPAudioIOAttr *attr, IMPAudioDrcEqConfig *drcEqConfig, int drc_enable, int eq_enable);
+```
+
+Switches on dynamic range compression and an equaliser on the microphone signal (T32).
+
+**Parameters**
+
+- `attr`: The capture format (16 bit, block length a multiple of 10 ms).
+- `config`: Compressor and equaliser settings.
+- `drc_enable`: Non-zero switches the compressor on.
+- `eq_enable`: Non-zero switches the equaliser on.
+
+**Returns:** -1 for an invalid attribute or NULL configuration, a missing library function or a failed setup. 0 otherwise, also for a sample rate other than 8000 or 16000 (logged, nothing is enabled).
+
+Works on blocks of 160 samples. The effect is active only when the AI device is enabled.
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_AI_DisableDrcAndEq
+
+```c
+int IMP_AI_DisableDrcAndEq(void);
+```
+
+Switches the compressor and equaliser off and frees them (T32).
+
+**Returns:** 0.
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
 
 ## Echo cancellation
 
@@ -1477,6 +1574,109 @@ Tested (tool, date, camera, what was checked):
 
 Used by: raptor.
 
+### IMP_AO_Get/SetAlgoOrder
+
+```c
+int IMP_AO_GetAlgoOrder(int audioDevId, int aoChn, AudioAO_Type order[]);
+int IMP_AO_SetAlgoOrder(int audioDevId, int aoChn, AudioAO_Type order[]);
+```
+
+Sets or reads the order in which the three playback effects (high-pass, AGC, noise suppression) run on each block (T32).
+
+**Parameters**
+
+- `order`: Array of three `AudioAO_Type` values. Without a `Set`, `Get` returns the default order of the enum.
+
+**Returns:** -1 for device other than 0, a channel other than 0 or a NULL array.
+
+The order is stored only; the values are not checked.
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_AO_EnableNs
+
+```c
+int IMP_AO_EnableNs(IMPAudioIOAttr *attr, int mode);
+```
+
+Switches on noise suppression on the playback signal (T32).
+
+**Parameters**
+
+- `attr`: The playback format (16 bit, block length a multiple of 10 ms).
+- `mode`: Strength 0 to 3; larger values are treated as 3.
+
+**Returns:** 0 on success and when already on. -1 for an invalid attribute, a sample rate other than 8000, 16000, 32000 or 48000, or when the audio processing library is missing.
+
+The effect is active only when the AO device is enabled.
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_AO_DisableNs
+
+```c
+int IMP_AO_DisableNs(void);
+```
+
+Switches noise suppression off and frees it (T32).
+
+**Returns:** 0.
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_AO_EnableDrcAndEq
+
+```c
+int IMP_AO_EnableDrcAndEq(IMPAudioIOAttr *attr, IMPAudioDrcEqConfig *drcEqConfig, int drc_enable, int eq_enable);
+```
+
+Switches on dynamic range compression and an equaliser on the playback signal (T32).
+
+**Parameters**
+
+- `attr`: The playback format (16 bit, block length a multiple of 10 ms).
+- `config`: Compressor and equaliser settings.
+- `drc_enable`: Non-zero switches the compressor on.
+- `eq_enable`: Non-zero switches the equaliser on.
+
+**Returns:** -1 for an invalid attribute or NULL configuration, a missing library function or a failed setup. 0 otherwise, also for a sample rate other than 8000 or 16000 (logged, nothing is enabled).
+
+Works on blocks of 160 samples. The effect is active only when the AO device is enabled.
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_AO_DisableDrcAndEq
+
+```c
+int IMP_AO_DisableDrcAndEq(void);
+```
+
+Switches the compressor and equaliser off and frees them (T32).
+
+**Returns:** 0.
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
 ## Profile-driven effects, debug hooks, extras
 
 ### IMP_AI_Set_WebrtcProfileIni_Path
@@ -1759,6 +1959,29 @@ Selects the internal or the external codec (`SELECT_INTERNAL` 0, `SELECT_EXTERNA
 Tested (tool, date, camera, what was checked):
 
 - **T41**: OpenIMP claude/t4x-api-gaps (2026-10-26): host test; no camera run yet
+
+### IMP_AI_Get/SetAlgoOrder
+
+```c
+int IMP_AI_GetAlgoOrder(int audioDevId, int aiChn, AudioAI_Type order[]);
+int IMP_AI_SetAlgoOrder(int audioDevId, int aiChn, AudioAI_Type order[]);
+```
+
+Sets or reads the order in which the three capture effects (noise suppression, AGC, high-pass) run on each block (T32).
+
+**Parameters**
+
+- `order`: Array of three `AudioAI_Type` values. Without a `Set`, `Get` returns the default order of the enum.
+
+**Returns:** -1 for an invalid device or channel or a NULL array.
+
+The order is stored only; the values are not checked. These three effects run before DRC/EQ and the low-pass filter.
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
 
 ## Audio encoder (AENC)
 

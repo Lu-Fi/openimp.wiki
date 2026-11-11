@@ -25,7 +25,7 @@ Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-07. Part of the [
 
 - [Device and channel](#device-and-channel) (6)
 - [Frames](#frames) (3)
-- [Volume and gain](#volume-and-gain) (2)
+- [Volume and gain](#volume-and-gain) (9)
 - [Echo cancellation](#echo-cancellation) (6)
 
 Status symbols are those of the [feature matrix](https://lu-fi.github.io/openimp/feature-matrix.html) (API coverage tables):
@@ -345,6 +345,199 @@ Gain of the digital microphone in the codec, 0 to 31.
 **Returns:** -1 when the device is not open, the driver rejects the value, or the arguments are invalid. Out of range values are clamped.
 
 **SoC:** only in the vendor API of T30, T31, T40, T41
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | ✅? | ✅rt | ✅rt | ✅rt |
+
+Tested (tool, date, camera, what was checked):
+
+- **T30**: 2026-11-05, user decision (RC3 gate): counted as done but NOT verified on hardware: the T30X lab board has no DMIC node (b27/b28 probe: only /dev/dsp with the vendor audio module) ...
+- **T31**: apitest dmic 2026-10-27 .26 + QEMU T31: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T40**: apitest dmic 2026-10-27 .184 + QEMU T40: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T41**: apitest dmic 2026-10-27 .34 + QEMU T41: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+
+Used by: raptor.
+
+### IMP_DMIC_EnableNs
+
+```c
+int IMP_DMIC_EnableNs(IMPDmicAttr *attr, int mode);
+```
+
+Switches on noise suppression on the microphone signal (T32).
+
+**Parameters**
+
+- `attr`: The capture format; the block length must be a multiple of 10 ms.
+- `mode`: Strength 0 to 3; larger values are treated as 3.
+
+**Returns:** 0 on success and when already on. -1 for an invalid attribute, a sample rate other than 8000, 16000, 32000 or 48000, or when the audio processing library is missing.
+
+Runs in the record thread, in the order noise suppression, AGC, high-pass, before the software volume.
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | ✅? | ✅rt | ✅rt | ✅rt |
+
+Tested (tool, date, camera, what was checked):
+
+- **T30**: 2026-11-05, user decision (RC3 gate): counted as done but NOT verified on hardware: the T30X lab board has no DMIC node (b27/b28 probe: only /dev/dsp with the vendor audio module) ...
+- **T31**: apitest dmic 2026-10-27 .26 + QEMU T31: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T40**: apitest dmic 2026-10-27 .184 + QEMU T40: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T41**: apitest dmic 2026-10-27 .34 + QEMU T41: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+
+Used by: raptor.
+
+### IMP_DMIC_DisableNs
+
+```c
+int IMP_DMIC_DisableNs(void);
+```
+
+Switches noise suppression off and frees it (T32).
+
+**Returns:** 0.
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | ✅? | ✅rt | ✅rt | ✅rt |
+
+Tested (tool, date, camera, what was checked):
+
+- **T30**: 2026-11-05, user decision (RC3 gate): counted as done but NOT verified on hardware: the T30X lab board has no DMIC node (b27/b28 probe: only /dev/dsp with the vendor audio module) ...
+- **T31**: apitest dmic 2026-10-27 .26 + QEMU T31: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T40**: apitest dmic 2026-10-27 .184 + QEMU T40: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T41**: apitest dmic 2026-10-27 .34 + QEMU T41: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+
+Used by: raptor.
+
+### IMP_DMIC_EnableAgc
+
+```c
+int IMP_DMIC_EnableAgc(IMPDmicAttr *attr, IMPAudioAgcConfig agcConfig);
+```
+
+Switches on automatic gain control on the microphone signal (T32).
+
+**Parameters**
+
+- `attr`: The capture format; the block length must be a multiple of 10 ms.
+- `agcConfig`: Target level in dBFS and compression gain in dB.
+
+**Returns:** -1 for an invalid attribute, an unsupported sample rate, a missing library or when the DMIC device is not enabled; otherwise 0.
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | ✅? | ✅rt | ✅rt | ✅rt |
+
+Tested (tool, date, camera, what was checked):
+
+- **T30**: 2026-11-05, user decision (RC3 gate): counted as done but NOT verified on hardware: the T30X lab board has no DMIC node (b27/b28 probe: only /dev/dsp with the vendor audio module) ...
+- **T31**: apitest dmic 2026-10-27 .26 + QEMU T31: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T40**: apitest dmic 2026-10-27 .184 + QEMU T40: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T41**: apitest dmic 2026-10-27 .34 + QEMU T41: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+
+Used by: raptor.
+
+### IMP_DMIC_DisableAgc
+
+```c
+int IMP_DMIC_DisableAgc(void);
+```
+
+Switches automatic gain control off and frees it (T32).
+
+**Returns:** 0.
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | ✅? | ✅rt | ✅rt | ✅rt |
+
+Tested (tool, date, camera, what was checked):
+
+- **T30**: 2026-11-05, user decision (RC3 gate): counted as done but NOT verified on hardware: the T30X lab board has no DMIC node (b27/b28 probe: only /dev/dsp with the vendor audio module) ...
+- **T31**: apitest dmic 2026-10-27 .26 + QEMU T31: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T40**: apitest dmic 2026-10-27 .184 + QEMU T40: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T41**: apitest dmic 2026-10-27 .34 + QEMU T41: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+
+Used by: raptor.
+
+### IMP_DMIC_SetHpfCoFrequency
+
+```c
+int IMP_DMIC_SetHpfCoFrequency(int cofrequency);
+```
+
+Stores the cut-off frequency in Hz that the next `DMIC_EnableHpf` uses (T32).
+
+**Returns:** 0, or -1 when the DMIC device is not enabled.
+
+It does not change a filter that is already running.
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | ✅? | ✅rt | ✅rt | ✅rt |
+
+Tested (tool, date, camera, what was checked):
+
+- **T30**: 2026-11-05, user decision (RC3 gate): counted as done but NOT verified on hardware: the T30X lab board has no DMIC node (b27/b28 probe: only /dev/dsp with the vendor audio module) ...
+- **T31**: apitest dmic 2026-10-27 .26 + QEMU T31: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T40**: apitest dmic 2026-10-27 .184 + QEMU T40: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T41**: apitest dmic 2026-10-27 .34 + QEMU T41: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+
+Used by: raptor.
+
+### IMP_DMIC_EnableHpf
+
+```c
+int IMP_DMIC_EnableHpf(IMPDmicAttr *attr);
+```
+
+Switches on a high-pass filter on the microphone signal; it removes rumble below the cut-off frequency (T32).
+
+**Parameters**
+
+- `attr`: The capture format; the block length must be a multiple of 10 ms.
+
+**Returns:** 0 on success. -1 for an invalid attribute, a cut-off below 0 or above the sample rate, a missing library or when the DMIC device is not enabled.
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | ✅? | ✅rt | ✅rt | ✅rt |
+
+Tested (tool, date, camera, what was checked):
+
+- **T30**: 2026-11-05, user decision (RC3 gate): counted as done but NOT verified on hardware: the T30X lab board has no DMIC node (b27/b28 probe: only /dev/dsp with the vendor audio module) ...
+- **T31**: apitest dmic 2026-10-27 .26 + QEMU T31: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T40**: apitest dmic 2026-10-27 .184 + QEMU T40: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+- **T41**: apitest dmic 2026-10-27 .34 + QEMU T41: API round trip (argument validation, Set/Get, not-enabled paths), no DMIC hardware on the test board
+
+Used by: raptor.
+
+### IMP_DMIC_DisableHpf
+
+```c
+int IMP_DMIC_DisableHpf(void);
+```
+
+Switches the high-pass filter off (T32).
+
+**Returns:** 0.
+
+**SoC:** T32
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
