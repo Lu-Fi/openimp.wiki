@@ -19,13 +19,15 @@ Use: `OpenIMP_TestPattern_Set(mode, &params)` / `_Get` from `openimp_testpattern
 `OpenIMP_Cap_TestPattern`), from outside with `OPENIMP_TEST_PATTERN_CTL=<socket>` and
 `tpctl set <mode> key=value ...` (e.g. `tpctl set 4 ae_hold=1 awb_hold=1`), start value
 `OPENIMP_TEST_PATTERN`. timps 1.10.3+ offers it as `/control testpattern` and WebUI buttons.
-`OpenIMP_TestPattern_Supported(mode)` answers 1/0 without switching (modes 0-3 always, mode 4 with a sensor table entry, mode 5 on T23), so a UI can grey out switches. Other start variables: `OPENIMP_TEST_PATTERN_STEP`, `_NOISE`, `_EVENTS` (script for mode 3), `OPENIMP_TP_LOGO` (0/1). Host tools compare decoded streams with the ideal picture (PSNR, SSIM, colour bars, counter, position).
+`OpenIMP_TestPattern_Supported(mode)` answers 1/0 without switching (modes 0-3 always, mode 4 with a sensor table entry, mode 5 on T21, T23, T31, T40 and T41), so a UI can grey out switches. Other start variables: `OPENIMP_TEST_PATTERN_STEP`, `_NOISE`, `_EVENTS` (script for mode 3), `OPENIMP_TP_LOGO` (0/1). Host tools compare decoded streams with the ideal picture (PSNR, SSIM, colour bars, counter, position).
 
-## Mode 5 (T23): picture inside the ISP
+## Mode 5 (T21, T23, T31, T40, T41): picture inside the ISP
 
 `OpenIMP_TestPattern_Set(OPENIMP_TP_ISP_MID, NULL)` or `tpctl set 5` writes the mode 1 pattern into the ISP's temporal-denoise reference frame once per frame and holds the reference weight at 1.0, so the picture runs through MDNS, BCSH, scaler and encoder with no driver change beyond the optional parameter `mdns_ref_hold` (set to 1 while mode 5 is active, so the driver itself keeps the weights; without it OpenIMP writes the weight registers every frame). Sensor frames keep flowing. Leaving the mode restores the weights. Device-tested on T23 (luma SSIM mean 0.967 against the ideal picture over 100 frames, chroma only partly); other SoCs return ENOTSUP. The vendor library has no equivalent.
 
 Mode 4 on T20/T21 with the jxf23 sensor: the SDK sensor driver clears the test bit when the gain changes, so OpenIMP re-asserts it until it has held for 4 polls (up to 4 s).
+
+T40 and T41 (2026-11-11, #103): the picture is drawn once into the 7 MB / 12 MB MDNS reference and the block keeps it (gate, weight and ramp fields set to 0xff, set again from the frame tick when the driver rewrote them; a worker thread redraws it after a stream restart; T40 also clears the coded-reference bit while the mode runs). T41 uses the open-tx-isp parameter `mdns_ref_hold`. Mode 0 gives the live stream back. A mode-5 hold left by a process that died is cleared at `IMP_ISP_EnableTuning` (#347).
 
 ## Status per SoC
 
@@ -37,7 +39,7 @@ Mode 4 on T20/T21 with the jxf23 sensor: the SDK sensor driver clears the test b
 | Mode 2 moving | ✅ | 🔧 | ✅ | ✅ | 🔧 | ✅ | ✅ | 🔧 |
 | Mode 3 motion test | ✅ (objects shown) | 🔧 | ✅ | ✅ | 🔧 | ✅ | ✅ | 🔧 |
 | Mode 4 sensor pattern | 🔧 (jxh42) | ✅ | ✅ (sensor exposure hold) | ✅ | 🔧 | 🔧 (register by hand ✅) | ⏳ | 🔧 sc5336 / ❓ gc5603 |
-| Mode 5 ISP-middle | not supported | not supported | not supported | ✅ (luma; chroma partly) | not supported | not supported | not supported | not supported |
+| Mode 5 ISP-middle | not supported | not supported | ✅ (Y 0.85 / UV 0.89-0.90) | ✅ (Y 0.95-0.96 / UV 0.96-0.98) | not supported | ✅ (Y 0.89 / UV 0.96-0.98) | ✅ night (Y 0.84 / UV 0.87) | ✅ night (Y 0.92 / UV 0.87; colour at maximum gain in the dark open) |
 | Own picture before the ISP | 🔧 Apical TPG | ✅ Apical TPG + VIC colour bars (register level) | ❌ | ❌ | 🔧 Apical TPG | ❌ | ❓ | ⏳ RAW from DDR |
 
 Known limits: static appearing objects in mode 3 are not detected by design (motion v2 ignores them),

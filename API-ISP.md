@@ -246,6 +246,9 @@ Tested (tool, date, camera, what was checked):
 
 Used by: prudynt, raptor, timps.
 
+**Difference from the vendor library:** On T41 a RAW ring the application left on (`IMP_ISP_RAW_RwControl`) is stopped here, before the sensor goes away (beyond the vendor, #345).
+See [Beyond the Vendor](Beyond-the-Vendor): [Behaviour that differs from the vendor (better or deviating on purpose)](Beyond-the-Vendor#behaviour-that-differs-from-the-vendor-better-or-deviating-on-purpose).
+
 See also: [`IMP_ISP_EnableSensor`](#imp_isp_enablesensor)
 
 ### IMP_ISP_EnableTuning
@@ -305,6 +308,9 @@ Tested (tool, date, camera, what was checked):
 - **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
+
+**Difference from the vendor library:** On T41 a RAW ring the application left on is stopped before the tuning node closes (beyond the vendor, #345).
+See [Beyond the Vendor](Beyond-the-Vendor): [Behaviour that differs from the vendor (better or deviating on purpose)](Beyond-the-Vendor#behaviour-that-differs-from-the-vendor-better-or-deviating-on-purpose).
 
 ### IMP_ISP_Tuning_Get/SetSensorFPS
 

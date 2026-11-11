@@ -20,7 +20,7 @@ Class: **user-facing** means safe to set in production. **debug-only** means dia
 | `OPENIMP_T21_EPRC` | T21: `0` restores the old GOP controller (vendor-identical eprc is the default) | on | user-facing |
 | `OPENIMP_T23_EPRC` | T23: `1` runs eprc for CBR/VBR too, `0` never; unset = eprc for SMART only | SMART only | user-facing |
 | `OPENIMP_T20_MBRC` | `1` enables the macroblock-level rate control inside the T20 OEM controller | off | user-facing (opt-in) |
-| `OPENIMP_EPRC_MBRC` | `1` enables the macroblock-level RC on T21/T23 | off | user-facing (opt-in) |
+| `OPENIMP_EPRC_MBRC` | `1` enables the macroblock-level RC on T21/T23; on T30 it puts the `H264E_T30_SliceInit` macroblock registers into the command list (host test only, device A/B pending, #217) | off | user-facing (opt-in) |
 | `OPENIMP_EPRC_QP_DOWN1` | `1`/`2` limits how fast QP may fall (T21/T23) | off | user-facing (opt-in) |
 | `OPENIMP_T31_ROI` | `0` refuses `IMP_Encoder_SetChnRoiAttr` on T31 (encoder ROI, beyond vendor) | on | user-facing |
 | `OPENIMP_T21_ROI` | `0` switches the T21 encoder ROI programming off | on | user-facing |
@@ -92,6 +92,7 @@ Behaviour switches (RC2/RC3 work, `next`):
 | `OPENIMP_T30_H265` | T30: `0` disables the Radix H.265 path (`PT_H265` refused, `OpenIMP_Cap_H265` = 0) | on | user-facing |
 | `OPENIMP_T32_HERA_SECTION_KB` | T32 (planned, QEMU only): size of one HERA bitstream section in KiB; test hook for the BSFULL path (#293) | engine default | debug-only |
 | `OPENIMP_T32_VPU_TEST` | T32 (planned, QEMU only): `1` runs the JPEG channel through START + WAIT_COMPLETE and WOR_VPU_REG instead of RUN (#292) | off | debug-only |
+| `OPENIMP_AO_CACHE` | T32 (planned, QEMU only): unset = AO cache on like vendor libimp 2.x, `0` = off; on the other SoCs unset = off, `1` = on (#329) | cache on (T32) | debug-only |
 | `OPENIMP_T30_EPRC` | T30: `0` = the old GOP controller instead of the OEM picture rate controller (CBR/VBR) | on | debug-only |
 | `OPENIMP_T30_EPRC_STATS` | T30: seconds between OEM rate-controller statistics lines (0 = none) | 0 | debug-only |
 | `OPENIMP_T30_BYPASS_GRAPH`, `OPENIMP_T23_BYPASS_GRAPH`, `OPENIMP_T41_BYPASS_GRAPH` | `SetISPBypass(DISABLE)` runs the vendor link rebuild with a RAW channel (T23/T41 with the driver parameter `isp_bypass_graph=1`); without it `DISABLE` is refused | off | user-facing |

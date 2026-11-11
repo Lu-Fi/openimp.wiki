@@ -136,7 +136,7 @@ Many `enable_*`, `ae_soft_*`, `awb_*`, `bcsh_*`, `ccm_*` parameters used while t
 | `t31_isr_enable` | T31 | masks source 16 (0644) | Same for T31 (105.6 to 90.6 IRQ/s at 30 fps); `0xffffffff` = stock. |
 | `t41_isr_enable` | T41 | array of 4 words (0644) | ISP IRQ enable words 0x40020, 0x40060, 0x400a0, 0x400b0; default: all but AF bit 6, all, LSC/BCSH frame-down bits 4+20, 0x3f (stock: all, all, all, 0x3f). |
 | `isp_osd` | T23 | 1 (0644) | Write the ISP-drawn OSD pictures into the MSCA every frame; `0` only stores the requests (switch the hardware drawing off). Read-only counters `osd_commits`, `osd_busy_skips`. |
-| `mdns_ref_hold` | T23 | 0 (0644) | Bit mask holding the 3D-denoise reference weights at maximum: bit 0 weights 0x799c/0x7a6c, bit 1 fake/mv weights, bit 2 ratio words. For a user of the reference plane (OpenIMP test pattern mode 5 on T23 sets 7 = bits 0 to 2, #340). 0 = unchanged behaviour, no cost. |
+| `mdns_ref_hold` | T23, T41 | 0 (0644) | Bit mask holding the 3D-denoise reference weights at maximum: bit 0 weights 0x799c/0x7a6c, bit 1 fake/mv weights, bit 2 ratio words. For a user of the reference plane (OpenIMP test pattern mode 5 on T23 sets 7 = bits 0 to 2, #340; on T41 only bit 0 exists: it holds the reference gate, weight limits, age weights and ramps at 0xff, #103). 0 = unchanged behaviour, no cost. |
 | `t41_vendor_ae` | T41 | 1 (0444) | Run the translated vendor AE per frame; `0` = safe AE controller (then `GetAeStatistics` keeps the raw-histogram reply). |
 | `t41_ae_roi_stats` | T41 | 1 (0644) | Copy the ROI-window AE statistics per frame; the face AE (`SetFaceAe`) meters them. `0` = the face AE has nothing to meter. |
 | `t41_proc_watch` | T41 | 1 (0444) | Report-only watcher for `/proc/jz/isp` entries. |
