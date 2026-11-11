@@ -29,6 +29,15 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 
 Status words such as "in branch, not yet in an aggregate" in the dated log are historic and describe the moment of writing. What RC1 contains is defined by the RC1 section below and its "Next" list.
 
+## 2026-11-10 to 2026-11-11: after RC3 (OpenIMP and open-tx-isp `next`, not released)
+
+- **T20/T10 AE (open-tx-isp, #267):** the compact AE keeps the sensor analog gain like the OEM (hysteresis, ISP digital gain carries the rest); picture brightness hunting on the T10 light box fell from ~1.3 to 0.65 Y (frame p-p), analog gain changes 98 -> 0. New module parameter `t20_ae_flip_guard` (default 1, beyond the vendor; 0 = vendor behaviour): holds a one-step flip of the IQ AE-correction curve until the exposure moved 1/16 stop (0.28 Y p-p, no exposure change). The default-on build is host-tested only.
+- **T20/T10 colour (open-tx-isp, #262):** with a manual or preset white balance the colour matrix follows the colour temperature of the gains like the OEM; picture saturation for presets 2/3/7 now 45.5 / 73.7 / 85.0 against vendor 44.5 / 71.7 / 83.2 (was 66.9 / 95.3 / 101.8). T10 shares the code, not device-tested there.
+- **T30:** `IMP_ISP_Tuning_SetDPStrength` works (calibration table 0x53 like the vendor, #269); `GetWDRAttr` is served by the driver (#270); many T30 matrix cells moved on the T30X lab camera (batches b53/b54: anti-flicker, DPC, crop/scaler, rate-control modes, OSD, privacy cover, libimp size, CPU load); AE/AWB in the lab scene vendor-equal. Open: #273 (`GetEVAttr` exposure), #274 (module size 747 KB vs 348 KB), #275 (CCM registers).
+- **T31 on kernel 7:** ALSA PCM backend for `IMP_AI`/`IMP_AO` when `/dev/dsp` is absent (#258, OpenIMP); sensor register access for mainline sensors in the V4L2 bridge, so the sensor test pattern works (#263); `t31_ipu` probe error path, IRQ check and register size (#261, #264).
+- **Audio (#266, OpenIMP):** the OSS2 capture driver of T10/T20/T21/T30/T31 no longer hands out 0.95 s of stale silence; the capture thread drops the run of cleared fragments (beyond the vendor library, 6.4 in [Beyond the Vendor](Beyond-the-Vendor)). Device-tested on T20 only.
+- **Matrix and status:** T32 and T33 now shown in the RC3 progress table; new section for the kernel driver port from the recovered vendor code (T32 525 of 1591 functions proven bit-exact on the host, not device-tested). Light-box reports for the T10 and T20 cameras (2026-11-10) are on the website.
+
 ## 2026-11-05 to 2026-11-07: RC3 gate green, T30 H.264/H.265 and first window, T40 vendor-equal picture, driver reviews, reset issues closed (OpenIMP and open-tx-isp `next`, released in RC3)
 
 - **RC3 gate green (2026-11-07):** 2017 of 2017 streamer-function cells work (T30 230/230), no open critical/high issue, RC3 milestone empty. Tag pending; draft release note `docs/releases/RC3.md` in OpenIMP. Matrix: T30 H.264 ✅ -> ✅+, T23 and T31 long-term stability ⚠️ -> ✅ (✅ 211 -> 212, ✅+ 78 -> 79, ⚠️ 2 -> 0). T30 API 286/350 works.
