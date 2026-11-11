@@ -2910,7 +2910,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest t21pass 2026-11-04 .24
 - **T23**: apitest t23pass 2026-11-04 .30
 - **T30**: apitest t30b28 2026-11-05 .231 (API round trip, no visible effect expected)
-- **T31**: apitest t31-mx 2026-11-11 .26 (open stack and vendor 1.1.6 ko + libimp on the same camera, same scene)
+- **T31**: apitest t31-323 2026-11-11 .26 (open stack + test module and vendor 1.1.6 ko + libimp, MDNS register reads per case, day + night)
 
 Used by: prudynt, raptor, timps.
 
@@ -5357,8 +5357,8 @@ The vendor library runs a callback thread fed by the ISP module (ioctl 0xc004543
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | · | · | ❌e |
+| · | · | · | · | · | · | · | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T41**: apitest 2026-11-02 .32 (Vanhua T55A T41 gc5603, runtime swap of open-tx-isp next + c30c00ff and a test libimp, case t41isp with APITEST_RISKY=1, dead-man armed): -1 with errno ENOTSUP, frames still flow ...
+- **T41**: apitest 2026-11-11 .32 (Vanhua T55A T41 gc5603, runtime swap of open-tx-isp claude/t41-320 and OpenIMP claude/t41-320 libimp, APITEST_CASES=rawvic_t41, #320): 250 callbacks in 10.00 s at 25 fps (250 expected), second call -4091, frames flow ...

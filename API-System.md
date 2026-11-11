@@ -1090,16 +1090,16 @@ Reads or sets the battery-backed RTC (`/dev/rtc0`). Month is 1 to 12 and the yea
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅? | ✅? | ✅? | ✅? | 🔧a | ✅? | ✅? | ✅? |
+| ✅? | ✅? | ✅? | ✅? | 🔧+ | ✅? | ✅? | ✅? |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: Secuplug SP1 (T10, jxh42) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#316)
-- **T20**: Wyze Cam v2 (T20X) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#306)
+- **T10**: QEMU 0.7.14 ingenic-t10 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s, past alarm refused (vendor arms it; vendor Raw2SUTime year and GetAlarm date differ, open lib correct) ...
+- **T20**: Wyze Cam v2 (T20X) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#306) | QEMU 0.7.14 ingenic-t20 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s ...
 - **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: no /dev/rtc0 (kernel without RTC_CLASS): GetTime/SetTime/GetAlarm/DisableAlarm/PollingAlarm -1 errno 2 with all three, same result ...
-- **T23**: apitest su 2026-11-11 T23 Tapo C500 (no /dev/rtc0): board and vendor T23 1.3.0 libsysutils both answer -1, same result; nohw Same on the Jooan A6M (2026-11-11): no /dev/rtc0, no ADC node, no /dev/aes or /dev/jz-des (#307).
-- **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
-- **T31**: Cinnado T31L 2026-11-11: no RTC/ADC driver on the board; board and vendor 1.1.6 libsysutils give the same N/A result (#309)
+- **T23**: apitest su 2026-11-11 T23 Tapo C500 (no /dev/rtc0): board and vendor T23 1.3.0 libsysutils both answer -1, same result; nohw | QEMU 0.7.14 ingenic-t23 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s ...
+- **T30**: QEMU 0.7.14 ingenic-t30 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s, past alarm refused (vendor arms it; vendor Raw2SUTime year and GetAlarm date differ, open lib correct) ...
+- **T31**: QEMU 0.7.14 ingenic-t31 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s, past alarm refused (vendor arms it; vendor Raw2SUTime year and GetAlarm date differ, open lib correct) ...
 - **T40**: apitest su 2026-11-11 (Eufy T40XP, t40-mx, #310): OpenIMP libimp vs vendor 1.3.1 libsysutils
 - **T41**: SU test 2026-11-11 on the Vanhua T41 test camera (gc5603, open-stack image) (#318): image libsysutils (neo-sysutils) and vendor T41 1.2.6 libsysutils (from /tmp, vendor libalog preloaded) give the same answer: -1 with errno ENOENT for GetTime, SetTime ...
 
@@ -1118,16 +1118,16 @@ Reads or sets the RTC alarm time.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅? | ✅? | ✅? | ✅? | 🔧a | ✅? | ✅? | ✅? |
+| ✅? | ✅? | ✅? | ✅? | 🔧+ | ✅? | ✅? | ✅? |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: Secuplug SP1 (T10, jxh42) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#316)
-- **T20**: Wyze Cam v2 (T20X) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#306)
+- **T10**: QEMU 0.7.14 ingenic-t10 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s, past alarm refused (vendor arms it; vendor Raw2SUTime year and GetAlarm date differ, open lib correct) ...
+- **T20**: Wyze Cam v2 (T20X) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#306) | QEMU 0.7.14 ingenic-t20 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s ...
 - **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: no /dev/rtc0 (kernel without RTC_CLASS): GetTime/SetTime/GetAlarm/DisableAlarm/PollingAlarm -1 errno 2 with all three, same result ...
-- **T23**: apitest su 2026-11-11 T23 Tapo C500 (no /dev/rtc0): board and vendor T23 1.3.0 libsysutils both answer -1, same result; nohw Same on the Jooan A6M (2026-11-11): no /dev/rtc0, no ADC node, no /dev/aes or /dev/jz-des (#307).
-- **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
-- **T31**: Cinnado T31L 2026-11-11: no RTC/ADC driver on the board; board and vendor 1.1.6 libsysutils give the same N/A result (#309)
+- **T23**: apitest su 2026-11-11 T23 Tapo C500 (no /dev/rtc0): board and vendor T23 1.3.0 libsysutils both answer -1, same result; nohw | QEMU 0.7.14 ingenic-t23 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s ...
+- **T30**: QEMU 0.7.14 ingenic-t30 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s, past alarm refused (vendor arms it; vendor Raw2SUTime year and GetAlarm date differ, open lib correct) ...
+- **T31**: QEMU 0.7.14 ingenic-t31 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s, past alarm refused (vendor arms it; vendor Raw2SUTime year and GetAlarm date differ, open lib correct) ...
 - **T40**: apitest su 2026-11-11 (Eufy T40XP, t40-mx, #310): OpenIMP libimp vs vendor 1.3.1 libsysutils
 - **T41**: SU test 2026-11-11 on the Vanhua T41 test camera (gc5603, open-stack image) (#318): image libsysutils (neo-sysutils) and vendor T41 1.2.6 libsysutils (from /tmp, vendor libalog preloaded) give the same answer: -1 with errno ENOENT for GetTime, SetTime ...
 
@@ -1147,16 +1147,16 @@ An armed alarm can wake or power the camera on boards that wire it up.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅? | ✅? | ✅? | ✅? | 🔧a | ✅? | ✅? | ✅? |
+| ✅? | ✅? | ✅? | ✅? | 🔧+ | ✅? | ✅? | ✅? |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: Secuplug SP1 (T10, jxh42) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#316)
-- **T20**: Wyze Cam v2 (T20X) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#306)
+- **T10**: QEMU 0.7.14 ingenic-t10 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s, past alarm refused (vendor arms it; vendor Raw2SUTime year and GetAlarm date differ, open lib correct) ...
+- **T20**: Wyze Cam v2 (T20X) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#306) | QEMU 0.7.14 ingenic-t20 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s ...
 - **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: no /dev/rtc0 (kernel without RTC_CLASS): GetTime/SetTime/GetAlarm/DisableAlarm/PollingAlarm -1 errno 2 with all three, same result ...
-- **T23**: apitest su 2026-11-11 T23 Tapo C500 (no /dev/rtc0): board and vendor T23 1.3.0 libsysutils both answer -1, same result; nohw Same on the Jooan A6M (2026-11-11): no /dev/rtc0, no ADC node, no /dev/aes or /dev/jz-des (#307).
-- **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
-- **T31**: Cinnado T31L 2026-11-11: no RTC/ADC driver on the board; board and vendor 1.1.6 libsysutils give the same N/A result (#309)
+- **T23**: apitest su 2026-11-11 T23 Tapo C500 (no /dev/rtc0): board and vendor T23 1.3.0 libsysutils both answer -1, same result; nohw | QEMU 0.7.14 ingenic-t23 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s ...
+- **T30**: QEMU 0.7.14 ingenic-t30 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s, past alarm refused (vendor arms it; vendor Raw2SUTime year and GetAlarm date differ, open lib correct) ...
+- **T31**: QEMU 0.7.14 ingenic-t31 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s, past alarm refused (vendor arms it; vendor Raw2SUTime year and GetAlarm date differ, open lib correct) ...
 - **T40**: apitest su 2026-11-11 (Eufy T40XP, t40-mx, #310): OpenIMP libimp vs vendor 1.3.1 libsysutils
 - **T41**: SU test 2026-11-11 on the Vanhua T41 test camera (gc5603, open-stack image) (#318): image libsysutils (neo-sysutils) and vendor T41 1.2.6 libsysutils (from /tmp, vendor libalog preloaded) give the same answer: -1 with errno ENOENT for GetTime, SetTime ...
 
@@ -1174,16 +1174,16 @@ Switches the RTC alarm interrupt off.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅? | ✅? | ✅? | ✅? | 🔧a | ✅? | ✅? | ✅? |
+| ✅? | ✅? | ✅? | ✅? | 🔧+ | ✅? | ✅? | ✅? |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: Secuplug SP1 (T10, jxh42) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#316)
-- **T20**: Wyze Cam v2 (T20X) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#306)
+- **T10**: QEMU 0.7.14 ingenic-t10 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s, past alarm refused (vendor arms it; vendor Raw2SUTime year and GetAlarm date differ, open lib correct) ...
+- **T20**: Wyze Cam v2 (T20X) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#306) | QEMU 0.7.14 ingenic-t20 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s ...
 - **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: no /dev/rtc0 (kernel without RTC_CLASS): GetTime/SetTime/GetAlarm/DisableAlarm/PollingAlarm -1 errno 2 with all three, same result ...
-- **T23**: apitest su 2026-11-11 T23 Tapo C500 (no /dev/rtc0): board and vendor T23 1.3.0 libsysutils both answer -1, same result; nohw Same on the Jooan A6M (2026-11-11): no /dev/rtc0, no ADC node, no /dev/aes or /dev/jz-des (#307).
-- **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
-- **T31**: Cinnado T31L 2026-11-11: no RTC/ADC driver on the board; board and vendor 1.1.6 libsysutils give the same N/A result (#309)
+- **T23**: apitest su 2026-11-11 T23 Tapo C500 (no /dev/rtc0): board and vendor T23 1.3.0 libsysutils both answer -1, same result; nohw | QEMU 0.7.14 ingenic-t23 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s ...
+- **T30**: QEMU 0.7.14 ingenic-t30 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s, past alarm refused (vendor arms it; vendor Raw2SUTime year and GetAlarm date differ, open lib correct) ...
+- **T31**: QEMU 0.7.14 ingenic-t31 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s, past alarm refused (vendor arms it; vendor Raw2SUTime year and GetAlarm date differ, open lib correct) ...
 - **T40**: apitest su 2026-11-11 (Eufy T40XP, t40-mx, #310): OpenIMP libimp vs vendor 1.3.1 libsysutils
 - **T41**: SU test 2026-11-11 on the Vanhua T41 test camera (gc5603, open-stack image) (#318): image libsysutils (neo-sysutils) and vendor T41 1.2.6 libsysutils (from /tmp, vendor libalog preloaded) give the same answer: -1 with errno ENOENT for GetTime, SetTime ...
 
@@ -1201,16 +1201,16 @@ Waits up to `timeoutMsec` for the RTC alarm.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅? | ✅? | ✅? | ✅? | 🔧a | ✅? | ✅? | ✅? |
+| ✅? | ✅? | ✅? | ✅? | 🔧+ | ✅? | ✅? | ✅? |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: Secuplug SP1 (T10, jxh42) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#316)
-- **T20**: Wyze Cam v2 (T20X) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#306)
+- **T10**: QEMU 0.7.14 ingenic-t10 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s, past alarm refused (vendor arms it; vendor Raw2SUTime year and GetAlarm date differ, open lib correct) ...
+- **T20**: Wyze Cam v2 (T20X) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#306) | QEMU 0.7.14 ingenic-t20 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s ...
 - **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: no /dev/rtc0 (kernel without RTC_CLASS): GetTime/SetTime/GetAlarm/DisableAlarm/PollingAlarm -1 errno 2 with all three, same result ...
-- **T23**: apitest su 2026-11-11 T23 Tapo C500 (no /dev/rtc0): board and vendor T23 1.3.0 libsysutils both answer -1, same result; nohw Same on the Jooan A6M (2026-11-11): no /dev/rtc0, no ADC node, no /dev/aes or /dev/jz-des (#307).
-- **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
-- **T31**: Cinnado T31L 2026-11-11: no RTC/ADC driver on the board; board and vendor 1.1.6 libsysutils give the same N/A result (#309)
+- **T23**: apitest su 2026-11-11 T23 Tapo C500 (no /dev/rtc0): board and vendor T23 1.3.0 libsysutils both answer -1, same result; nohw | QEMU 0.7.14 ingenic-t23 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s ...
+- **T30**: QEMU 0.7.14 ingenic-t30 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s, past alarm refused (vendor arms it; vendor Raw2SUTime year and GetAlarm date differ, open lib correct) ...
+- **T31**: QEMU 0.7.14 ingenic-t31 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s, past alarm refused (vendor arms it; vendor Raw2SUTime year and GetAlarm date differ, open lib correct) ...
 - **T40**: apitest su 2026-11-11 (Eufy T40XP, t40-mx, #310): OpenIMP libimp vs vendor 1.3.1 libsysutils
 - **T41**: SU test 2026-11-11 on the Vanhua T41 test camera (gc5603, open-stack image) (#318): image libsysutils (neo-sysutils) and vendor T41 1.2.6 libsysutils (from /tmp, vendor libalog preloaded) give the same answer: -1 with errno ENOENT for GetTime, SetTime ...
 
@@ -1298,16 +1298,16 @@ Closes the channel nodes.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅? | ✅? | ✅? | ✅? | 🔧a | ✅? | ✅? | ✅? |
+| ✅? | ✅? | ✅? | ✅? | 🔧+ | ✅? | ✅? | ✅? |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: Secuplug SP1 (T10, jxh42) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#316)
-- **T20**: Wyze Cam v2 (T20X) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#306)
-- **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: no ADC node (kernel without SADC aux): SU_ADC_Init -1 errno 2 with all three, same result; nohw
-- **T23**: apitest su 2026-11-11 T23 Tapo C500 (no ADC node): SU_ADC_Init -1 with board and vendor T23 1.3.0 libsysutils, same result; nohw Same on the Jooan A6M (2026-11-11): no /dev/rtc0, no ADC node, no /dev/aes or /dev/jz-des (#307).
-- **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
-- **T31**: Cinnado T31L 2026-11-11: no RTC/ADC driver on the board; board and vendor 1.1.6 libsysutils give the same N/A result (#309)
+- **T10**: QEMU 0.7.14 ingenic-t10 (#327, 2026-11-11): Init/Enable/GetChnValue (3559)/Disable/Exit PASS, image libsysutils vs vendor T10 libsysutils in the same guest: vendor-equal or better; the test boards have no such node (board lacks the hardware, apitest N/A)
+- **T20**: Wyze Cam v2 (T20X) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#306) | QEMU 0.7.14 ingenic-t20 (#327, 2026-11-11): Init/Enable/GetChnValue (3559)/Disable/Exit PASS ...
+- **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: no ADC node (kernel without SADC aux): SU_ADC_Init -1 errno 2 with all three, same result; nohw | QEMU 0.7.14 ingenic-t21 (#327 ...
+- **T23**: apitest su 2026-11-11 T23 Tapo C500 (no ADC node): SU_ADC_Init -1 with board and vendor T23 1.3.0 libsysutils, same result; nohw | QEMU 0.7.14 ingenic-t23 (#327, 2026-11-11): Init/Enable/GetChnValue (3559)/Disable/Exit PASS ...
+- **T30**: QEMU 0.7.14 ingenic-t30 (#327, 2026-11-11): Init/Enable/GetChnValue (3559)/Disable/Exit PASS, image libsysutils vs vendor T30 libsysutils in the same guest: vendor-equal or better; no T30 camera
+- **T31**: QEMU 0.7.14 ingenic-t31 (#327, 2026-11-11): Init/Enable/GetChnValue (3559)/Disable/Exit PASS, image libsysutils vs vendor T31 libsysutils in the same guest: vendor-equal or better; the test boards have no such node (board lacks the hardware, apitest N/A)
 - **T40**: apitest su 2026-11-11 (Eufy T40XP, t40-mx, #310): OpenIMP libimp vs vendor 1.3.1 libsysutils
 - **T41**: SU test 2026-11-11 on the Vanhua T41 test camera (gc5603, open-stack image) (#318): image libsysutils (neo-sysutils) and vendor T41 1.2.6 libsysutils (from /tmp, vendor libalog preloaded) give the same answer: Init -1 ENOENT ...
 
@@ -1325,16 +1325,16 @@ Switches an ADC channel on (0 to 5).
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅? | ✅? | ✅? | ✅? | 🔧a | ✅? | ✅? | ✅? |
+| ✅? | ✅? | ✅? | ✅? | 🔧+ | ✅? | ✅? | ✅? |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: Secuplug SP1 (T10, jxh42) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#316)
-- **T20**: Wyze Cam v2 (T20X) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#306)
-- **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: no ADC node (kernel without SADC aux): SU_ADC_Init -1 errno 2 with all three, same result; nohw
-- **T23**: apitest su 2026-11-11 T23 Tapo C500 (no ADC node): SU_ADC_Init -1 with board and vendor T23 1.3.0 libsysutils, same result; nohw Same on the Jooan A6M (2026-11-11): no /dev/rtc0, no ADC node, no /dev/aes or /dev/jz-des (#307).
-- **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
-- **T31**: Cinnado T31L 2026-11-11: no RTC/ADC driver on the board; board and vendor 1.1.6 libsysutils give the same N/A result (#309)
+- **T10**: QEMU 0.7.14 ingenic-t10 (#327, 2026-11-11): Init/Enable/GetChnValue (3559)/Disable/Exit PASS, image libsysutils vs vendor T10 libsysutils in the same guest: vendor-equal or better; the test boards have no such node (board lacks the hardware, apitest N/A)
+- **T20**: Wyze Cam v2 (T20X) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#306) | QEMU 0.7.14 ingenic-t20 (#327, 2026-11-11): Init/Enable/GetChnValue (3559)/Disable/Exit PASS ...
+- **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: no ADC node (kernel without SADC aux): SU_ADC_Init -1 errno 2 with all three, same result; nohw | QEMU 0.7.14 ingenic-t21 (#327 ...
+- **T23**: apitest su 2026-11-11 T23 Tapo C500 (no ADC node): SU_ADC_Init -1 with board and vendor T23 1.3.0 libsysutils, same result; nohw | QEMU 0.7.14 ingenic-t23 (#327, 2026-11-11): Init/Enable/GetChnValue (3559)/Disable/Exit PASS ...
+- **T30**: QEMU 0.7.14 ingenic-t30 (#327, 2026-11-11): Init/Enable/GetChnValue (3559)/Disable/Exit PASS, image libsysutils vs vendor T30 libsysutils in the same guest: vendor-equal or better; no T30 camera
+- **T31**: QEMU 0.7.14 ingenic-t31 (#327, 2026-11-11): Init/Enable/GetChnValue (3559)/Disable/Exit PASS, image libsysutils vs vendor T31 libsysutils in the same guest: vendor-equal or better; the test boards have no such node (board lacks the hardware, apitest N/A)
 - **T40**: apitest su 2026-11-11 (Eufy T40XP, t40-mx, #310): OpenIMP libimp vs vendor 1.3.1 libsysutils
 - **T41**: SU test 2026-11-11 on the Vanhua T41 test camera (gc5603, open-stack image) (#318): image libsysutils (neo-sysutils) and vendor T41 1.2.6 libsysutils (from /tmp, vendor libalog preloaded) give the same answer: Init -1 ENOENT ...
 
@@ -1352,16 +1352,16 @@ Switches an ADC channel off.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅? | ✅? | ✅? | ✅? | 🔧a | ✅? | ✅? | ✅? |
+| ✅? | ✅? | ✅? | ✅? | 🔧+ | ✅? | ✅? | ✅? |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: Secuplug SP1 (T10, jxh42) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#316)
-- **T20**: Wyze Cam v2 (T20X) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#306)
-- **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: no ADC node (kernel without SADC aux): SU_ADC_Init -1 errno 2 with all three, same result; nohw
-- **T23**: apitest su 2026-11-11 T23 Tapo C500 (no ADC node): SU_ADC_Init -1 with board and vendor T23 1.3.0 libsysutils, same result; nohw Same on the Jooan A6M (2026-11-11): no /dev/rtc0, no ADC node, no /dev/aes or /dev/jz-des (#307).
-- **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
-- **T31**: Cinnado T31L 2026-11-11: no RTC/ADC driver on the board; board and vendor 1.1.6 libsysutils give the same N/A result (#309)
+- **T10**: QEMU 0.7.14 ingenic-t10 (#327, 2026-11-11): Init/Enable/GetChnValue (3559)/Disable/Exit PASS, image libsysutils vs vendor T10 libsysutils in the same guest: vendor-equal or better; the test boards have no such node (board lacks the hardware, apitest N/A)
+- **T20**: Wyze Cam v2 (T20X) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#306) | QEMU 0.7.14 ingenic-t20 (#327, 2026-11-11): Init/Enable/GetChnValue (3559)/Disable/Exit PASS ...
+- **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: no ADC node (kernel without SADC aux): SU_ADC_Init -1 errno 2 with all three, same result; nohw | QEMU 0.7.14 ingenic-t21 (#327 ...
+- **T23**: apitest su 2026-11-11 T23 Tapo C500 (no ADC node): SU_ADC_Init -1 with board and vendor T23 1.3.0 libsysutils, same result; nohw | QEMU 0.7.14 ingenic-t23 (#327, 2026-11-11): Init/Enable/GetChnValue (3559)/Disable/Exit PASS ...
+- **T30**: QEMU 0.7.14 ingenic-t30 (#327, 2026-11-11): Init/Enable/GetChnValue (3559)/Disable/Exit PASS, image libsysutils vs vendor T30 libsysutils in the same guest: vendor-equal or better; no T30 camera
+- **T31**: QEMU 0.7.14 ingenic-t31 (#327, 2026-11-11): Init/Enable/GetChnValue (3559)/Disable/Exit PASS, image libsysutils vs vendor T31 libsysutils in the same guest: vendor-equal or better; the test boards have no such node (board lacks the hardware, apitest N/A)
 - **T40**: apitest su 2026-11-11 (Eufy T40XP, t40-mx, #310): OpenIMP libimp vs vendor 1.3.1 libsysutils
 - **T41**: SU test 2026-11-11 on the Vanhua T41 test camera (gc5603, open-stack image) (#318): image libsysutils (neo-sysutils) and vendor T41 1.2.6 libsysutils (from /tmp, vendor libalog preloaded) give the same answer: Init -1 ENOENT ...
 
@@ -1379,16 +1379,16 @@ Reads the current value of an ADC channel.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅? | ✅? | ✅? | ✅? | 🔧a | ✅? | ✅? | ✅? |
+| ✅? | ✅? | ✅? | ✅? | 🔧+ | ✅? | ✅? | ✅? |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: Secuplug SP1 (T10, jxh42) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#316)
-- **T20**: Wyze Cam v2 (T20X) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#306)
-- **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: no ADC node (kernel without SADC aux): SU_ADC_Init -1 errno 2 with all three, same result; nohw
-- **T23**: apitest su 2026-11-11 T23 Tapo C500 (no ADC node): SU_ADC_Init -1 with board and vendor T23 1.3.0 libsysutils, same result; nohw Same on the Jooan A6M (2026-11-11): no /dev/rtc0, no ADC node, no /dev/aes or /dev/jz-des (#307).
-- **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
-- **T31**: Cinnado T31L 2026-11-11: no RTC/ADC driver on the board; board and vendor 1.1.6 libsysutils give the same N/A result (#309)
+- **T10**: QEMU 0.7.14 ingenic-t10 (#327, 2026-11-11): Init/Enable/GetChnValue (3559)/Disable/Exit PASS, image libsysutils vs vendor T10 libsysutils in the same guest: vendor-equal or better; the test boards have no such node (board lacks the hardware, apitest N/A)
+- **T20**: Wyze Cam v2 (T20X) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#306) | QEMU 0.7.14 ingenic-t20 (#327, 2026-11-11): Init/Enable/GetChnValue (3559)/Disable/Exit PASS ...
+- **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: no ADC node (kernel without SADC aux): SU_ADC_Init -1 errno 2 with all three, same result; nohw | QEMU 0.7.14 ingenic-t21 (#327 ...
+- **T23**: apitest su 2026-11-11 T23 Tapo C500 (no ADC node): SU_ADC_Init -1 with board and vendor T23 1.3.0 libsysutils, same result; nohw | QEMU 0.7.14 ingenic-t23 (#327, 2026-11-11): Init/Enable/GetChnValue (3559)/Disable/Exit PASS ...
+- **T30**: QEMU 0.7.14 ingenic-t30 (#327, 2026-11-11): Init/Enable/GetChnValue (3559)/Disable/Exit PASS, image libsysutils vs vendor T30 libsysutils in the same guest: vendor-equal or better; no T30 camera
+- **T31**: QEMU 0.7.14 ingenic-t31 (#327, 2026-11-11): Init/Enable/GetChnValue (3559)/Disable/Exit PASS, image libsysutils vs vendor T31 libsysutils in the same guest: vendor-equal or better; the test boards have no such node (board lacks the hardware, apitest N/A)
 - **T40**: apitest su 2026-11-11 (Eufy T40XP, t40-mx, #310): OpenIMP libimp vs vendor 1.3.1 libsysutils
 - **T41**: SU test 2026-11-11 on the Vanhua T41 test camera (gc5603, open-stack image) (#318): image libsysutils (neo-sysutils) and vendor T41 1.2.6 libsysutils (from /tmp, vendor libalog preloaded) give the same answer: Init -1 ENOENT ...
 
@@ -1502,15 +1502,16 @@ The vendor library answers -1 as well on a kernel without `/dev/aes` and `/dev/j
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅? | ✅? | ✅? | ✅? | 🔧a | 🔧a | ✅? | ✅? |
+| ✅? | ✅? | ✅? | ✅? | 🔧a | ✅? | ✅? | ✅? |
 
 Tested (tool, date, camera, what was checked):
 
-- **T10**: Secuplug SP1 (T10, jxh42) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#316)
+- **T10**: QEMU 0.7.14 ingenic-t10 (#327, 2026-11-11): AES device opened, handle created/destroyed, closed, image libsysutils vs vendor T10 libsysutils in the same guest: vendor-equal or better; the test boards have no /dev/aes
 - **T20**: Wyze Cam v2 (T20X) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#306)
 - **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: no /dev/aes, /dev/jz-des (kernel without JZ_AES, jz-aes.ko shipped but not usable): SU_CIPHER_Init -11 errno 2 with all three ...
 - **T23**: apitest su 2026-11-11 T23 Tapo C500 (no /dev/aes, no jz-des node): board and vendor lib lack the engine, same result; nohw Same on the Jooan A6M (2026-11-11): no /dev/rtc0, no ADC node, no /dev/aes or /dev/jz-des (#307).
 - **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
+- **T31**: QEMU 0.7.14 ingenic-t31 (#327, 2026-11-11): AES device opened, handle created/destroyed, closed, image libsysutils vs vendor T31 libsysutils in the same guest: vendor-equal or better; the test boards have no /dev/aes
 - **T40**: apitest su 2026-11-11 (Eufy T40XP, t40-mx, #310): OpenIMP libimp vs vendor 1.3.1 libsysutils
 - **T41**: SU test 2026-11-11 on the Vanhua T41 test camera (gc5603, open-stack image) (#318): image libsysutils (neo-sysutils) and vendor T41 1.2.6 libsysutils (from /tmp ...
 

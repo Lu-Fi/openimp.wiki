@@ -158,6 +158,8 @@ Many `enable_*`, `ae_soft_*`, `awb_*`, `bcsh_*`, `ccm_*` parameters used while t
 | `t40_gamma_ev` | T40 | 1 (0644) | OEM gamma EV follow-up from the bin strength nodes (#204); `0` = fixed bin curve. Read-only `t40_gamma_ev_str`, `t40_gamma_ev_writes`. A no-op on sc830ai; on 7 of 37 shipped T40 bins it changes the picture with the exposure (vendor behaviour). |
 | `cdns_thresh` | T40 | **256** (was 65536; bring-up builds only, 0644) | Chroma NR repack threshold, now the OEM `gain_thres` (#213). |
 | `source_awb_lum_th` | T23 | 1 (0644) | Rewrite the AWB luminance threshold (0xb038) from the AE mean on every AWB interrupt like stock (#231 L3); `0` = the fixed start value. Counters `awb_lum_th_runs`, `awb_lum_th_last` (0444). |
+| `source_awb_hlil_interval` | T23 | 1 (0644) | Run the HLIL AWB on every N-th AWB statistics interrupt. Default 1 = every interrupt like stock (#233, 2026-11-11; first convergence 0.59 -> 0.35 s); 4 = the old cadence for A/B runs. |
+| `t41_raw_ring` | T41 | 0 (0644) | Serve the RAW ring controls 0x80000a7 / 0x80000a8 (`IMP_ISP_RAW_RwControl`). Off by default (the controls answer -4090): the ring resets the board after the first RDMA start (#320). The VIC frame-done callback does not depend on it. A ring left enabled is stopped on release of the tuning fd. |
 | `warn_stack` | T21 | 0 (0644) | `1` restores the vendor `dump_stack()` after every level >= 2 ISP message (extra: off by default). |
 | `t20_trace`, `t10_runtime_trace` / `t20_runtime_trace`, `t20_trace_events` | T10, T20 | not built (since 2026-11-06) | Bring-up traces, only with `TX_ISP_TRACE=y`; the 3.10 kernel refuses an unknown parameter, so remove them from load scripts. |
 
