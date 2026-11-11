@@ -66,6 +66,10 @@ Every new apitest case runs in QEMU of its SoC before it goes to a camera (rule 
 - No audio playback tests (speaker, echo cancellation) on shared test cameras without explicit agreement.
 - Flash only complete OTA images.
 
+## QEMU scene AE/AWB test (no camera)
+
+`tools/qemu/gen_scenes.sh` makes short synthetic clips (static grey, brightness ramps, dark-to-bright step, warm-to-cool tint) that QEMU 0.7.14 plays as the video sensor input. `tools/qemu/scene_ae_test.sh <t31|t20|t20j> <clip|all>` boots the matching image, samples exposure, gains, ISP EV, white-balance gains, colour temperature and running mode from inside the guest, and `tools/qemu/ae_analyze.py` checks convergence time, steady state, overshoot, exposure direction against the scene and AWB direction under the tint (exit 1 on a failed check). Limit: QEMU turns exposure into picture brightness only for some sensor models (jxf22, gc2053, sc4236, os02g10, os08c10, cv2005), so with the other models (T31 sc2336, T20 jxf23) the AE loop stays open and only the exposure is judged. The test found that the T20 white balance never ran with the jxf22 IQ bin (#353, fixed).
+
 ## QEMU crash bench (no camera)
 
 The `ingenic-txx` branch of [gtxaspec/qemu](https://github.com/gtxaspec/qemu) models T10, T20, T21, T23, T31, T40 and T41 (`-M ingenic-<soc>`). A camera flash image (a copy: QEMU writes the flash) boots unchanged, the sensor is a modelled device on the board's I2C bus, modules load and the streamer starts on all seven; the AVPU encoder runs on the host CPU. The ISP is a register-file model with synthetic colour-bar frames (no 3A statistics), so it is for oops, hang and reload tests, not for picture quality or timing. It found the T40 `rmmod` oops, the T40 ISR slot-index crash and the pending-interrupt storm on reload (T31/T23/T21). Details and the per-SoC table: `docs/QEMU_TESTING.md` in open-tx-isp.

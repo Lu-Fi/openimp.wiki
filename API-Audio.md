@@ -1172,6 +1172,9 @@ Tested (tool, date, camera, what was checked):
 
 Used by: prudynt, raptor, timps.
 
+**Difference from the vendor library:** 
+See [Beyond the Vendor](Beyond-the-Vendor): [Extensions an application can use or detect](Beyond-the-Vendor#extensions-an-application-can-use-or-detect).
+
 ### IMP_AO_PauseChn
 
 ```c
