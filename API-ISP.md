@@ -122,7 +122,7 @@ See also: [`IMP_ISP_Open`](#imp_isp_open)
 ### IMP_ISP_AddSensor
 
 ```c
-int IMP_ISP_AddSensor(IMPSensorInfo *pinfo);
+int IMP_ISP_AddSensor(IMPVI_NUM num, IMPSensorInfo *info);
 ```
 
 Registers a sensor with the ISP driver and selects it. The `IMPSensorInfo` structure names the sensor and its control bus.
@@ -157,7 +157,7 @@ See also: [`IMP_ISP_EnableSensor`](#imp_isp_enablesensor), [`IMP_ISP_DelSensor`]
 ### IMP_ISP_DelSensor
 
 ```c
-int IMP_ISP_DelSensor(IMPSensorInfo *pinfo);
+int IMP_ISP_DelSensor(IMPVI_NUM num, IMPSensorInfo *info);
 ```
 
 Unregisters the sensor from the ISP driver and releases the buffers the library kept for it. The sensor has to be disabled first.
@@ -188,7 +188,7 @@ See also: [`IMP_ISP_AddSensor`](#imp_isp_addsensor)
 ### IMP_ISP_EnableSensor
 
 ```c
-int IMP_ISP_EnableSensor(void);
+int IMP_ISP_EnableSensor(IMPVI_NUM num, IMPSensorInfo *info);
 ```
 
 Starts the registered sensor and links it into the ISP data path.
@@ -222,7 +222,7 @@ See also: [`IMP_ISP_DisableSensor`](#imp_isp_disablesensor)
 ### IMP_ISP_DisableSensor
 
 ```c
-int IMP_ISP_DisableSensor(void);
+int IMP_ISP_DisableSensor(IMPVI_NUM num);
 ```
 
 Stops the sensor and unlinks it from the ISP data path.
@@ -411,7 +411,7 @@ Used by: raptor.
 
 ```c
 /* IMP_ISP_GetDefaultBinPath: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
-/* IMP_ISP_SetDefaultBinPath: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+int IMP_ISP_SetDefaultBinPath(IMPVI_NUM num, IMPISPDefaultBinAttr *attr);
 ```
 
 Sets or reads the path of the ISP tuning binary (`.bin`) loaded at start-up.
@@ -442,7 +442,7 @@ Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_
 ### IMP_ISP_Tuning_SwitchBin
 
 ```c
-/* IMP_ISP_Tuning_SwitchBin: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+int IMP_ISP_Tuning_SwitchBin(IMPVI_NUM num, IMPISPBinAttr *attr);
 ```
 
 Switches the ISP tuning binary while running: with `enable` 1 it loads the file named in `bname`, with 0 it returns to the sensor's default bin.
@@ -550,7 +550,7 @@ A manual mode setting stops the auto exposure; set the mode back to auto to resu
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧a | ✅ | · | · |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | · | · |
 
 Tested (tool, date, camera, what was checked):
 
@@ -558,7 +558,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest expr 2026-10-27 .107 (#130): 240 lines read back 240, Y 122 -> 191 (30 -> 240 lines); 10000 us -> 338 lines; AUTO restores (beyond vendor SDK)
 - **T21**: apitest rc3-cases 2026-10-27 .24
 - **T23**: apitest rc3gaps2 2026-10-27 .30
-- **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
+- **T30**: b53t T30X lab 2026-11-10 (b53/b54)
 - **T31**: apitest agg47 2026-10-26 .26
 
 Used by: raptor.
@@ -995,11 +995,12 @@ Value control 0x8000022 of the ISP driver, as in the vendor T20, T21 and T30 lib
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅rt | ✅ | ✅ | · | 🔧h | · | · | · |
+| ✅rt | ✅ | ✅ | · | ✅ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest apitest-cov 2026-10-27 .31 (API round trip, no visible effect expected)
+- **T30**: b53t T30X lab 2026-11-10 (b53/b54)
 
 ### IMP_ISP_Tuning_Get/SetAeMin
 
@@ -1222,11 +1223,12 @@ Only on T23 and T31. On the other T-series SoCs use `SetIntegrationTime` in mode
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | ✅rt | · | 🔧a | · | · |
+| · | · | · | ✅rt | · | ✅ | · | · |
 
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest t23pass 2026-11-04 .30
+- **T31**: apitest t31-mx 2026-11-11 .26 (open stack and vendor 1.1.6 ko + libimp on the same camera, same scene)
 
 Used by: prudynt, timps.
 
@@ -1869,12 +1871,13 @@ Both gains travel in one 32-bit control value (`rgain << 16 | bgain`, control 0x
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅rt | ✅rt | · | · | 🔧h | · | · | · |
+| ✅rt | ✅rt | · | · | ✅ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest agg47-cases 2026-10-26 .31 (API round trip, no visible effect expected)
 - **T20**: apitest agg47-cases 2026-10-26 .107 (API round trip, no visible effect expected)
+- **T30**: b53t T30X lab 2026-11-10 (b53/b54)
 
 ### IMP_ISP_Tuning_AwbSync
 
@@ -2542,13 +2545,14 @@ The percentage is scaled to the driver's 0 to 255 range (percent times 128 / 100
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | · | 🔧h | · | · | · |
+| ✅ | ✅ | ✅ | · | ✅ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg47 2026-10-26 .107
 - **T21**: apitest agg47 2026-10-26 .24
+- **T30**: b53t T30X lab 2026-11-10 (b53/b54)
 
 ### IMP_ISP_Tuning_Get/SetDPC_Strength
 
@@ -2897,7 +2901,7 @@ On T20 the strength is scaled to a percentage of the table (capped at 200 percen
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅rt | ✅rt | 🔧a | · | · |
+| ✅ | ✅ | ✅ | ✅rt | ✅rt | ✅ | · | · |
 
 Tested (tool, date, camera, what was checked):
 
@@ -2906,6 +2910,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest t21pass 2026-11-04 .24
 - **T23**: apitest t23pass 2026-11-04 .30
 - **T30**: apitest t30b28 2026-11-05 .231 (API round trip, no visible effect expected)
+- **T31**: apitest t31-mx 2026-11-11 .26 (open stack and vendor 1.1.6 ko + libimp on the same camera, same scene)
 
 Used by: prudynt, raptor, timps.
 
@@ -2971,8 +2976,8 @@ Tested (tool, date, camera, what was checked):
 ### IMP_ISP_Tuning_Get/SetISPRunningMode
 
 ```c
-int IMP_ISP_Tuning_GetISPRunningMode(IMPISPRunningMode *pmode);
-int IMP_ISP_Tuning_SetISPRunningMode(IMPISPRunningMode mode);
+int IMP_ISP_Tuning_GetISPRunningMode(IMPVI_NUM num, IMPISPRunningMode *pmode);
+int IMP_ISP_Tuning_SetISPRunningMode(IMPVI_NUM num, IMPISPRunningMode *mode);
 ```
 
 Switches the ISP between day mode and night mode, or reads the mode.
@@ -3181,7 +3186,7 @@ Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_
 ### IMP_ISP_StartNightMode
 
 ```c
-/* IMP_ISP_StartNightMode: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+int IMP_ISP_StartNightMode(IMPVI_NUM num);
 ```
 
 Starts the sensor in night mode: call it after `IMP_ISP_Open` and before `IMP_ISP_AddSensor`, so the first frames already use the night settings.
@@ -3581,12 +3586,13 @@ The library remembers the last mode. Set returns 0 without a driver call when th
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | · | · | 🔧h | · | · | · |
+| ✅ | ✅ | · | · | ✅rt | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest t10wrench 2026-11-03 .31
 - **T20**: apitest agg47 2026-10-26 .107
+- **T30**: b53t T30X lab 2026-11-10 (b53/b54) (API round trip)
 
 ### IMP_ISP_Tuning_Get/SetWdrOutputMode
 
@@ -4899,7 +4905,11 @@ Captures one raw frame of sensor `num` into a buffer that the library allocates 
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | · | 🔧h | · |
+| · | · | · | · | · | · | ✅ | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T40**: apitest t40dev 400/2000/2000000 2026-11-11 (Eufy T40XP, t40-mx, #310): OpenIMP on tx_isp_t40 vs vendor 1.3.1 libimp on the vendor module, QEMU T40 first
 
 ### IMP_ISP_Tuning_Get/SetHLDCAttr
 

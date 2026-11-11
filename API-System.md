@@ -1090,12 +1090,18 @@ Reads or sets the battery-backed RTC (`/dev/rtc0`). Month is 1 to 12 and the yea
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧h | 🔧a |
+| ✅? | ✅? | ✅? | ✅? | 🔧a | ✅? | ✅? | ✅? |
 
 Tested (tool, date, camera, what was checked):
 
+- **T10**: Secuplug SP1 (T10, jxh42) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#316)
+- **T20**: Wyze Cam v2 (T20X) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#306)
+- **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: no /dev/rtc0 (kernel without RTC_CLASS): GetTime/SetTime/GetAlarm/DisableAlarm/PollingAlarm -1 errno 2 with all three, same result ...
+- **T23**: apitest su 2026-11-11 T23 Tapo C500 (no /dev/rtc0): board and vendor T23 1.3.0 libsysutils both answer -1, same result; nohw Same on the Jooan A6M (2026-11-11): no /dev/rtc0, no ADC node, no /dev/aes or /dev/jz-des (#307).
 - **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
-- **T40**: host test tests/core/su_sysutils_test.c (fake ioctl and temp files, 2026-10-31); ported from the vendor libsysutils 1.3.1 disassembly; no camera run yet (the Eufy .184 may have no RTC / ADC / gpio_keys / LED, apitest reports N/A there)
+- **T31**: Cinnado T31L 2026-11-11: no RTC/ADC driver on the board; board and vendor 1.1.6 libsysutils give the same N/A result (#309)
+- **T40**: apitest su 2026-11-11 (Eufy T40XP, t40-mx, #310): OpenIMP libimp vs vendor 1.3.1 libsysutils
+- **T41**: SU test 2026-11-11 on the Vanhua T41 test camera (gc5603, open-stack image) (#318): image libsysutils (neo-sysutils) and vendor T41 1.2.6 libsysutils (from /tmp, vendor libalog preloaded) give the same answer: -1 with errno ENOENT for GetTime, SetTime ...
 
 ### SU_Base_Get/SetAlarm
 
@@ -1112,12 +1118,18 @@ Reads or sets the RTC alarm time.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧h | 🔧a |
+| ✅? | ✅? | ✅? | ✅? | 🔧a | ✅? | ✅? | ✅? |
 
 Tested (tool, date, camera, what was checked):
 
+- **T10**: Secuplug SP1 (T10, jxh42) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#316)
+- **T20**: Wyze Cam v2 (T20X) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#306)
+- **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: no /dev/rtc0 (kernel without RTC_CLASS): GetTime/SetTime/GetAlarm/DisableAlarm/PollingAlarm -1 errno 2 with all three, same result ...
+- **T23**: apitest su 2026-11-11 T23 Tapo C500 (no /dev/rtc0): board and vendor T23 1.3.0 libsysutils both answer -1, same result; nohw Same on the Jooan A6M (2026-11-11): no /dev/rtc0, no ADC node, no /dev/aes or /dev/jz-des (#307).
 - **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
-- **T40**: host test tests/core/su_sysutils_test.c (fake ioctl and temp files, 2026-10-31); ported from the vendor libsysutils 1.3.1 disassembly; no camera run yet (the Eufy .184 may have no RTC / ADC / gpio_keys / LED, apitest reports N/A there)
+- **T31**: Cinnado T31L 2026-11-11: no RTC/ADC driver on the board; board and vendor 1.1.6 libsysutils give the same N/A result (#309)
+- **T40**: apitest su 2026-11-11 (Eufy T40XP, t40-mx, #310): OpenIMP libimp vs vendor 1.3.1 libsysutils
+- **T41**: SU test 2026-11-11 on the Vanhua T41 test camera (gc5603, open-stack image) (#318): image libsysutils (neo-sysutils) and vendor T41 1.2.6 libsysutils (from /tmp, vendor libalog preloaded) give the same answer: -1 with errno ENOENT for GetTime, SetTime ...
 
 ### SU_Base_EnableAlarm
 
@@ -1135,12 +1147,18 @@ An armed alarm can wake or power the camera on boards that wire it up.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧h | 🔧a |
+| ✅? | ✅? | ✅? | ✅? | 🔧a | ✅? | ✅? | ✅? |
 
 Tested (tool, date, camera, what was checked):
 
+- **T10**: Secuplug SP1 (T10, jxh42) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#316)
+- **T20**: Wyze Cam v2 (T20X) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#306)
+- **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: no /dev/rtc0 (kernel without RTC_CLASS): GetTime/SetTime/GetAlarm/DisableAlarm/PollingAlarm -1 errno 2 with all three, same result ...
+- **T23**: apitest su 2026-11-11 T23 Tapo C500 (no /dev/rtc0): board and vendor T23 1.3.0 libsysutils both answer -1, same result; nohw Same on the Jooan A6M (2026-11-11): no /dev/rtc0, no ADC node, no /dev/aes or /dev/jz-des (#307).
 - **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
-- **T40**: host test tests/core/su_sysutils_test.c (fake ioctl and temp files, 2026-10-31); ported from the vendor libsysutils 1.3.1 disassembly; no camera run yet (the Eufy .184 may have no RTC / ADC / gpio_keys / LED, apitest reports N/A there)
+- **T31**: Cinnado T31L 2026-11-11: no RTC/ADC driver on the board; board and vendor 1.1.6 libsysutils give the same N/A result (#309)
+- **T40**: apitest su 2026-11-11 (Eufy T40XP, t40-mx, #310): OpenIMP libimp vs vendor 1.3.1 libsysutils
+- **T41**: SU test 2026-11-11 on the Vanhua T41 test camera (gc5603, open-stack image) (#318): image libsysutils (neo-sysutils) and vendor T41 1.2.6 libsysutils (from /tmp, vendor libalog preloaded) give the same answer: -1 with errno ENOENT for GetTime, SetTime ...
 
 ### SU_Base_DisableAlarm
 
@@ -1156,12 +1174,18 @@ Switches the RTC alarm interrupt off.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧h | 🔧a |
+| ✅? | ✅? | ✅? | ✅? | 🔧a | ✅? | ✅? | ✅? |
 
 Tested (tool, date, camera, what was checked):
 
+- **T10**: Secuplug SP1 (T10, jxh42) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#316)
+- **T20**: Wyze Cam v2 (T20X) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#306)
+- **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: no /dev/rtc0 (kernel without RTC_CLASS): GetTime/SetTime/GetAlarm/DisableAlarm/PollingAlarm -1 errno 2 with all three, same result ...
+- **T23**: apitest su 2026-11-11 T23 Tapo C500 (no /dev/rtc0): board and vendor T23 1.3.0 libsysutils both answer -1, same result; nohw Same on the Jooan A6M (2026-11-11): no /dev/rtc0, no ADC node, no /dev/aes or /dev/jz-des (#307).
 - **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
-- **T40**: host test tests/core/su_sysutils_test.c (fake ioctl and temp files, 2026-10-31); ported from the vendor libsysutils 1.3.1 disassembly; no camera run yet (the Eufy .184 may have no RTC / ADC / gpio_keys / LED, apitest reports N/A there)
+- **T31**: Cinnado T31L 2026-11-11: no RTC/ADC driver on the board; board and vendor 1.1.6 libsysutils give the same N/A result (#309)
+- **T40**: apitest su 2026-11-11 (Eufy T40XP, t40-mx, #310): OpenIMP libimp vs vendor 1.3.1 libsysutils
+- **T41**: SU test 2026-11-11 on the Vanhua T41 test camera (gc5603, open-stack image) (#318): image libsysutils (neo-sysutils) and vendor T41 1.2.6 libsysutils (from /tmp, vendor libalog preloaded) give the same answer: -1 with errno ENOENT for GetTime, SetTime ...
 
 ### SU_Base_PollingAlarm
 
@@ -1177,13 +1201,18 @@ Waits up to `timeoutMsec` for the RTC alarm.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧h | 🔧a |
+| ✅? | ✅? | ✅? | ✅? | 🔧a | ✅? | ✅? | ✅? |
 
 Tested (tool, date, camera, what was checked):
 
+- **T10**: Secuplug SP1 (T10, jxh42) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#316)
+- **T20**: Wyze Cam v2 (T20X) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#306)
+- **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: no /dev/rtc0 (kernel without RTC_CLASS): GetTime/SetTime/GetAlarm/DisableAlarm/PollingAlarm -1 errno 2 with all three, same result ...
+- **T23**: apitest su 2026-11-11 T23 Tapo C500 (no /dev/rtc0): board and vendor T23 1.3.0 libsysutils both answer -1, same result; nohw Same on the Jooan A6M (2026-11-11): no /dev/rtc0, no ADC node, no /dev/aes or /dev/jz-des (#307).
 - **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
-- **T40**: host test tests/core/su_sysutils_test.c (fake ioctl and temp files, 2026-10-31); ported from the vendor libsysutils 1.3.1 disassembly; no camera run yet (the Eufy .184 may have no RTC / ADC / gpio_keys / LED, apitest reports N/A there)
-- **T41**: board limit: no RTC clock (no 32 kHz oscillator; RTC registers write/read back, counter does not tick, alarm never fires)
+- **T31**: Cinnado T31L 2026-11-11: no RTC/ADC driver on the board; board and vendor 1.1.6 libsysutils give the same N/A result (#309)
+- **T40**: apitest su 2026-11-11 (Eufy T40XP, t40-mx, #310): OpenIMP libimp vs vendor 1.3.1 libsysutils
+- **T41**: SU test 2026-11-11 on the Vanhua T41 test camera (gc5603, open-stack image) (#318): image libsysutils (neo-sysutils) and vendor T41 1.2.6 libsysutils (from /tmp, vendor libalog preloaded) give the same answer: -1 with errno ENOENT for GetTime, SetTime ...
 
 ### SU_Base_Reboot
 
@@ -1199,12 +1228,17 @@ Syncs and sends SIGTERM to init (reboot on busybox init). Returns 0.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧h | 🔧a |
+| ✅ | ✅ | ✅ | ✅ | 🔧a | 🔧a | 🔧h | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
+- **T10**: sutool + apitest su t10-mx 2026-11-11 .31 (SU_Base_Reboot with board and vendor libsysutils: ret 0, camera rebooted to the flashed stack)
+- **T20**: sutool + apitest su t20-mx 2026-11-11 .107 (SU_Base_Reboot with board and vendor libsysutils: ret 0, camera rebooted to the flashed stack)
+- **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: SU_Base_Reboot called for real with the vendor 5.4.0 library and with the image library: both return 0 and send kill(1 ...
+- **T23**: 2026-11-11 T23 Jooan A6M (sc1a4t, open stack, kernel 3.10.14, no /sys/power, no RTC/ADC/AES nodes), image libsysutils (neo-sysutils-1.0) vs vendor T23 ISVP 1.3.0 libsysutils (with its libalog) loaded from /tmp: SU_Base_Reboot called for real with the image lib ...
 - **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
 - **T40**: host test tests/core/su_sysutils_test.c (fake ioctl and temp files, 2026-10-31); ported from the vendor libsysutils 1.3.1 disassembly; no camera run yet (the Eufy .184 may have no RTC / ADC / gpio_keys / LED, apitest reports N/A there)
+- **T41**: SU test 2026-11-11 on the Vanhua T41 test camera (gc5603, open-stack image) (#318): SU_Base_Reboot called for real with the image libsysutils (neo-sysutils) and with the vendor T41 1.2.6 libsysutils loaded from /tmp: both return 0 (sync(), kill(1 ...
 
 ### SU_Base_Suspend
 
@@ -1224,6 +1258,8 @@ Writes `mem` to `/sys/power/state`.
 
 Tested (tool, date, camera, what was checked):
 
+- **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: SU_Base_Suspend -1 errno 2 with all three (no /sys/power on this kernel); stays aud: a real suspend cannot be proven on this board
+- **T23**: 2026-11-11 T23 Jooan A6M (sc1a4t, open stack, kernel 3.10.14, no /sys/power, no RTC/ADC/AES nodes), image libsysutils (neo-sysutils-1.0) vs vendor T23 ISVP 1.3.0 libsysutils (with its libalog) loaded from /tmp: stays aud: the kernel has no /sys/power (no suspe ...
 - **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
 - **T40**: host test tests/core/su_sysutils_test.c (fake ioctl and temp files, 2026-10-31); ported from the vendor libsysutils 1.3.1 disassembly; no camera run yet (the Eufy .184 may have no RTC / ADC / gpio_keys / LED, apitest reports N/A there)
 
@@ -1241,11 +1277,11 @@ Opens the six ADC channel nodes `/dev/ingenic_adc_aux_0` to `_5`.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | · | 🔧h | ✅ |
+| · | · | · | · | · | · | ✅? | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T40**: host test tests/core/su_sysutils_test.c (fake ioctl and temp files, 2026-10-31); ported from the vendor libsysutils 1.3.1 disassembly; no camera run yet (the Eufy .184 may have no RTC / ADC / gpio_keys / LED, apitest reports N/A there)
+- **T40**: apitest su 2026-11-11 (Eufy T40XP, t40-mx, #310): OpenIMP libimp vs vendor 1.3.1 libsysutils
 - **T41**: apitest agg5w 2026-11-01 .34 on a TEST image (kernel with CONFIG_MFD_INGENIC_SADC_V13/_AUX, not in any firmware PR): SU_ADC_Init/EnableChn/GetChnValue/DisableChn/Exit PASS, 6 reload cycles clean
 
 ### SU_ADC_Exit
@@ -1262,12 +1298,18 @@ Closes the channel nodes.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧h | 🔧a |
+| ✅? | ✅? | ✅? | ✅? | 🔧a | ✅? | ✅? | ✅? |
 
 Tested (tool, date, camera, what was checked):
 
+- **T10**: Secuplug SP1 (T10, jxh42) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#316)
+- **T20**: Wyze Cam v2 (T20X) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#306)
+- **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: no ADC node (kernel without SADC aux): SU_ADC_Init -1 errno 2 with all three, same result; nohw
+- **T23**: apitest su 2026-11-11 T23 Tapo C500 (no ADC node): SU_ADC_Init -1 with board and vendor T23 1.3.0 libsysutils, same result; nohw Same on the Jooan A6M (2026-11-11): no /dev/rtc0, no ADC node, no /dev/aes or /dev/jz-des (#307).
 - **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
-- **T40**: host test tests/core/su_sysutils_test.c (fake ioctl and temp files, 2026-10-31); ported from the vendor libsysutils 1.3.1 disassembly; no camera run yet (the Eufy .184 may have no RTC / ADC / gpio_keys / LED, apitest reports N/A there)
+- **T31**: Cinnado T31L 2026-11-11: no RTC/ADC driver on the board; board and vendor 1.1.6 libsysutils give the same N/A result (#309)
+- **T40**: apitest su 2026-11-11 (Eufy T40XP, t40-mx, #310): OpenIMP libimp vs vendor 1.3.1 libsysutils
+- **T41**: SU test 2026-11-11 on the Vanhua T41 test camera (gc5603, open-stack image) (#318): image libsysutils (neo-sysutils) and vendor T41 1.2.6 libsysutils (from /tmp, vendor libalog preloaded) give the same answer: Init -1 ENOENT ...
 
 ### SU_ADC_EnableChn
 
@@ -1283,12 +1325,18 @@ Switches an ADC channel on (0 to 5).
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧h | 🔧a |
+| ✅? | ✅? | ✅? | ✅? | 🔧a | ✅? | ✅? | ✅? |
 
 Tested (tool, date, camera, what was checked):
 
+- **T10**: Secuplug SP1 (T10, jxh42) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#316)
+- **T20**: Wyze Cam v2 (T20X) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#306)
+- **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: no ADC node (kernel without SADC aux): SU_ADC_Init -1 errno 2 with all three, same result; nohw
+- **T23**: apitest su 2026-11-11 T23 Tapo C500 (no ADC node): SU_ADC_Init -1 with board and vendor T23 1.3.0 libsysutils, same result; nohw Same on the Jooan A6M (2026-11-11): no /dev/rtc0, no ADC node, no /dev/aes or /dev/jz-des (#307).
 - **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
-- **T40**: host test tests/core/su_sysutils_test.c (fake ioctl and temp files, 2026-10-31); ported from the vendor libsysutils 1.3.1 disassembly; no camera run yet (the Eufy .184 may have no RTC / ADC / gpio_keys / LED, apitest reports N/A there)
+- **T31**: Cinnado T31L 2026-11-11: no RTC/ADC driver on the board; board and vendor 1.1.6 libsysutils give the same N/A result (#309)
+- **T40**: apitest su 2026-11-11 (Eufy T40XP, t40-mx, #310): OpenIMP libimp vs vendor 1.3.1 libsysutils
+- **T41**: SU test 2026-11-11 on the Vanhua T41 test camera (gc5603, open-stack image) (#318): image libsysutils (neo-sysutils) and vendor T41 1.2.6 libsysutils (from /tmp, vendor libalog preloaded) give the same answer: Init -1 ENOENT ...
 
 ### SU_ADC_DisableChn
 
@@ -1304,12 +1352,18 @@ Switches an ADC channel off.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧h | 🔧a |
+| ✅? | ✅? | ✅? | ✅? | 🔧a | ✅? | ✅? | ✅? |
 
 Tested (tool, date, camera, what was checked):
 
+- **T10**: Secuplug SP1 (T10, jxh42) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#316)
+- **T20**: Wyze Cam v2 (T20X) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#306)
+- **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: no ADC node (kernel without SADC aux): SU_ADC_Init -1 errno 2 with all three, same result; nohw
+- **T23**: apitest su 2026-11-11 T23 Tapo C500 (no ADC node): SU_ADC_Init -1 with board and vendor T23 1.3.0 libsysutils, same result; nohw Same on the Jooan A6M (2026-11-11): no /dev/rtc0, no ADC node, no /dev/aes or /dev/jz-des (#307).
 - **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
-- **T40**: host test tests/core/su_sysutils_test.c (fake ioctl and temp files, 2026-10-31); ported from the vendor libsysutils 1.3.1 disassembly; no camera run yet (the Eufy .184 may have no RTC / ADC / gpio_keys / LED, apitest reports N/A there)
+- **T31**: Cinnado T31L 2026-11-11: no RTC/ADC driver on the board; board and vendor 1.1.6 libsysutils give the same N/A result (#309)
+- **T40**: apitest su 2026-11-11 (Eufy T40XP, t40-mx, #310): OpenIMP libimp vs vendor 1.3.1 libsysutils
+- **T41**: SU test 2026-11-11 on the Vanhua T41 test camera (gc5603, open-stack image) (#318): image libsysutils (neo-sysutils) and vendor T41 1.2.6 libsysutils (from /tmp, vendor libalog preloaded) give the same answer: Init -1 ENOENT ...
 
 ### SU_ADC_GetChnValue
 
@@ -1325,12 +1379,18 @@ Reads the current value of an ADC channel.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧h | 🔧a |
+| ✅? | ✅? | ✅? | ✅? | 🔧a | ✅? | ✅? | ✅? |
 
 Tested (tool, date, camera, what was checked):
 
+- **T10**: Secuplug SP1 (T10, jxh42) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#316)
+- **T20**: Wyze Cam v2 (T20X) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#306)
+- **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: no ADC node (kernel without SADC aux): SU_ADC_Init -1 errno 2 with all three, same result; nohw
+- **T23**: apitest su 2026-11-11 T23 Tapo C500 (no ADC node): SU_ADC_Init -1 with board and vendor T23 1.3.0 libsysutils, same result; nohw Same on the Jooan A6M (2026-11-11): no /dev/rtc0, no ADC node, no /dev/aes or /dev/jz-des (#307).
 - **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
-- **T40**: host test tests/core/su_sysutils_test.c (fake ioctl and temp files, 2026-10-31); ported from the vendor libsysutils 1.3.1 disassembly; no camera run yet (the Eufy .184 may have no RTC / ADC / gpio_keys / LED, apitest reports N/A there)
+- **T31**: Cinnado T31L 2026-11-11: no RTC/ADC driver on the board; board and vendor 1.1.6 libsysutils give the same N/A result (#309)
+- **T40**: apitest su 2026-11-11 (Eufy T40XP, t40-mx, #310): OpenIMP libimp vs vendor 1.3.1 libsysutils
+- **T41**: SU test 2026-11-11 on the Vanhua T41 test camera (gc5603, open-stack image) (#318): image libsysutils (neo-sysutils) and vendor T41 1.2.6 libsysutils (from /tmp, vendor libalog preloaded) give the same answer: Init -1 ENOENT ...
 
 ### SU_Key_ReadEvent
 
@@ -1348,10 +1408,12 @@ Key press events of the `gpio_keys` input device only.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧h | 🔧a |
+| 🔧a | 🔧a | ✅ | ✅ | 🔧a | 🔧a | 🔧h | 🔧a |
 
 Tested (tool, date, camera, what was checked):
 
+- **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: key press injected through /dev/input/event0 (button daemon stopped): SU_Key_OpenEvent + ReadEvent give key 28 press (1) then releas ...
+- **T23**: 2026-11-11 T23 Jooan A6M (sc1a4t, open stack, kernel 3.10.14, no /sys/power, no RTC/ADC/AES nodes), image libsysutils (neo-sysutils-1.0) vs vendor T23 ISVP 1.3.0 libsysutils (with its libalog) loaded from /tmp: key press injected through /dev/input/event0 (gpi ...
 - **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
 - **T40**: host test tests/core/su_sysutils_test.c (fake ioctl and temp files, 2026-10-31); ported from the vendor libsysutils 1.3.1 disassembly; no camera run yet (the Eufy .184 may have no RTC / ADC / gpio_keys / LED, apitest reports N/A there)
 
@@ -1373,6 +1435,8 @@ Takes a hardware key out of the `disabled_keys` list of the gpio_keys driver aga
 
 Tested (tool, date, camera, what was checked):
 
+- **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: image library EnableEvent -1/EACCES vs vendor 0 (issue #313), DisableEvent -1/EINVAL on all three; stays aud
+- **T23**: 2026-11-11 T23 Jooan A6M (sc1a4t, open stack, kernel 3.10.14, no /sys/power, no RTC/ADC/AES nodes), image libsysutils (neo-sysutils-1.0) vs vendor T23 ISVP 1.3.0 libsysutils (with its libalog) loaded from /tmp: stays aud (finding #313): Disable(28) -> -1 EINVA ...
 - **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
 - **T40**: host test tests/core/su_sysutils_test.c (fake ioctl and temp files, 2026-10-31); ported from the vendor libsysutils 1.3.1 disassembly; no camera run yet (the Eufy .184 may have no RTC / ADC / gpio_keys / LED, apitest reports N/A there)
 
@@ -1394,6 +1458,8 @@ Masks a hardware key in the gpio_keys driver (`disabled_keys`).
 
 Tested (tool, date, camera, what was checked):
 
+- **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: image library EnableEvent -1/EACCES vs vendor 0 (issue #313), DisableEvent -1/EINVAL on all three; stays aud
+- **T23**: 2026-11-11 T23 Jooan A6M (sc1a4t, open stack, kernel 3.10.14, no /sys/power, no RTC/ADC/AES nodes), image libsysutils (neo-sysutils-1.0) vs vendor T23 ISVP 1.3.0 libsysutils (with its libalog) loaded from /tmp: stays aud (finding #313): Disable(28) -> -1 EINVA ...
 - **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
 - **T40**: host test tests/core/su_sysutils_test.c (fake ioctl and temp files, 2026-10-31); ported from the vendor libsysutils 1.3.1 disassembly; no camera run yet (the Eufy .184 may have no RTC / ADC / gpio_keys / LED, apitest reports N/A there)
 
@@ -1415,6 +1481,8 @@ Drives the LED on GPIO `ledNum` through sysfs (export, active_low 0, direction o
 
 Tested (tool, date, camera, what was checked):
 
+- **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: no /proc/board/power/led* node: -1 errno 2 with the vendor libraries; the board LEDs sit behind leds-gpio ...
+- **T23**: 2026-11-11 T23 Jooan A6M (sc1a4t, open stack, kernel 3.10.14, no /sys/power, no RTC/ADC/AES nodes), image libsysutils (neo-sysutils-1.0) vs vendor T23 ISVP 1.3.0 libsysutils (with its libalog) loaded from /tmp: stays aud: the board LEDs (led_g ...
 - **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
 - **T40**: host test tests/core/su_sysutils_test.c (fake ioctl and temp files, 2026-10-31); ported from the vendor libsysutils 1.3.1 disassembly; no camera run yet (the Eufy .184 may have no RTC / ADC / gpio_keys / LED, apitest reports N/A there)
 
@@ -1434,12 +1502,17 @@ The vendor library answers -1 as well on a kernel without `/dev/aes` and `/dev/j
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | ❌e | 🔧a |
+| ✅? | ✅? | ✅? | ✅? | 🔧a | 🔧a | ✅? | ✅? |
 
 Tested (tool, date, camera, what was checked):
 
+- **T10**: Secuplug SP1 (T10, jxh42) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#316)
+- **T20**: Wyze Cam v2 (T20X) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#306)
+- **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: no /dev/aes, /dev/jz-des (kernel without JZ_AES, jz-aes.ko shipped but not usable): SU_CIPHER_Init -11 errno 2 with all three ...
+- **T23**: apitest su 2026-11-11 T23 Tapo C500 (no /dev/aes, no jz-des node): board and vendor lib lack the engine, same result; nohw Same on the Jooan A6M (2026-11-11): no /dev/rtc0, no ADC node, no /dev/aes or /dev/jz-des (#307).
 - **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
-- **T40**: apitest area su in QEMU T40 2026-10-31: -1 / ENOTSUP PASS for all 10 calls
+- **T40**: apitest su 2026-11-11 (Eufy T40XP, t40-mx, #310): OpenIMP libimp vs vendor 1.3.1 libsysutils
+- **T41**: SU test 2026-11-11 on the Vanhua T41 test camera (gc5603, open-stack image) (#318): image libsysutils (neo-sysutils) and vendor T41 1.2.6 libsysutils (from /tmp ...
 
 ### SU_Base_Shutdown
 
@@ -1456,5 +1529,9 @@ The call returns before the shutdown has finished. Like the vendor library it se
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | 🔧h | 🔧h | 🔧h | 🔧h | 🔧h | 🔧h | 🔧h | 🔧h |
+
+Tested (tool, date, camera, what was checked):
+
+- **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: kill() shim on the camera: OpenIMP libimp SU_Base_Shutdown (default, poweroff and vendor modes) sends kill(1, 17) ...
 
 **Difference from the vendor library:** Same as the vendor library (sync, kill(1, 17)); OpenIMP returns -1 with errno when the signal could not be sent, the vendor always returns 0.

@@ -4,7 +4,7 @@
 
 **State 2026-11-07: RC3 `v2026.11.07-rc3` is tagged and released** (same tag in OpenIMP and open-tx-isp); the RC3 gate is GREEN: 2017 of 2017 streamer-function cells work on the eight gate SoCs, no open critical/high issue, RC3 milestone empty (the last blockers #84, #94 and #108 were closed on 2026-11-07). Counts and gates: [Per-SoC Status](Per-SoC-Status), [Release Gates](Release-Gates). **Update 2026-11-07, T30 column:** re-judged row by row against the T30X lab camera batches b16-b51, #218 and #228 (T30 ✅ 2 -> 15, ⚠️ 0 -> 3, 🔧 18 -> 11, ? 22 -> 13; ✅+ 2 unchanged). **Update 2026-11-07, row 21 'Rotation':** T10, T20, T21 — -> 🔧 (OpenIMP software rotation for sub streams up to 704x576, host-tested only).
 
-## Current matrix (OpenIMP `next`, 2026-11-07, RC3)
+## Current matrix (OpenIMP `next`, 2026-11-11, after RC3)
 
 Copied from the generated `docs/FEATURE_MATRIX.md`; every row links to its detail section (full per-SoC text, evidence, vendor behaviour). T32 and T33 are planned (QEMU only) and not part of RC3.
 
@@ -12,57 +12,57 @@ Copied from the generated `docs/FEATURE_MATRIX.md`; every row links to its detai
 |--:|---|---|---|---|---|---|---|---|---|---|---|
 |  | **ISP core and image pipeline** |  |  |  |  |  |  |  |  |  |  |
 | 1 | [ISP core / sensor bring-up](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#1-isp-core--sensor-bring-up) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🔧 | 📋 | ✅ | ✅ |
-| 2 | [Reload / error handling (rmmod, stop/start)](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#2-reload--error-handling-rmmod-stopstart) | ✅+ | ✅+ | ✅+ | ✅+ | 🔧 | ✅+ | ? | 📋 | ✅+ | ✅+ |
-| 3 | [Boot guard (protection against boot loops)](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#3-boot-guard-protection-against-boot-loops) | ✅+ | ✅ | ✅+ | ✅ | ? | ✅ | ? | 📋 | ✅ | — |
+| 2 | [Reload / error handling (rmmod, stop/start)](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#2-reload--error-handling-rmmod-stopstart) | ✅+ | ✅+ | ✅+ | ✅+ | ✅ | ✅+ | ? | 📋 | ✅+ | ✅+ |
+| 3 | [Boot guard (protection against boot loops)](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#3-boot-guard-protection-against-boot-loops) | ✅+ | ✅ | ✅+ | ✅ | 📋 | ✅ | ? | 📋 | ✅ | — |
 |  | **Exposure (AE)** |  |  |  |  |  |  |  |  |  |  |
 | 4 | [AE control](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#4-ae-control) | ✅ | ✅ | ✅+ | ✅ | ✅ | ✅ | ? | 📋 | ✅ | ✅ |
 | 5 | [AE compensation, backlight, highlight](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#5-ae-compensation-backlight-highlight) | ✅ | ✅ | ✅+ | ✅ | ✅ | ✅ | ? | 📋 | ✅ | ✅ |
 | 6 | [Max gain, IT max, sensor FPS](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#6-max-gain-it-max-sensor-fps) | ✅ | ✅ | ✅+ | ✅ | ✅ | ✅ | ? | 📋 | ✅ | ✅ |
-| 7 | [Anti-flicker (50/60 Hz)](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#7-anti-flicker-5060-hz) | ✅ | ✅ | ✅ | ✅ | 🔧 | ✅ | ? | 📋 | ✅ | ✅ |
+| 7 | [Anti-flicker (50/60 Hz)](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#7-anti-flicker-5060-hz) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ? | 📋 | ✅ | ✅ |
 |  | **Colour and image quality** |  |  |  |  |  |  |  |  |  |  |
-| 8 | [White balance (AWB, presets, manual)](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#8-white-balance-awb-presets-manual) | ✅ | ✅ | ✅+ | ✅ | ⚠️ | ✅ | ? | 📋 | ✅ | ✅ |
-| 9 | [CCM / LSC (lens shading)](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#9-ccm--lsc-lens-shading) | ✅ | ✅ | ✅+ | ✅ | ? | ✅ | ? | 📋 | ✅+ | ✅ |
+| 8 | [White balance (AWB, presets, manual)](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#8-white-balance-awb-presets-manual) | ✅ | ✅ | ✅+ | ✅ | ✅ | ✅ | ? | 📋 | ✅ | ✅ |
+| 9 | [CCM / LSC (lens shading)](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#9-ccm--lsc-lens-shading) | ✅ | ✅ | ✅+ | ✅ | ✅ | ✅ | ? | 📋 | ✅+ | ✅ |
 | 10 | [Day/night switching (ISP side)](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#10-daynight-switching-isp-side) | ✅ | ✅ | ✅ | ✅+ | ✅ | ✅ | ? | 📋 | ✅ | ✅ |
-| 11 | [IR cut / IR LED](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#11-ir-cut--ir-led) | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ? | 📋 | ✅ | ✅ |
+| 11 | [IR cut / IR LED](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#11-ir-cut--ir-led) | ✅ | ✅ | ✅ | ✅ | 📋 | ✅ | ? | 📋 | ✅ | ✅ |
 | 12 | [Brightness / contrast / saturation / sharpness / hue](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#12-brightness--contrast--saturation--sharpness--hue) | ✅ | ✅ | ✅+ | ✅ | ✅ | ✅ | ? | 📋 | ✅ | ✅ |
 | 13 | [Mirror / flip](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#13-mirror--flip) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ? | 📋 | ✅ | ✅ |
 | 14 | [WDR / ADR / DRC](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#14-wdr--adr--drc) | ✅ | ✅+ | ✅+ | ✅+ | ⚠️ | ✅ | ? | 📋 | ✅ | ✅ |
 | 15 | [Defog](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#15-defog) | ✅ | ✅+ | ✅+ | ✅+ | ✅ | ✅ | ? | 📋 | — | ✅+ |
-| 16 | [Noise reduction (2DNR/3DNR, Sinter, Temper)](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#16-noise-reduction-2dnr3dnr-sinter-temper) | ✅+ | ✅+ | ✅+ | ✅ | ⚠️ | ✅ | ? | 📋 | ✅ | ✅ |
-| 17 | [DPC (defect pixels)](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#17-dpc-defect-pixels) | ✅+ | ✅+ | ✅+ | ✅ | 🔧 | ✅ | ? | 📋 | — | ✅ |
+| 16 | [Noise reduction (2DNR/3DNR, Sinter, Temper)](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#16-noise-reduction-2dnr3dnr-sinter-temper) | ✅+ | ✅+ | ✅+ | ✅ | ✅ | ✅ | ? | 📋 | ✅ | ✅ |
+| 17 | [DPC (defect pixels)](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#17-dpc-defect-pixels) | ✅+ | ✅+ | ✅+ | ✅ | ✅ | ✅ | ? | 📋 | — | ✅ |
 | 18 | [Scene mode / colour effects (B/W, negative, sepia, vivid)](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#18-scene-mode--colour-effects-bw-negative-sepia-vivid) | ✅+ | ✅ | ✅+ | ✅ | ✅ | ✅ | ? | 📋 | — | — |
-| 19 | [Privacy mask (ISP hardware block)](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#19-privacy-mask-isp-hardware-block) | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ? | 📋 | ✅ | ✅ |
-| 20 | [Front crop / scaler level / CSC presets](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#20-front-crop--scaler-level--csc-presets) | ✅ | ✅ | ✅ | ✅ | 🔧 | ✅ | ? | 📋 | ✅+ | ✅ |
-| 21 | [Rotation 90°/270°](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#21-rotation-90270) | 🔧 | 🔧 | 🔧 | ✅ | ✅+ | ✅ | ? | 📋 | ✅ | ✅ |
+| 19 | [Privacy mask (ISP hardware block)](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#19-privacy-mask-isp-hardware-block) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ? | 📋 | ✅ | ✅ |
+| 20 | [Front crop / scaler level / CSC presets](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#20-front-crop--scaler-level--csc-presets) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ? | 📋 | ✅+ | ✅ |
+| 21 | [Rotation 90°/270°](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#21-rotation-90270) | ✅+ | ✅+ | ✅+ | ✅ | ✅+ | ✅ | ? | 📋 | ✅ | ✅ |
 |  | **Video encoder and streams** |  |  |  |  |  |  |  |  |  |  |
 | 22 | [H.264](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#22-h264) | ✅ | ✅ | ✅ | ✅+ | ✅+ | ✅ | 🔧 | 📋 | ✅ | ✅ |
 | 23 | [H.265 / HEVC](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#23-h265--hevc) | — | — | — | — | ✅ | ✅ | ? | 📋 | ✅ | ✅ |
 | 24 | [JPEG / MJPEG / snapshot](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#24-jpeg--mjpeg--snapshot) | ✅ | ✅ | ✅+ | ✅ | ✅ | ✅ | 🔧 | 📋 | ✅ | ✅ |
 | 25 | [Sub-stream / scaler (ch1 640×360)](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#25-sub-stream--scaler-ch1-640360) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ? | 📋 | ✅ | ✅ |
-| 26 | [Rate-control mode (CBR/VBR/FixQP/Capped*/SMART)](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#26-rate-control-mode-cbrvbrfixqpcappedsmart) | ✅+ | ✅ | ✅ | ✅ | 🔧 | ✅ | ? | 📋 | ✅ | ✅ |
-| 27 | [RC parameters (QP steps, staticTime, changePos, qualityLvl, I bias)](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#27-rc-parameters-qp-steps-statictime-changepos-qualitylvl-i-bias) | ✅ | ✅ | ✅ | ✅ | 🔧 | ✅ | ? | 📋 | ✅ | ✅ |
-| 28 | [OSD: text, bitmap, rectangle, line, cover](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#28-osd-text-bitmap-rectangle-line-cover) | ✅ | ✅ | ✅ | ✅ | 🔧 | ✅ | ❌ | 📋 | ✅+ | ✅ |
-| 29 | [IVS / motion detection](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#29-ivs--motion-detection) | ✅ | ✅+ | ✅ | ✅ | 🔧 | ✅+ | ❌ | 📋 | ✅ | ✅ |
+| 26 | [Rate-control mode (CBR/VBR/FixQP/Capped*/SMART)](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#26-rate-control-mode-cbrvbrfixqpcappedsmart) | ✅+ | ✅ | ✅ | ✅ | ✅ | ✅ | ? | 📋 | ✅ | ✅ |
+| 27 | [RC parameters (QP steps, staticTime, changePos, qualityLvl, I bias)](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#27-rc-parameters-qp-steps-statictime-changepos-qualitylvl-i-bias) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ? | 📋 | ✅ | ✅ |
+| 28 | [OSD: text, bitmap, rectangle, line, cover](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#28-osd-text-bitmap-rectangle-line-cover) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | 📋 | ✅+ | ✅ |
+| 29 | [IVS / motion detection](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#29-ivs--motion-detection) | ✅ | ✅+ | ✅ | ✅ | ✅ | ✅+ | ❌ | 📋 | ✅ | ✅ |
 | 30 | [Frame source / VBM pool](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#30-frame-source--vbm-pool) | ✅ | ✅ | ✅+ | ✅ | ✅ | ✅ | 🔧 | 📋 | ✅ | ✅ |
 |  | **Audio (documentation only, no tests)** |  |  |  |  |  |  |  |  |  |  |
 | 31 | [Audio input (AI)](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#31-audio-input-ai) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | 📋 | ✅ | — |
-| 32 | [Audio output (AO, speaker)](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#32-audio-output-ao-speaker) | ✅ | ✅ | ✅ | ✅ | 🔧 | ✅ | ❌ | 📋 | 🔧 | — |
-| 33 | [Echo cancellation (AEC)](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#33-echo-cancellation-aec) | ✅ | ✅ | ✅ | ✅ | 🔧 | ✅+ | ❌ | 📋 | 🔧 | — |
+| 32 | [Audio output (AO, speaker)](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#32-audio-output-ao-speaker) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | 📋 | 🔧 | — |
+| 33 | [Echo cancellation (AEC)](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#33-echo-cancellation-aec) | ✅ | ✅ | ✅ | ✅ | ⚠️ | ✅+ | ❌ | 📋 | 🔧 | — |
 |  | **Memory, size, load** |  |  |  |  |  |  |  |  |  |  |
-| 34 | [libimp size (code + data)](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#34-libimp-size-code--data) | ✅+ | ✅+ | ✅+ | ✅+ | ? | ✅+ | ❌ | 📋 | ✅+ | ✅+ |
-| 35 | [Kernel module size](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#35-kernel-module-size) | ✅ | ✅ | ✅+ | ✅+ | ? | ✅+ | ? | 📋 | ✅ | ✅ |
-| 36 | [Video memory (rmem) / MemFree](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#36-video-memory-rmem--memfree) | ✅ | ✅ | ✅+ | ✅+ | ? | ✅ | ? | 📋 | ✅ | ✅ |
-| 37 | [Reference-frame sharing (BUF_SHARE_CFG)](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#37-reference-frame-sharing-buf_share_cfg) | — | — | ✅+ | ✅+ | ? | — | ? | 📋 | — | — |
-| 38 | [CPU load (documented figures)](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#38-cpu-load-documented-figures) | ✅ | ✅ | ✅+ | ✅ | ? | ✅ | ? | 📋 | ✅ | ✅ |
+| 34 | [libimp size (code + data)](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#34-libimp-size-code--data) | ✅+ | ✅+ | ✅+ | ✅+ | ✅+ | ✅+ | ❌ | 📋 | ✅+ | ✅+ |
+| 35 | [Kernel module size](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#35-kernel-module-size) | ✅ | ✅ | ✅+ | ✅+ | ⚠️ | ✅+ | ? | 📋 | ✅ | ✅ |
+| 36 | [Video memory (rmem) / MemFree](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#36-video-memory-rmem--memfree) | ✅ | ✅ | ✅+ | ✅+ | ✅ | ✅ | ? | 📋 | ✅ | ✅ |
+| 37 | [Reference-frame sharing (BUF_SHARE_CFG)](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#37-reference-frame-sharing-buf_share_cfg) | — | — | ✅+ | ✅+ | — | — | ? | 📋 | — | — |
+| 38 | [CPU load (documented figures)](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#38-cpu-load-documented-figures) | ✅ | ✅ | ✅+ | ✅ | ✅+ | ✅ | ? | 📋 | ✅ | ✅ |
 |  | **Stability, helper libraries, telemetry** |  |  |  |  |  |  |  |  |  |  |
-| 39 | [Kernel soc_vpu / Helix hardening](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#39-kernel-soc_vpu--helix-hardening) | ✅+ | ✅+ | ✅+ | ✅+ | ? | — | ? | 📋 | — | ✅ |
+| 39 | [Kernel soc_vpu / Helix hardening](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#39-kernel-soc_vpu--helix-hardening) | ✅+ | ✅+ | ✅+ | ✅+ | 📋 | — | ? | 📋 | — | ✅ |
 | 40 | [AVPU kernel driver (T31/T40/T41) review](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#40-avpu-kernel-driver-t31t40t41-review) | — | — | — | — | — | ✅+ | ? | 📋 | ✅ | ✅ |
-| 41 | [Long-term stability / hangs](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#41-long-term-stability--hangs) | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ? | 📋 | ✅ | ✅ |
-| 42 | [Helper libraries libalog / libsysutils](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#42-helper-libraries-libalog--libsysutils) | ✅+ | ✅+ | ✅+ | ✅+ | ? | ✅+ | ❌ | 📋 | ✅+ | ✅+ |
+| 41 | [Long-term stability / hangs](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#41-long-term-stability--hangs) | ✅ | ✅ | ✅ | ✅ | 📋 | ✅ | ? | 📋 | ✅ | ✅ |
+| 42 | [Helper libraries libalog / libsysutils](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#42-helper-libraries-libalog--libsysutils) | ✅+ | ✅+ | ✅+ | ✅+ | ✅ | ✅+ | ❌ | 📋 | ✅+ | ✅+ |
 | 43 | [Tuning getters / readback](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#43-tuning-getters--readback) | ✅ | ✅ | ✅+ | ✅ | ✅ | ✅ | ❌ | 📋 | ✅ | ✅ |
-| 44 | [Encoder telemetry / diagnostics](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#44-encoder-telemetry--diagnostics) | ✅+ | ✅+ | ✅+ | ✅+ | ? | ✅+ | ❌ | 📋 | ✅ | ✅ |
+| 44 | [Encoder telemetry / diagnostics](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#44-encoder-telemetry--diagnostics) | ✅+ | ✅+ | ✅+ | ✅+ | ✅ | ✅+ | ❌ | 📋 | ✅ | ✅ |
 |  | **Region of interest** |  |  |  |  |  |  |  |  |  |  |
-| 45 | [Encoder ROI (region QP)](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#45-encoder-roi-region-qp) | ✅ | ✅ | ✅+ | ✅ | 🔧 | ✅+ | ❌ | 📋 | ✅ | ✅+ |
+| 45 | [Encoder ROI (region QP)](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#45-encoder-roi-region-qp) | ✅ | ✅ | ✅+ | ✅ | ✅ | ✅+ | ❌ | 📋 | ✅ | ✅+ |
 
 ## How to read it
 
@@ -97,58 +97,58 @@ RC1 table:
 | # | Feature | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |--:|---|---|---|---|---|---|---|---|---|
 | | **ISP core and image pipeline** | | | | | | | | |
-| 1 | [ISP core / sensor bring-up](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#1-isp-core--sensor-bring-up) | ✅ | ✅ | ✅ | ✅ | 🔧 | ✅ | ✅ | ✅ |
-| 2 | [Reload / error handling (rmmod, stop/start)](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#2-reload--error-handling-rmmod-stopstart) | ✅+ | ✅+ | ✅+ | ✅+ | ? | ✅+ | ? | ✅ |
-| 3 | [Boot guard (protection against boot loops)](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#3-boot-guard-protection-against-boot-loops) | ✅+ | ✅ | ✅+ | ✅ | ? | ✅ | ? | — |
+| 1 | [ISP core / sensor bring-up](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#1-isp-core--sensor-bring-up) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🔧 | 📋 | ✅ | ✅ |
+| 2 | [Reload / error handling (rmmod, stop/start)](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#2-reload--error-handling-rmmod-stopstart) | ✅+ | ✅+ | ✅+ | ✅+ | ✅ | ✅+ | ? | 📋 | ✅+ | ✅+ |
+| 3 | [Boot guard (protection against boot loops)](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#3-boot-guard-protection-against-boot-loops) | ✅+ | ✅ | ✅+ | ✅ | 📋 | ✅ | ? | 📋 | ✅ | — |
 | | **Exposure (AE)** | | | | | | | | |
-| 4 | [AE control](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#4-ae-control) | ✅ | ✅ | ✅+ | ✅ | ? | ✅ | 🔧 | ✅ |
-| 5 | [AE compensation, backlight, highlight](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#5-ae-compensation-backlight-highlight) | ✅ | ✅ | ✅+ | ✅ | ? | ✅ | — | ✅ |
-| 6 | [Max gain, IT max, sensor FPS](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#6-max-gain-it-max-sensor-fps) | ✅ | ✅ | ✅+ | ✅ | ? | ✅ | 🔧 | ✅ |
-| 7 | [Anti-flicker (50/60 Hz)](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#7-anti-flicker-5060-hz) | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ? | ✅ |
+| 4 | [AE control](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#4-ae-control) | ✅ | ✅ | ✅+ | ✅ | ✅ | ✅ | ? | 📋 | ✅ | ✅ |
+| 5 | [AE compensation, backlight, highlight](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#5-ae-compensation-backlight-highlight) | ✅ | ✅ | ✅+ | ✅ | ✅ | ✅ | ? | 📋 | ✅ | ✅ |
+| 6 | [Max gain, IT max, sensor FPS](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#6-max-gain-it-max-sensor-fps) | ✅ | ✅ | ✅+ | ✅ | ✅ | ✅ | ? | 📋 | ✅ | ✅ |
+| 7 | [Anti-flicker (50/60 Hz)](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#7-anti-flicker-5060-hz) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ? | 📋 | ✅ | ✅ |
 | | **Colour and image quality** | | | | | | | | |
-| 8 | [White balance (AWB, presets, manual)](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#8-white-balance-awb-presets-manual) | ✅ | ✅ | ✅+ | ✅ | ? | ✅ | ? | ✅ |
-| 9 | [CCM / LSC (lens shading)](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#9-ccm--lsc-lens-shading) | ✅ | ✅ | ✅+ | ✅ | ? | ✅ | 🔧 | ❌ |
-| 10 | [Day/night switching (ISP side)](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#10-daynight-switching-isp-side) | ✅ | ✅ | ✅ | ✅+ | ? | ✅ | ? | ✅ |
-| 11 | [IR cut / IR LED](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#11-ir-cut--ir-led) | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ? | ✅ |
-| 12 | [Brightness / contrast / saturation / sharpness / hue](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#12-brightness--contrast--saturation--sharpness--hue) | ✅ | ✅ | ✅+ | ✅ | ? | ✅ | ⚠️ | ✅ |
-| 13 | [Mirror / flip](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#13-mirror--flip) | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ? | ✅ |
-| 14 | [WDR / ADR / DRC](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#14-wdr--adr--drc) | ✅ | ✅+ | ✅+ | ✅+ | ? | ✅ | 🔧 | ❌ |
-| 15 | [Defog](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#15-defog) | ✅ | ✅+ | ✅+ | ✅+ | ? | ✅ | — | ❌ |
-| 16 | [Noise reduction (2DNR/3DNR, Sinter, Temper)](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#16-noise-reduction-2dnr3dnr-sinter-temper) | ✅+ | ✅+ | ✅+ | ✅ | ? | ✅ | — | ⚠️ |
-| 17 | [DPC (defect pixels)](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#17-dpc-defect-pixels) | ✅+ | ✅+ | ✅+ | ✅ | ? | ✅ | — | ❌ |
-| 18 | [Scene mode / colour effects (B/W, negative, sepia, vivid)](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#18-scene-mode--colour-effects-bw-negative-sepia-vivid) | ✅+ | ✅ | ✅+ | ✅ | ? | ✅ | — | ❌ |
-| 19 | [Privacy mask (ISP hardware block)](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#19-privacy-mask-isp-hardware-block) | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ❌ | ✅ |
-| 20 | [Front crop / scaler level / CSC presets](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#20-front-crop--scaler-level--csc-presets) | ✅ | ✅ | ✅ | ✅ | ? | ⚠️ | ❌ | ❌ |
-| 21 | [Rotation 90°/270°](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#21-rotation-90270) | — | — | — | ✅ | ? | ✅ | ? | ❌ |
+| 8 | [White balance (AWB, presets, manual)](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#8-white-balance-awb-presets-manual) | ✅ | ✅ | ✅+ | ✅ | ✅ | ✅ | ? | 📋 | ✅ | ✅ |
+| 9 | [CCM / LSC (lens shading)](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#9-ccm--lsc-lens-shading) | ✅ | ✅ | ✅+ | ✅ | ✅ | ✅ | ? | 📋 | ✅+ | ✅ |
+| 10 | [Day/night switching (ISP side)](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#10-daynight-switching-isp-side) | ✅ | ✅ | ✅ | ✅+ | ✅ | ✅ | ? | 📋 | ✅ | ✅ |
+| 11 | [IR cut / IR LED](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#11-ir-cut--ir-led) | ✅ | ✅ | ✅ | ✅ | 📋 | ✅ | ? | 📋 | ✅ | ✅ |
+| 12 | [Brightness / contrast / saturation / sharpness / hue](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#12-brightness--contrast--saturation--sharpness--hue) | ✅ | ✅ | ✅+ | ✅ | ✅ | ✅ | ? | 📋 | ✅ | ✅ |
+| 13 | [Mirror / flip](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#13-mirror--flip) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ? | 📋 | ✅ | ✅ |
+| 14 | [WDR / ADR / DRC](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#14-wdr--adr--drc) | ✅ | ✅+ | ✅+ | ✅+ | ⚠️ | ✅ | ? | 📋 | ✅ | ✅ |
+| 15 | [Defog](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#15-defog) | ✅ | ✅+ | ✅+ | ✅+ | ✅ | ✅ | ? | 📋 | — | ✅+ |
+| 16 | [Noise reduction (2DNR/3DNR, Sinter, Temper)](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#16-noise-reduction-2dnr3dnr-sinter-temper) | ✅+ | ✅+ | ✅+ | ✅ | ✅ | ✅ | ? | 📋 | ✅ | ✅ |
+| 17 | [DPC (defect pixels)](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#17-dpc-defect-pixels) | ✅+ | ✅+ | ✅+ | ✅ | ✅ | ✅ | ? | 📋 | — | ✅ |
+| 18 | [Scene mode / colour effects (B/W, negative, sepia, vivid)](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#18-scene-mode--colour-effects-bw-negative-sepia-vivid) | ✅+ | ✅ | ✅+ | ✅ | ✅ | ✅ | ? | 📋 | — | — |
+| 19 | [Privacy mask (ISP hardware block)](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#19-privacy-mask-isp-hardware-block) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ? | 📋 | ✅ | ✅ |
+| 20 | [Front crop / scaler level / CSC presets](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#20-front-crop--scaler-level--csc-presets) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ? | 📋 | ✅+ | ✅ |
+| 21 | [Rotation 90°/270°](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#21-rotation-90270) | ✅+ | ✅+ | ✅+ | ✅ | ✅+ | ✅ | ? | 📋 | ✅ | ✅ |
 | | **Video encoder and streams** | | | | | | | | |
-| 22 | [H.264](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#22-h264) | ✅ | ✅ | ✅ | ✅+ | 🔧 | ✅ | ✅ | ✅ |
-| 23 | [H.265 / HEVC](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#23-h265--hevc) | — | — | — | — | ❌ | ✅ | ❌ | ✅ |
-| 24 | [JPEG / MJPEG / snapshot](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#24-jpeg--mjpeg--snapshot) | ✅ | ✅ | ✅+ | ✅ | 🔧 | ✅ | 🔧 | ✅ |
-| 25 | [Sub-stream / scaler (ch1 640×360)](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#25-sub-stream--scaler-ch1-640360) | ✅ | ✅ | ✅ | ✅ | 🔧 | ✅ | ✅ | ✅ |
-| 26 | [Rate-control mode (CBR/VBR/FixQP/Capped*/SMART)](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#26-rate-control-mode-cbrvbrfixqpcappedsmart) | ✅+ | ✅ | ✅ | ✅ | 🔧 | ✅ | ⚠️ | ✅ |
-| 27 | [RC parameters (QP steps, staticTime, changePos, qualityLvl, I bias)](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#27-rc-parameters-qp-steps-statictime-changepos-qualitylvl-i-bias) | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ? | ⚠️ |
-| 28 | [OSD: text, bitmap, rectangle, line, cover](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#28-osd-text-bitmap-rectangle-line-cover) | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅+ | ✅ |
-| 29 | [IVS / motion detection](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#29-ivs--motion-detection) | ✅ | ✅+ | ✅ | ✅ | ? | ✅+ | ✅ | ✅ |
-| 30 | [Frame source / VBM pool](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#30-frame-source--vbm-pool) | ✅ | ✅ | ✅+ | ✅ | 🔧 | ✅ | ✅ | ✅ |
+| 22 | [H.264](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#22-h264) | ✅ | ✅ | ✅ | ✅+ | ✅+ | ✅ | 🔧 | 📋 | ✅ | ✅ |
+| 23 | [H.265 / HEVC](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#23-h265--hevc) | — | — | — | — | ✅ | ✅ | ? | 📋 | ✅ | ✅ |
+| 24 | [JPEG / MJPEG / snapshot](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#24-jpeg--mjpeg--snapshot) | ✅ | ✅ | ✅+ | ✅ | ✅ | ✅ | 🔧 | 📋 | ✅ | ✅ |
+| 25 | [Sub-stream / scaler (ch1 640×360)](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#25-sub-stream--scaler-ch1-640360) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ? | 📋 | ✅ | ✅ |
+| 26 | [Rate-control mode (CBR/VBR/FixQP/Capped*/SMART)](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#26-rate-control-mode-cbrvbrfixqpcappedsmart) | ✅+ | ✅ | ✅ | ✅ | ✅ | ✅ | ? | 📋 | ✅ | ✅ |
+| 27 | [RC parameters (QP steps, staticTime, changePos, qualityLvl, I bias)](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#27-rc-parameters-qp-steps-statictime-changepos-qualitylvl-i-bias) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ? | 📋 | ✅ | ✅ |
+| 28 | [OSD: text, bitmap, rectangle, line, cover](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#28-osd-text-bitmap-rectangle-line-cover) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | 📋 | ✅+ | ✅ |
+| 29 | [IVS / motion detection](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#29-ivs--motion-detection) | ✅ | ✅+ | ✅ | ✅ | ✅ | ✅+ | ❌ | 📋 | ✅ | ✅ |
+| 30 | [Frame source / VBM pool](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#30-frame-source--vbm-pool) | ✅ | ✅ | ✅+ | ✅ | ✅ | ✅ | 🔧 | 📋 | ✅ | ✅ |
 | | **Audio (documentation only, no tests)** | | | | | | | | |
-| 31 | [Audio input (AI)](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#31-audio-input-ai) | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ? | — |
-| 32 | [Audio output (AO, speaker)](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#32-audio-output-ao-speaker) | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ? | — |
-| 33 | [Echo cancellation (AEC)](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#33-echo-cancellation-aec) | ✅ | ✅ | ✅ | ✅ | ? | ✅+ | ? | — |
+| 31 | [Audio input (AI)](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#31-audio-input-ai) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | 📋 | ✅ | — |
+| 32 | [Audio output (AO, speaker)](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#32-audio-output-ao-speaker) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | 📋 | 🔧 | — |
+| 33 | [Echo cancellation (AEC)](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#33-echo-cancellation-aec) | ✅ | ✅ | ✅ | ✅ | ⚠️ | ✅+ | ❌ | 📋 | 🔧 | — |
 | | **Memory, size, load** | | | | | | | | |
-| 34 | [libimp size (code + data)](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#34-libimp-size-code--data) | ✅+ | ✅+ | ✅+ | ✅+ | ? | ✅+ | ? | ✅+ |
-| 35 | [Kernel module size](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#35-kernel-module-size) | ✅ | ✅ | ✅+ | ✅+ | ? | ✅+ | ? | ✅ |
-| 36 | [Video memory (rmem) / MemFree](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#36-video-memory-rmem--memfree) | ✅ | ✅ | ✅+ | ✅+ | ? | ✅ | ? | ✅ |
-| 37 | [Reference-frame sharing (BUF_SHARE_CFG)](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#37-reference-frame-sharing-buf_share_cfg) | — | — | ✅+ | ✅+ | ? | — | ? | ? |
-| 38 | [CPU load (documented figures)](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#38-cpu-load-documented-figures) | ✅ | ✅ | ✅+ | ✅ | ? | ✅ | ? | ✅+ |
+| 34 | [libimp size (code + data)](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#34-libimp-size-code--data) | ✅+ | ✅+ | ✅+ | ✅+ | ✅+ | ✅+ | ❌ | 📋 | ✅+ | ✅+ |
+| 35 | [Kernel module size](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#35-kernel-module-size) | ✅ | ✅ | ✅+ | ✅+ | ⚠️ | ✅+ | ? | 📋 | ✅ | ✅ |
+| 36 | [Video memory (rmem) / MemFree](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#36-video-memory-rmem--memfree) | ✅ | ✅ | ✅+ | ✅+ | ✅ | ✅ | ? | 📋 | ✅ | ✅ |
+| 37 | [Reference-frame sharing (BUF_SHARE_CFG)](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#37-reference-frame-sharing-buf_share_cfg) | — | — | ✅+ | ✅+ | — | — | ? | 📋 | — | — |
+| 38 | [CPU load (documented figures)](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#38-cpu-load-documented-figures) | ✅ | ✅ | ✅+ | ✅ | ✅+ | ✅ | ? | 📋 | ✅ | ✅ |
 | | **Stability, helper libraries, telemetry** | | | | | | | | |
-| 39 | [Kernel soc_vpu / Helix hardening](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#39-kernel-soc_vpu--helix-hardening) | ✅+ | ✅+ | ✅+ | ✅+ | ? | — | — | ✅ |
-| 40 | [AVPU kernel driver (T31/T40/T41) review](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#40-avpu-kernel-driver-t31t40t41-review) | — | — | — | — | — | ✅+ | 🔧 | ✅ |
-| 41 | [Long-term stability / hangs](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#41-long-term-stability--hangs) | ✅ | ✅ | ✅ | ⚠️ | ? | ⚠️ | ? | ⚠️ |
-| 42 | [Helper libraries libalog / libsysutils](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#42-helper-libraries-libalog--libsysutils) | ✅+ | ✅+ | ✅+ | ✅+ | ? | ✅+ | ? | ✅+ |
-| 43 | [Tuning getters / readback](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#43-tuning-getters--readback) | ✅ | ✅ | ✅+ | ✅ | ? | ✅ | 🔧 | ✅ |
-| 44 | [Encoder telemetry / diagnostics](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#44-encoder-telemetry--diagnostics) | ✅+ | ✅+ | ✅+ | ✅+ | ? | ✅+ | ? | ⚠️ |
+| 39 | [Kernel soc_vpu / Helix hardening](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#39-kernel-soc_vpu--helix-hardening) | ✅+ | ✅+ | ✅+ | ✅+ | 📋 | — | ? | 📋 | — | ✅ |
+| 40 | [AVPU kernel driver (T31/T40/T41) review](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#40-avpu-kernel-driver-t31t40t41-review) | — | — | — | — | — | ✅+ | ? | 📋 | ✅ | ✅ |
+| 41 | [Long-term stability / hangs](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#41-long-term-stability--hangs) | ✅ | ✅ | ✅ | ✅ | 📋 | ✅ | ? | 📋 | ✅ | ✅ |
+| 42 | [Helper libraries libalog / libsysutils](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#42-helper-libraries-libalog--libsysutils) | ✅+ | ✅+ | ✅+ | ✅+ | ✅ | ✅+ | ❌ | 📋 | ✅+ | ✅+ |
+| 43 | [Tuning getters / readback](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#43-tuning-getters--readback) | ✅ | ✅ | ✅+ | ✅ | ✅ | ✅ | ❌ | 📋 | ✅ | ✅ |
+| 44 | [Encoder telemetry / diagnostics](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#44-encoder-telemetry--diagnostics) | ✅+ | ✅+ | ✅+ | ✅+ | ✅ | ✅+ | ❌ | 📋 | ✅ | ✅ |
 | | **Region of interest** | | | | | | | | |
-| 45 | [Encoder ROI (region QP)](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#45-encoder-roi-region-qp) | ✅ | ✅ | ✅+ | ✅ | ? | ✅+ | ❌ | 🔧 |
+| 45 | [Encoder ROI (region QP)](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md#45-encoder-roi-region-qp) | ✅ | ✅ | ✅+ | ✅ | ✅ | ✅+ | ❌ | 📋 | ✅ | ✅+ |
 
 
 ### Update 2026-10-24, evening (`next`: OpenIMP f55f620f, open-tx-isp e5030fd4; not released, fleet soak running until 2026-10-25 10:00)

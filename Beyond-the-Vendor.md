@@ -64,6 +64,8 @@ State: **RC3 (`v2026.11.07-rc3`) is tagged and released** (2026-11-07, see [Rele
 | **T31 `GetSensorRegister`** | T31 | Clears the value field before the ioctl (the stock library leaves it uninitialised), and the driver now forwards the access to the sensor. |
 | **Rotation with the MXU2 vector unit** | T10, T20, T31 | 1.5-2.4x faster `SetChnRotate`; bit-exact selftest at start, C fallback; `OPENIMP_MXU=0` keeps C. T31L: the kernel refuses MXU2 for user processes, C is used. |
 | **T41 H.264/H.265 FixQP** | T41 | P pictures as small as the vendor's (vendor dynamic lambda); H.265 FixQP streams decode again. |
+| **T40 `SU_CIPHER_*` error paths** | T40 | Cipher calls follow the vendor flow; on failures the handle lock is released (the vendor can stay locked), handle numbers are range-checked and `DES_Test` answers "not initialised" before init (the vendor reports a pass). |
+| **T41 `IMP_OSD_GetRegionLuma` bounds** | T41 | Same result as the vendor on valid input; an invalid slot is refused instead of a crash, no reads outside the frame, at most 64 entries. |
 
 Where to find the status of a single function: the generated matrix https://lu-fi.github.io/openimp/feature-matrix.html (hover or click a cell for state, evidence and issue).
 

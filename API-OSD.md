@@ -33,7 +33,7 @@ Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-07. Part of the [
 - [Regions](#regions) (8)
 - [Registering and showing](#registering-and-showing) (4)
 - [ISP-drawn OSD (T23, T40, T41)](#isp-drawn-osd-t23-t40-t41) (10)
-- [Helpers](#helpers) (3)
+- [Helpers](#helpers) (4)
 
 Status symbols are those of the [feature matrix](https://lu-fi.github.io/openimp/feature-matrix.html) (API coverage tables):
 
@@ -139,7 +139,7 @@ Do it before the encoder channel starts, since the encoder looks its OSD group u
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧a | 🔧a | 🔧h | ✅ |
+| ✅ | ✅ | ✅ | ✅ | 🔧a | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -147,6 +147,8 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest t20pass 2026-11-04 .107
 - **T21**: apitest t21pass 2026-11-04 .24
 - **T23**: apitest t23pass 2026-11-04 .30
+- **T31**: apitest t31-mx 2026-11-11 .26 (open stack and vendor 1.1.6 ko + libimp on the same camera, same scene)
+- **T40**: apitest t40dev 400/2000/2000000 2026-11-11 (Eufy T40XP, t40-mx, #310): OpenIMP on tx_isp_t40 vs vendor 1.3.1 libimp on the vendor module, QEMU T40 first
 - **T41**: apitest t41pass 2026-11-04 .34 .32
 
 See also: [`IMP_System_Bind`](#imp_system_bind), [`IMP_OSD_Start`](#imp_osd_start)
@@ -876,6 +878,36 @@ Tested (tool, date, camera, what was checked):
 Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_` prefix.
 
 ## Helpers
+
+### IMP_OSD_GetRegionLuma
+
+```c
+/* IMP_OSD_GetRegionLuma: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+For each character of a timestamp region, tells whether the picture under it is brighter than a threshold, so the caller can draw that character in the inverse colour.
+
+**Parameters**
+
+- `handle`: Not a region handle but the slot of the last frame the OSD saw (0 for group 0, 1 for any other group).
+- `attr`: Region attribute of the timestamp (position, font size, `luminance`, `invertColorSwitch`); the result is written to `fontData.colType`, one entry per character.
+
+**Returns:** 0, or an OSD error value for a NULL attribute, a slot without a frame or a region type that is not a picture.
+
+Samples the luma at the centre of each character (the pixel and four neighbours). A slot above 1 is refused, samples outside the frame give 0, and at most 64 entries are written.
+
+**SoC:** Only on T41.
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | ✅ |
+
+Tested (tool, date, camera, what was checked):
+
+- **T41**: apitest area osd 2026-11-11 on the Vanhua T41 test camera (gc5603, open-stack image), OpenIMP libimp of claude/t41-mx loaded from /tmp (3 runs, PASS 49 FAIL 0): slot 0 after encoder frames: 8 characters at (256,200) 16x32 return 0, luminance 255 -> 0 bright ...
+
+**Difference from the vendor library:** 
+See [Beyond the Vendor](Beyond-the-Vendor): [Behaviour that differs from the vendor (better or deviating on purpose)](Beyond-the-Vendor#behaviour-that-differs-from-the-vendor-better-or-deviating-on-purpose).
 
 ### IMP_OSD_SetMosaic
 

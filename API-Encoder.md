@@ -841,7 +841,7 @@ T10 and T20: a created H.264 channel hands the pair to the rate controller, whic
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅○ | ✅rt | ? | · | · | · |
+| ✅ | ✅ | ✅○ | ✅rt | 🔧h | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
@@ -849,6 +849,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest case rctrig 2026-11-03 .107 (real A/B: vendor libimp 3.12.0 and OpenIMP next via LD_LIBRARY_PATH, library checked by md5 and log markers; starved CBR 640x360, 6 scenarios of 120/150 pictures ...
 - **T21**: apitest t2xcov 2026-10-29 .24 (return codes as stock: idle channel 0, channel 99 -1; the pair is kept; the vendor 1.0.33 controller never reads it, host oracle with five different pairs on seven scenarios: 0 differences ...
 - **T23**: apitest agg62 2026-10-31 .30 (API round trip, no visible effect expected)
+- **T30**: host test tests/t30/p2_gap_test.c (2026-11-11 source review, no camera): channel 99 -1, idle channel 0 and ignored, created channel 0 with the pair kept ...
 
 ### IMP_Encoder_GetChnAveBitrate
 
