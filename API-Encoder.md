@@ -24,7 +24,7 @@ Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-07. Part of the [
 - [GOP, key frames and frame rate](#gop-key-frames-and-frame-rate) (11)
 - [Quantiser, regions and picture quality](#quantiser-regions-and-picture-quality) (16)
 - [H.264 and H.265 options](#h264-and-h265-options) (7)
-- [JPEG](#jpeg) (4)
+- [JPEG](#jpeg) (6)
 - [Unbound encoding of own frames (YUV interface)](#unbound-encoding-of-own-frames-yuv-interface) (15)
 - [Memory, buffer sharing and pools](#memory-buffer-sharing-and-pools) (9)
 - [Other](#other) (6)
@@ -1835,6 +1835,52 @@ Sets the JPEG quality (0 to 100) of a JPEG channel from the next picture on (T41
 Tested (tool, date, camera, what was checked):
 
 - **T41**: apitest t41pass 2026-11-04 .34
+
+### IMP_Encoder_Get/SetJpegQp
+
+```c
+int IMP_Encoder_GetJpegQp(int encChn, int *jpegQp);
+int IMP_Encoder_SetJpegQp(int encChn, int jpegQp);
+```
+
+Sets or reads the quantiser of a JPEG channel (T32).
+
+**Parameters**
+
+- `encChn`: Channel number.
+- `jpegQp`: Quantiser 0 to 98, higher means better quality. `Get` receives the stored value.
+
+**Returns:** 0 on success, -1 for an invalid channel, a NULL pointer (`Get`) or a value outside 0 to 98 (`Set`).
+
+The value is used for pictures coded after the call. A picture that does not fit the stream buffer is coded again with a lower quality.
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_Encoder_SetJpegBsSize
+
+```c
+int IMP_Encoder_SetJpegBsSize(uint32_t jpegBsSize);
+```
+
+Sets the stream buffer size used for JPEG channels created afterwards (T32).
+
+**Parameters**
+
+- `jpegBsSize`: Size in bytes, rounded up to a multiple of 4096. 0 selects the default, which scales with the picture area.
+
+**Returns:** Always 0.
+
+A buffer size given in the channel attributes takes precedence. Channels that already exist keep their buffer.
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
 
 ### IMP_Encoder_InputJpege
 

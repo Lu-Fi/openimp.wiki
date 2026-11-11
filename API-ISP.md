@@ -3731,10 +3731,11 @@ Opens the WDR path (T40 and T41 form with a sensor number). For the linear runni
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | · | 🔧h | ✅rt |
+| · | · | · | · | · | · | ✅ | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
+- **T40**: apitest t40dev 1000 2026-11-11 (Eufy T40XP sc830ai, runtime swap of open-tx-isp claude/t40-fix 66dcbe8f + test libimp, then vendor 1.3.1 on the vendor module ...
 - **T41**: apitest 2026-11-02 .32 (Vanhua T55A T41 gc5603, runtime swap of open-tx-isp next + c30c00ff and a test libimp, case t41isp with APITEST_RISKY=1, dead-man armed): linear start with imode DOL returns 0, frames flow ...
 
 ## Autofocus statistics
@@ -5238,7 +5239,11 @@ Hands a pre-dequeue time value to the ISP driver (T40 and T41).
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | · | 🔧h | · |
+| · | · | · | · | · | · | ✅ | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T40**: apitest t40dev 2000000 2026-11-11 (Eufy T40XP sc830ai, runtime swap of open-tx-isp claude/t40-fix 66dcbe8f + test libimp, then vendor 1.3.1 libimp on the vendor tx-isp-t40.ko; dead-man, sysrq back): num 4 -4, NULL -9, dqtime 0 rc 0 on both, 21 frames/s after ...
 
 ### IMP_ISP_SetStreamOut
 
