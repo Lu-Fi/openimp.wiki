@@ -4,7 +4,7 @@
 
 **State 2026-11-07: RC3 `v2026.11.07-rc3` is tagged and released** (same tag in OpenIMP and open-tx-isp); the RC3 gate is GREEN: 2017 of 2017 streamer-function cells work on the eight gate SoCs, no open critical/high issue, RC3 milestone empty (the last blockers #84, #94 and #108 were closed on 2026-11-07). Counts and gates: [Per-SoC Status](Per-SoC-Status), [Release Gates](Release-Gates). **Update 2026-11-07, T30 column:** re-judged row by row against the T30X lab camera batches b16-b51, #218 and #228 (T30 ✅ 2 -> 15, ⚠️ 0 -> 3, 🔧 18 -> 11, ? 22 -> 13; ✅+ 2 unchanged). **Update 2026-11-07, row 21 'Rotation':** T10, T20, T21 — -> 🔧 (OpenIMP software rotation for sub streams up to 704x576, host-tested only).
 
-## Current matrix (OpenIMP `next`, 2026-11-11, after RC3)
+## Current matrix (OpenIMP `next`, 2026-11-12, after RC3)
 
 Copied from the generated `docs/FEATURE_MATRIX.md`; every row links to its detail section (full per-SoC text, evidence, vendor behaviour). T32 and T33 are planned (QEMU only) and not part of RC3.
 
