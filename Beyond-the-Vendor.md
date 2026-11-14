@@ -27,7 +27,7 @@ State: **RC3 (`v2026.11.07-rc3`) is tagged and released** (2026-11-07, see [Rele
 | **`IMP_Decoder_*`** on T40/T41 return -1 with errno ENOTSUP (there is no hardware JPEG decoder in OpenIMP), so the application learns at `CreateChn` instead of at link time. | T40, T41 | return code | host |
 | **Audio extras**: T41 `IMP_AI/AO_Set/GetDigitalGain`, `EnableGetRaw/GetFrameAndRaw`, `EnableAlgo`, `EnableHs`, `IMP_Audio_Select_Codec` (-1 where the audio driver says not supported). | T40, T41 | vendor signatures | host/device (mic only) |
 
-- **T32 (planned, QEMU only, user-approved 2026-11-11):** the AO block queue keeps the caller's `IMPAudioIOAttr` unchanged (the vendor 2.x writes its 40 ms block size back) and starts a fresh block after `IMP_AO_FlushChnBuf` / `ClearChnBuf` (the vendor replays about 30 ms of stale audio); a refused `IMP_Decoder_CreateChn` leaves no half-built channel behind (the vendor leaves its state set, so later calls fail or crash) and a damaged JPEG file does not end the process.
+- **T32 (in development, QEMU only, user-approved 2026-11-11):** the AO block queue keeps the caller's `IMPAudioIOAttr` unchanged (the vendor 2.x writes its 40 ms block size back) and starts a fresh block after `IMP_AO_FlushChnBuf` / `ClearChnBuf` (the vendor replays about 30 ms of stale audio); a refused `IMP_Decoder_CreateChn` leaves no half-built channel behind (the vendor leaves its state set, so later calls fail or crash) and a damaged JPEG file does not end the process.
 
 ### Behaviour that differs from the vendor (better or deviating on purpose)
 

@@ -100,9 +100,9 @@ Behaviour switches (RC2/RC3 work, `next`):
 | `OPENIMP_T30_FSC` | T30: hexadecimal word for the P-picture `REG_MCE_FSC` register (override of the vendor value `0x08080303`; test hook) | vendor word | debug-only |
 | `OPENIMP_WM_PARTS` | watermark (`SetFisheyeEnableStatus`) parts on T31/T40: bit 0 luma marks of I pictures, bit 1 QP table entries (#402) | 3 | debug-only |
 | `OPENIMP_T30_H265` | T30: `0` disables the Radix H.265 path (`PT_H265` refused, `OpenIMP_Cap_H265` = 0) | on | user-facing |
-| `OPENIMP_T32_HERA_SECTION_KB` | T32 (planned, QEMU only): size of one HERA bitstream section in KiB; test hook for the BSFULL path (#293) | engine default | debug-only |
-| `OPENIMP_T32_VPU_TEST` | T32 (planned, QEMU only): `1` runs the JPEG channel through START + WAIT_COMPLETE and WOR_VPU_REG instead of RUN (#292) | off | debug-only |
-| `OPENIMP_AO_CACHE` | T32 (planned, QEMU only): unset = AO cache on like vendor libimp 2.x, `0` = off; on the other SoCs unset = off, `1` = on (#329) | cache on (T32) | debug-only |
+| `OPENIMP_T32_HERA_SECTION_KB` | T32 (in development, QEMU only): size of one HERA bitstream section in KiB; test hook for the BSFULL path (#293) | engine default | debug-only |
+| `OPENIMP_T32_VPU_TEST` | T32 (in development, QEMU only): `1` runs the JPEG channel through START + WAIT_COMPLETE and WOR_VPU_REG instead of RUN (#292) | off | debug-only |
+| `OPENIMP_AO_CACHE` | T32 (in development, QEMU only): unset = AO cache on like vendor libimp 2.x, `0` = off; on the other SoCs unset = off, `1` = on (#329) | cache on (T32) | debug-only |
 | `OPENIMP_T30_EPRC` | T30: `0` = the old GOP controller instead of the OEM picture rate controller (CBR/VBR) | on | debug-only |
 | `OPENIMP_T30_EPRC_STATS` | T30: seconds between OEM rate-controller statistics lines (0 = none) | 0 | debug-only |
 | `OPENIMP_T30_BYPASS_GRAPH`, `OPENIMP_T23_BYPASS_GRAPH`, `OPENIMP_T41_BYPASS_GRAPH` | `SetISPBypass(DISABLE)` runs the vendor link rebuild with a RAW channel (T23/T41 with the driver parameter `isp_bypass_graph=1`); without it `DISABLE` is refused | off | user-facing |
