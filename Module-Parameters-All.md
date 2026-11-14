@@ -266,8 +266,8 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 | `print_level` | int | 0444 | 0x1 | isp print level |
 | `qbuf_guard` | bool | 0644 | 1 | Reject framechan QBUF buffers outside rmem (default 1) |
 | `sensor_expo_catchups` | uint | 0444 | 0 | Exposure requests caught while an earlier sensor write was running |
-| `t31_awb_impl` | callback t31_awb_impl_set | 0644 | see source (callback) | AWB CT detection: 0=reference C, 1=fast C, 2=MXU2 (default; after selftest, fast C otherwise), all bit-exact |
-| `t31_awb_selftest` | callback t31_awb_selftest_set | 0644 | see source (callback) | write 1: compare reference/fast/MXU2 AWB CT detection on random scenes and time them (dmesg) |
+| `t31_awb_impl` | callback | 0644 | see source (callback) | AWB CT detection: 0=reference C, 1=fast C, 2=MXU2 (default; after selftest, fast C otherwise), all bit-exact |
+| `t31_awb_selftest` | callback | 0644 | see source (callback) | write 1: compare reference/fast/MXU2 AWB CT detection on random scenes and time them (dmesg) |
 | `t31_awb_selftest_state` | int | 0444 | see source | 0 not run, 1 passed, -1 failed |
 | `t31_isr_enable` | callback | 0644 | see source (callback) | ISP core interrupt enable word (0xb0); default masks the unused source 16, stock is 0xffffffff |
 | `t31_mxu2_cpm` | uint | 0444 | 0 | CPM 0x10000034 read by the selftest, information only; it is a clock/part register |
@@ -585,7 +585,7 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 | `t40_vawb_frames` | uint | 0444 | see source |  |
 | `t40_vawb_loop_trips` | uint | 0444 | see source |  |
 | `t40_vawb_tbuf` | callback | 0444 | see source (callback) |  |
-| `t40_ysp_on` | bool | 0644 | 1 | 1 lets the bin gates enable YSP (sharpening) despite t40_force_bypass bit 17; active only after a successful init (default 0) |
+| `t40_ysp_on` | bool | 0644 | 1 | 1 lets the bin gates enable YSP (sharpening) despite t40_force_bypass bit 17; active only after a successful init (default 1) |
 | `tisp_main_init_csc_version_value` | uint | 0644 | 2 |  |
 | `tisp_main_init_reg88_override` | uint | 0644 | 0xffffffffU |  |
 | `tisp_main_init_top40_value` | uint | 0644 | 0x7fffeeff |  |
@@ -698,7 +698,7 @@ Bring-up build only: `activate_core_clk_mask`, `activate_core_direct`, `activate
 | `t41_isr_bits` | uint | &t41_isr_bits_num | 0 |  |
 | `t41_isr_calls` | uint | &t41_isr_calls_num | 0 |  |
 | `t41_isr_counts` | uint | NULL | 0 | per-index irq_func_cb call counters (hard-wired ISR list) |
-| `t41_isr_dispatch` | callback t41_isr_dispatch_set | 0644 | see source (callback) | ISP IRQ dispatch: 0 hard-wired, 1 OEM-style table loop, 2 count-only probe |
+| `t41_isr_dispatch` | callback | 0644 | see source (callback) | ISP IRQ dispatch: 0 hard-wired, 1 OEM-style table loop, 2 count-only probe |
 | `t41_isr_dispatch_skip` | uint | NULL | { (1u << 3) / (1u << 9), 1u << (61 - 32), 0 } |  |
 | `t41_isr_enable` | callback | 0644 | see source (callback) | ISP IRQ enable words 0x40020,0x40060,0x400a0,0x400b0 (default: all but AF bit 6, all, LSC/BCSH frame-down bits 4+20, 0x3f; stock is all, all, all, 0x3f) |
 | `t41_isr_framedown` | bool | 0644 | 1 | call the OEM LSC/BCSH frame-down callbacks (irq_func_cb[36]/[52]) from the ISR (default 1) |
@@ -739,15 +739,15 @@ Bring-up build only: `activate_core_clk_mask`, `activate_core_direct`, `activate
 | `t41_reboot_quiesce` | bool | 0644 | 1 | stop and soft-reset the ISP bus master before restart/halt (default 1) |
 | `t41_runtime_trace` | int | 0644 | 0 | enable verbose T41 frame/remote-event/IRQ recovery tracing |
 | `t41_safe_ae_effective_target_q8` | uint | 0444 | ~0 | current attenuation-adjusted safe-AE target in Q8 units |
-| `t41_safe_awb_controller` | callback t41_safe_awb_controller_set | 0644 | see source (callback) | negative enables and rearms the workqueue-backed T41 AWB DMA controller |
+| `t41_safe_awb_controller` | callback | 0644 | see source (callback) | negative enables and rearms the workqueue-backed T41 AWB DMA controller |
 | `t41_stock_awb_stats_profile` | int | 0644 | -1 | nonpositive reapplies calibration-driven AWB setup after stream reset (legacy name) |
 | `t41_stock_dpc_profile` | int | 0644 | -1 | nonpositive reapplies calibration-driven DPC after stream reset (legacy name) |
 | `t41_stock_lce_ram_profile` | int | 0644 | -1 | nonpositive enables calibrated histogram-driven LCE (legacy name) |
 | `t41_stock_msca_unity_curve` | int | 0644 | -1 | Commit exact-stock ratio-specific MSCA curves through shadow RAM (negative=enabled) |
 | `t41_tmo_map_impl` | int | 0644 | 2 | local TMO map: 0=reference C, 1=fast C, 2=MXU3 (default; fast C where the CPU has no MXU3), all bit-exact |
 | `t41_tmo_map_interval` | uint | 0644 | 1 | recompute the local TMO map every n-th frame (1=every frame, stock) |
-| `t41_tmo_map_selftest` | callback t41_tmo_map_selftest_set | 0644 | see source (callback) | write 1: compare MXU3/fast/reference TMO map on random inputs (dmesg) |
-| `t41_tmo_map_trigger` | callback t41_tmo_map_set | 0644 | see source (callback) | Diagnostic scalar TMO: positive EV processes current DMA, zero bypasses |
+| `t41_tmo_map_selftest` | callback | 0644 | see source (callback) | write 1: compare MXU3/fast/reference TMO map on random inputs (dmesg) |
+| `t41_tmo_map_trigger` | callback | 0644 | see source (callback) | Diagnostic scalar TMO: positive EV processes current DMA, zero bypasses |
 | `t41_tmo_on_change` | int | 0644 | 0 | 1=TMO gain/EV interpolation and default registers only on change (stock-like) |
 | `t41_tmo_ram_fast` | int | 0644 | 0 | 1=write TMO RAM data words without a barrier per store (stock-like) |
 | `t41_tone_trigger` | int | 0644 | 1 | 1 also runs the per-frame tone worker from the AE statistics interrupt (default 1; 0: TMO interrupt only) |
