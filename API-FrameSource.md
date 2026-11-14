@@ -1069,6 +1069,7 @@ Tested (tool, date, camera, what was checked):
 - **T31**: apitest extchn_t31 2026-11-12 T31L (#370): ext ch 3 (FS_EXT_CHANNEL 320x180) + SetSource(3,1): FS3->ENC5 46 H.264 streams in 3 s on OpenIMP (libimp of claude/t31-370 from /tmp) and 46 on the vendor libimp 1.1.6 + module ...
 
 **Difference from the vendor library:** Better than the vendor on T30.
+See [Beyond the Vendor](Beyond-the-Vendor): [Behaviour that differs from the vendor (better or deviating on purpose)](Beyond-the-Vendor#behaviour-that-differs-from-the-vendor-better-or-deviating-on-purpose).
 
 ### IMP_FrameSource_EnableChnUndistort
 

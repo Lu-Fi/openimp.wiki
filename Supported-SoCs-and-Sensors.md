@@ -1,6 +1,6 @@
 # Supported SoCs and sensors
 
-**RC3 (v2026.11.07-rc3):** gate SoCs T10, T20, T21, T23, T30 (lab camera), T31, T40 and T41; T32/T33 planned (QEMU only). Per-SoC detail: [Per-SoC Status](Per-SoC-Status); per-feature detail: [Feature Matrix](Feature-Matrix).
+**RC3 (v2026.11.07-rc3), state of `next` 2026-11-14:** gate SoCs T10, T20, T21, T23, T30 (lab camera), T31, T40 and T41; T32/T33 planned (QEMU only, no camera, no release; the open-tx-isp driver port is merged in `next`). Per-SoC detail: [Per-SoC Status](Per-SoC-Status); per-feature detail: [Feature Matrix](Feature-Matrix).
 
 The open stack consists of **open-tx-isp** (kernel driver) and **OpenIMP** (userspace `libimp.so`), used in thingino firmware. Camera names in these pages are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-E (T10), cam-F (T41), cam-K (T40).
 
@@ -16,6 +16,8 @@ The open stack consists of **open-tx-isp** (kernel driver) and **OpenIMP** (user
 | T31 | yes | yes (H.264, H.265, HW JPEG) | 3.10.14 | RC3 gate; reference SoC, fully open (cam-A) |
 | T40 | yes | yes | 4.4.94 | RC3 gate; open driver on the Eufy T40XP (sc830ai): H.264 and H.265, vendor-equal picture in the fair light-box pass (#84); only the sc830ai board is device-tested |
 | T41 | yes | yes (H.264 and H.265 on the AVPU) | 4.4.94 | RC3 gate (complete against the matrix since RC2); fully open from a flashed image (cam-F and a Cinnado sc5336 camera); fair light-box comparison against the vendor still open (#230) |
+| T32 | ported driver in `next` (builds on the 3.10.14 vendor tree) | first build (planned) | 3.10.14 | planned, not a gate: QEMU only (vendor libimp 2.2.0 and the vendor module as reference), no camera, no release |
+| T33 | ported driver in `next` | first build (planned) | - | planned, not a gate: QEMU only (vendor libimp 2.0.2.1 as reference), no camera, no release |
 
 C100 is not covered. The thingino Kconfig gates are `BR2_PACKAGE_OPEN_TX_ISP_SUPPORTED` and `BR2_PACKAGE_OPENIMP_SUPPORTED` (branch `aperto`).
 
@@ -23,7 +25,7 @@ C100 is not covered. The thingino Kconfig gates are `BR2_PACKAGE_OPEN_TX_ISP_SUP
 
 Legend: yes = device-tested, partial = known gaps, no = not available.
 
-State RC3 (2026-11-07), short form of the matrix rows 22-33 and 2.
+State 2026-11-14 (`next` after RC3), short form of the matrix rows 22-33 and 2.
 
 | Feature | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|---|
@@ -31,12 +33,12 @@ State RC3 (2026-11-07), short form of the matrix rows 22-33 and 2.
 | H.265 | no hardware | no hardware | no hardware | no hardware | yes (Radix) | yes | yes | yes |
 | HW JPEG / MJPEG | yes | yes | yes | yes | yes | yes | yes | yes |
 | Second stream | yes | yes | yes | yes | yes | yes | yes | yes |
-| OSD | yes | yes | yes | yes | partial (not yet checked in the picture) | yes | yes | yes |
-| Motion detection (IVS) | yes | yes | yes | yes | partial (device test pending) | yes | yes | yes |
+| OSD | yes | yes | yes | yes | yes | yes | yes | yes |
+| Motion detection (IVS) | yes | yes | yes | yes | yes | yes | yes | yes |
 | Day/night (ISP side) | yes | yes | yes | yes | yes | yes | yes | yes |
-| Module reload (rmmod/insmod) | yes | yes | yes | yes | not yet run on the device | yes | yes | yes |
+| Module reload (rmmod/insmod) | yes | yes | yes | yes | yes (10/10 reloads) | yes | yes | yes |
 | Audio input | yes | yes | yes | yes | yes | yes | yes | API level only (no audio hardware on the test board) |
-| Audio output / AEC | yes (AEC ERLE 25 dB) | yes (24 dB) | yes (20 dB) | yes (19 dB) | in progress | yes (25 dB) | in progress | API level only |
+| Audio output / AEC | yes (AEC ERLE 25 dB) | yes (24 dB) | yes (20 dB) | yes (19 dB) | output yes; AEC not measurable in the lab | yes (25 dB) | in progress | API level only |
 
 The authoritative version is the [Feature Matrix](Feature-Matrix) (current: https://lu-fi.github.io/openimp/feature-matrix.html).
 

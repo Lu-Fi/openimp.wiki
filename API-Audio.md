@@ -732,6 +732,9 @@ Set the cut-off with `AI_SetLpfCoFrequency` first. When the AI device is not ena
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | · | · | · | · |
 
+**Difference from the vendor library:** 
+See [Beyond the Vendor](Beyond-the-Vendor): [Behaviour that differs from the vendor (better or deviating on purpose)](Beyond-the-Vendor#behaviour-that-differs-from-the-vendor-better-or-deviating-on-purpose).
+
 ### IMP_AI_DisableLpf
 
 ```c
@@ -2167,6 +2170,9 @@ Tested (tool, date, camera, what was checked):
 
 Used by: raptor.
 
+**Difference from the vendor library:** 
+See [Beyond the Vendor](Beyond-the-Vendor): [Behaviour that differs from the vendor (better or deviating on purpose)](Beyond-the-Vendor#behaviour-that-differs-from-the-vendor-better-or-deviating-on-purpose).
+
 ### IMP_AENC_ReleaseStream
 
 ```c
@@ -2360,6 +2366,9 @@ Tested (tool, date, camera, what was checked):
 - **T41**: apitest rc3-cases 2026-10-27 .34 (T41-audio: AENC G.711A and ADEC round trip of a microphone frame; custom codec registration SKIP as on every SoC)
 
 Used by: raptor.
+
+**Difference from the vendor library:** 
+See [Beyond the Vendor](Beyond-the-Vendor): [Behaviour that differs from the vendor (better or deviating on purpose)](Beyond-the-Vendor#behaviour-that-differs-from-the-vendor-better-or-deviating-on-purpose).
 
 ### IMP_ADEC_ReleaseStream
 

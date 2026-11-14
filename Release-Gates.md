@@ -16,7 +16,7 @@ T10, T20, T21, T23, T30, T31, T40, T41. T32 and T33 are not part of RC3 or Relea
 
 **Every vendor function that a streamer (timps, prudynt, raptor) calls works on every gate SoC.** "Works" means the API matrix cell is `dev`, `dev+`, `run`, `rt` or a vendor no-op that OpenIMP matches (see [Testing](Testing) for the evidence levels). The streamer call sets are the "Used by" data of `docs/api_evidence.json`; fleet runs are in `docs/api_run.json`.
 
-State of `next` on 2026-11-07: **the RC3 gate is GREEN**: 2017 of 2017 streamer-function cells work (T30 230/230 since the T30X lab-camera batches), no open issue with severity critical or high, and the RC3 milestone is empty. The last blockers were closed on 2026-11-07: #84 (T40 fair comparison pass, vendor-equal), #94 and #108 (unexplained resets, closed after 3 h of debug-kernel stress without a reset by user rule; a recurrence re-opens them), #213 and #219. The generated list is in the "Release gates" section of the [feature matrix](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md).
+State of `next` on 2026-11-07 (unchanged on 2026-11-14): **the RC3 gate is GREEN**: 2017 of 2017 streamer-function cells work (T30 230/230 since the T30X lab-camera batches), no open issue with severity critical or high, and the RC3 milestone is empty. The last blockers were closed on 2026-11-07: #84 (T40 fair comparison pass, vendor-equal), #94 and #108 (unexplained resets, closed after 3 h of debug-kernel stress without a reset by user rule; a recurrence re-opens them), #213 and #219. The generated list is in the "Release gates" section of the [feature matrix](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md).
 
 | SoC | works | missing |
 |---|--:|--:|
@@ -44,7 +44,7 @@ RC3 is green (reached) **and published (tag)**, and the image built from that ta
 - a reset is an unplanned reboot, an oops or a new image, and restarts the counter,
 - planned flashes and tests are excluded only if the camera's status log marks the line as "planned".
 
-Release 1 = RC3 tag + 14 days on the fleet, for the eight gate SoCs. RC3 was published on 2026-11-07 (`rc3_tag: v2026.11.07-rc3` in `docs/status/release.yaml`); the 14-day counter runs on the image built from that tag once it is entered as `release_image` and the soak sampler logs it. Current state: section "Release gates" of the [feature matrix](https://lu-fi.github.io/openimp/feature-matrix.html). The soak data is refreshed daily (`make status-soak`).
+Release 1 = RC3 tag + 14 days on the fleet, for the eight gate SoCs. RC3 was published on 2026-11-07 (`rc3_tag: v2026.11.07-rc3` in `docs/status/release.yaml`); the 14-day counter runs on the image built from that tag once it is entered as `release_image` and the soak sampler logs it. Current state: section "Release gates" of the [feature matrix](https://lu-fi.github.io/openimp/feature-matrix.html). The soak data is refreshed daily (`make status-soak`). **State 2026-11-14 (soak as of 06:59): Release 1 is not started and red**: `release_image` is not set yet (no image built from the RC3 tag is entered), so no camera counts days on it, and 0 of the 8 gate SoCs have reached 14 stable days. RC3 itself stays green (2017 of 2017 cells, 0 critical/high issues, RC3 milestone empty).
 
 ## How a user can help
 

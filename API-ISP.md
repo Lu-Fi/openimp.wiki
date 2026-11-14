@@ -5227,6 +5227,7 @@ Tested (tool, date, camera, what was checked):
 - **T30**: T30X b69 2026-11-13 (audit/t30/b69, one power cycle, vendor 1.0.5 stack then OpenIMP next + b67 ko, no flash): ldc_t30 (bounded probes): vendor ENABLE -> 0, frames stop ...
 
 **Difference from the vendor library:** Better than the vendor on T30.
+See [Beyond the Vendor](Beyond-the-Vendor): [Behaviour that differs from the vendor (better or deviating on purpose)](Beyond-the-Vendor#behaviour-that-differs-from-the-vendor-better-or-deviating-on-purpose).
 
 ### IMP_ISP_LDC_Get/SetAttr
 

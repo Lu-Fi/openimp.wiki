@@ -11,7 +11,7 @@ Both repositories (OpenIMP and open-tx-isp) use the same scheme. Not to be confu
 
 ## Current state: RC3 tagged and released
 
-The newest tag is the release candidate **`v2026.11.07-rc3`** (2026-11-07), the same tag in OpenIMP and open-tx-isp, RC3 gate green (2017 of 2017 streamer-function cells on T10, T20, T21, T23, T30, T31, T40 and T41). Release note: [docs/releases/RC3.md](https://github.com/Lu-Fi/openimp/blob/next/docs/releases/RC3.md); GitHub releases on Lu-Fi and opensensor. thingino-firmware: the Lu-Fi `aperto` branch pins both packages to `v2026.11.07-rc3` (timps v1.12.0); upstream pull request [#1945](https://github.com/themactep/thingino-firmware/pull/1945).
+The newest tag is the release candidate **`v2026.11.07-rc3`** (2026-11-07), the same tag in OpenIMP and open-tx-isp, RC3 gate green (2017 of 2017 streamer-function cells on T10, T20, T21, T23, T30, T31, T40 and T41). Release note: [docs/releases/RC3.md](https://github.com/Lu-Fi/openimp/blob/next/docs/releases/RC3.md); GitHub releases on Lu-Fi and opensensor. thingino-firmware: upstream `aperto` and `ciao` (and the Lu-Fi `aperto`) pin both packages to `v2026.11.07-rc3` (timps v1.12.1 since RC3, v1.12.0 at the release); pull request [#1945](https://github.com/themactep/thingino-firmware/pull/1945) was merged on 2026-11-07.
 
 The previous tag is **`v2026.10.25-rc2`** (2026-10-25): OpenIMP `e4d11eee` (code next 7c30aa99 plus documentation), open-tx-isp `e4c2b1da` (code next 1bf4549d plus documentation); 278 and 636 commits since RC1; the code ran on all 19 test cameras. Release note: [RELEASE_NOTES_RC2.md](https://github.com/Lu-Fi/openimp/blob/next/docs/RELEASE_NOTES_RC2.md). Use matching tags of both repositories.
 

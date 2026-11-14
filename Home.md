@@ -11,13 +11,14 @@ The open stack is a replacement for the vendor camera media stack on Ingenic T-s
 | **open-tx-isp** | vendor kernel driver `tx-isp-<soc>.ko` | https://github.com/Lu-Fi/open-tx-isp |
 | **OpenIMP** | vendor userspace `libimp.so` | https://github.com/Lu-Fi/openimp |
 
-It is used in [thingino](https://github.com/themactep/thingino-firmware) firmware, selected with `BR2_PACKAGE_THINGINO_ISP_OPEN=y`. The packages live in thingino's branch `aperto` (upstream since pull request #1756) and are pinned to a release tag of OpenIMP and open-tx-isp: the Lu-Fi `aperto` branch of thingino-firmware pins the tag `v2026.11.07-rc3` (RC3) of both repositories and timps v1.12.0; the upstream pull request for RC3 is [themactep/thingino-firmware#1945](https://github.com/themactep/thingino-firmware/pull/1945) (until it is merged, upstream `aperto` pins `v2026.10.25-rc2`). The goal is behavioural equivalence with the vendor stack, plus fixes and extras where the vendor stack is weak (see [Beyond the Vendor](Beyond-the-Vendor)).
+It is used in [thingino](https://github.com/themactep/thingino-firmware) firmware, selected with `BR2_PACKAGE_THINGINO_ISP_OPEN=y`. The packages live in thingino's branches `ciao` and `aperto` (upstream since pull request #1756) and are pinned to a release tag of OpenIMP and open-tx-isp: since the merge of [themactep/thingino-firmware#1945](https://github.com/themactep/thingino-firmware/pull/1945) on 2026-11-07, upstream `aperto` and `ciao` pin the tag `v2026.11.07-rc3` (RC3) of both repositories (fetched from the Lu-Fi repositories) and timps v1.12.1. On supported SoCs the open stack is the default choice of the "ISP stack" menu. The goal is behavioural equivalence with the vendor stack, plus fixes and extras where the vendor stack is weak (see [Beyond the Vendor](Beyond-the-Vendor)).
 
 ## Status: RC3 released (2026-11-07)
 
 - **RC3 `v2026.11.07-rc3`** (same tag in OpenIMP and open-tx-isp; timps v1.12.0): RC3 gate green: every vendor function a streamer calls works on the eight gate SoCs (2017 of 2017 cells), no open critical/high issue, RC3 milestone empty. Release note with all changes since RC2, known limitations and upgrade notes: [docs/releases/RC3.md](https://github.com/Lu-Fi/openimp/blob/next/docs/releases/RC3.md) / [GitHub release](https://github.com/Lu-Fi/openimp/releases/tag/v2026.11.07-rc3).
 - Highlights: T30 on the lab camera (H.264, H.265 with live rate control, OEM picture rate controller, calm first stream window, ISP bypass RAW); T40 vendor-equal picture in a fair light-box comparison (AE target and metering, night floor, AWB bank refresh, CPU 0.34 % vs 2.26 %); driver reviews T10/T20/T21/T23/T31.
 - Next: **Release 1** = the image built from RC3 runs 14 days without an unplanned reset on at least one camera per gate SoC, plus the fair vendor comparison on every SoC ([Release Gates](Release-Gates)).
+- **After RC3 (`next`, 2026-11-14, not released):** T30 column re-judged on the T30X lab runs (b55 to b88), T40 H.264 FixQP lambdas and GOP IDRs as the vendor 1.3.1, T40 AE with continuous analog gain, T40/T41 GOP restart as the vendor glue, T30 sensor module pinned while the ISP holds it, T10/T20 stream-off and buffer-list fixes, T32 and T33 in QEMU only (driver port merged, planned, not a gate). Details: [Changelog](Changelog), counts: [Per-SoC Status](Per-SoC-Status). Release 1 (14 days on the RC3 image) is not started yet ([Release Gates](Release-Gates)).
 - **RC2 `v2026.10.25-rc2`** (previous): T41 complete against the matrix, T40 usable end to end on the open driver, T31 MXU2 AWB ([Release Scheme](Release-Scheme)).
 
 ## Status of RC1 (v2026.10.11-rc1, 2026-10-11; history)
@@ -43,6 +44,7 @@ This section is the state at RC1 and is kept for history; everything in it is su
 - [API Reference](API-Reference) - every ISP, FrameSource, Encoder, OSD, IVS, Audio, DMIC and System function explained, with per-SoC status ([ISP](API-ISP), [FrameSource](API-FrameSource), [Encoder](API-Encoder), [OSD](API-OSD), [IVS](API-IVS), [Audio](API-Audio), [DMIC](API-DMIC), [System](API-System))
 - [Memory](Memory) - rmem, ispmem, MMAP pool, shortfall log lines
 - [Troubleshooting](Troubleshooting) - log lines and their meaning
+- [Reset Diagnostics](Reset-Diagnostics) - what survives an unplanned reboot and how to capture the cause
 - [Testing](Testing) - device checks, the A/B method, the device API test app, QEMU first
 - [Performance](Performance) - open stack versus vendor stack: sizes, memory, CPU, latency, bitrate
 - [Feature Matrix](Feature-Matrix) - open versus vendor feature matrix (link to the generated, filterable page)
@@ -50,7 +52,7 @@ This section is the state at RC1 and is kept for history; everything in it is su
 - [Changelog](Changelog) - newest changes first, RC1 summary and the full dated log
 - [Release Scheme](Release-Scheme) - main, next, aperto, tags (RC1, RC2, RC3)
 - [Release Gates](Release-Gates) - RC3 and Release 1 rules, current counts, matrix and board links
-- [Test Pattern](Test-Pattern) - synthetic test pictures, modes 1-5
+- [Test Pattern](Test-Pattern) - synthetic test pictures, modes 1-6
 
 ## Reporting a problem
 

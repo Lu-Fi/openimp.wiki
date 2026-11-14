@@ -1,6 +1,6 @@
 # Environment variables of OpenIMP
 
-OpenIMP reads many `OPENIMP_*` variables; this page lists the documented ones up to **RC3 (v2026.11.07-rc3)**: the first table was checked against `src/` and `docs/OPENIMP_BEYOND_VENDOR.md` at RC1, the section "Added after RC1" against `getenv` in `src/` of `next` (RC2/RC3 switches, including the T30 variables). Capability symbols that an application can probe are listed at the end. They are read by `libimp.so` inside the application process, so set them in the application's init script or environment, not in your login shell.
+OpenIMP reads many `OPENIMP_*` variables; this page lists the documented ones up to **`next` of 2026-11-14** (RC3 `v2026.11.07-rc3` plus the work after it): the first table was checked against `src/` and `docs/OPENIMP_BEYOND_VENDOR.md` at RC1, the section "Added after RC1" against `getenv` in `src/` of `next` (RC2/RC3 switches, including the T30 variables). Capability symbols that an application can probe are listed at the end. They are read by `libimp.so` inside the application process, so set them in the application's init script or environment, not in your login shell.
 
 Class: **user-facing** means safe to set in production. **debug-only** means diagnostics or A/B rollback; do not set in production.
 
@@ -19,16 +19,23 @@ Class: **user-facing** means safe to set in production. **debug-only** means dia
 | `OPENIMP_T31_RC_CORE` | `legacy` restores the pre-Allegro rate-control core | allegro | user-facing |
 | `OPENIMP_T21_EPRC` | T21: `0` restores the old GOP controller (vendor-identical eprc is the default) | on | user-facing |
 | `OPENIMP_T23_EPRC` | T23: `1` runs eprc for CBR/VBR too, `0` never; unset = eprc for SMART only | SMART only | user-facing |
-| `OPENIMP_T20_MBRC` | `1` enables the macroblock-level rate control inside the T20 OEM controller | off | user-facing (opt-in) |
-| `OPENIMP_EPRC_MBRC` | `1` enables the macroblock-level RC on T21/T23; on T30 it puts the `H264E_T30_SliceInit` macroblock registers into the command list (host test only, device A/B pending, #217) | off | user-facing (opt-in) |
+| `OPENIMP_T20_MBRC` | `1` forces the macroblock-level rate control inside the T20 OEM controller on, any other value off; unset = follows `IMP_Encoder_SetMbRC` (default on, as the vendor) | on | user-facing |
+| `OPENIMP_EPRC_MBRC` | `1` enables the macroblock-level RC on T21/T23 (default off there). On T30 the `H264E_T30_SliceInit` macroblock registers are in the command list by default like the vendor (#217, host test, device A/B pending); `0` switches them off | T21/T23 off, T30 on | user-facing (opt-in) |
 | `OPENIMP_EPRC_QP_DOWN1` | `1`/`2` limits how fast QP may fall (T21/T23) | off | user-facing (opt-in) |
 | `OPENIMP_T31_ROI` | `0` refuses `IMP_Encoder_SetChnRoiAttr` on T31 (encoder ROI, beyond vendor) | on | user-facing |
 | `OPENIMP_T21_ROI` | `0` switches the T21 encoder ROI programming off | on | user-facing |
 | `OPENIMP_T23_ROI` | `0` switches the T23 encoder ROI (native Helix encoder) off; probe the symbol `OpenIMP_Cap_T23HelixRoi` to detect the feature | on | user-facing |
-| `OPENIMP_T41_ROI` | `1` enables the experimental T41 ROI table (not device-tested; the call returns -1 while off) | off | debug-only |
+| `OPENIMP_T40_ROI` | `0` refuses `IMP_Encoder_SetChnRoiAttr` on T40 (encoder ROI as the vendor 1.3.1, device-tested on the T40XP) | on | user-facing |
+| `OPENIMP_T41_ROI` | `0` refuses the T41 ROI calls (works under CBR, VBR and FixQP, beyond vendor) | on | user-facing |
 | `OPENIMP_VBM_PARK` | `0` frees the frame-source pool of a disabled channel at once instead of parking it for the next pool (T23 default is parking, as on T21) | on | debug-only |
 | `OPENIMP_MOTION_V2` | motion v2 (bounding boxes, strength, false-alarm suppression): unset, `1`/`on`/`all` = all features; `0`/`off`/`vendor` = vendor algorithm; `shadow` = all but override; a number = feature mask. Fine tuning: `OPENIMP_MOTION_V2_BG`/`_SUPPRESS`/`_BLOBS`/`_OVERRIDE` (0/1) and parameters `_LEARN`, `_K`, `_MIN_DELTA`, `_SUPPRESS_MS`, `_JUMP_PCT`, `_MIN_CELLS`, `_MIN_FRAMES`, `_MIN_MOVE`. See [Beyond the Vendor](Beyond-the-Vendor) | on (since 2026-10-04) | user-facing |
 | `OPENIMP_LOG_SYSLOG` | `1` also logs to syslog | off | user-facing |
+| `OPENIMP_LOG_FILE`, `OPENIMP_LOGGER_DEV` | file that the `IMP_LOG_OUT_LOCAL_FILE` sink appends to (default `timp.log`), and the log device of the `IMP_LOG_OUT_SERVER` sink (default `/dev/log_main`, then `/dev/log/main`); ignored in set-user-id processes | `timp.log`, `/dev/log_main` | user-facing |
+| `OPENIMP_ISP_ALGO_FUNC` | `0` switches the custom AE/AWB algorithm libraries (`IMP_ISP_SetAeAlgoFunc` / `SetAwbAlgoFunc`) off: both return -1 with ENOTSUP and nothing is registered | on | user-facing |
+| `OPENIMP_IVS_VENDOR_ORDER` | `1` posts the IVS result before the channel-free semaphore as the vendor does (a frame fed right after the result is dropped as busy) | off | user-facing (opt-in) |
+| `OPENIMP_AI_STALE`, `OPENIMP_AI_STALE_LOG` | `OPENIMP_AI_STALE=0` passes the cleared fragments of the OSS2 capture driver on like the vendor library ([Beyond the Vendor](Beyond-the-Vendor)); `_LOG=1` or a file path logs every dropped run | on, log off | debug-only |
+| `OPENIMP_ALSA_CARD` | ALSA card number (`/dev/snd/pcmC<n>D0`) used by the T31 ALSA backend (kernel 7, no `/dev/dsp`) | 0 | user-facing |
+| `OPENIMP_HELIX_VENDOR_GOP` | `0` applies a GOP or frame-rate change on the T10/T20/T21 Helix encoders at once as before #367 (tests); default: latched and applied with an IDR at the next picture like the vendor glue | on | debug-only |
 
 Note on `OPENIMP_T10_RC` / `OPENIMP_T20_RC`: the OEM-style controller is the default on T10/T20 in RC1 (device-tested on cam-C and cam-E); it only runs for CBR and VBR, other modes use the GOP controller. Older notes that call it opt-in are outdated. Read the "effective rate control" log line at channel creation to see what actually runs.
 
@@ -56,6 +63,7 @@ Note on `OPENIMP_T10_RC` / `OPENIMP_T20_RC`: the OEM-style controller is the def
 | `OPENIMP_T31_AVC_LEGACY` | `1` restores the pre-fix T31 H.264 recovery path | debug-only |
 | `OPENIMP_T31_COMPANION_STAGE` | `0` skips the AVPU JPEG companion core per H.264 frame | debug-only |
 | `OPENIMP_T31_HW_JPEG_SRC_COHERENT` | `1` puts the JPEG source in coherent memory | debug-only |
+| `OPENIMP_T40_LDA131`, `OPENIMP_T40_GOP_IDR`, `OPENIMP_T40_FIXQP_LDA`, `OPENIMP_T40_FIXQP_NOHWRC`, `OPENIMP_T40_HWRC_TARGET`, `OPENIMP_T40_CMD12`, `OPENIMP_T40_POC` | `=0` rolls the T40 encoder back to the previous OpenIMP value for A/B (the vendor 1.3.1 FixQP lambda table and GOP IDR words since #495; the others are older command-list fixes); an info line names each switch that is off (all on by default) | debug-only |
 | `OPENIMP_T41_STREAM_COPY_MODE`, `OPENIMP_T41_RATE_CONTROL_COUPLING`, `OPENIMP_T41_UNCACHED_COMMAND_RING`, `OPENIMP_T41_UNCACHED_EP3_RING` | `=0` rolls back T41 behaviour | debug-only |
 | `OPENIMP_T31_IVS_STATS`, `OPENIMP_AEC_STATS`, `OPENIMP_SOURCE_STATS`, `OPENIMP_T31_FULL_FRAME_STATS`, `OPENIMP_T23_RC_STATS`, `OPENIMP_T20_RC_STATS` | periodic statistics output | debug-only |
 | `OPENIMP_HELIX_SOC` | `t10`/`t20` overrides the SoC probe of the combined T10/T20 build | debug-only |
@@ -81,7 +89,7 @@ Behaviour switches (RC2/RC3 work, `next`):
 | `OPENIMP_OSD_RETRY`, `OPENIMP_OSD_RETRY_IDLE_MS`, `OPENIMP_OSD_RETRY_WINDOW_MS` | T31/T21 OSD retry after a failed update (on by default on T21, off elsewhere) | per SoC | debug-only |
 | `OPENIMP_IVS_MOVE_INTERVAL` | analyse every n-th frame for motion (T31 path) (2..1000), saves CPU | 1 | user-facing |
 | `OPENIMP_JPEG_MIN_WAIT_MS` | minimum wait of the JPEG fan-out of the p2 encoder, 0..5000 ms | built-in | debug-only |
-| `OPENIMP_SU_SHUTDOWN` | `SU_Base_Shutdown` mode: unset = SIGTERM to init (reboot on busybox), `vendor` = SIGCHLD, `poweroff` = SIGUSR2 | reboot | user-facing |
+| `OPENIMP_SU_SHUTDOWN` | `SU_Base_Shutdown`: after a `sync`, unset = SIGUSR2 to init like the vendor libsysutils (busybox powers off, #206); `reboot` = SIGTERM (busybox reboots) | poweroff (vendor) | user-facing |
 | `OPENIMP_T41_HEVC_FIXQP_CUQPD` | `0` restores the old H.265 FixQP PPS (`cu_qp_delta_enabled_flag 0`; such streams do not decode) | on | debug-only |
 | `OPENIMP_T41_FIXQP_LDA` | `0` uses the integer lambda table instead of the vendor dynamic lambda under FixQP | on | debug-only |
 | `OPENIMP_T41_FIXQP_HWRC` | `1` keeps the hardware rate control under FixQP | off | debug-only |
@@ -89,6 +97,8 @@ Behaviour switches (RC2/RC3 work, `next`):
 | `OPENIMP_T30_START_QP` | T30 H.264 first-IDR QP: unset/`auto` = from bits per pixel (map fitted on the SC4236), `10`..`51` fixed, `vendor` = 26 (#216) | auto | user-facing |
 | `OPENIMP_T30_BLACK_START` | T30 H.264: black pictures until the open AE settled (at most 8 pictures / 0.5 s), then a live IDR with a fresh controller; `0` = live from picture 0 | on | user-facing |
 | `OPENIMP_T30_START_FLOOR` | T30 H.264: the controller's min QP is the start QP for the first GOP after a controller start; `0` off | on | user-facing |
+| `OPENIMP_T30_FSC` | T30: hexadecimal word for the P-picture `REG_MCE_FSC` register (override of the vendor value `0x08080303`; test hook) | vendor word | debug-only |
+| `OPENIMP_WM_PARTS` | watermark (`SetFisheyeEnableStatus`) parts on T31/T40: bit 0 luma marks of I pictures, bit 1 QP table entries (#402) | 3 | debug-only |
 | `OPENIMP_T30_H265` | T30: `0` disables the Radix H.265 path (`PT_H265` refused, `OpenIMP_Cap_H265` = 0) | on | user-facing |
 | `OPENIMP_T32_HERA_SECTION_KB` | T32 (planned, QEMU only): size of one HERA bitstream section in KiB; test hook for the BSFULL path (#293) | engine default | debug-only |
 | `OPENIMP_T32_VPU_TEST` | T32 (planned, QEMU only): `1` runs the JPEG channel through START + WAIT_COMPLETE and WOR_VPU_REG instead of RUN (#292) | off | debug-only |
