@@ -39,6 +39,7 @@ This section is the state at RC1 and is kept for history; everything in it is su
 - [Building](Building) - standalone and thingino, BR2 options
 - [Installing and Switching](Installing-and-Switching) - open versus vendor stack, boot guard
 - [Module Parameters](Module-Parameters) - open-tx-isp load-time parameters
+- [Module Parameters: complete list](Module-Parameters-All) - every parameter of every SoC with type, permission and default (generated)
 - [Environment Variables](Environment-Variables) - OPENIMP_* switches
 - [Beyond the Vendor](Beyond-the-Vendor) - extra features and how applications use them
 - [API Reference](API-Reference) - every ISP, FrameSource, Encoder, OSD, IVS, Audio, DMIC and System function explained, with per-SoC status ([ISP](API-ISP), [FrameSource](API-FrameSource), [Encoder](API-Encoder), [OSD](API-OSD), [IVS](API-IVS), [Audio](API-Audio), [DMIC](API-DMIC), [System](API-System))

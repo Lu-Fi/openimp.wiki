@@ -1,14 +1,14 @@
 # Module parameters (open-tx-isp)
 
-Parameters are set on the module load line (thingino: `/etc/modules.d/*`, for example `tx-isp-t31 isp_clk=100000000`) or read at runtime from `/sys/module/<module>/parameters/` where the permission allows. Permission `0444` means read-only after load. Names and defaults below were checked against the driver sources of the RC1 tag (v2026.10.11-rc1); defaults are the initial values in the source, a thingino load line can override them. Permission `0` means the parameter is not visible in sysfs and can only be given on the load line.
+Parameters are set on the module load line (thingino: `/etc/modules.d/*`, for example `tx-isp-t31 isp_clk=100000000`) or read at runtime from `/sys/module/<module>/parameters/` where the permission allows. Permission `0444` means read-only after load. Names, defaults and permissions below were checked by script against the `module_param*()` declarations of open-tx-isp `next` on 2026-11-14 (the page started at the RC1 tag, v2026.10.11-rc1); defaults are the initial values in the source, a thingino load line can override them. Permission `0` means the parameter is not visible in sysfs and can only be given on the load line.
 
-Many diagnostic parameters exist per SoC (T23 regtrace `source_*`/`direct_*`, T40 `enable_*`, T41 `t41_*` telemetry). Only the ones that matter to users are listed; the rest are bring-up switches and read-only statistics. Do not change them in production.
+Many diagnostic parameters exist per SoC (T23 regtrace `source_*`/`direct_*`, T40 `enable_*`, T41 `t41_*` telemetry). This page lists the ones that matter to users; the rest are bring-up switches and read-only statistics (do not change them in production). **Every parameter of every SoC with type, permission and default is on the generated page [Module Parameters: complete list](Module-Parameters-All).**
 
 ## Common to all SoCs
 
 | Parameter | Type / perm | Default | Meaning |
 |---|---|---|---|
-| `isp_clk` | int, 0444 on T31, otherwise not in sysfs (perm 0) | T20: 90000000 (T10 builds from the T20 SDK sources); T21: 100000000; T23: 153000000; T30: 90000000; T31: 200000000; T40: 200000000; T41: 285000000 | ISP core clock in Hz. Leave at default unless a sensor mode needs more. |
+| `isp_clk` | int, 0444 on T31, otherwise not in sysfs (perm 0) | T20: 90000000 (T10 builds from the T20 SDK sources); T21: 100000000; T23: 153000000; T30: 90000000; T31: 200000000; T40: 200000000; T41: 300000000 | ISP core clock in Hz. Leave at default unless a sensor mode needs more. |
 | `print_level` | int, 0444 on T31, otherwise perm 0 | 1 (T21, T23, T30, T40, T41); `ISP_WARN_LEVEL` = 1 (T31) | ISP driver log verbosity. |
 | `qbuf_guard` | bool, 0644 | 1 | Reject frame-channel QBUF buffers that lie outside the rmem window from the kernel command line. Protects against stray DMA. `0` disables the check (debug only). T20, T21, T23, T31, T41. |
 | `isp_memopt` | int, read-only | 1 on T31 (since 2026-10-25) and T41, 0 on T23, T40 | ISP memory optimisation. T23, T31, T40, T41. |
@@ -35,7 +35,7 @@ T10/T20 in RC1: `/proc/jz/isp/isp-m0` ("MAX SENSOR analog gain") reports the ana
 
 | Parameter | Default | Meaning |
 |---|---|---|
-| `ae_step_shift`, `ae_hold_pct` | - | No-ops since the stock AE runs; kept for load-line compatibility. |
+| `ae_step_shift`, `ae_hold_pct` | - | Removed (they were no-ops once the stock AE ran); a T21 load line that still passes them is refused by a 3.10 kernel. |
 | `adr_bypass` | 0 | Diagnostic: force the ADR bit in the top bypass register off. |
 | `awb_lux_hyst` | 10 (percent) | AWB lux/low-light threshold hysteresis band; `0` = vendor behaviour. |
 | `awb_ir_freeze` | 1 | Freeze AWB at night and restore the day gains on return to day; `0` = vendor behaviour. |
@@ -85,7 +85,7 @@ Stock-like defaults of RC1 (they ran overnight plus many application restarts). 
 | `isp_bypass_graph` | 0 | T31: 1 enables the vendor ISP bypass graph (link config 1, raw frames from the VIC MDMA); used with `OPENIMP_T31_BYPASS_GRAPH` in the library. |
 | `force_identity_ccm`, `force_ccm_*` | 0 | Force an identity or custom colour matrix. |
 | `sensor_expo_catchups` | - | Sensor exposure catch-up behaviour. |
-| `csi_dump_enable`, `csi_dump_interval_ms`, `t31_runtime_trace` | 0 | CSI and runtime tracing. |
+| `csi_dump_enable`, `csi_dump_interval_ms`, `t31_runtime_trace` | 0, 1000, 0 | CSI and runtime tracing (`csi_dump_interval_ms` is the dump period in ms). |
 
 ## T41
 
@@ -97,15 +97,17 @@ Mostly read-only telemetry `t41_*` (AE/AWB/CCM/LSC/gamma states and error counte
 |---|---|---|
 | `t41_defog` | 1 (0444) | Translated defog chain (on by default since 2026-10-24, tables fixed); 0 disables it. |
 | `t41_native_awb` | 1 (0444) | Use the privately owned, frame-driven calibrated AWB. |
-| `t41_ae_flicker_frequency_hz`, `t41_ae_flicker_*_lines` | - | Anti-flicker frequency and exposure line limits. |
-| `t41_adr_bypass` | - | Bypass ADR (diagnostic). |
-| `isp_clk`, `isp_clka`, `isp_clks` | - | ISP, AXI and scaler clocks. |
+| `t41_ae_flicker_frequency_hz`, `t41_ae_flicker_*_lines` | 60 Hz (0644, bring-up builds only) | Anti-flicker frequency and exposure line limits. |
+| `t41_adr_bypass` | -1 (0444) | ADR bypass policy, boot-only diagnostic: -1 follows the calibration, 0 enables ADR, 1 bypasses it. |
+| `isp_clk`, `isp_clka`, `isp_clks` | 300000000, 550000000, 550000000 (perm 0) | ISP, AXI and scaler clocks in Hz. |
 | `t41_msca_flip_skip_noop` | 1 (0644) | Skip the MSCA update request when the flip bits are unchanged; 0 restores the stock request on every call. |
-| `t41_msca_cfg_update` | 0 (0644) | **Opt-in.** MSCA output geometry, ratios and input size are staged registers that only take effect after a latch request. 0 (default, flashed behaviour) never latches, so every output keeps its reset geometry. 2 latches with the output off (use with `t41_msca_stop_disable=1`): correct pictures, stable up to a channel 1 of 768x432; a channel 1 of 960x540 or more started mid-stream can hang the SoC, so keep a T41 sub-stream at 768x432 or smaller. 1 latches after enable: correct pictures but the output-restart hang returns after a few restart cycles. |
-| `t41_msca_stop_disable` | 0 (0644) | **Opt-in.** 1 switches a stopped MSCA output off and waits for its frame to finish (stock behaviour); use with `t41_msca_cfg_update=2`. |
+| `t41_msca_cfg_update` | **2** since 2026-10-13 (0644) | MSCA output geometry, ratios and input size are staged registers that only take effect after a latch request. 2 (default) latches with the output off (pairs with `t41_msca_stop_disable=1`): correct pictures; a channel 1 up to 1920x1080 ran clean with restart cycles (2026-10-19); larger is refused by the SET_FMT gate (`t41_msca_ch1_max_w` / `_h`, 0 = no limit). 1 latches after enable: correct pictures but the output-restart hang returns after a few restart cycles. 0 never latches, so every output keeps its reset geometry (the earlier flashed behaviour). |
+| `t41_msca_stop_disable` | **1** since 2026-10-13 (0644) | 1 switches a stopped MSCA output off and waits for its frame to finish (stock behaviour); pairs with `t41_msca_cfg_update=2`. 0 keeps the output enabled with an empty address FIFO; with real scaling it hangs the T41 within a few restart cycles. |
+| `t41_msca_ch1_max_w`, `t41_msca_ch1_max_h` | 1920, 1080 (0644) | Largest channel 1 size `SET_FMT` accepts with `t41_msca_cfg_update` >= 2; larger is refused with -EINVAL, 0 in either limit disables the gate. Counter `msca_fmt_refused`. |
+| `t41_msca_live_max_w`, `t41_msca_live_max_h` | 1920, 1080 (0644) | Largest output that AutoZoom, mask block and scaler level reprogram while streaming (needs `t41_msca_cfg_update=2`); larger requests are stored and applied at the next output start. Counters `msca_ctl_live`, `msca_ctl_deferred`, `msca_ctl_failed`. |
 | `t41_msca_latch_timeout_ms` | 300 (0644) | Wait for the geometry latch. Read-only counters `msca_start_latches`, `msca_latch_timeouts`, `msca_live_disables`, `msca_latch_wait_max_us`. |
 | `t41_af` | 0 (0444) | **Opt-in.** 1 turns the T41 AF statistics block on (zone grid, AF interrupt, `IMP_ISP_Tuning_GetAfStatistics` / `GetAFMetricesInfo`); 0 keeps the block off and both calls return EPERM. Counters `af_live`, `af_irqs`, `af_runs`, `af_bad_index` (0444). Device-tested 2026-11-01 (30 min, 180/180 reads, 6 reload cycles); stays off by default until a longer soak. |
-| `t41_msca_frame_shadow_commit` | -1 (0644) | Negative emits the exact-stock empty MSCA shadow commit per frame. |
+| `t41_msca_frame_shadow_commit` | -1 (0644, bring-up builds only) | Negative emits the exact-stock empty MSCA shadow commit per frame. |
 | `t41_stock_msca_unity_curve` | -1 (0644) | Negative commits the exact-stock ratio-specific MSCA curves through shadow RAM; positive restores the old power-on coefficients (A/B). |
 
 A module-parameter heap overwrite on T41 occurs only across rmmod/insmod (not in 30 stop/start cycles without a reload). See the `driver/t41/README.md` of open-tx-isp for the full T41 notes.
@@ -120,7 +122,7 @@ Many `enable_*`, `ae_soft_*`, `awb_*`, `bcsh_*`, `ccm_*` parameters used while t
 | `bcsh_user_full` | T40 | 1 | CSC gamut 4 (user tables) and the BCSH user CCM copy the whole tables into both WDR halves (the vendor module copies only the first word of each). `0` = vendor behaviour. Host-tested, not yet run on a camera. |
 | `t40_ev_follow` | 1 | The AE exposure value is fanned out to defog, ADR, CCM and BCSH like the OEM; 0 restores the frozen parameters (A/B). |
 | `t40_clm` | T40 | 1 | CLM colour LUT (TOP bit 16) from the bank flag with the vendor colour-temperature follow-up; 0 = CLM bypassed. |
-| `t40_force_bypass`, `t40_force_active` | T40 | 0 (0644) | Bit masks over the TOP word (bit 19 = CDNS, 17 = YSP, ...): force a unit off / on against the tuning bank flag. Since 2026-11-04 CDNS follows the bank flag like the vendor (no `enable_cdns` opt-in needed); bit 19 of these two overrides it. |
+| `t40_force_bypass`, `t40_force_active` | T40 | 0x20000, 0x6020 (0644) | Bit masks over the TOP word: force a unit off (bypass bits forced set, default bit 17 = YSP, which stays off while it is unsafe; bits 14 / 18 = YDNS / SDNS) / on (default bits 5, 13 and 14) against the tuning bank flag; 0 = follow the bin. Since 2026-11-04 CDNS follows the bank flag like the vendor (no `enable_cdns` opt-in needed); bit 19 of these two overrides it. |
 | `t40_adr_ev_shift` | 0 | Scales the EV fed to the ADR chain (diagnosis only). |
 | `t40_c2_flip` | 0 | Sensor flip through the sensor register profile; off like the vendor, which ignores the sensor flip on the sc830ai. |
 | `t40_csc_unsafe` | 0 | 1 re-enables the lifted 92-byte CSC path that overran a stack slot (do not use). |

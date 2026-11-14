@@ -8,6 +8,7 @@
 * [Building](Building)
 * [Installing and Switching](Installing-and-Switching)
 * [Module Parameters](Module-Parameters)
+* [Module Parameters: complete list](Module-Parameters-All)
 * [Environment Variables](Environment-Variables)
 * [Beyond the Vendor](Beyond-the-Vendor)
 * [API reference](API-Reference)
