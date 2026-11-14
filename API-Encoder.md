@@ -22,12 +22,12 @@ Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-07. Part of the [
 - [Channel attributes and defaults](#channel-attributes-and-defaults) (3)
 - [Rate control](#rate-control) (9)
 - [GOP, key frames and frame rate](#gop-key-frames-and-frame-rate) (11)
-- [Quantiser, regions and picture quality](#quantiser-regions-and-picture-quality) (16)
+- [Quantiser, regions and picture quality](#quantiser-regions-and-picture-quality) (19)
 - [H.264 and H.265 options](#h264-and-h265-options) (7)
-- [JPEG](#jpeg) (6)
-- [Unbound encoding of own frames (YUV interface)](#unbound-encoding-of-own-frames-yuv-interface) (15)
-- [Memory, buffer sharing and pools](#memory-buffer-sharing-and-pools) (9)
-- [Other](#other) (6)
+- [JPEG](#jpeg) (5)
+- [Unbound encoding of own frames (YUV interface)](#unbound-encoding-of-own-frames-yuv-interface) (21)
+- [Memory, buffer sharing and pools](#memory-buffer-sharing-and-pools) (10)
+- [Other](#other) (10)
 
 Status symbols are those of the [feature matrix](https://lu-fi.github.io/openimp/feature-matrix.html) (API coverage tables):
 
@@ -841,7 +841,7 @@ T10 and T20: a created H.264 channel hands the pair to the rate controller, whic
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅○ | ✅rt | 🔧h | · | · | · |
+| ✅ | ✅ | ✅○ | ✅rt | ✅ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
@@ -849,7 +849,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest case rctrig 2026-11-03 .107 (real A/B: vendor libimp 3.12.0 and OpenIMP next via LD_LIBRARY_PATH, library checked by md5 and log markers; starved CBR 640x360, 6 scenarios of 120/150 pictures ...
 - **T21**: apitest t2xcov 2026-10-29 .24 (return codes as stock: idle channel 0, channel 99 -1; the pair is kept; the vendor 1.0.33 controller never reads it, host oracle with five different pairs on seven scenarios: 0 differences ...
 - **T23**: apitest agg62 2026-10-31 .30 (API round trip, no visible effect expected)
-- **T30**: host test tests/t30/p2_gap_test.c (2026-11-11 source review, no camera): channel 99 -1, idle channel 0 and ignored, created channel 0 with the pair kept ...
+- **T30**: apitest T30X b67 2026-11-12 (vendor 1.0.5 and OpenIMP on the same camera, one power cycle, 0 oopses): enchelp_t23: idle channel 0, channel 99 -1, vendor and open identical
 
 ### IMP_Encoder_GetChnAveBitrate
 
@@ -1150,7 +1150,7 @@ T10 and T20 code the vendor reference structure (skip types N2X, N4X, HN1, H1M):
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ⚠c | · | · | · |
+| ✅ | ✅ | ✅ | ✅ | ✅ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
@@ -1158,6 +1158,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: hskip 2026-11-02 .107: OEM reference structure coded (skip types 0..6, m/n, maxSameSceneCnt, run-time Set at the next IDR); per-picture structure (NAL ref_idc, slice type, frame_num, list modification, MMCO ...
 - **T21**: hskip 2026-11-02 .24 vs the vendor libimp 1.0.33 on the same camera (LD_LIBRARY_PATH, FrameSource ch0 1920x1080 15 fps, SMART 200 kbit/s, 130 pictures per scenario): per-picture structure (NAL ref_idc, slice type, frame_num, list modification, MMCO ...
 - **T23**: apitest agg47 2026-10-26 .30
+- **T30**: T30X b69 2026-11-13 (audit/t30/b69, one power cycle, vendor 1.0.5 stack then OpenIMP next + b67 ko, no flash): SMART type 0 (240 pictures) against type 2 (90 pictures), per-picture H.264 structure (slice type ...
 
 ### IMP_Encoder_SetChnHSkipBlackEnhance
 
@@ -1175,7 +1176,7 @@ T10, T20 and T21: with a skip structure running, the drop-able pictures are code
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ⚠c | · | · | · |
+| ✅ | ✅ | ✅ | ✅ | ✅ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
@@ -1183,6 +1184,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: hskip 2026-11-02 .107: black enhancement as the vendor: the drop-able pictures are all-skip slices at QP 0, 21 bytes at 640x360 as the vendor (slice data byte-identical for 635 macroblock counts under the emulator, tests/hskip) ...
 - **T21**: hskip 2026-11-02 .24: black ENHANCE pictures identical to the vendor libimp on the same camera (65 pictures of 71 bytes at 1080p, QP 0, structure 0 differing pictures); decode clean, drop test clean, 0 oopses
 - **T23**: apitest agg47 2026-10-26 .30
+- **T30**: T30X b69 2026-11-13 (audit/t30/b69, one power cycle, vendor 1.0.5 stack then OpenIMP next + b67 ko, no flash): SMART type 0 (240 pictures) against type 2 (90 pictures), per-picture H.264 structure (slice type ...
 
 ### IMP_Encoder_Get/SetChnFrmUsedMode
 
@@ -1590,7 +1592,7 @@ Get on a non-H.264 channel returns zero values. The window is passed to the runn
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ❌ | · | · | · |
+| ✅ | ✅ | ✅ | ✅ | ✅ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
@@ -1598,6 +1600,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest issue357 2026-11-01 .107 (crop 16,16 576x320 read back, SPS visible size 576x320, misaligned/outside/NULL/bad channel -1, crop off restores; stream of the cropped window decodes clean with ffmpeg strict mode and VA-API, 45 frames ...
 - **T21**: apitest issue357 2026-11-01 .24 (crop 16,16 576x320 read back, SPS visible size 576x320, misaligned/outside/NULL/bad channel -1, crop off restores; stream of the cropped window decodes clean with ffmpeg strict mode and VA-API, 45 frames ...
 - **T23**: apitest agg47 2026-10-26 .30
+- **T30**: T30X b62 2026-11-12 (T30X lab camera, one power cycle, vendor stack then open stack by runtime swap, apitest enc, sc4236, binary 04bedc26): crop 16,16 576x320 read back, SPS visible size 576x320 (was 640x360), x=8 / outside the picture / chn 99 -1, NULL -1 ...
 
 **Difference from the vendor library:** T10, T20, T21: the vendor library hands the window to its closed encoder in macroblock units; OpenIMP crops through the SPS of its own Helix encoder (the stream decodes to the window size). The coded picture is still the whole macroblock-aligned picture.
 
@@ -1615,14 +1618,66 @@ Stores the resize mode (0 or 1) of the channel.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | 🔧h | ✅ | ✅ | ✅ |
+| · | · | · | · | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T30**: static audit + host test p2_gap_test_t30 2026-11-01 (OpenIMP claude/t30-audit)
+- **T30**: T30X b62 2026-11-12 (T30X lab camera, one power cycle, vendor stack then open stack by runtime swap, apitest enc, sc4236, binary 04bedc26): on 0, off 0, value 5 0 (any non-zero = on), chn 99 -1: PASS on open and vendor ...
 - **T31**: apitest rc3gaps2 2026-10-27 .26
 - **T40**: apitest t40pass 2026-11-04 .184
 - **T41**: apitest t41pass 2026-11-04 .34
+
+### IMP_Encoder_MappingTransform
+
+```c
+/* IMP_Encoder_MappingTransform: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Remaps a QP map through a table of up to 16 entries (used by `SetChnMapRoi`).
+
+**Returns:** 0 on success; 0x80040010 for NULL, 0x80040002 for a table longer than 16 or a map entry above 16.
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_Encoder_SetChnQpgAIEnable
+
+```c
+/* IMP_Encoder_SetChnQpgAIEnable: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Enables the AI-driven QP grouping of a channel; must be called before the channel is created.
+
+**Returns:** 0 on success; 0x80040001 for a channel of 16 or more, 0x80040004 once the channel exists.
+
+T32 / T33: stored; the HERA encoder does not use it yet (cell cache).
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_Encoder_SetMotionQualityEnable
+
+```c
+/* IMP_Encoder_SetMotionQualityEnable: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Enables the motion-quality mode of a channel; must be called before the channel is created.
+
+**Returns:** 0 on success; 0x80040001 for a channel of 16 or more, 0x80040004 once the channel exists.
+
+T32 / T33: stored; not used by the HERA encoder yet (cell cache).
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
 
 ## H.264 and H.265 options
 
@@ -1673,7 +1728,11 @@ Reads or sets the H.265 chroma QP offsets for Cb and Cr. Stored and read back on
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | ✅○ | ✅○ | 🔧h | · | · | · |
+| · | · | ✅○ | ✅○ | ✅ | · | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T30**: T30X b63 2026-11-12 (lab camera, open stack by runtime swap, libimp 0c3ea363 = next 28b43c10 + claude/t30-399 2e4cd57a + claude/t30-hskip, apitest enc with OPENIMP_T30_H265=1): H.265 GetH265TransCfg cr -3 cb -3, SetH265TransCfg round trip PASS ...
 
 Used by: raptor.
 
@@ -1751,7 +1810,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest agg63 2026-10-31 .107
 - **T21**: apitest agg63 2026-10-31 .24
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: apitest T30X lab 2026-11-03 .231
+- **T30**: apitest T30X lab 2026-11-03 .231 ; b62 2026-11-12: H.265 vendor finds the SEI, open did not (#399); b63 2026-11-12 (libimp 0c3ea363 with claude/t30-399): H.264 and H.265 PASS on open (prefix SEI found in the next 30 frames) ...
 
 ### IMP_Encoder_Get/Setframelossthd
 
@@ -1768,7 +1827,11 @@ Reads or sets the frame loss threshold in bytes (T23). The value is kept for the
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | ⚠c | · | · | · | · |
+| · | · | · | ✅ | · | · | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T23**: apitest case fisheye (FISHEYE_LOSSTHD) 2026-11-12 T23 Jooan A6M (sc1a4t, open stack, OpenIMP native Helix libimp from /tmp), 640x360 CBR 512 kbit/s [15,45], GOP 40, 90 pictures: Setframelossthd 6740 -> 0, Get 6740 ...
 
 ### IMP_Encoder_SetMultiSectionMode
 
@@ -1784,7 +1847,11 @@ Splits the encoder memory into `cnt` sections of `size` KiB. Kept only on T23: t
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | ⚠c | · | · | · | · |
+| · | · | · | ✅ | · | · | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T23**: apitest case multisection_t23 2026-11-12 .30
 
 ## JPEG
 
@@ -1916,17 +1983,22 @@ Tested (tool, date, camera, what was checked):
 
 Used by: timps.
 
+## Unbound encoding of own frames (YUV interface)
+
+The encoder can be used without FrameSource: `YuvInit` creates an encoder context, `YuvEncode` encodes one frame
+you supply, `YuvExit` frees the context. The `_Ex` variants use an integer handle instead of a pointer.
+
 ### IMP_Encoder_InputJpege_Ex
 
 ```c
 int IMP_Encoder_InputJpege_Ex(uint8_t *src, uint8_t *dst, int src_w, int src_h, int q, int *stream_length);
 ```
 
-Same as `InputJpege` for the secondary-process interface of the vendor library. In OpenIMP it works only in the process that owns the encoder.
+Client side of the multi-process JPEG request (T32, T33; queue 0x12354645): a picture in reserved memory is encoded by the server process.
 
-**Returns:** 0 on success, -1 on a height that is not a multiple of 16, in a process that does not own the encoder (errno ENOTSUP), and for the errors of `InputJpege`.
+**Returns:** 0 with `*stream_length` set; -1 without a server or when the server fails (the OpenIMP server has no unbound JPEG encoder on T32/T33 yet and answers failed).
 
-**SoC:** T41
+**SoC:** T32, T33
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -1935,11 +2007,6 @@ Same as `InputJpege` for the secondary-process interface of the vendor library. 
 Tested (tool, date, camera, what was checked):
 
 - **T41**: apitest t41pass 2026-11-04 .34 .32
-
-## Unbound encoding of own frames (YUV interface)
-
-The encoder can be used without FrameSource: `YuvInit` creates an encoder context, `YuvEncode` encodes one frame
-you supply, `YuvExit` frees the context. The `_Ex` variants use an integer handle instead of a pointer.
 
 ### IMP_Encoder_YuvInit
 
@@ -2107,6 +2174,8 @@ Same as `YuvInit`, but returns a small integer handle (0 to 7) instead of a poin
 
 **Returns:** 0 on success, -1 on the errors of `YuvInit`, when all 8 handles are in use, or in a process without the encoder (errno ENOTSUP).
 
+T32 and T33: a client of the multi-process encoder server (`MultiProcessInit` in another process, System V message queue 0x24861357); -1 when no server runs. The OpenIMP server answers these requests with "failed" (no unbound YUV encoder on T32/T33 yet).
+
 **SoC:** only in the vendor API of T41
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
@@ -2127,6 +2196,8 @@ Same as `YuvEncode` with an integer handle.
 
 **Returns:** The result of `YuvEncode`; -1 for an unknown handle or in a process without the encoder (errno ENOTSUP).
 
+T32 and T33: see `YuvInit_Ex`.
+
 **SoC:** only in the vendor API of T41
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
@@ -2146,6 +2217,8 @@ int IMP_Encoder_YuvExit_Ex(int h);
 Same as `YuvExit` with an integer handle; the handle is free for reuse afterwards.
 
 **Returns:** The result of `YuvExit`; -1 for an unknown handle or in a process without the encoder (errno ENOTSUP).
+
+T32 and T33: see `YuvInit_Ex`.
 
 **SoC:** only in the vendor API of T41
 
@@ -2266,6 +2339,8 @@ Allocation for the secondary-process interface. In OpenIMP the same as `VbmAlloc
 
 **Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
 
+T32 and T33: a client of the multi-process server (queue 0x12345678): NULL when no server runs; the server allocates with `VbmAlloc` and frees the buffers of a client process that ended.
+
 **SoC:** only in the vendor API of T41
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
@@ -2286,6 +2361,8 @@ Free for the secondary-process interface. In OpenIMP the same as `VbmFree`, but 
 
 **Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
 
+T32 and T33: see `VbmAlloc_Ex`; nothing happens without a server.
+
 **SoC:** only in the vendor API of T41
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
@@ -2295,6 +2372,90 @@ Free for the secondary-process interface. In OpenIMP the same as `VbmFree`, but 
 Tested (tool, date, camera, what was checked):
 
 - **T41**: apitest t41pass 2026-11-04 .34 .32
+
+### IMP_Encoder_MultiProcessInit
+
+```c
+/* IMP_Encoder_MultiProcessInit: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Starts the multi-process encoder server in this process (T32, T33): reserved-memory allocation for client processes (`VbmAlloc_Ex`), release of the buffers of ended clients, and the YUV / JPEG request queues.
+
+**Returns:** 0 on success, 0x80040080 after `IMP_System_Init` (call it before), 0x80042000 when a server thread cannot start.
+
+YUV and JPEG requests are answered failed: the unbound encoders are not on T32/T33 yet.
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+See also: [`IMP_Encoder_MultiProcessExit`](#imp_encoder_multiprocessexit)
+
+### IMP_Encoder_MultiProcessExit
+
+```c
+/* IMP_Encoder_MultiProcessExit: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Stops the server threads of `MultiProcessInit`.
+
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_Encoder_SetChnQpgAIEnable_Yuv
+
+```c
+/* IMP_Encoder_SetChnQpgAIEnable_Yuv: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+The same flag for the unbound YUV encoder (no return value).
+
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_Encoder_SetMotionQualityEnable_Yuv
+
+```c
+/* IMP_Encoder_SetMotionQualityEnable_Yuv: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+The motion-quality flag of the unbound YUV encoder (no return value).
+
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_Encoder_SetMotionQuality_Yuv
+
+```c
+/* IMP_Encoder_SetMotionQuality_Yuv: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Motion-quality mode of the unbound YUV encoder (mode 2 selects the strong setting).
+
+**Returns:** Always 0.
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
 
 ## Memory, buffer sharing and pools
 
@@ -2517,7 +2678,89 @@ Tested (tool, date, camera, what was checked):
 
 - **T31**: apitest agg61 2026-10-31 .26
 
+### IMP_Encoder_SetJpegMultiSectionMode
+
+```c
+/* IMP_Encoder_SetJpegMultiSectionMode: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Lets the JPEG encoder write its bitstream in sections (mode < 4, section size); only before `IMP_System_Init`.
+
+**Returns:** 0 on success; 0x80040080 after `IMP_System_Init`, 0x80040002 for a mode of 4 or more.
+
+T32 / T33: stored; the JPEG path does not use sections yet (cell cache).
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
 ## Other
+
+### IMP_Encoder_KernEnc_Stop
+
+```c
+/* IMP_Encoder_KernEnc_Stop: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Kernel encoder (T32, T33): stops it through `/dev/kern_enc`. No kernel module of the T32/T33 cameras creates that node.
+
+**Returns:** 0 on success, 0x80048000 when `/dev/kern_enc` cannot be opened or refuses the request.
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_Encoder_KernEnc_GetStatus
+
+```c
+/* IMP_Encoder_KernEnc_GetStatus: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Kernel encoder: whether the channel is enabled (`*enable`).
+
+**Returns:** 0 on success, 0x80048000 without `/dev/kern_enc` or when it refuses.
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_Encoder_KernEnc_Release
+
+```c
+/* IMP_Encoder_KernEnc_Release: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Kernel encoder: releases the streams of a channel.
+
+**Returns:** 0 on success, 0x80040001 for a channel of 16 or more, 0x80048000 without `/dev/kern_enc`.
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_Encoder_KernEnc_GetStream
+
+```c
+/* IMP_Encoder_KernEnc_GetStream: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Kernel encoder: the next stream of a channel.
+
+**Returns:** 0x80040001 for a channel of 16 or more, 0x80048000 without `/dev/kern_enc`; behind an existing node OpenIMP does not map the kernel stream buffer yet (0x80048000).
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
 
 ### IMP_Encoder_Get/SetFisheyeEnableStatus
 
@@ -2536,14 +2779,17 @@ Set it before the channel is created; `CreateChn` hands it to the encoder. T10/T
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ⚠c | ⚠c | ⚠c | ⚠c | · |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | · |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest case fisheye 2026-11-02 .31 (vendor library and OpenIMP on the same camera, 6 scenarios of 100 pictures; region QPs equal per picture in the FixQP and ROI scenarios, see note)
-- **T20**: apitest case fisheye 2026-11-02 .107 (vendor library and OpenIMP on the same camera, 6 scenarios of 100 pictures and 2 of 225; see note)
-- **T21**: apitest case fisheye 2026-11-02 .24 (vendor library 1.0.33 and OpenIMP on the same camera, 7 scenarios of 100 pictures: no region and no ROI effect with the flag in either library; the vendor T21 hardware path never reads the i264e table, see note)
-- **T40**: apitest agg60 2026-10-31 .184: Set on a created channel refused (-1), idle channel 5 set 1 -> get 1, set 0 -> get 0 (API round trip as the vendor); vendor 1.3.1 disassembly match, see note
+- **T20**: apitest case fisheye 2026-11-12 .107 (vendor 3.12.0 and OpenIMP, FixQP 30, GOP 10, 40 pictures, 640x360): the vendor's own detector (check_watermark ...
+- **T21**: apitest case fisheye 2026-11-02 .24 (vendor library 1.0.33 and OpenIMP on the same camera, 7 scenarios of 100 pictures: no region and no ROI effect with the flag in either library; the vendor T21 hardware path never reads the i264e table, see note) ...
+- **T23**: apitest case fisheye 2026-11-12 T23 Jooan A6M (sc1a4t, open stack, OpenIMP native Helix libimp from /tmp), 640x360 FixQP 30, GOP 40, 15 fps, 100 pictures per scenario, macroblock QPs from the dump (tools/fisheye_mbqp.py): flag on: Set before CreateChn 0 ...
+- **T30**: apitest enc T30X b62 2026-11-10 and b65 2026-11-11 (vendor 1.0.5 and OpenIMP): Set on a created channel -1 (stock refuses), idle channel set 1 -> get 1, set 0 -> get 0, identical on both ...
+- **T31**: 2026-11-12 .26: devcheck 4000/4000 byte-exact on the camera CPU (vendor 1.1.6 5.4.0 build); apitest case fisheye with OpenIMP: avpu_watermark runs on every IDR (trace: frame 0 and 5, 640x368 plane) ...
+- **T40**: 2026-11-12 .184: devcheck 4000/4000 byte-exact on the camera CPU (vendor 1.3.1, fused madd.s); no stream run
 
 **Difference from the vendor library:** T21 (docs/T21_FISHEYE.md): the vendor library builds the same table, but its T21 hardware path never reads it, so the stream shows no region; OpenIMP's T21 does the same: no region 0, and the application's ROI table is dropped while the flag is set. Channel numbers of 6 and above are -1 on T21, as the vendor.
 
@@ -2553,9 +2799,19 @@ Tested (tool, date, camera, what was checked):
 int IMP_Encoder_EnableAllNCUDenoise(void);
 ```
 
-NCU denoise exists on T30-class SoCs only; on T23 the call fails.
+NCU denoise exists on CPU ids 3..5 only and needs the NCU parameter set of the tuning bin; on T23 and T30 the call logs and fails, the NCU path itself is not implemented (#144, #416).
 
-**Returns:** -1 on T23.
+**Returns:** -1 on T23, T30 (as the vendor, T30X b67), T21, T20 and T10.
+
+**SoC:** not in the vendor API of T31, T40, T41
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| ? | ? | ? | ? | ✅ | · | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T30**: apitest/extras T30X b68 2026-11-13 (audit/t30/b68, one power cycle, vendor 1.0.5 stack then OpenIMP next c3319ab1 libimp + b67 ko, no flash, 0 oopses in su/encx): encx enchelp_t23: vendor -1 and open -1 (no ncu_sc4236.bin, stock behaviour) ...
 
 ### IMP_Encoder_DisableAllNCUDenoise
 
@@ -2563,9 +2819,19 @@ NCU denoise exists on T30-class SoCs only; on T23 the call fails.
 int IMP_Encoder_DisableAllNCUDenoise(void);
 ```
 
-NCU denoise exists on T30-class SoCs only; on T23 the call fails.
+NCU denoise exists on CPU ids 3..5 only and needs the NCU parameter set of the tuning bin; on T23 and T30 the call logs and fails, the NCU path itself is not implemented (#144, #416).
 
-**Returns:** -1 on T23.
+**Returns:** -1 on T23, T30 (as the vendor, T30X b67), T21, T20 and T10.
+
+**SoC:** not in the vendor API of T31, T40, T41
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| ? | ? | ? | ? | ✅ | · | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T30**: apitest/extras T30X b68 2026-11-13 (audit/t30/b68, one power cycle, vendor 1.0.5 stack then OpenIMP next c3319ab1 libimp + b67 ko, no flash, 0 oopses in su/encx): encx enchelp_t23: vendor -1 and open -1 (no ncu_sc4236.bin, stock behaviour) ...
 
 ### IMP_Encoder_PadFrame
 
@@ -2583,7 +2849,7 @@ The pad frame uses the encoder input layout (luma width x height rounded up to 1
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅rt | ❌ | · | · | · |
+| ✅ | ✅ | ✅ | ✅rt | ✅ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
@@ -2591,6 +2857,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest t2xcov 2026-10-29 .107 (case padframe_t23: free mode encodes the pad frames, scene 3120 B, black pad frames 39 B; stale frames in time-stamp mode are refused and released)
 - **T21**: apitest t2xcov 2026-10-29 .24 (case padframe_t23: free mode encodes the pad frames, scene 8132 B, black pad frames 26 B; stale frames in time-stamp mode are refused and released)
 - **T23**: apitest agg62 2026-10-31 .30 (API round trip, no visible effect expected)
+- **T30**: apitest T30X b67 2026-11-12 (vendor 1.0.5 and OpenIMP on the same camera, one power cycle, 0 oopses): padframe_t23: vendor and open PASS; difference by design: stock vendor hands pad frames back (0 black pad frames encoded, 99 released) ...
 
 ### IMP_Encoder_SetPadFrameAttr
 
@@ -2606,7 +2873,7 @@ Switches pad frames on or off for an H.264 channel and stores the 32-byte attrib
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅rt | ❌ | · | · | · |
+| ✅ | ✅ | ✅ | ✅rt | ✅ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
@@ -2614,6 +2881,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest t2xcov 2026-10-29 .107 (case padframe_t23: free mode encodes the pad frames, scene 3120 B, black pad frames 39 B; stale frames in time-stamp mode are refused and released)
 - **T21**: apitest t2xcov 2026-10-29 .24 (case padframe_t23: free mode encodes the pad frames, scene 8132 B, black pad frames 26 B; stale frames in time-stamp mode are refused and released)
 - **T23**: apitest agg62 2026-10-31 .30 (API round trip, no visible effect expected)
+- **T30**: T30X b61 2026-11-12 (T30X lab camera, one power cycle, vendor stack then open stack by runtime swap, open-tx-isp 0fdfacb4 + OpenIMP 4aa7e40a, apitest padframe_t23): free mode on / time-stamp mode on / off: ret 0 0 0 on vendor and open ...
 
 ### IMP_Encoder_GetChnEvalInfo
 

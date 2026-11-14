@@ -726,7 +726,7 @@ Converts a physical address inside an `IMP_Alloc` buffer to the virtual address 
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | · | · |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | · | · |
 
 Tested (tool, date, camera, what was checked):
 
@@ -734,7 +734,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest t20pass 2026-11-04 .107
 - **T21**: apitest t21pass 2026-11-04 .24
 - **T23**: apitest agg62 2026-10-31 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest T30X b67 2026-11-12 (vendor 1.0.5 and OpenIMP on the same camera, one power cycle, 0 oopses): alloc case: phys+100 maps to the expected virtual address on vendor and open
 - **T31**: apitest agg61 2026-10-31 .26
 
 **Difference from the vendor library:** T10, T20, T21: the vendor function forwards to the allocator, which converts any address inside its whole memory region linearly (0 outside it). OpenIMP converts inside live buffers only, so an address in the region but outside every buffer gives NULL (stricter).
@@ -753,7 +753,7 @@ Converts a virtual address inside an `IMP_Alloc` buffer to the physical address.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | · | · |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | · | · |
 
 Tested (tool, date, camera, what was checked):
 
@@ -761,7 +761,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest t20pass 2026-11-04 .107
 - **T21**: apitest t21pass 2026-11-04 .24
 - **T23**: apitest agg62 2026-10-31 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest T30X b67 2026-11-12 (vendor 1.0.5 and OpenIMP on the same camera, one power cycle, 0 oopses): alloc case: virt+100 maps back to descriptor phys+100 on vendor and open
 - **T31**: apitest agg61 2026-10-31 .26
 
 **Difference from the vendor library:** T10, T20, T21: the vendor function converts any address inside the allocator region (0 outside); OpenIMP only inside live buffers.
@@ -783,7 +783,7 @@ T10, T20, T21: `phys` is the physical address of a buffer from `IMP_Alloc` (exac
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧+ | ✅ | · | · |
+| ✅ | ✅ | ✅ | ✅ | ✅+ | ✅ | · | · |
 
 Tested (tool, date, camera, what was checked):
 
@@ -791,10 +791,10 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest t20pass 2026-11-04 .107
 - **T21**: apitest t21pass 2026-11-04 .24
 - **T23**: apitest agg62 2026-10-31 .30
-- **T30**: apitest t30audit 2026-10-31 QEMU (no camera)
+- **T30**: apitest T30X b67 2026-11-12: open PASS (4096 bytes written and freed); vendor 1.0.5 FAILs (IMP_Sp_Alloc -1, Alloc_Set_Attr -99): vendor crash/fail, no vendor line ...
 - **T31**: apitest agg61 2026-10-31 .26
 
-**Difference from the vendor library:** The T31 vendor function also takes a descriptor plus a second non-NULL argument and returns 0 or -1, so it very likely is the same reference call; the OpenIMP call form on T31 still follows the T23 library and is not tested on a T31 camera.
+**Difference from the vendor library:** The T31 vendor function also takes a descriptor plus a second non-NULL argument and returns 0 or -1, so it very likely is the same reference call; the OpenIMP call form on T31 still follows the T23 library and is not tested on a T31 camera. Better than the vendor on T30.
 
 ## Logging
 
@@ -856,7 +856,7 @@ Creates the decoder channel 0 (software decoder, or the OEM helper when built in
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ❌ | · | · | · |
+| ✅ | ✅ | ✅ | ✅ | ✅+ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
@@ -864,8 +864,11 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest dec-t1x 2026-11-01 .107 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T20 first: 8/8, frames flow) ...
 - **T21**: apitest dec-t1x 2026-11-01 .24 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T21 first: 8/8, frames flow) ...
 - **T23**: apitest t23pass 2026-11-04 .30 (case decoder_t23, 8/8 PASS; software decode, small known test picture, no host-decode comparison on this SoC yet)
+- **T30**: apitest decoder_t2x 2026-11-12 QEMU T30 (OpenIMP claude/t30-gaps, open tx-isp-t30 of claude/t30-283b, sc4236 model): 8/8 PASS: a 32x24 baseline JPEG decoded into NV12 on channel 0 (Y 208/70, Cb/Cr 33/143 as the known picture), H.264 ...
 - **T40**: vendor libimp T40 1.3.1 (uclibc and glibc libimp.so, libimp.a): no IMP_Decoder_* symbol exported (nm -D, strings); the names only exist in the SDK header imp_decoder.h, so the stock library answers a program with an unresolved symbol (checked 2026-10-31, #66)
 - **T41**: apitest agg5y 2026-11-01 .34 (open-tx-isp next a84b6be2 + OpenIMP next 246bf938, full-order cases run): 8/8 PASS, every call -1/ENOTSUP, arguments untouched, frames still flow
+
+**Difference from the vendor library:** Better than the vendor on T30.
 
 ### IMP_Decoder_DestroyChn
 
@@ -881,7 +884,7 @@ Destroys the channel (stops the helper when one is used) and releases all frames
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ❌ | · | · | · |
+| ✅ | ✅ | ✅ | ✅ | ✅+ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
@@ -889,8 +892,11 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest dec-t1x 2026-11-01 .107 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T20 first: 8/8, frames flow) ...
 - **T21**: apitest dec-t1x 2026-11-01 .24 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T21 first: 8/8, frames flow) ...
 - **T23**: apitest t23pass 2026-11-04 .30 (case decoder_t23, 8/8 PASS; software decode, small known test picture, no host-decode comparison on this SoC yet)
+- **T30**: apitest decoder_t2x 2026-11-12 QEMU T30 (OpenIMP claude/t30-gaps, open tx-isp-t30 of claude/t30-283b, sc4236 model): 8/8 PASS: a 32x24 baseline JPEG decoded into NV12 on channel 0 (Y 208/70, Cb/Cr 33/143 as the known picture), H.264 ...
 - **T40**: vendor libimp T40 1.3.1 (uclibc and glibc libimp.so, libimp.a): no IMP_Decoder_* symbol exported (nm -D, strings); the names only exist in the SDK header imp_decoder.h, so the stock library answers a program with an unresolved symbol (checked 2026-10-31, #66)
 - **T41**: apitest agg5y 2026-11-01 .34 (open-tx-isp next a84b6be2 + OpenIMP next 246bf938, full-order cases run): 8/8 PASS, every call -1/ENOTSUP, arguments untouched, frames still flow
+
+**Difference from the vendor library:** Better than the vendor on T30.
 
 ### IMP_Decoder_StartRecvPic
 
@@ -906,7 +912,7 @@ Marks the channel as receiving.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ❌ | · | · | · |
+| ✅ | ✅ | ✅ | ✅ | ✅+ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
@@ -914,8 +920,11 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest dec-t1x 2026-11-01 .107 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T20 first: 8/8, frames flow) ...
 - **T21**: apitest dec-t1x 2026-11-01 .24 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T21 first: 8/8, frames flow) ...
 - **T23**: apitest t23pass 2026-11-04 .30 (case decoder_t23, 8/8 PASS; software decode, small known test picture, no host-decode comparison on this SoC yet)
+- **T30**: apitest decoder_t2x 2026-11-12 QEMU T30 (OpenIMP claude/t30-gaps, open tx-isp-t30 of claude/t30-283b, sc4236 model): 8/8 PASS: a 32x24 baseline JPEG decoded into NV12 on channel 0 (Y 208/70, Cb/Cr 33/143 as the known picture), H.264 ...
 - **T40**: vendor libimp T40 1.3.1 (uclibc and glibc libimp.so, libimp.a): no IMP_Decoder_* symbol exported (nm -D, strings); the names only exist in the SDK header imp_decoder.h, so the stock library answers a program with an unresolved symbol (checked 2026-10-31, #66)
 - **T41**: apitest agg5y 2026-11-01 .34 (open-tx-isp next a84b6be2 + OpenIMP next 246bf938, full-order cases run): 8/8 PASS, every call -1/ENOTSUP, arguments untouched, frames still flow
+
+**Difference from the vendor library:** Better than the vendor on T30.
 
 ### IMP_Decoder_StopRecvPic
 
@@ -931,7 +940,7 @@ Marks the channel as not receiving and wakes any waiting caller.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ❌ | · | · | · |
+| ✅ | ✅ | ✅ | ✅ | ✅+ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
@@ -939,8 +948,11 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest dec-t1x 2026-11-01 .107 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T20 first: 8/8, frames flow) ...
 - **T21**: apitest dec-t1x 2026-11-01 .24 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T21 first: 8/8, frames flow) ...
 - **T23**: apitest t23pass 2026-11-04 .30 (case decoder_t23, 8/8 PASS; software decode, small known test picture, no host-decode comparison on this SoC yet)
+- **T30**: apitest decoder_t2x 2026-11-12 QEMU T30 (OpenIMP claude/t30-gaps, open tx-isp-t30 of claude/t30-283b, sc4236 model): 8/8 PASS: a 32x24 baseline JPEG decoded into NV12 on channel 0 (Y 208/70, Cb/Cr 33/143 as the known picture), H.264 ...
 - **T40**: vendor libimp T40 1.3.1 (uclibc and glibc libimp.so, libimp.a): no IMP_Decoder_* symbol exported (nm -D, strings); the names only exist in the SDK header imp_decoder.h, so the stock library answers a program with an unresolved symbol (checked 2026-10-31, #66)
 - **T41**: apitest agg5y 2026-11-01 .34 (open-tx-isp next a84b6be2 + OpenIMP next 246bf938, full-order cases run): 8/8 PASS, every call -1/ENOTSUP, arguments untouched, frames still flow
+
+**Difference from the vendor library:** Better than the vendor on T30.
 
 ### IMP_Decoder_SendStreamTimeout
 
@@ -963,7 +975,7 @@ Number of pictures that can be held at once is the `nrKeepStream` of the channel
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ❌ | · | · | · |
+| ✅ | ✅ | ✅ | ✅ | ✅+ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
@@ -971,8 +983,11 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest dec-t1x 2026-11-01 .107 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T20 first: 8/8, frames flow) ...
 - **T21**: apitest dec-t1x 2026-11-01 .24 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T21 first: 8/8, frames flow) ...
 - **T23**: apitest t23pass 2026-11-04 .30 (case decoder_t23, 8/8 PASS; software decode, small known test picture, no host-decode comparison on this SoC yet)
+- **T30**: apitest decoder_t2x 2026-11-12 QEMU T30 (OpenIMP claude/t30-gaps, open tx-isp-t30 of claude/t30-283b, sc4236 model): 8/8 PASS: a 32x24 baseline JPEG decoded into NV12 on channel 0 (Y 208/70, Cb/Cr 33/143 as the known picture), H.264 ...
 - **T40**: vendor libimp T40 1.3.1 (uclibc and glibc libimp.so, libimp.a): no IMP_Decoder_* symbol exported (nm -D, strings); the names only exist in the SDK header imp_decoder.h, so the stock library answers a program with an unresolved symbol (checked 2026-10-31, #66)
 - **T41**: apitest agg5y 2026-11-01 .34 (open-tx-isp next a84b6be2 + OpenIMP next 246bf938, full-order cases run): 8/8 PASS, every call -1/ENOTSUP, arguments untouched, frames still flow
+
+**Difference from the vendor library:** Better than the vendor on T30.
 
 ### IMP_Decoder_PollingFrame
 
@@ -988,7 +1003,7 @@ Waits until a decoded picture is ready.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ❌ | · | · | · |
+| ✅ | ✅ | ✅ | ✅ | ✅+ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
@@ -996,8 +1011,11 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest dec-t1x 2026-11-01 .107 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T20 first: 8/8, frames flow) ...
 - **T21**: apitest dec-t1x 2026-11-01 .24 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T21 first: 8/8, frames flow) ...
 - **T23**: apitest t23pass 2026-11-04 .30 (case decoder_t23, 8/8 PASS; software decode, small known test picture, no host-decode comparison on this SoC yet)
+- **T30**: apitest decoder_t2x 2026-11-12 QEMU T30 (OpenIMP claude/t30-gaps, open tx-isp-t30 of claude/t30-283b, sc4236 model): 8/8 PASS: a 32x24 baseline JPEG decoded into NV12 on channel 0 (Y 208/70, Cb/Cr 33/143 as the known picture), H.264 ...
 - **T40**: vendor libimp T40 1.3.1 (uclibc and glibc libimp.so, libimp.a): no IMP_Decoder_* symbol exported (nm -D, strings); the names only exist in the SDK header imp_decoder.h, so the stock library answers a program with an unresolved symbol (checked 2026-10-31, #66)
 - **T41**: apitest agg5y 2026-11-01 .34 (open-tx-isp next a84b6be2 + OpenIMP next 246bf938, full-order cases run): 8/8 PASS, every call -1/ENOTSUP, arguments untouched, frames still flow
+
+**Difference from the vendor library:** Better than the vendor on T30.
 
 ### IMP_Decoder_GetFrame
 
@@ -1013,7 +1031,7 @@ Hands out the oldest decoded picture (a pointer to its frame info with address a
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ❌ | · | · | · |
+| ✅ | ✅ | ✅ | ✅ | ✅+ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
@@ -1021,8 +1039,11 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest dec-t1x 2026-11-01 .107 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T20 first: 8/8, frames flow) ...
 - **T21**: apitest dec-t1x 2026-11-01 .24 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T21 first: 8/8, frames flow) ...
 - **T23**: apitest t23pass 2026-11-04 .30 (case decoder_t23, 8/8 PASS; software decode, small known test picture, no host-decode comparison on this SoC yet)
+- **T30**: apitest decoder_t2x 2026-11-12 QEMU T30 (OpenIMP claude/t30-gaps, open tx-isp-t30 of claude/t30-283b, sc4236 model): 8/8 PASS: a 32x24 baseline JPEG decoded into NV12 on channel 0 (Y 208/70, Cb/Cr 33/143 as the known picture), H.264 ...
 - **T40**: vendor libimp T40 1.3.1 (uclibc and glibc libimp.so, libimp.a): no IMP_Decoder_* symbol exported (nm -D, strings); the names only exist in the SDK header imp_decoder.h, so the stock library answers a program with an unresolved symbol (checked 2026-10-31, #66)
 - **T41**: apitest agg5y 2026-11-01 .34 (open-tx-isp next a84b6be2 + OpenIMP next 246bf938, full-order cases run): 8/8 PASS, every call -1/ENOTSUP, arguments untouched, frames still flow
+
+**Difference from the vendor library:** Better than the vendor on T30.
 
 ### IMP_Decoder_ReleaseFrame
 
@@ -1038,7 +1059,7 @@ Gives a picture back so the buffer can be reused.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ❌ | · | · | · |
+| ✅ | ✅ | ✅ | ✅ | ✅+ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
@@ -1046,8 +1067,11 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest dec-t1x 2026-11-01 .107 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T20 first: 8/8, frames flow) ...
 - **T21**: apitest dec-t1x 2026-11-01 .24 (library from /tmp, streamer restarted, stock module md5 unchanged): 8/8 PASS (32 PASS / 0 FAIL; QEMU T21 first: 8/8, frames flow) ...
 - **T23**: apitest t23pass 2026-11-04 .30 (case decoder_t23, 8/8 PASS; software decode, small known test picture, no host-decode comparison on this SoC yet)
+- **T30**: apitest decoder_t2x 2026-11-12 QEMU T30 (OpenIMP claude/t30-gaps, open tx-isp-t30 of claude/t30-283b, sc4236 model): 8/8 PASS: a 32x24 baseline JPEG decoded into NV12 on channel 0 (Y 208/70, Cb/Cr 33/143 as the known picture), H.264 ...
 - **T40**: vendor libimp T40 1.3.1 (uclibc and glibc libimp.so, libimp.a): no IMP_Decoder_* symbol exported (nm -D, strings); the names only exist in the SDK header imp_decoder.h, so the stock library answers a program with an unresolved symbol (checked 2026-10-31, #66)
 - **T41**: apitest agg5y 2026-11-01 .34 (open-tx-isp next a84b6be2 + OpenIMP next 246bf938, full-order cases run): 8/8 PASS, every call -1/ENOTSUP, arguments untouched, frames still flow
+
+**Difference from the vendor library:** Better than the vendor on T30.
 
 ## System utilities (SU)
 
@@ -1067,11 +1091,11 @@ The request is the one of the vendor libsysutils: a three-word block {0, 0x2c, m
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | · | · | 🔧h |
+| · | · | · | · | · | · | · | ✅? |
 
 Tested (tool, date, camera, what was checked):
 
-- **T41**: host test (tests/core/su_base_wkup_test.c: the exact vendor request {0, 0x2c, 0xd2ad2d28/29} with a fake open/ioctl) and QEMU T41 (mode 0 refused by libimp.so). NOT proven on the camera: the function itself was not run there. Separate camera fact ...
+- **T41**: mx1112-r2 2026-11-12 T41 test camera (Vanhua, agg68a, no /dev/rtc0): OpenIMP libimp.so (0ce3e85a) and the vendor 1.2.6 libsysutils answer -1 for modes 0/1/2 (vendor errno ENOENT from the /dev/rtc0 open; OpenIMP refuses mode 0 before the open, EINVAL ...
 
 **Difference from the vendor library:** The board's libsysutils writes the mode number into `/sys/power/state`, which the kernel rejects; OpenIMP sends the vendor request instead. The symbol is in `libimp.so`, so it wins only where libimp is resolved first.
 
@@ -1090,7 +1114,7 @@ Reads or sets the battery-backed RTC (`/dev/rtc0`). Month is 1 to 12 and the yea
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅? | ✅? | ✅? | ✅? | 🔧+ | ✅? | ✅? | ✅? |
+| ✅? | ✅? | ✅? | ✅? | ✅? | ✅? | ✅? | ✅? |
 
 Tested (tool, date, camera, what was checked):
 
@@ -1098,7 +1122,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: Wyze Cam v2 (T20X) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#306) | QEMU 0.7.14 ingenic-t20 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s ...
 - **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: no /dev/rtc0 (kernel without RTC_CLASS): GetTime/SetTime/GetAlarm/DisableAlarm/PollingAlarm -1 errno 2 with all three, same result ...
 - **T23**: apitest su 2026-11-11 T23 Tapo C500 (no /dev/rtc0): board and vendor T23 1.3.0 libsysutils both answer -1, same result; nohw | QEMU 0.7.14 ingenic-t23 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s ...
-- **T30**: QEMU 0.7.14 ingenic-t30 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s, past alarm refused (vendor arms it; vendor Raw2SUTime year and GetAlarm date differ, open lib correct) ...
+- **T30**: T30X b61 2026-11-12 (T30X lab camera, one power cycle, vendor stack then open stack by runtime swap, open-tx-isp 0fdfacb4 + OpenIMP 4aa7e40a, apitest su): no RTC/ADC node on the board ...
 - **T31**: QEMU 0.7.14 ingenic-t31 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s, past alarm refused (vendor arms it; vendor Raw2SUTime year and GetAlarm date differ, open lib correct) ...
 - **T40**: apitest su 2026-11-11 (Eufy T40XP, t40-mx, #310): OpenIMP libimp vs vendor 1.3.1 libsysutils
 - **T41**: SU test 2026-11-11 on the Vanhua T41 test camera (gc5603, open-stack image) (#318): image libsysutils (neo-sysutils) and vendor T41 1.2.6 libsysutils (from /tmp, vendor libalog preloaded) give the same answer: -1 with errno ENOENT for GetTime, SetTime ...
@@ -1118,7 +1142,7 @@ Reads or sets the RTC alarm time.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅? | ✅? | ✅? | ✅? | 🔧+ | ✅? | ✅? | ✅? |
+| ✅? | ✅? | ✅? | ✅? | ✅? | ✅? | ✅? | ✅? |
 
 Tested (tool, date, camera, what was checked):
 
@@ -1126,7 +1150,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: Wyze Cam v2 (T20X) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#306) | QEMU 0.7.14 ingenic-t20 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s ...
 - **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: no /dev/rtc0 (kernel without RTC_CLASS): GetTime/SetTime/GetAlarm/DisableAlarm/PollingAlarm -1 errno 2 with all three, same result ...
 - **T23**: apitest su 2026-11-11 T23 Tapo C500 (no /dev/rtc0): board and vendor T23 1.3.0 libsysutils both answer -1, same result; nohw | QEMU 0.7.14 ingenic-t23 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s ...
-- **T30**: QEMU 0.7.14 ingenic-t30 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s, past alarm refused (vendor arms it; vendor Raw2SUTime year and GetAlarm date differ, open lib correct) ...
+- **T30**: T30X b61 2026-11-12 (T30X lab camera, one power cycle, vendor stack then open stack by runtime swap, open-tx-isp 0fdfacb4 + OpenIMP 4aa7e40a, apitest su): no RTC/ADC node on the board ...
 - **T31**: QEMU 0.7.14 ingenic-t31 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s, past alarm refused (vendor arms it; vendor Raw2SUTime year and GetAlarm date differ, open lib correct) ...
 - **T40**: apitest su 2026-11-11 (Eufy T40XP, t40-mx, #310): OpenIMP libimp vs vendor 1.3.1 libsysutils
 - **T41**: SU test 2026-11-11 on the Vanhua T41 test camera (gc5603, open-stack image) (#318): image libsysutils (neo-sysutils) and vendor T41 1.2.6 libsysutils (from /tmp, vendor libalog preloaded) give the same answer: -1 with errno ENOENT for GetTime, SetTime ...
@@ -1147,7 +1171,7 @@ An armed alarm can wake or power the camera on boards that wire it up.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅? | ✅? | ✅? | ✅? | 🔧+ | ✅? | ✅? | ✅? |
+| ✅? | ✅? | ✅? | ✅? | ✅? | ✅? | ✅? | ✅? |
 
 Tested (tool, date, camera, what was checked):
 
@@ -1155,7 +1179,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: Wyze Cam v2 (T20X) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#306) | QEMU 0.7.14 ingenic-t20 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s ...
 - **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: no /dev/rtc0 (kernel without RTC_CLASS): GetTime/SetTime/GetAlarm/DisableAlarm/PollingAlarm -1 errno 2 with all three, same result ...
 - **T23**: apitest su 2026-11-11 T23 Tapo C500 (no /dev/rtc0): board and vendor T23 1.3.0 libsysutils both answer -1, same result; nohw | QEMU 0.7.14 ingenic-t23 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s ...
-- **T30**: QEMU 0.7.14 ingenic-t30 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s, past alarm refused (vendor arms it; vendor Raw2SUTime year and GetAlarm date differ, open lib correct) ...
+- **T30**: T30X b61 2026-11-12 (T30X lab camera, one power cycle, vendor stack then open stack by runtime swap, open-tx-isp 0fdfacb4 + OpenIMP 4aa7e40a, apitest su): no RTC/ADC node on the board ...
 - **T31**: QEMU 0.7.14 ingenic-t31 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s, past alarm refused (vendor arms it; vendor Raw2SUTime year and GetAlarm date differ, open lib correct) ...
 - **T40**: apitest su 2026-11-11 (Eufy T40XP, t40-mx, #310): OpenIMP libimp vs vendor 1.3.1 libsysutils
 - **T41**: SU test 2026-11-11 on the Vanhua T41 test camera (gc5603, open-stack image) (#318): image libsysutils (neo-sysutils) and vendor T41 1.2.6 libsysutils (from /tmp, vendor libalog preloaded) give the same answer: -1 with errno ENOENT for GetTime, SetTime ...
@@ -1174,7 +1198,7 @@ Switches the RTC alarm interrupt off.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅? | ✅? | ✅? | ✅? | 🔧+ | ✅? | ✅? | ✅? |
+| ✅? | ✅? | ✅? | ✅? | ✅? | ✅? | ✅? | ✅? |
 
 Tested (tool, date, camera, what was checked):
 
@@ -1182,7 +1206,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: Wyze Cam v2 (T20X) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#306) | QEMU 0.7.14 ingenic-t20 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s ...
 - **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: no /dev/rtc0 (kernel without RTC_CLASS): GetTime/SetTime/GetAlarm/DisableAlarm/PollingAlarm -1 errno 2 with all three, same result ...
 - **T23**: apitest su 2026-11-11 T23 Tapo C500 (no /dev/rtc0): board and vendor T23 1.3.0 libsysutils both answer -1, same result; nohw | QEMU 0.7.14 ingenic-t23 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s ...
-- **T30**: QEMU 0.7.14 ingenic-t30 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s, past alarm refused (vendor arms it; vendor Raw2SUTime year and GetAlarm date differ, open lib correct) ...
+- **T30**: T30X b61 2026-11-12 (T30X lab camera, one power cycle, vendor stack then open stack by runtime swap, open-tx-isp 0fdfacb4 + OpenIMP 4aa7e40a, apitest su): no RTC/ADC node on the board ...
 - **T31**: QEMU 0.7.14 ingenic-t31 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s, past alarm refused (vendor arms it; vendor Raw2SUTime year and GetAlarm date differ, open lib correct) ...
 - **T40**: apitest su 2026-11-11 (Eufy T40XP, t40-mx, #310): OpenIMP libimp vs vendor 1.3.1 libsysutils
 - **T41**: SU test 2026-11-11 on the Vanhua T41 test camera (gc5603, open-stack image) (#318): image libsysutils (neo-sysutils) and vendor T41 1.2.6 libsysutils (from /tmp, vendor libalog preloaded) give the same answer: -1 with errno ENOENT for GetTime, SetTime ...
@@ -1201,7 +1225,7 @@ Waits up to `timeoutMsec` for the RTC alarm.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅? | ✅? | ✅? | ✅? | 🔧+ | ✅? | ✅? | ✅? |
+| ✅? | ✅? | ✅? | ✅? | ✅? | ✅? | ✅? | ✅? |
 
 Tested (tool, date, camera, what was checked):
 
@@ -1209,7 +1233,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: Wyze Cam v2 (T20X) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#306) | QEMU 0.7.14 ingenic-t20 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s ...
 - **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: no /dev/rtc0 (kernel without RTC_CLASS): GetTime/SetTime/GetAlarm/DisableAlarm/PollingAlarm -1 errno 2 with all three, same result ...
 - **T23**: apitest su 2026-11-11 T23 Tapo C500 (no /dev/rtc0): board and vendor T23 1.3.0 libsysutils both answer -1, same result; nohw | QEMU 0.7.14 ingenic-t23 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s ...
-- **T30**: QEMU 0.7.14 ingenic-t30 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s, past alarm refused (vendor arms it; vendor Raw2SUTime year and GetAlarm date differ, open lib correct) ...
+- **T30**: T30X b61 2026-11-12 (T30X lab camera, one power cycle, vendor stack then open stack by runtime swap, open-tx-isp 0fdfacb4 + OpenIMP 4aa7e40a, apitest su): no RTC/ADC node on the board ...
 - **T31**: QEMU 0.7.14 ingenic-t31 (#327, 2026-11-11): clock set/read back, alarm 3 s ahead fires after 3.0 s, past alarm refused (vendor arms it; vendor Raw2SUTime year and GetAlarm date differ, open lib correct) ...
 - **T40**: apitest su 2026-11-11 (Eufy T40XP, t40-mx, #310): OpenIMP libimp vs vendor 1.3.1 libsysutils
 - **T41**: SU test 2026-11-11 on the Vanhua T41 test camera (gc5603, open-stack image) (#318): image libsysutils (neo-sysutils) and vendor T41 1.2.6 libsysutils (from /tmp, vendor libalog preloaded) give the same answer: -1 with errno ENOENT for GetTime, SetTime ...
@@ -1228,7 +1252,7 @@ Syncs and sends SIGTERM to init (reboot on busybox init). Returns 0.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧a | 🔧a | 🔧h | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -1236,8 +1260,9 @@ Tested (tool, date, camera, what was checked):
 - **T20**: sutool + apitest su t20-mx 2026-11-11 .107 (SU_Base_Reboot with board and vendor libsysutils: ret 0, camera rebooted to the flashed stack)
 - **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: SU_Base_Reboot called for real with the vendor 5.4.0 library and with the image library: both return 0 and send kill(1 ...
 - **T23**: 2026-11-11 T23 Jooan A6M (sc1a4t, open stack, kernel 3.10.14, no /sys/power, no RTC/ADC/AES nodes), image libsysutils (neo-sysutils-1.0) vs vendor T23 ISVP 1.3.0 libsysutils (with its libalog) loaded from /tmp: SU_Base_Reboot called for real with the image lib ...
-- **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
-- **T40**: host test tests/core/su_sysutils_test.c (fake ioctl and temp files, 2026-10-31); ported from the vendor libsysutils 1.3.1 disassembly; no camera run yet (the Eufy .184 may have no RTC / ADC / gpio_keys / LED, apitest reports N/A there)
+- **T30**: apitest/extras T30X b68 2026-11-13 (audit/t30/b68, one power cycle, vendor 1.0.5 stack then OpenIMP next c3319ab1 libimp + b67 ko, no flash, 0 oopses in su/encx): SU_Base_Reboot via vendor libsysutils after the open stack: ret 0, no fallback ...
+- **T31**: reboot-1112 2026-11-12 T31L camera (sc2336, open stack): SU_Base_Reboot with the image libsysutils and the vendor T31 libsysutils (with its libalog) loaded from /tmp: both return 0 ...
+- **T40**: reboot-1112 2026-11-12 Eufy T40XP (sc830ai, open stack): SU_Base_Reboot with the image libsysutils and the vendor libsysutils from the OEM image loaded from /tmp: both return 0, the camera went down after 10 s and was back after 34-35 s with a new boot id ...
 - **T41**: SU test 2026-11-11 on the Vanhua T41 test camera (gc5603, open-stack image) (#318): SU_Base_Reboot called for real with the image libsysutils (neo-sysutils) and with the vendor T41 1.2.6 libsysutils loaded from /tmp: both return 0 (sync(), kill(1 ...
 
 ### SU_Base_Suspend
@@ -1260,7 +1285,7 @@ Tested (tool, date, camera, what was checked):
 
 - **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: SU_Base_Suspend -1 errno 2 with all three (no /sys/power on this kernel); stays aud: a real suspend cannot be proven on this board
 - **T23**: 2026-11-11 T23 Jooan A6M (sc1a4t, open stack, kernel 3.10.14, no /sys/power, no RTC/ADC/AES nodes), image libsysutils (neo-sysutils-1.0) vs vendor T23 ISVP 1.3.0 libsysutils (with its libalog) loaded from /tmp: stays aud: the kernel has no /sys/power (no suspe ...
-- **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
+- **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit) || T30X b88 2026-11-14 (audit/t30/b88, one power cycle, 3 min, no flash, 0 oopses): neo libsysutils (Lu-Fi/ingenic-system-libs-neo aperto 2d689bd, built for T30) from /tmp vs vendor 1.0.5 ...
 - **T40**: host test tests/core/su_sysutils_test.c (fake ioctl and temp files, 2026-10-31); ported from the vendor libsysutils 1.3.1 disassembly; no camera run yet (the Eufy .184 may have no RTC / ADC / gpio_keys / LED, apitest reports N/A there)
 
 ### SU_ADC_Init
@@ -1298,7 +1323,7 @@ Closes the channel nodes.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅? | ✅? | ✅? | ✅? | 🔧+ | ✅? | ✅? | ✅? |
+| ✅? | ✅? | ✅? | ✅? | ✅? | ✅? | ✅? | ✅? |
 
 Tested (tool, date, camera, what was checked):
 
@@ -1306,7 +1331,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: Wyze Cam v2 (T20X) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#306) | QEMU 0.7.14 ingenic-t20 (#327, 2026-11-11): Init/Enable/GetChnValue (3559)/Disable/Exit PASS ...
 - **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: no ADC node (kernel without SADC aux): SU_ADC_Init -1 errno 2 with all three, same result; nohw | QEMU 0.7.14 ingenic-t21 (#327 ...
 - **T23**: apitest su 2026-11-11 T23 Tapo C500 (no ADC node): SU_ADC_Init -1 with board and vendor T23 1.3.0 libsysutils, same result; nohw | QEMU 0.7.14 ingenic-t23 (#327, 2026-11-11): Init/Enable/GetChnValue (3559)/Disable/Exit PASS ...
-- **T30**: QEMU 0.7.14 ingenic-t30 (#327, 2026-11-11): Init/Enable/GetChnValue (3559)/Disable/Exit PASS, image libsysutils vs vendor T30 libsysutils in the same guest: vendor-equal or better; no T30 camera
+- **T30**: T30X b61 2026-11-12 (T30X lab camera, one power cycle, vendor stack then open stack by runtime swap, open-tx-isp 0fdfacb4 + OpenIMP 4aa7e40a, apitest su): no RTC/ADC node on the board ...
 - **T31**: QEMU 0.7.14 ingenic-t31 (#327, 2026-11-11): Init/Enable/GetChnValue (3559)/Disable/Exit PASS, image libsysutils vs vendor T31 libsysutils in the same guest: vendor-equal or better; the test boards have no such node (board lacks the hardware, apitest N/A)
 - **T40**: apitest su 2026-11-11 (Eufy T40XP, t40-mx, #310): OpenIMP libimp vs vendor 1.3.1 libsysutils
 - **T41**: SU test 2026-11-11 on the Vanhua T41 test camera (gc5603, open-stack image) (#318): image libsysutils (neo-sysutils) and vendor T41 1.2.6 libsysutils (from /tmp, vendor libalog preloaded) give the same answer: Init -1 ENOENT ...
@@ -1325,7 +1350,7 @@ Switches an ADC channel on (0 to 5).
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅? | ✅? | ✅? | ✅? | 🔧+ | ✅? | ✅? | ✅? |
+| ✅? | ✅? | ✅? | ✅? | ✅? | ✅? | ✅? | ✅? |
 
 Tested (tool, date, camera, what was checked):
 
@@ -1333,7 +1358,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: Wyze Cam v2 (T20X) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#306) | QEMU 0.7.14 ingenic-t20 (#327, 2026-11-11): Init/Enable/GetChnValue (3559)/Disable/Exit PASS ...
 - **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: no ADC node (kernel without SADC aux): SU_ADC_Init -1 errno 2 with all three, same result; nohw | QEMU 0.7.14 ingenic-t21 (#327 ...
 - **T23**: apitest su 2026-11-11 T23 Tapo C500 (no ADC node): SU_ADC_Init -1 with board and vendor T23 1.3.0 libsysutils, same result; nohw | QEMU 0.7.14 ingenic-t23 (#327, 2026-11-11): Init/Enable/GetChnValue (3559)/Disable/Exit PASS ...
-- **T30**: QEMU 0.7.14 ingenic-t30 (#327, 2026-11-11): Init/Enable/GetChnValue (3559)/Disable/Exit PASS, image libsysutils vs vendor T30 libsysutils in the same guest: vendor-equal or better; no T30 camera
+- **T30**: T30X b61 2026-11-12 (T30X lab camera, one power cycle, vendor stack then open stack by runtime swap, open-tx-isp 0fdfacb4 + OpenIMP 4aa7e40a, apitest su): no RTC/ADC node on the board ...
 - **T31**: QEMU 0.7.14 ingenic-t31 (#327, 2026-11-11): Init/Enable/GetChnValue (3559)/Disable/Exit PASS, image libsysutils vs vendor T31 libsysutils in the same guest: vendor-equal or better; the test boards have no such node (board lacks the hardware, apitest N/A)
 - **T40**: apitest su 2026-11-11 (Eufy T40XP, t40-mx, #310): OpenIMP libimp vs vendor 1.3.1 libsysutils
 - **T41**: SU test 2026-11-11 on the Vanhua T41 test camera (gc5603, open-stack image) (#318): image libsysutils (neo-sysutils) and vendor T41 1.2.6 libsysutils (from /tmp, vendor libalog preloaded) give the same answer: Init -1 ENOENT ...
@@ -1352,7 +1377,7 @@ Switches an ADC channel off.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅? | ✅? | ✅? | ✅? | 🔧+ | ✅? | ✅? | ✅? |
+| ✅? | ✅? | ✅? | ✅? | ✅? | ✅? | ✅? | ✅? |
 
 Tested (tool, date, camera, what was checked):
 
@@ -1360,7 +1385,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: Wyze Cam v2 (T20X) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#306) | QEMU 0.7.14 ingenic-t20 (#327, 2026-11-11): Init/Enable/GetChnValue (3559)/Disable/Exit PASS ...
 - **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: no ADC node (kernel without SADC aux): SU_ADC_Init -1 errno 2 with all three, same result; nohw | QEMU 0.7.14 ingenic-t21 (#327 ...
 - **T23**: apitest su 2026-11-11 T23 Tapo C500 (no ADC node): SU_ADC_Init -1 with board and vendor T23 1.3.0 libsysutils, same result; nohw | QEMU 0.7.14 ingenic-t23 (#327, 2026-11-11): Init/Enable/GetChnValue (3559)/Disable/Exit PASS ...
-- **T30**: QEMU 0.7.14 ingenic-t30 (#327, 2026-11-11): Init/Enable/GetChnValue (3559)/Disable/Exit PASS, image libsysutils vs vendor T30 libsysutils in the same guest: vendor-equal or better; no T30 camera
+- **T30**: T30X b61 2026-11-12 (T30X lab camera, one power cycle, vendor stack then open stack by runtime swap, open-tx-isp 0fdfacb4 + OpenIMP 4aa7e40a, apitest su): no RTC/ADC node on the board ...
 - **T31**: QEMU 0.7.14 ingenic-t31 (#327, 2026-11-11): Init/Enable/GetChnValue (3559)/Disable/Exit PASS, image libsysutils vs vendor T31 libsysutils in the same guest: vendor-equal or better; the test boards have no such node (board lacks the hardware, apitest N/A)
 - **T40**: apitest su 2026-11-11 (Eufy T40XP, t40-mx, #310): OpenIMP libimp vs vendor 1.3.1 libsysutils
 - **T41**: SU test 2026-11-11 on the Vanhua T41 test camera (gc5603, open-stack image) (#318): image libsysutils (neo-sysutils) and vendor T41 1.2.6 libsysutils (from /tmp, vendor libalog preloaded) give the same answer: Init -1 ENOENT ...
@@ -1379,7 +1404,7 @@ Reads the current value of an ADC channel.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅? | ✅? | ✅? | ✅? | 🔧+ | ✅? | ✅? | ✅? |
+| ✅? | ✅? | ✅? | ✅? | ✅? | ✅? | ✅? | ✅? |
 
 Tested (tool, date, camera, what was checked):
 
@@ -1387,7 +1412,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: Wyze Cam v2 (T20X) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#306) | QEMU 0.7.14 ingenic-t20 (#327, 2026-11-11): Init/Enable/GetChnValue (3559)/Disable/Exit PASS ...
 - **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: no ADC node (kernel without SADC aux): SU_ADC_Init -1 errno 2 with all three, same result; nohw | QEMU 0.7.14 ingenic-t21 (#327 ...
 - **T23**: apitest su 2026-11-11 T23 Tapo C500 (no ADC node): SU_ADC_Init -1 with board and vendor T23 1.3.0 libsysutils, same result; nohw | QEMU 0.7.14 ingenic-t23 (#327, 2026-11-11): Init/Enable/GetChnValue (3559)/Disable/Exit PASS ...
-- **T30**: QEMU 0.7.14 ingenic-t30 (#327, 2026-11-11): Init/Enable/GetChnValue (3559)/Disable/Exit PASS, image libsysutils vs vendor T30 libsysutils in the same guest: vendor-equal or better; no T30 camera
+- **T30**: T30X b61 2026-11-12 (T30X lab camera, one power cycle, vendor stack then open stack by runtime swap, open-tx-isp 0fdfacb4 + OpenIMP 4aa7e40a, apitest su): no RTC/ADC node on the board ...
 - **T31**: QEMU 0.7.14 ingenic-t31 (#327, 2026-11-11): Init/Enable/GetChnValue (3559)/Disable/Exit PASS, image libsysutils vs vendor T31 libsysutils in the same guest: vendor-equal or better; the test boards have no such node (board lacks the hardware, apitest N/A)
 - **T40**: apitest su 2026-11-11 (Eufy T40XP, t40-mx, #310): OpenIMP libimp vs vendor 1.3.1 libsysutils
 - **T41**: SU test 2026-11-11 on the Vanhua T41 test camera (gc5603, open-stack image) (#318): image libsysutils (neo-sysutils) and vendor T41 1.2.6 libsysutils (from /tmp, vendor libalog preloaded) give the same answer: Init -1 ENOENT ...
@@ -1408,14 +1433,17 @@ Key press events of the `gpio_keys` input device only.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| 🔧a | 🔧a | ✅ | ✅ | 🔧a | 🔧a | 🔧h | 🔧a |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅? | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
+- **T10**: SU test 2026-11-12 T10 (Secuplug SP1 T10L, jxh42, open stack), image libsysutils (neo-sysutils) vs vendor T10 3.12.0 libsysutils loaded from /tmp: key press injected through /dev/input/event0 (gpio-keys, key 28, 20 ms ...
+- **T20**: SU test 2026-11-12 T20 (Wyze Cam v2 T20X, jxf23, open stack), image libsysutils (neo-sysutils) vs vendor T20 3.12.0 libsysutils loaded from /tmp: key press injected through /dev/input/event0 (gpio-keys, key 102, 20 ms ...
 - **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: key press injected through /dev/input/event0 (button daemon stopped): SU_Key_OpenEvent + ReadEvent give key 28 press (1) then releas ...
 - **T23**: 2026-11-11 T23 Jooan A6M (sc1a4t, open stack, kernel 3.10.14, no /sys/power, no RTC/ADC/AES nodes), image libsysutils (neo-sysutils-1.0) vs vendor T23 ISVP 1.3.0 libsysutils (with its libalog) loaded from /tmp: key press injected through /dev/input/event0 (gpi ...
-- **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
-- **T40**: host test tests/core/su_sysutils_test.c (fake ioctl and temp files, 2026-10-31); ported from the vendor libsysutils 1.3.1 disassembly; no camera run yet (the Eufy .184 may have no RTC / ADC / gpio_keys / LED, apitest reports N/A there)
+- **T30**: T30X b70 2026-11-13 (#439, audit/t30/b70, vendor libsysutils 1.0.5 on both stacks, node event0): inject KEY 102 -> SU_Key_ReadEvent ret 0, key 102 event 1; negative control KEY 28 times out (no event) ...
+- **T31**: SU test 2026-11-12 T31 (Cinnado D1 T31L, sc2336, open stack), image libsysutils (neo-sysutils) vs vendor T31 1.1.6 libsysutils loaded from /tmp: key press injected through /dev/input/event0 (gpio-keys, key 28, 20 ms ...
+- **T40**: keys 2026-11-12 .184: vendor 1.3.1 and OpenIMP both OpenEvent -1 (name gpio_keys vs gpio-keys); audit/matrix1112/keys/out-184*.txt | user decision 2026-11-12 (C4): vendor and OpenIMP fail identically (gpio_keys vs gpio-keys), rated nohw, no name fallback
 
 ### SU_Key_EnableEvent
 
@@ -1431,14 +1459,14 @@ Takes a hardware key out of the `disabled_keys` list of the gpio_keys driver aga
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧h | 🔧a |
+| 🔧a | 🔧a | 🔧a | 🔧a | ✅ | ✅ | ✅? | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
 - **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: image library EnableEvent -1/EACCES vs vendor 0 (issue #313), DisableEvent -1/EINVAL on all three; stays aud
 - **T23**: 2026-11-11 T23 Jooan A6M (sc1a4t, open stack, kernel 3.10.14, no /sys/power, no RTC/ADC/AES nodes), image libsysutils (neo-sysutils-1.0) vs vendor T23 ISVP 1.3.0 libsysutils (with its libalog) loaded from /tmp: stays aud (finding #313): Disable(28) -> -1 EINVA ...
-- **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
-- **T40**: host test tests/core/su_sysutils_test.c (fake ioctl and temp files, 2026-10-31); ported from the vendor libsysutils 1.3.1 disassembly; no camera run yet (the Eufy .184 may have no RTC / ADC / gpio_keys / LED, apitest reports N/A there)
+- **T30**: apitest/extras T30X b68 2026-11-13 (audit/t30/b68, one power cycle, vendor 1.0.5 stack then OpenIMP next c3319ab1 libimp + b67 ko, no flash, 0 oopses in su/encx): endis 28 with vendor libsysutils 1.0.5 (serves both stacks, no image library): Enable(28) ret 0 ...
+- **T40**: keys 2026-11-12 .184: vendor 1.3.1 and OpenIMP both OpenEvent -1 (name gpio_keys vs gpio-keys); audit/matrix1112/keys/out-184*.txt | user decision 2026-11-12 (C4): vendor and OpenIMP fail identically (gpio_keys vs gpio-keys), rated nohw, no name fallback
 
 ### SU_Key_DisableEvent
 
@@ -1454,14 +1482,17 @@ Masks a hardware key in the gpio_keys driver (`disabled_keys`).
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧h | 🔧a |
+| ✅? | ✅? | ✅? | ✅? | ✅ | ✅? | ✅? | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: image library EnableEvent -1/EACCES vs vendor 0 (issue #313), DisableEvent -1/EINVAL on all three; stays aud
-- **T23**: 2026-11-11 T23 Jooan A6M (sc1a4t, open stack, kernel 3.10.14, no /sys/power, no RTC/ADC/AES nodes), image libsysutils (neo-sysutils-1.0) vs vendor T23 ISVP 1.3.0 libsysutils (with its libalog) loaded from /tmp: stays aud (finding #313): Disable(28) -> -1 EINVA ...
-- **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
-- **T40**: host test tests/core/su_sysutils_test.c (fake ioctl and temp files, 2026-10-31); ported from the vendor libsysutils 1.3.1 disassembly; no camera run yet (the Eufy .184 may have no RTC / ADC / gpio_keys / LED, apitest reports N/A there)
+- **T10**: t10-mx 2026-11-11 (T10 test camera): DisableEvent(28) -1 EINVAL with the image and the vendor 3.12.0 libsysutils (board key not maskable): vendor-equal, counted nohw 2026-11-12 (mx1112-r2 ...
+- **T20**: t20-mx 2026-11-11 (T20 test camera): DisableEvent(28 and 102) -1 EINVAL with the image and the vendor libsysutils (the kernel refuses the mask): vendor-equal, counted nohw 2026-11-12 (mx1112-r2). EnableEvent differs (#314)
+- **T21**: SU test 2026-11-11 T21 PC420: DisableEvent -1/EINVAL with the image and the vendor T21 libsysutils 4.7.2 and 5.4.0: vendor-equal, counted nohw 2026-11-12 (mx1112-r2). EnableEvent differs (#313)
+- **T23**: mx1112-r2 2026-11-12 T23 test camera (agg68a): image libsysutils (091d6c6a) vs vendor T23 1.3.0 libsysutils, keys 28 and 102 with disabled_keys read back: Disable(28) -1 EINVAL with both (key not maskable) ...
+- **T30**: apitest/extras T30X b68 2026-11-13 (audit/t30/b68, one power cycle, vendor 1.0.5 stack then OpenIMP next c3319ab1 libimp + b67 ko, no flash, 0 oopses in su/encx): endis 28: Disable(28) ret 0 with the vendor libsysutils 1.0.5 (same library on both stacks) ...
+- **T31**: mx1112-r2 2026-11-12 T31 test camera (agg68a): image libsysutils (091d6c6a) vs vendor T31 1.1.6 libsysutils, keys 28 and 102 with disabled_keys read back: Disable(28) -1 EINVAL with both (key not maskable) ...
+- **T40**: keys 2026-11-12 .184: vendor 1.3.1 and OpenIMP both OpenEvent -1 (name gpio_keys vs gpio-keys); audit/matrix1112/keys/out-184*.txt | user decision 2026-11-12 (C4): vendor and OpenIMP fail identically (gpio_keys vs gpio-keys), rated nohw, no name fallback
 
 ### SU_LED_Command
 
@@ -1477,14 +1508,18 @@ Drives the LED on GPIO `ledNum` through sysfs (export, active_low 0, direction o
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧h | 🔧a |
+| ✅? | ✅? | ✅? | ✅? | ✅? | ✅? | ✅ | ✅? |
 
 Tested (tool, date, camera, what was checked):
 
-- **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: no /proc/board/power/led* node: -1 errno 2 with the vendor libraries; the board LEDs sit behind leds-gpio ...
-- **T23**: 2026-11-11 T23 Jooan A6M (sc1a4t, open stack, kernel 3.10.14, no /sys/power, no RTC/ADC/AES nodes), image libsysutils (neo-sysutils-1.0) vs vendor T23 ISVP 1.3.0 libsysutils (with its libalog) loaded from /tmp: stays aud: the board LEDs (led_g ...
-- **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
-- **T40**: host test tests/core/su_sysutils_test.c (fake ioctl and temp files, 2026-10-31); ported from the vendor libsysutils 1.3.1 disassembly; no camera run yet (the Eufy .184 may have no RTC / ADC / gpio_keys / LED, apitest reports N/A there)
+- **T10**: both the vendor libsysutils 3.12.0 and the image libsysutils (neo-sysutils-1.0) open /proc/board/power/led<N>; called on the T10 Secuplug SP1 with the LED GPIOs of the thingino profile (led_r GPIO 20, confirmed by the camera's gpio owner labels) and N=0/1 ...
+- **T20**: both the vendor libsysutils 3.12.0 and the image libsysutils (neo-sysutils-1.0) open /proc/board/power/led<N>; called on the T20 Wyze Cam v2 with the LED GPIOs of the thingino profile (led_b 39, led_y 38, active low ...
+- **T21**: both the vendor libsysutils 1.0.33 and the image libsysutils (neo-sysutils-1.0) open /proc/board/power/led<N>; called on the T21 PC420 with the LED GPIOs of the thingino profile (led_g 75, led_r 78, confirmed by the camera's gpio owner labels) and N=0/1 ...
+- **T23**: both the vendor libsysutils 1.3.0 and the image libsysutils (neo-sysutils-1.0) open /proc/board/power/led<N>; called on the T23 Jooan A6M with the LED GPIOs of the thingino profile (led_g 57, led_r 58, confirmed by the camera's gpio owner labels) and N=0/1 ...
+- **T30**: apitest/extras T30X b68 2026-11-13 (audit/t30/b68, one power cycle, vendor 1.0.5 stack then OpenIMP next c3319ab1 libimp + b67 ko, no flash, 0 oopses in su/encx): led 0 1/0 with vendor libsysutils 1.0.5: ret -1 errno 2 ...
+- **T31**: vendor 1.1.6 (and 1.1.2-1.1.5.2) exports no SU_LED_Command; 1.1.1 and 1.1.5-zrt open /proc/board/power/led<N> like the image libsysutils (neo-sysutils-1.0). Called on the T31 Cinnado D1 with the profile LED GPIOs (led_b 9, led_r 8 ...
+- **T40**: led1112 2026-11-12 Eufy T40XP: vendor libsysutils 1.3.1 (sysfs GPIO: export N, active_low 0, direction out, value; cmd 2 value 0 + unexport) vs OpenIMP libimp (src/core/su_sysutils.c) from the image, LED GPIOs from the profile (defconfig LED_B_GPIO=46 ...
+- **T41**: both the vendor libsysutils 1.2.6 (1.0.1 to 1.2.6 alike) and the image libsysutils (neo-sysutils-1.0) open /proc/board/power/led<N>; called on the T41 Vanhua T55A and Cinnado D1 T41NQ with the LED GPIOs of the thingino profile (led_r 79; led_b 82 ...
 
 ### SU_CIPHER_Init
 
@@ -1502,7 +1537,7 @@ The vendor library answers -1 as well on a kernel without `/dev/aes` and `/dev/j
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅? | ✅? | ✅? | ✅? | 🔧a | ✅? | ✅? | ✅? |
+| ✅? | ✅? | ✅? | ✅? | ✅? | ✅? | ✅? | ✅? |
 
 Tested (tool, date, camera, what was checked):
 
@@ -1510,7 +1545,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: Wyze Cam v2 (T20X) 2026-11-11: no RTC/ADC/AES node on the board; board and vendor 3.12.0 libsysutils return the same error (#306)
 - **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: no /dev/aes, /dev/jz-des (kernel without JZ_AES, jz-aes.ko shipped but not usable): SU_CIPHER_Init -11 errno 2 with all three ...
 - **T23**: apitest su 2026-11-11 T23 Tapo C500 (no /dev/aes, no jz-des node): board and vendor lib lack the engine, same result; nohw Same on the Jooan A6M (2026-11-11): no /dev/rtc0, no ADC node, no /dev/aes or /dev/jz-des (#307).
-- **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
+- **T30**: apitest/extras T30X b68 2026-11-13 (audit/t30/b68, one power cycle, vendor 1.0.5 stack then OpenIMP next c3319ab1 libimp + b67 ko, no flash, 0 oopses in su/encx): su: no /dev/aes, vendor -11 and open -11 (same code) ...
 - **T31**: QEMU 0.7.14 ingenic-t31 (#327, 2026-11-11): AES device opened, handle created/destroyed, closed, image libsysutils vs vendor T31 libsysutils in the same guest: vendor-equal or better; the test boards have no /dev/aes
 - **T40**: apitest su 2026-11-11 (Eufy T40XP, t40-mx, #310): OpenIMP libimp vs vendor 1.3.1 libsysutils
 - **T41**: SU test 2026-11-11 on the Vanhua T41 test camera (gc5603, open-stack image) (#318): image libsysutils (neo-sysutils) and vendor T41 1.2.6 libsysutils (from /tmp ...

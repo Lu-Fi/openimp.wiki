@@ -29,7 +29,7 @@ Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-07. Part of the [
 
 ## Contents
 
-- [Groups](#groups) (6)
+- [Groups](#groups) (7)
 - [Regions](#regions) (8)
 - [Registering and showing](#registering-and-showing) (4)
 - [ISP-drawn OSD (T23, T40, T41)](#isp-drawn-osd-t23-t40-t41) (10)
@@ -139,7 +139,7 @@ Do it before the encoder channel starts, since the encoder looks its OSD group u
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | 🔧a | ✅ | ✅ | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -147,11 +147,33 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest t20pass 2026-11-04 .107
 - **T21**: apitest t21pass 2026-11-04 .24
 - **T23**: apitest t23pass 2026-11-04 .30
+- **T30**: apitest T30X b67 2026-11-12 (vendor 1.0.5 and OpenIMP on the same camera, one power cycle, 0 oopses): attach_t30: FS -> ENC became FS -> OSD -> ENC, 5 frames through the OSD group, vendor and open identical
 - **T31**: apitest t31-mx 2026-11-11 .26 (open stack and vendor 1.1.6 ko + libimp on the same camera, same scene)
 - **T40**: apitest t40dev 400/2000/2000000 2026-11-11 (Eufy T40XP, t40-mx, #310): OpenIMP on tx_isp_t40 vs vendor 1.3.1 libimp on the vendor module, QEMU T40 first
 - **T41**: apitest t41pass 2026-11-04 .34 .32
 
-See also: [`IMP_System_Bind`](#imp_system_bind), [`IMP_OSD_Start`](#imp_osd_start)
+See also: [`IMP_System_Bind`](#imp_system_bind), [`IMP_OSD_Start`](#imp_osd_start), [`IMP_OSD_DetachToGroup`](#imp_osd_detachtogroup)
+
+### IMP_OSD_DetachToGroup
+
+```c
+/* IMP_OSD_DetachToGroup: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+The reverse of `OSD_AttachToGroup` (T32 / T33 2.x API) - the path source -> OSD -> to becomes source -> to again.
+
+**Parameters**
+
+- `from`: The OSD cell that was attached.
+- `to`: The cell behind it, normally an encoder channel.
+
+**Returns:** 0 on success, 0x80020040 when `from` has no source bind or one of the bind steps fails (the binds are restored).
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+See also: [`IMP_OSD_AttachToGroup`](#imp_osd_attachtogroup)
 
 ### IMP_OSD_Start
 
@@ -868,11 +890,12 @@ T23 takes (attr, show) with `_Sec` for the second sensor and `MultiCamera_` vari
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | ✅ | · | · | 🔧h | ✅ |
+| · | · | · | ✅ | · | · | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest t23pass 2026-11-04 .30
+- **T40**: 2026-11-12 C5 (#433, user-approved guarded device run; Eufy T40XP, apitest t40dev 10000000, OpenIMP libimp of next from /tmp on the flashed open tx_isp_t40, then vendor libimp 1.3.0 on the vendor tx-isp-t40.ko, deadman armed ...
 - **T41**: apitest t41pass 2026-11-04 .34
 
 Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_` prefix.

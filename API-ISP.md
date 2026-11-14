@@ -24,7 +24,7 @@ Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-07. Part of the [
 
 ## Contents
 
-- [Open, sensor and tuning session](#open-sensor-and-tuning-session) (15)
+- [Open, sensor and tuning session](#open-sensor-and-tuning-session) (17)
 - [Exposure (AE)](#exposure-ae) (35)
 - [White balance (AWB)](#white-balance-awb) (20)
 - [Colour, contrast and sharpness](#colour-contrast-and-sharpness) (20)
@@ -35,8 +35,8 @@ Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-07. Part of the [
 - [Autofocus statistics](#autofocus-statistics) (7)
 - [Statistics and reading the ISP state](#statistics-and-reading-the-isp-state) (17)
 - [OSD, masks and drawing](#osd-masks-and-drawing) (16)
-- [Lens correction, bypass and raw](#lens-correction-bypass-and-raw) (9)
-- [Board hooks and internals](#board-hooks-and-internals) (22)
+- [Lens correction, bypass and raw](#lens-correction-bypass-and-raw) (21)
+- [Board hooks and internals](#board-hooks-and-internals) (31)
 
 Status symbols are those of the [feature matrix](https://lu-fi.github.io/openimp/feature-matrix.html) (API coverage tables):
 
@@ -534,6 +534,44 @@ Tested (tool, date, camera, what was checked):
 Used by: raptor.
 
 Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_` prefix.
+
+### IMP_ISP_AddSensor_Process
+
+```c
+/* IMP_ISP_AddSensor_Process: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Replays the settings requested for a video input before `IMP_ISP_AddSensor` (bin path, bypass, WDR, night mode, LDC); `AddSensor_Free` drops them.
+
+**Parameters**
+
+- `vinum`: Video input.
+
+**Returns:** The result of the last replayed call, 0 when nothing is pending.
+
+OpenIMP applies those requests at once, so nothing is pending and the call returns 0 (as the vendor without pending requests).
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_ISP_AddSensor_Free
+
+```c
+/* IMP_ISP_AddSensor_Free: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+See `ISP_AddSensor_Process` (no return value).
+
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
 
 ## Exposure (AE)
 
@@ -1283,10 +1321,12 @@ Register before `IMP_ISP_EnableSensor`. `DisableSensor` unregisters the algorith
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | 🔧a | · | 🔧a | ✅ | ✅+ |
+| · | · | · | ✅ | · | ✅ | ✅ | ✅+ |
 
 Tested (tool, date, camera, what was checked):
 
+- **T23**: apitest customalgo_t23 on the T23 Jooan (sc1a4t) 2026-11-12 (runtime swap of the open-tx-isp module claude/customalgo-t23-t31, flashed module reloaded after, no reboot; out audit customalgo/out30-1050, out30-1054): OpenIMP libimp PASS 8/8: AE open 1 ...
+- **T31**: apitest customalgo_t31 on the T31L test camera 2026-11-12 (runtime swap of the open-tx-isp module claude/customalgo-t23-t31, planned reboot after; out audit customalgo/out26-1036): OpenIMP libimp and vendor 1.1.6 libimp on the open module both PASS ...
 - **T40**: apitest customalgo_t40 on the T40 test camera 2026-11-02 (runtime swap of the open-tx-isp module, dead-man armed): customalgo_ae_effect_t40 and customalgo_awb_effect_t40 PASS (numbers in the note), open/close 1 of 1, handle ~190 calls each, 0 oops ...
 - **T41**: apitest customalgo_t41 on the T41 test camera 2026-11-03 (runtime swap of the open-tx-isp module, dead-man armed): AE and AWB effect PASS, 31 of 31 cases, AE/AWB open/close 1 of 1 ...
 
@@ -1552,12 +1592,12 @@ Manual mode needs the gains in the structure; auto mode ignores them. OpenIMP's 
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ✅rt | ✅ | · | · |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | · | · |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest t10wrench 2026-11-03 .31
-- **T30**: apitest t30b28 2026-11-05 .231 (API round trip, no visible effect expected)
+- **T30**: T30X lab b75/b79 2026-11-13 (apitest picture, vendor 1.0.5 and OpenIMP on the same camera, 0 oopses)
 
 Used by: prudynt, raptor, timps.
 
@@ -2015,10 +2055,12 @@ Register before `IMP_ISP_EnableSensor`; `DisableSensor` unregisters it. T41: an 
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | 🔧a | · | 🔧a | ✅ | ✅+ |
+| · | · | · | ✅ | · | ✅ | ✅ | ✅+ |
 
 Tested (tool, date, camera, what was checked):
 
+- **T23**: apitest customalgo_t23 on the T23 Jooan (sc1a4t) 2026-11-12 (runtime swap of the open-tx-isp module claude/customalgo-t23-t31, flashed module reloaded after, no reboot; out audit customalgo/out30-1050, out30-1054): OpenIMP libimp PASS 8/8: AE open 1 ...
+- **T31**: apitest customalgo_t31 on the T31L test camera 2026-11-12 (runtime swap of the open-tx-isp module claude/customalgo-t23-t31, planned reboot after; out audit customalgo/out26-1036): OpenIMP libimp and vendor 1.1.6 libimp on the open module both PASS ...
 - **T40**: apitest customalgo_t40 on the T40 test camera 2026-11-02 (runtime swap of the open-tx-isp module, dead-man armed): customalgo_ae_effect_t40 and customalgo_awb_effect_t40 PASS (numbers in the note), open/close 1 of 1, handle ~190 calls each, 0 oops ...
 - **T41**: apitest customalgo_t41 on the T41 test camera 2026-11-02 (runtime swap of the open-tx-isp module, dead-man armed): customalgo_awb_effect_t41 PASS, AWB open/close 1 of 1, 6 of 6 reload cycles, awbrace race client all ok, 0 oopses (#195)
 
@@ -2162,7 +2204,7 @@ The byte goes unchanged to the ISP driver; below 128 reduces the colour. On T40 
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅rt | ✅ | ✅rt | ✅ | ✅rt | ✅ | ✅ | ✅ |
+| ✅rt | ✅ | ✅rt | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
@@ -2170,7 +2212,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest rc3-cases 2026-10-26 .107
 - **T21**: apitest agg47 2026-10-26 .24 (API round trip, no visible effect expected)
 - **T23**: apitest agg47 2026-10-26 .30
-- **T30**: apitest t30b26 2026-11-05 .231 (API round trip, no visible effect expected)
+- **T30**: T30X lab b71/b75 2026-11-13 (apitest picture, vendor 1.0.5 and OpenIMP on the same camera, 0 oopses)
 - **T31**: apitest agg47 2026-10-26 .26
 - **T40**: apitest t40pass 2026-11-04 .184
 - **T41**: apitest agg47 2026-10-26 .34
@@ -2933,14 +2975,14 @@ T10 and T20 write the setting into the driver's shared tuning table; T21 sends a
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | · | ✅rt | · | · | · |
+| ✅ | ✅ | ✅ | · | ✅ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest agg47-cases 2026-10-26 .31
 - **T20**: apitest agg47-cases 2026-10-26 .107
 - **T21**: apitest agg47-cases 2026-10-26 .24
-- **T30**: apitest t30b28 2026-11-05 .231 (API round trip, no visible effect expected)
+- **T30**: T30X lab b71 2026-11-13 (apitest picture + IMGFX_STATS, vendor 1.0.5 and OpenIMP on the same camera, one power cycle, 0 oopses)
 
 Used by: prudynt.
 
@@ -2965,14 +3007,14 @@ T10 and T20 write into the shared tuning table; the Set is ignored (returns 0) w
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | · | ✅rt | · | · | · |
+| ✅ | ✅ | ✅ | · | ✅ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest agg47-cases 2026-10-26 .31
 - **T20**: apitest agg47-cases 2026-10-26 .107
 - **T21**: apitest agg47-cases 2026-10-26 .24
-- **T30**: apitest t30b28 2026-11-05 .231 (API round trip, no visible effect expected)
+- **T30**: T30X lab b71 2026-11-13 (apitest picture + IMGFX_STATS, vendor 1.0.5 and OpenIMP on the same camera, one power cycle, 0 oopses)
 
 Used by: prudynt.
 
@@ -2992,13 +3034,14 @@ T20: ignored while the ISP runs in night mode (returns 0); the type and the manu
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅rt | ✅rt | ✅rt | · | ⚠c | · | · | · |
+| ✅rt | ✅rt | ✅rt | · | ✅ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest agg47-cases 2026-10-26 .31 (API round trip, no visible effect expected)
 - **T20**: apitest agg47-cases 2026-10-26 .107 (API round trip, no visible effect expected)
 - **T21**: apitest agg47-cases 2026-10-26 .24 (API round trip, no visible effect expected)
+- **T30**: apitest T30X b67 2026-11-12 (vendor 1.0.5 and OpenIMP on the same camera, one power cycle, 0 oopses): temper case: current type 1 written, frames flow, vendor and open PASS with identical return codes
 
 ### IMP_ISP_Tuning_SetSinterStrength
 
@@ -3049,7 +3092,7 @@ On T20 the strength is scaled to a percentage of the table (capped at 200 percen
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅rt | ✅rt | ✅ | · | · |
+| ✅ | ✅ | ✅ | ✅rt | ✅ | ✅ | · | · |
 
 Tested (tool, date, camera, what was checked):
 
@@ -3057,7 +3100,7 @@ Tested (tool, date, camera, what was checked):
 - **T20**: apitest t20pass 2026-11-04 .107
 - **T21**: apitest t21pass 2026-11-04 .24
 - **T23**: apitest t23pass 2026-11-04 .30
-- **T30**: apitest t30b28 2026-11-05 .231 (API round trip, no visible effect expected)
+- **T30**: T30X lab b71 2026-11-13 (apitest picture + IMGFX_STATS, vendor 1.0.5 and OpenIMP on the same camera, one power cycle, 0 oopses)
 - **T31**: apitest t31-323 2026-11-11 .26 (open stack + test module and vendor 1.1.6 ko + libimp, MDNS register reads per case, day + night)
 
 Used by: prudynt, raptor, timps.
@@ -3262,14 +3305,14 @@ On T23 a value equal to the last one is not sent again. T20 and T21 pass the arg
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅rt | ✅rt | ✅rt | · | 🔧+ | · | · | · |
+| ✅rt | ✅rt | ✅rt | · | ✅ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest agg47-cases 2026-10-26 .31 (API round trip, no visible effect expected)
 - **T20**: apitest agg47-cases 2026-10-26 .107 (API round trip, no visible effect expected)
 - **T21**: apitest agg47-cases 2026-10-26 .24 (API round trip, no visible effect expected)
-- **T30**: apitest agg47-cases 2026-10-26 QEMU (no camera)
+- **T30**: apitest T30X b67 2026-11-12 (vendor 1.0.5 and OpenIMP on the same camera, one power cycle, 0 oopses): process case: ENABLE written, frames flow, vendor and open PASS identical (DISABLE = ISP bypass not run)
 
 ### IMP_ISP_Tuning_EnableMovestate
 
@@ -5155,12 +5198,16 @@ Pointer pass-through: the block goes to the ISP driver unchanged (control 0x8000
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | · | 🔧h | · |
+| · | · | · | · | · | · | ✅ | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T40**: apitest t40dev 8000000 2026-11-13 (#432; T40 test camera, runtime swap to open-tx-isp with the HLDC port, HLDC registers ISP+0x15000..0x15044 sampled at 250 ms ...
 
 ### IMP_ISP_Tuning_SetISPLDC
 
 ```c
-/* IMP_ISP_Tuning_SetISPLDC: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+int IMP_ISP_Tuning_SetISPLDC(IMPISPTuningOpsMode enable);
 ```
 
 Switches the lens distortion correction on or off (a T30 vendor call).
@@ -5173,7 +5220,13 @@ Not provided by OpenIMP on any SoC. The matrix lists it as a gap on T30.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | ❌ | · | · | · |
+| · | · | · | · | ✅+ | · | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T30**: T30X b69 2026-11-13 (audit/t30/b69, one power cycle, vendor 1.0.5 stack then OpenIMP next + b67 ko, no flash): ldc_t30 (bounded probes): vendor ENABLE -> 0, frames stop ...
+
+**Difference from the vendor library:** Better than the vendor on T30.
 
 ### IMP_ISP_LDC_Get/SetAttr
 
@@ -5220,6 +5273,206 @@ Tested (tool, date, camera, what was checked):
 
 - **T41**: apitest 2026-11-02 .32 (Vanhua T55A T41 gc5603, runtime swap of open-tx-isp next + c30c00ff and a test libimp, case t41isp with APITEST_RISKY=1, dead-man armed): returns 0 (frames flow, no oopses, stock module restored); QEMU T41 the same ...
 
+### IMP_ISP_LDC_SetMode
+
+```c
+/* IMP_ISP_LDC_SetMode: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Selects online or offline lens-distortion correction (`IMPISPLDCMode`) and tells the driver; `LDC_GetMode` reads the recorded mode.
+
+**Returns:** 0 on success; 0xfffff008 before `IMP_ISP_Open`, for a mode of 2 or more, for NULL (Get) and for Get before any Set; 0xfffff001 when the driver refuses.
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+See also: [`IMP_ISP_LDC_GetMode`](#imp_isp_ldc_getmode)
+
+### IMP_ISP_LDC_GetMode
+
+```c
+/* IMP_ISP_LDC_GetMode: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+See `ISP_LDC_SetMode`.
+
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_ISP_LDC_OnlineInit
+
+```c
+/* IMP_ISP_LDC_OnlineInit: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Online lens correction for one video input (T32, T33), before `IMP_ISP_AddSensor`: function I2D (1, with the rotation angle), HLDC (2) or LDC (4, with the LUT block size). Needs `LDC_SetMode` online first.
+
+**Returns:** 0 on success; 0xfffff008 before `IMP_ISP_Open`, 0xfffff009 after `AddSensor` of that input or when the mode is not online, 0xfffff004 for NULL or another function.
+
+The settings are kept; the open T32/T33 kernel module does not serve the online LUT requests yet, so they are not applied at `AddSensor` (the picture effect needs that driver part and a camera).
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_ISP_LDC_OnlineSetStrength
+
+```c
+/* IMP_ISP_LDC_OnlineSetStrength: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Correction strength of the online LDC (exported by the vendor 2.x library, not in the 2.0.2.1 headers); excludes a LUT file.
+
+**Returns:** 0 on success; 0xfffff008 before `IMP_ISP_Open`; 0xfffff009 (Set: after `AddSensor`; both: mode not online); Set 0xfffff004 when a LUT file is set. Get leaves the value alone when no strength was set.
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_ISP_LDC_OnlineGetStrength
+
+```c
+/* IMP_ISP_LDC_OnlineGetStrength: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+See `ISP_LDC_OnlineSetStrength`.
+
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_ISP_LDC_OnlineSetLut
+
+```c
+/* IMP_ISP_LDC_OnlineSetLut: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+File name (128 bytes) of a LUT for the online LDC; excludes a strength.
+
+**Returns:** As `OnlineSetStrength`; Set 0xfffff004 when a strength is set.
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_ISP_LDC_OnlineGetLut
+
+```c
+/* IMP_ISP_LDC_OnlineGetLut: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+See `ISP_LDC_OnlineSetLut`.
+
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_ISP_LDC_OfflineInit
+
+```c
+int32_t IMP_ISP_LDC_OfflineInit(IMPISPLDCOfflineOpsMode mode);
+```
+
+Offline LDC on memory pictures through `/dev/offline_ldc` (T32 2.2.0 header `imp_ldc.h`; T33 exports it too). `OfflineInit(1)` needs `LDC_SetMode` offline and opens the node, `OfflineInit(0)` closes it when no job is left.
+
+**Returns:** 0 on success, 0xfffff009 when the mode is not offline (or `OfflineInit(0)` with jobs left), 0xfffff008 when the node cannot be opened.
+
+The open T32/T33 kernel module has no `offline_ldc` node yet, so `OfflineInit(1)` answers 0xfffff008 as a vendor stack without the node. The vendor 2.0.2.1 library crashes in `OfflineInit(0)` after a successful `OfflineInit(1)` (QEMU).
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_ISP_LDC_OfflineCreateJob
+
+```c
+/* IMP_ISP_LDC_OfflineCreateJob: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Creates an offline LDC job (function, input size, LUT block size, LUT source).
+
+**Returns:** 0xfffff009 when the mode is not offline, 0xfffff008 when `OfflineInit(1)` did not open the node, 0xfffff004 for NULL.
+
+The job protocol behind an open node is not implemented yet (0xfffff001); with the open module the node never exists.
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_ISP_LDC_OfflineDestroyJob
+
+```c
+/* IMP_ISP_LDC_OfflineDestroyJob: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Destroys an offline LDC job by its handle.
+
+**Returns:** 0xfffff008 when the node is not open, 0xfffff004 for an unknown job.
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_ISP_LDC_OfflineSubmitTask
+
+```c
+/* IMP_ISP_LDC_OfflineSubmitTask: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Runs one offline LDC task (input and output addresses, strides, angle) of a job.
+
+**Returns:** 0xfffff008 when the node is not open, 0xfffff004 for NULL or an unknown job; see `OfflineCreateJob`.
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_ISP_LDC_OfflineUpdateLutToJob
+
+```c
+/* IMP_ISP_LDC_OfflineUpdateLutToJob: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Loads a new LUT (file, parameters or memory) into an offline LDC job.
+
+**Returns:** 0xfffff008 when the node is not open, 0xfffff004 for NULL or an unknown job; see `OfflineCreateJob`.
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
 ## Board hooks and internals
 
 GPIO, camera input selection and helper entries of the vendor library that are exported for binary compatibility. Applications seldom call them.
@@ -5264,7 +5517,12 @@ The accepted mode is remembered. Call it before the sensors are enabled.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | 🔧a | · | · | 🔧h | · |
+| · | · | · | ✅? | · | · | ✅ | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T23**: apitest secsensor_t23 2026-11-12 (T23 single-sensor camera, sc1a4t, flashed open driver, streamer stopped for the run): OpenIMP libimp and the vendor T23 1.3.0 libimp run back to back give identical results, before AddSensor and with the sensor streaming ...
+- **T40**: 2026-11-12 C5 (#433, user-approved guarded device run; Eufy T40XP, apitest t40dev 4000000, OpenIMP libimp of next from /tmp on the flashed open tx_isp_t40, then vendor libimp 1.3.0 on the vendor tx-isp-t40.ko, deadman armed ...
 
 ### IMP_ISP_SetCameraInputSelect
 
@@ -5400,10 +5658,12 @@ T41: ioctl 0xc004548e with the 42-byte list of GPIO numbers (ended by 0xff) and 
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | 🔧a | · | 🔧a | · | ✅○ |
+| · | · | · | ✅? | · | ✅? | · | ✅○ |
 
 Tested (tool, date, camera, what was checked):
 
+- **T23**: apitest secsensor_t23 2026-11-12 (T23 single-sensor camera, sc1a4t, flashed open driver, streamer stopped for the run): OpenIMP libimp and the vendor T23 1.3.0 libimp run back to back give identical results, before AddSensor and with the sensor streaming ...
+- **T31**: apitest secsensor_t31 2026-11-12 (T31L single-sensor camera, sc2336): OpenIMP libimp and the vendor T31 1.1.6 libimp give identical results on the vendor driver (runtime swap of the stock module, then back to the flashed stack) and on the flashed open driver ...
 - **T41**: apitest 2026-11-02 .32 (Vanhua T55A T41 gc5603, runtime swap of open-tx-isp next + c30c00ff and a test libimp, case t41isp with APITEST_RISKY=1, dead-man armed): returns 0 (frames flow, no oopses, stock module restored); QEMU T41 the same ...
 
 ### IMP_ISP_SET_GPIO_STA
@@ -5420,10 +5680,12 @@ Hands a GPIO description (an int array) to the driver, which sets the pin level.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | 🔧a | · | 🔧a | · | ✅○ |
+| · | · | · | ✅? | · | ✅? | · | ✅○ |
 
 Tested (tool, date, camera, what was checked):
 
+- **T23**: apitest secsensor_t23 2026-11-12 (T23 single-sensor camera, sc1a4t, flashed open driver, streamer stopped for the run): OpenIMP libimp and the vendor T23 1.3.0 libimp run back to back give identical results, before AddSensor and with the sensor streaming ...
+- **T31**: apitest secsensor_t31 2026-11-12 (T31L single-sensor camera, sc2336): OpenIMP libimp and the vendor T31 1.1.6 libimp give identical results on the vendor driver (runtime swap of the stock module, then back to the flashed stack) and on the flashed open driver ...
 - **T41**: apitest 2026-11-02 .32 (Vanhua T55A T41 gc5603, runtime swap of open-tx-isp next + c30c00ff and a test libimp, case t41isp with APITEST_RISKY=1, dead-man armed): returns 0 (frames flow, no oopses, stock module restored); QEMU T41 the same ...
 
 ### IMP_ISP_SetSwitchgpio
@@ -5434,15 +5696,19 @@ Tested (tool, date, camera, what was checked):
 
 Selects the GPIO that switches between two sensors on a multi-camera board.
 
-**Returns:** 0.
+**Returns:** -1 for NULL or when the ISP is not open, otherwise the driver result (ioctl 0xc00456ee), like the stock call.
 
-OpenIMP exports only the `IMP_ISP_MultiCamera_SetSwitchgpio` spelling, on T23. A one-sensor T23 has no sensor switch, so the call does nothing and returns 0.
+OpenIMP exports only the `IMP_ISP_MultiCamera_SetSwitchgpio` spelling, on T23 (the T21/T30 builds keep a stub that returns 0). A one-sensor T23 has no sensor switch: a record with enable 0 is accepted and changes nothing.
 
 **SoC:** T23 only.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | 🔧h | · | · | · | · |
+| · | · | · | ✅? | · | · | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T23**: apitest secsensor_t23 2026-11-12 (T23 single-sensor camera, sc1a4t, flashed open driver, streamer stopped for the run): OpenIMP libimp and the vendor T23 1.3.0 libimp run back to back give identical results, before AddSensor and with the sensor streaming ...
 
 Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_` prefix.
 
@@ -5483,7 +5749,11 @@ Hands a state structure to the driver's stream-out request.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | 🔧a | · | · | · | · |
+| · | · | · | ✅? | · | · | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T23**: apitest secsensor_t23 2026-11-12 (T23 single-sensor camera, sc1a4t, flashed open driver, streamer stopped for the run): OpenIMP libimp and the vendor T23 1.3.0 libimp run back to back give identical results, before AddSensor and with the sensor streaming ...
 
 ### IMP_ISP_StreamCheck
 
@@ -5499,7 +5769,11 @@ Hands a state structure to the driver's stream-check request.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | 🔧a | · | · | · | · |
+| · | · | · | ✅? | · | · | · | · |
+
+Tested (tool, date, camera, what was checked):
+
+- **T23**: apitest secsensor_t23 2026-11-12 (T23 single-sensor camera, sc1a4t, flashed open driver, streamer stopped for the run): OpenIMP libimp and the vendor T23 1.3.0 libimp run back to back give identical results, before AddSensor and with the sensor streaming ...
 
 ### IMP_ISP_Tuning_GetNCUAlloc
 
@@ -5611,6 +5885,182 @@ Writes or reads one 16-bit value that the T32 ISP driver keeps under its own con
 Call `ISP_EnableTuning` first.
 
 **SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_ISP_GET_DriverMode
+
+```c
+/* IMP_ISP_GET_DriverMode: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Reads whether the ISP driver runs continuously (normal) or in one-shot mode (T32 / T33 2.x API).
+
+**Parameters**
+
+- `mode`: Pointer to `IMPISPDriverMode`: 0 normal, 1 one-shot.
+
+**Returns:** 0 on success; 0xfffff009 before `IMP_ISP_Open`, 0xfffff001 for NULL or when the driver refuses.
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_ISP_OneShotEnable
+
+```c
+/* IMP_ISP_OneShotEnable: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Switches the ISP driver to one-shot mode (a frame only on `OneShotTick`), for low-power capture; `OneShotDisable` returns to continuous streaming, `OneShotTick` requests one frame.
+
+**Returns:** 0 on success; 0xfffff008 before `IMP_ISP_Open`, 0xfffff001 when the driver refuses (a tick outside one-shot mode).
+
+The driver gets the value 1 / 0 / 2 itself as the argument, not a pointer. The low-power effect needs a camera; in QEMU frames keep flowing.
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+See also: [`IMP_ISP_OneShotDisable`](#imp_isp_oneshotdisable), [`IMP_ISP_OneShotTick`](#imp_isp_oneshottick), [`IMP_ISP_GET_DriverMode`](#imp_isp_get_drivermode), [`IMP_ISP_PM_SetMode`](#imp_isp_pm_setmode)
+
+### IMP_ISP_OneShotDisable
+
+```c
+/* IMP_ISP_OneShotDisable: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Ends one-shot mode: the ISP streams continuously again.
+
+**Returns:** 0 on success; 0xfffff008 before `IMP_ISP_Open`, 0xfffff001 when the driver refuses.
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+See also: [`IMP_ISP_OneShotEnable`](#imp_isp_oneshotenable)
+
+### IMP_ISP_OneShotTick
+
+```c
+/* IMP_ISP_OneShotTick: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Requests one frame while the driver is in one-shot mode.
+
+**Returns:** 0 on success; 0xfffff008 before `IMP_ISP_Open`, 0xfffff001 outside one-shot mode or when the driver refuses.
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+See also: [`IMP_ISP_OneShotEnable`](#imp_isp_oneshotenable)
+
+### IMP_ISP_PM_SetMode
+
+```c
+/* IMP_ISP_PM_SetMode: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Sets or reads the power-management mode of a video input (`IMPISPPMAttr`: normal or AOV).
+
+**Parameters**
+
+- `num`: Video input 0..3.
+- `attr`: Pointer to the mode.
+
+**Returns:** 0 on success; 0xfffff00c for an input number of 4 or more, 0xfffff009 before the sensor is enabled or for NULL, 0xfffff001 when the driver refuses.
+
+T33: as vendor 2.0.2.1 on this chip, a {mode, input} request to the driver (in QEMU the vendor module answers 0 and leaves the value unchanged). T32: mode 0 switches one-shot off, mode 1 one-shot on plus one tick.
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+See also: [`IMP_ISP_OneShotEnable`](#imp_isp_oneshotenable), [`IMP_ISP_PM_WaitAllDone`](#imp_isp_pm_waitalldone)
+
+### IMP_ISP_PM_GetMode
+
+```c
+/* IMP_ISP_PM_GetMode: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+See `ISP_PM_SetMode`.
+
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_ISP_PM_WaitAllDone
+
+```c
+/* IMP_ISP_PM_WaitAllDone: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Waits until the power-management switch of the ISP is done.
+
+**Parameters**
+
+- `enable`: Ignored (as the vendor).
+
+**Returns:** 0 on success; 0xfffff009 before the sensor is enabled, 0xfffff001 when the driver refuses (also the vendor module in QEMU).
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_ISP_GPIOSwitchConfig
+
+```c
+/* IMP_ISP_GPIOSwitchConfig: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Configures a GPIO the ISP driver switches at a frame boundary (`IMPISPGPIOSwitchAttr`: GPIO number and state); `GPIOSwitchTrigger` fires the switch.
+
+**Parameters**
+
+- `num`: Video input 0..3.
+- `attr`: GPIO number and state (Config only).
+
+**Returns:** 0 on success; 0xfffff00c for an input number of 4 or more, 0xfffff009 before the sensor is enabled or for NULL, 0xfffff001 when the driver refuses.
+
+The T33 2.0.2.1 header names them `IMP_ISP_SetGPIOSwitchConfig/Trigger`; the vendor library exports these names. The open module does not serve the GPIO ioctls yet (#472).
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_ISP_GPIOSwitchTrigger
+
+```c
+/* IMP_ISP_GPIOSwitchTrigger: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+See `ISP_GPIOSwitchConfig`.
+
+**Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+**SoC:** T32, T33
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|

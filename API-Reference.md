@@ -4,10 +4,10 @@ Reference of the public OpenIMP API for people who build streamers and tools on 
 
 | Module | Entries | Described |
 |---|---|---|
-| [ISP (including ISP tuning)](API-ISP) | 204 | 204 |
-| [FrameSource](API-FrameSource) | 38 | 38 |
-| [Encoder](API-Encoder) | 98 | 98 |
-| [OSD](API-OSD) | 32 | 32 |
+| [ISP (including ISP tuning)](API-ISP) | 227 | 227 |
+| [FrameSource](API-FrameSource) | 46 | 46 |
+| [Encoder](API-Encoder) | 111 | 111 |
+| [OSD](API-OSD) | 33 | 33 |
 | [IVS](API-IVS) | 17 | 17 |
 | [Audio (AI, AO, AENC, ADEC)](API-Audio) | 93 | 93 |
 | [DMIC](API-DMIC) | 24 | 24 |

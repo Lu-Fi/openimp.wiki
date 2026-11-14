@@ -19,12 +19,12 @@ Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-07. Part of the [
 
 - [Channel lifecycle](#channel-lifecycle) (4)
 - [Channel attributes](#channel-attributes) (2)
-- [Getting frames](#getting-frames) (7)
+- [Getting frames](#getting-frames) (9)
 - [Delay FIFO and timed frames](#delay-fifo-and-timed-frames) (4)
 - [Rotate, flip and mirror](#rotate-flip-and-mirror) (2)
 - [Buffer memory](#buffer-memory) (2)
 - [External injection (T40 and T41)](#external-injection-t40-and-t41) (7)
-- [Other](#other) (10)
+- [Other](#other) (16)
 
 Status symbols are those of the [feature matrix](https://lu-fi.github.io/openimp/feature-matrix.html) (API coverage tables):
 
@@ -360,6 +360,8 @@ Variant of `GetFrame` for T40 and T41 that takes a frame straight from the captu
 
 **Returns:** 0 on success, -1 for a channel number of 7 or more or a NULL pointer, otherwise the result of `GetFrame` (no frame within the wait).
 
+T32 and T33: channel 0 to 11 (0x80010001 above), NULL 0x80010010, channel not created 0x80010040; waits for the next frame of the channel without a time limit and keeps that capture buffer until `ReleaseFrameEx`; no `SetFrameDepth` needed.
+
 **SoC:** only in the vendor API of T40, T41
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
@@ -383,6 +385,8 @@ Gives back a frame obtained with `GetFrameEx`; it does the same as `ReleaseFrame
 
 **Returns:** 0 on success, -1 for a channel number of 7 or more, a NULL frame, or the errors of `ReleaseFrame`.
 
+T32 and T33: 0x80010001 / 0x80010010 as `GetFrameEx`, 0x80010040 when the channel does not exist or the frame names another channel (`pool_idx`), 0x80010008 when it is not a frame held by `GetFrameEx`.
+
 **SoC:** only in the vendor API of T40, T41
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
@@ -395,6 +399,43 @@ Tested (tool, date, camera, what was checked):
 - **T41**: apitest t41pass 2026-11-04 .34
 
 See also: [`IMP_FrameSource_GetFrameEx`](#imp_framesource_getframeex)
+
+### IMP_FrameSource_SnapRaw_Start
+
+```c
+typedef struct { uint32_t vinum, count, type, mode, size, paddr, vaddr; } SnapRawAttr;   /* not in the vendor headers */
+int IMP_FrameSource_SnapRaw_Start(SnapRawAttr *attr);
+```
+
+Captures `count` RAW frames of a sensor into reserved memory (T32, T33; exported by the vendor 2.x library, not declared in its headers). The encoders stop receiving and ISP module bit 11 is set until `SnapRaw_End`. Line length by `type`: 0 width bytes, 2 width x 3/2, others width x 2, rounded up to 8; `mode` 2 doubles the frame.
+
+**Returns:** 0 with `count`, `size` (one frame), `paddr` and `vaddr` filled; 0xfffff008 before `IMP_ISP_Open`, -1 for NULL, a sensor above 4096 pixels, missing memory or a driver refusal.
+
+The vendor library uses its reuse block (free reserved memory) as the buffer, OpenIMP allocates it (kept until the next Start). The open T32/T33 kernel module does not serve the two RAW requests yet (0xc004548e / 0xc004548f): -1 there.
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+See also: [`IMP_FrameSource_SnapRaw_End`](#imp_framesource_snapraw_end)
+
+### IMP_FrameSource_SnapRaw_End
+
+```c
+/* IMP_FrameSource_SnapRaw_End: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Ends a RAW capture: tells the driver, clears the ISP module bits `SnapRaw_Start` set and restarts the encoders it stopped.
+
+**Returns:** 0 on success, 0xfffff008 before `IMP_ISP_Open`, -1 when the driver or a module call fails.
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
 
 ### IMP_FrameSource_SnapFrame
 
@@ -751,6 +792,8 @@ Takes a free buffer of an injection channel (T40 and T41); the application then 
 
 **Returns:** 0 on success with the frame in `*frame`; -1 for a bad channel or NULL pointer, when the injection channel is not enabled, or when no buffer is free.
 
+T32 and T33: channel 0 to 11; always -1 in IVDC direct mode (as the vendor library).
+
 **SoC:** only in the vendor API of T40, T41
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
@@ -773,6 +816,8 @@ int IMP_FrameSource_QueueBuffer(int chnNum, const IMPFrameInfo *frame);
 Hands a filled buffer of an injection channel to its consumers. The CPU cache is written back first, and a frame without time stamp gets the current system time stamp.
 
 **Returns:** 0 on success, -1 when the channel is not enabled or the frame is not a buffer obtained with `DequeueBuffer`.
+
+T32 and T33: the frame goes to the modules bound to the channel at once (in the calling thread); the buffer is free again when they gave it back.
 
 **SoC:** only in the vendor API of T40, T41
 
@@ -797,6 +842,8 @@ Creates an injection channel (T40 and T41): a channel without sensor that is fed
 
 **Returns:** 0 on success, -1 for a channel number of 7 or more, a NULL attribute, a width that is not a positive multiple of 16, a height of 0 or less, a pixel format other than NV12, a scaler on channel 0, a channel number that is already a sensor channel, or an injection channel that already exists.
 
+T32 and T33: channel 0 to 11, picture width a multiple of 16, channel 0 only as a physical channel; a channel that already exists (sensor or injection channel) gives 0 without a change, as the vendor library 2.x.
+
 **SoC:** only in the vendor API of T40, T41
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
@@ -820,6 +867,8 @@ Destroys an injection channel. Disable it first.
 
 **Returns:** 0 on success, -1 for a bad channel number, when the channel does not exist, or while it is still enabled.
 
+T32 and T33: 0 also when the channel does not exist; -1 while it is enabled.
+
 **SoC:** only in the vendor API of T40, T41
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
@@ -841,6 +890,8 @@ Starts the injection channel and allocates its buffers (`nrVBs`, 3 if unset, at 
 
 **Returns:** 0 on success and when already enabled, -1 when the channel does not exist or the frame memory cannot be allocated.
 
+T32 and T33: up to 16 buffers (`nrVBs`). The vendor library T33 2.0.2.1 fails here in QEMU (it asks a frame channel node the injection channel never opened); OpenIMP delivers the frames (see Beyond the Vendor).
+
 **SoC:** only in the vendor API of T40, T41
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
@@ -861,6 +912,8 @@ int IMP_FrameSource_ExternInject_DisableChn(int chnNum);
 Stops the injection channel and frees its buffers.
 
 **Returns:** 0 on success, -1 when the channel does not exist or a consumer (such as the encoder) still holds a frame.
+
+T32 and T33: -1 when the channel is not enabled; waits up to one second for the modules to give their frames back.
 
 **SoC:** only in the vendor API of T40, T41
 
@@ -901,6 +954,42 @@ Tested (tool, date, camera, what was checked):
 - **T41**: apitest agg5y 2026-11-01 .34 (open-tx-isp next a84b6be2 + OpenIMP next 246bf938, full-order cases run): case emu 5/5 PASS, every call -1/ENOTSUP, attribute untouched, frames still flow
 
 ## Other
+
+### IMP_FrameSource_PM_Suspend
+
+```c
+/* IMP_FrameSource_PM_Suspend: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Power management (T32, T33): stops the frame thread of a running channel (bound modules finish their frames first) and writes `FS_PM` to `/sys/power/wake_unlock`.
+
+**Returns:** 0 on success, 0x80010040 when the channel is not running (or already suspended), -1 when the wake-unlock file cannot be written.
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+See also: [`IMP_FrameSource_PM_Resume`](#imp_framesource_pm_resume)
+
+### IMP_FrameSource_PM_Resume
+
+```c
+/* IMP_FrameSource_PM_Resume: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Restarts the frame thread of a suspended channel and writes `FS_PM` to `/sys/power/wake_lock`; on T32 the ISP gets a one-shot tick after the last channel resumed.
+
+**Returns:** 0 on success, 0x80011000 when the channel is not suspended, 0x80014000 when the thread cannot start or the wake-lock file cannot be written, 0x80012000 when the one-shot tick fails (T32).
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+See also: [`IMP_FrameSource_PM_Suspend`](#imp_framesource_pm_suspend)
 
 ### IMP_FrameSource_ChnStatQuery
 
@@ -972,11 +1061,14 @@ Declares which physical channel an extension channel (`FS_EXT_CHANNEL`) is deriv
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | 🔧a | 🔧a | · | · |
+| · | · | · | · | ✅+ | ✅ | · | · |
 
 Tested (tool, date, camera, what was checked):
 
-- **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit)
+- **T30**: T30X b62 2026-11-12 (T30X lab camera, one power cycle, vendor stack then open stack by runtime swap, apitest enc, sc4236, binary 04bedc26): ext channel with encoder stage: open 640x360 and 320x192 PASS (46 H.264 streams in 3 s, 15 fps ...
+- **T31**: apitest extchn_t31 2026-11-12 T31L (#370): ext ch 3 (FS_EXT_CHANNEL 320x180) + SetSource(3,1): FS3->ENC5 46 H.264 streams in 3 s on OpenIMP (libimp of claude/t31-370 from /tmp) and 46 on the vendor libimp 1.1.6 + module ...
+
+**Difference from the vendor library:** Better than the vendor on T30.
 
 ### IMP_FrameSource_EnableChnUndistort
 
@@ -1050,7 +1142,7 @@ Chooses the direct mode the kernel uses at the next `System_Init`: 0 for memory,
 
 - `direct_mode`: Mode, 0 to 4.
 
-**Returns:** -1 for a value outside 0 to 4, when the IVDC device cannot be opened or when the driver refuses; otherwise 0.
+**Returns:** 0 on success; 0x80010002 for a value outside 0 to 4, 0x80011000 when the IVDC device cannot be opened or the driver refuses (vendor 2.0.2.1 codes).
 
 Call it before `System_Init`; it does not change a running system. Read the active mode with `FrameSource_GetDirectMode`.
 
@@ -1072,9 +1164,77 @@ Sets how many picture lines the IVDC keeps in memory in the single-sensor direct
 
 - `ivdc_mem_line`: Number of lines, 0 to 6480.
 
-**Returns:** -1 for a value outside 0 to 6480, when the system is not in direct mode 1, or when the driver refuses; otherwise 0.
+**Returns:** 0 on success; 0x80010002 for a value above 6480, 0x80040080 outside direct mode 1 or while channel 0 runs, 0x80011000 when the driver refuses (vendor 2.0.2.1 codes).
 
 **SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_FrameSource_CreateJoint
+
+```c
+/* IMP_FrameSource_CreateJoint: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Creates a joint of several channels laid out on a 12 x 12 board (`IMPFSJointAttr.position`, rows of channel numbers from the top left, 0xff ends a row); returns the joined size and a handle.
+
+**Returns:** 0 on success; 0x80010008 for NULL, 0x80010004 for an invalid channel, 0x80010100 when no memory or handle is left.
+
+T32 / T33: the API state only; the composition of the joined channels in the frame path is not implemented (matrix cell cache).
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+See also: [`IMP_FrameSource_DestroyJoint`](#imp_framesource_destroyjoint), [`IMP_FrameSource_GetJointByHandler`](#imp_framesource_getjointbyhandler), [`IMP_FrameSource_SetJointBackground`](#imp_framesource_setjointbackground)
+
+### IMP_FrameSource_DestroyJoint
+
+```c
+/* IMP_FrameSource_DestroyJoint: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Frees a joint created by `CreateJoint`.
+
+**Returns:** 0 on success; 0x80010008 for an unknown handle.
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_FrameSource_GetJointByHandler
+
+```c
+/* IMP_FrameSource_GetJointByHandler: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Reads back the board and size of a joint; the handle goes in `joint_attr->handler`.
+
+**Returns:** 0 on success; 0x80010008 for NULL or an unknown handle.
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_FrameSource_SetJointBackground
+
+```c
+/* IMP_FrameSource_SetJointBackground: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Sets the background colour of joined pictures.
+
+**Returns:** Always 0.
+
+**SoC:** T32, T33
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|

@@ -1957,11 +1957,11 @@ Selects the internal or the external codec (`SELECT_INTERNAL` 0, `SELECT_EXTERNA
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | · | · | 🔧h |
+| · | · | · | · | · | · | · | ✅? |
 
 Tested (tool, date, camera, what was checked):
 
-- **T41**: OpenIMP claude/t4x-api-gaps (2026-10-26): host test; no camera run yet
+- **T41**: mx1112-r2 2026-11-12 T41 test camera (Cinnado, agg68a, timps stopped, AI dev 1 chn 0 enabled, microphone only): OpenIMP libimp and the vendor 1.2.6 libimp answer the same: before AI enable -1, device 2 -1, channel 1 -1 ...
 
 ### IMP_AI_Get/SetAlgoOrder
 
