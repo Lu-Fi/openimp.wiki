@@ -6,7 +6,7 @@ Where to look:
 
 - **Generated matrix with the gate section:** https://lu-fi.github.io/openimp/feature-matrix.html (hover or click a cell for state, evidence and issue) and `docs/FEATURE_MATRIX.md` in the repository.
 - **Project board:** https://github.com/users/Lu-Fi/projects/1 (gaps, bugs and progress are public GitHub issues in Lu-Fi/openimp; milestones **RC3** and **Release 1**; an open issue labelled `type:wip` is a construction sign in the matrix). Tracking issue: [#107](https://github.com/Lu-Fi/openimp/issues/107).
-- **Rule files:** `docs/status/release.yaml` (gates), `docs/status/features.yaml` (45 features x SoCs), `docs/status/issues.json`, `docs/status/soak.json`; `make status-check` validates them.
+- **Rule files:** `docs/status/release.yaml` (gates), `docs/status/features.yaml` (46 features x SoCs), `docs/status/issues.json`, `docs/status/soak.json`; `make status-check` validates them.
 
 ## Gate SoCs
 

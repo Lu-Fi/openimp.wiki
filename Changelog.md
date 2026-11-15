@@ -8,6 +8,7 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 
 ## Contents
 
+- [2026-11-15: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-11-15-after-rc3-openimp-and-open-tx-isp-next-not-released)
 - [2026-11-13 to 2026-11-14: after RC3 (not released)](#2026-11-13-to-2026-11-14-after-rc3-openimp-and-open-tx-isp-next-not-released)
 - [2026-11-12: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-11-12-after-rc3-openimp-and-open-tx-isp-next-not-released)
 - [2026-11-10 to 2026-11-11: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-11-10-to-2026-11-11-after-rc3-openimp-and-open-tx-isp-next-not-released)
@@ -31,6 +32,19 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 - Dated log of the campaign, newest first (2026-10-10 back to 2026-09-30)
 
 Status words such as "in branch, not yet in an aggregate" in the dated log are historic and describe the moment of writing. What RC1 contains is defined by the RC1 section below and its "Next" list.
+
+## 2026-11-15: after RC3 (OpenIMP and open-tx-isp `next`, not released)
+
+Issue numbers refer to https://github.com/Lu-Fi/openimp/issues.
+
+- **T40 encoder against the vendor 1.3.1 (#556, #604, #610; device-tested on the T40XP in the light box, 3000 K, same exposure on both stacks):** the H.265 command lists (FixQP lambda table, GOP IDR words, HWRC window, EP1 default scaling lists, EP3 targets), the H.264 CBR hardware-RC words and the CBR start-up (CreateChn hands `eRcOptions` to the codec) now equal the vendor. H.265 FixQP 25 I picture +1.7 % (was +48 %), PSNR 29.16 -> 29.49 dB; H.264 CBR 1000 I picture 57446 -> 57480 B, picture QP within 2 of the vendor on 141 of 150 pictures (was 122). The -1 dB PSNR of the earlier rows was a measurement offset (the CBR clips were brighter than the QP15 reference); the runner now flags it. Rollback switches: `OPENIMP_T40_LDA131=0`, `OPENIMP_T40_GOP_IDR=0`, `OPENIMP_T40_HEVC_HWRC_QP=0`, `OPENIMP_T40_CBR_RCOPT=0` ([Environment Variables](Environment-Variables)). Plain VBR has the same start-up gap (#613, open).
+- **Audio volume like the vendor on every SoC (#518, #519, #585, #592):** `IMP_AI_SetVol` / `IMP_AO_SetVol` are a software volume in the library (clamp -30..120 returns 0, kept value, factor `10^((0.5 * vol - 30) / 20)` on the samples, `EnableChn` resets to 60, AO Set / Get return -1 while the AO is off) and no longer write the codec. T40 device (light-box audio phase): AO read-back 20 / 40 / 60 / 90 equal to the vendor (was 90 -> 74), mic floor at AI volume 60 vendor -58.8 / open -58.9 dBFS (was -68.2). T41 and T10-T31: host tests (T10 API read-back without sound), the T41 boards have no microphone or speaker.
+- **AI record chain (#591, #605):** the T40 / T41 chain runs in the vendor order (AEC or NS, AGC, HPF, howling suppression, volume last). The vendor binds NS / AGC / HPF / HS to AI device 1 only; OpenIMP keeps them on the recording device, so a stream recorded on device 0 keeps noise suppression (beyond vendor, user decision 2026-11-15, see [Beyond the Vendor](Beyond-the-Vendor)).
+- **T40 `GetAwbAttr` (#576, open-tx-isp):** returns the live AWB colour temperature like the vendor (was the last `SetAwbAttr` value, 0 before a set); host test, device read-back planned for the next Eufy run.
+- **T33 (in development, QEMU and host; wired 208 of 308 proven, 62 unreachable, 50 shared with T32):** AE, AWB, LSC, CCM, CSC, DPC, gamma (#608: `SetGammaAttr` applies the curve), LDC getter and MSCA tuning ids run the proven vendor entry points on vendor-layout state (#99); ISP mirror / flip reaches the MSCA list (#575) and mirror / flip, OSD, mask and draw windows are reset at ISP close / open like the vendor (#577); one lock for the MSCA attribute block (#578, #579); LDC interrupt re-arm like the vendor (#590); AE sync events and night-bin start like the vendor (#570, #572, #574); ISP stop without acknowledge: soft reset pulse and a second stop request (#544, beyond vendor, T33L module: 20/20 planned reboots stream, 0 oops).
+- **T31 (host, device checks planned):** SetSensorFPS and anti-flicker (#559), AE stable band (#553), BCSH LUT (#550), ADR map per frame and an EV-interpolation guard (#563, beyond vendor).
+- **T10 / T20 / T30 firmware (open-tx-isp, host + T10 camera for the first batch):** lifted Apical firmware functions fixed from the vendor code (#564-#569, #582-#586, #594-#597, #601, #602); the divide-by-zero guards in `iridix_control_strength_calculate`, `validate_complexity_test` and `awb_range_low` are kept as beyond vendor (#598-#600, the vendor traps there). Readable-C card T10 1052/1202, T20 913/1047; the de-lift is paused by the user.
+- **Matrix and tools:** new row "Vendor PC ISP tuning tool support": not provided (#593); T40 audio output moved to supported on the light-box audio phase (#101). Light-box reports of the Eufy T40XP full runs 3000 K (104 pass / 6 fail) and 5000 K (106 / 4) are on the [Pages site](https://lu-fi.github.io/openimp/); kernel 7 T41 CGU / FPU fixes (#587, #588) and the sc5336 driver (#548) in open-tx-isp.
 
 ## 2026-11-13 to 2026-11-14: after RC3 (OpenIMP and open-tx-isp `next`, not released)
 
