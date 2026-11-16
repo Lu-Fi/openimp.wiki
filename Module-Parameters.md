@@ -21,12 +21,12 @@ Many diagnostic parameters exist per SoC (T23 regtrace `source_*`/`direct_*`, T4
 | Parameter | Default | Meaning |
 |---|---|---|
 | `isp_mmap_pool_kb` | 0 | Size of the optional V4L2-MMAP frame pool (T10/T20) in KiB. OpenIMP uses USERPTR buffers from rmem and never needs it, so it is off; a V4L2 MMAP client gets -ENOMEM and one log line with the size to set (e.g. `set isp_mmap_pool_kb=8104`). Before 2026-10-04 the default was 8192 and cost 8 MB of lowmem. |
-| `t20_simple_ae` | 1 | Bounded histogram AE instead of the recovered OEM AE state graph. |
-| `t20_simple_awb` | 1 | Bounded metering-feedback AWB instead of the OEM AWB state graph. |
+| `t20_simple_ae` | 1 | Load-time only (0444 since 2026-11-16, #627: a runtime change never unparked the firmware thread). Bounded histogram AE instead of the recovered OEM AE state graph. |
+| `t20_simple_awb` | 1 | Load-time only (0444 since 2026-11-16, #627). Bounded metering-feedback AWB instead of the OEM AWB state graph. |
 | `t20_simple_awb_static_only` | 0 | Hold the four static WB gains of the active IQ file (AWB diagnostics). |
 | `t20_simple_nr` | 1 | Gain-driven ISP denoise from the active IQ tables. |
 | `t20_simple_sharpen` | 0 | Always apply gain-driven sharpening from the compact AE. |
-| `t20_trace`, `t20_trace_events`, `t20_*_allow_mask`, `t20_frame_end_stage`, `t20_park_fw_after_first_pass` | various | Firmware event tracing and IRQ/event gating (bring-up). |
+| `t20_trace`, `t20_trace_events`, `t20_*_allow_mask`, `t20_frame_end_stage`, `t20_park_fw_after_first_pass` (load-time only, 0444, #627) | various | Firmware event tracing and IRQ/event gating (bring-up). |
 | `t20_ae_last_*`, `t20_awb_last_*`, `t20_iridix_*` (0444) | - | Read-only controller telemetry (last mean, target, exposure, gains, colour temperature). Useful to watch AE/AWB convergence from the shell. |
 
 T10/T20 in RC1: `/proc/jz/isp/isp-m0` ("MAX SENSOR analog gain") reports the analog gain the AE really reaches (the smaller of the sensor maximum and the `SetMaxAgain` ceiling, rounded to the sensor's gain table step); a day/night rule that waits for the cap depends on it. There is no parameter for it.

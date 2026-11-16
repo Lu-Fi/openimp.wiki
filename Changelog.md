@@ -8,6 +8,7 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 
 ## Contents
 
+- [2026-11-16: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-11-16-after-rc3-openimp-and-open-tx-isp-next-not-released)
 - [2026-11-15: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-11-15-after-rc3-openimp-and-open-tx-isp-next-not-released)
 - [2026-11-13 to 2026-11-14: after RC3 (not released)](#2026-11-13-to-2026-11-14-after-rc3-openimp-and-open-tx-isp-next-not-released)
 - [2026-11-12: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-11-12-after-rc3-openimp-and-open-tx-isp-next-not-released)
@@ -32,6 +33,18 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 - Dated log of the campaign, newest first (2026-10-10 back to 2026-09-30)
 
 Status words such as "in branch, not yet in an aggregate" in the dated log are historic and describe the moment of writing. What RC1 contains is defined by the RC1 section below and its "Next" list.
+
+## 2026-11-16: after RC3 (OpenIMP and open-tx-isp `next`, not released)
+
+Issue numbers refer to https://github.com/Lu-Fi/openimp/issues.
+
+- **T33 device checks on the T33L module (7 checks 2026-11-15 / 2026-11-16, QEMU 0.7.22 first, #581):** mirror / flip and the privacy mask work on the device (mirrored picture, visible mask, getters = set, state reset at ISP close / open as the vendor, #577 #578 #579; both rows now supported in the matrix). Gamma (#608), brightness / contrast / saturation / hue (visible picture change, restore within 2 %), CCM (#635; the "restore stays 5 % off" report #636 was a test-start artefact), CSC (#649 closed), auto zoom and face AE (#637) are device-tested; anti-flicker is an API round trip. 10 of 10 warm reboots stream on every module build, rmmod / insmod 0 oops. Open: one garbage frame after a fast size-changing channel restart without pause (#651, same on the previous module), the MSCA stream-off now waits for the vendor work state (#650).
+- **T33 wiring groups 14-17 (#99, in development, QEMU = vendor lists, device checks above):** YDNS / SDNS / CDNS / DMSC / RDNS / YSP / DPC, BCSH, CCM / CSC, anti-flicker / face AE (the face ROI reaches the AE mean, #637), TOP bayer remap (#638), AWB / defog init, TMO, MDNS (the MDNS parameter refresh is hand-ported and oracle-proven, #641), MSCA done FIFO (#639), channel enable / start / stop and auto zoom run the proven vendor ports. Card (honest counts after the proof audit, #643): T33-only proven 283 of 409, wired 233, 62 unreachable; T32-namesake functions proven against the T33 binary 314, wired 60. The audit showed that 36 T33-only functions had counted as proven only as callees of a compared function and corrected the earlier 308; a guard in the oracle runner now fails such blocks.
+- **T33 port loop rounds 8-13 (#99):** 301 T32-namesake functions proven against the T33 vendor binary (shared_proven 88 -> 301 before the audit); the paid API budget of the month is closed.
+- **T10 colour option (#102, beyond vendor, opt-in, default unchanged):** `OPENIMP_CCM_FILE=tools/ccm/jxh42-t10.txt` writes colour-checker-fitted matrices into the Apical calibration tables. Light box (T10, SpyderCheckr 24), dE00 mean before -> after: 2700 K 10.97 -> 8.43, 3000 K 8.95 -> 8.31, 5000 K 9.51 -> 8.28, 6500 K 9.68 -> 8.52 (vendor stack 9.01 at 3000 K, 9.53 at 5000 K). See [Beyond the Vendor](Beyond-the-Vendor).
+- **T10 / T20 (host oracles, T10 light box):** `register_address` / `register_source` clear their result on every path (#621); the ROI of `awb_roi` keeps its last column inside as the vendor (#624); `t20_simple_ae`, `t20_simple_awb` and `t20_park_fw_after_first_pass` are load-time only (0444, #627, see [Module Parameters](Module-Parameters)); the vendor `IMP_Encoder_Enable/DisableAllNCUDenoise` is a no-op on our cameras (-1 without `/etc/sensor/<sensor>_nd.bin`), the cells are no-op (#629). Audio against the vendor (#633 #640): mic floor equal, NS / AGC act where the vendor's do not (beyond vendor, 6.11), AEC tuning gap tracked low priority. T10 readable C 1088 / 1205, **vendor-proven 377 / 1205** (per-function binary oracle, open findings #631 #632); T20 readable 947 / 1048, vendor-proven 369; the de-lift is paused.
+- **T40:** plain VBR hands `eRcOptions` to the Allegro RC at CreateChn like CBR (#613, host only; the vendor VBR QP trajectory is still to be captured).
+- **Light box and tools:** T10 full runs 2026-11-16 at 3000 K and 5000 K (also with the vendor AE graph, `t20_simple_ae=0`; 76-85 pass, 2-10 fail per run) on the [Pages site](https://lu-fi.github.io/openimp/); the start page shows one card per camera (#644 #623); QEMU 0.7.22 (#581). Matrix: 3 symbols moved (docs round 11), API cells T33 Gamma, HVFLIP, MaskBlock, Brightness, Contrast, Saturation, Hue, CCM, CSC, AutoZoom, FaceAe -> device-tested.
 
 ## 2026-11-15: after RC3 (OpenIMP and open-tx-isp `next`, not released)
 
