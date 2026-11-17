@@ -23,7 +23,7 @@ few more calls (digital gain, raw capture, codec select).
 **Audio output tests** on cameras in the OpenIMP test fleet are silence-only; the play path was verified with
 zero-valued frames, not with audible sound.
 
-Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-07. Part of the [API reference](API-Reference).
+Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-16. Part of the [API reference](API-Reference).
 
 ## Contents
 
@@ -57,7 +57,7 @@ Status symbols are those of the [feature matrix](https://lu-fi.github.io/openimp
 - `❌` not exported by OpenIMP
 - `·` function does not exist on this SoC (not in that SoC's vendor API; not a gap)
 - `?` state not determined
-- `📋` no OpenIMP build for this SoC yet (planned)
+- `📋` function not provided by the SoC build yet (T32/T33 have a QEMU-only build)
 
 ## AI device and channel
 
@@ -365,7 +365,7 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest rc3-cases 2026-10-27 .30
 - **T30**: apitest t30b29 2026-11-05 .231
 - **T31**: apitest next+ko/libimp swap 2026-10-27 .26
-- **T40**: apitest t40pass 2026-11-04 .184
+- **T40**: light-box audio phase 2026-11-15 Eufy T40XP, run-t40-1115-1225 (mic floor vendor = open)
 - **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
@@ -603,6 +603,9 @@ Tested (tool, date, camera, what was checked):
 - **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
+
+**Difference from the vendor library:** 
+See [Beyond the Vendor](Beyond-the-Vendor): [Behaviour that differs from the vendor (better or deviating on purpose)](Beyond-the-Vendor#behaviour-that-differs-from-the-vendor-better-or-deviating-on-purpose).
 
 ### IMP_AI_DisableNs
 
@@ -879,6 +882,7 @@ Tested (tool, date, camera, what was checked):
 Used by: raptor, timps.
 
 **Difference from the vendor library:** The cancellation is OpenIMP's own (WebRTC AECM) running on the playback reference the codec driver records next to the microphone. It does not need the vendor AEC library.
+See [Beyond the Vendor](Beyond-the-Vendor): [Audio, OSD, rotation](Beyond-the-Vendor#audio-osd-rotation).
 
 See also: [`IMP_AI_DisableAec`](#imp_ai_disableaec)
 
@@ -1307,7 +1311,7 @@ T10 to T31 apply the value to the samples before the driver write. T40 and T41 c
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅rt | ✅rt | ✅rt | ✅ | ✅rt | ✅rt | ✅rt | ✅rt |
+| ✅rt | ✅rt | ✅rt | ✅ | ✅rt | ✅rt | ✅ | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
@@ -1316,7 +1320,7 @@ Tested (tool, date, camera, what was checked):
 - **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
 - **T30**: apitest t30b27 2026-11-05 .231 (API round trip, no visible effect expected)
 - **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
-- **T40**: apitest rc3-cases/T40-audio 2026-10-27 .184 (API round trip, no visible effect expected; muted, volume at the minimum, zero-filled PCM only; the audible effect and the echo cancellation are not tested by the no-sound rule)
+- **T40**: light-box audio phase 2026-11-15 Eufy T40XP, run-t40-1115-1225 (AO read-back vendor = open)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
 
 Used by: prudynt, raptor, timps.

@@ -67,6 +67,7 @@ Note on `OPENIMP_T10_RC` / `OPENIMP_T20_RC`: the OEM-style controller is the def
 | `OPENIMP_T41_STREAM_COPY_MODE`, `OPENIMP_T41_RATE_CONTROL_COUPLING`, `OPENIMP_T41_UNCACHED_COMMAND_RING`, `OPENIMP_T41_UNCACHED_EP3_RING` | `=0` rolls back T41 behaviour | debug-only |
 | `OPENIMP_T31_IVS_STATS`, `OPENIMP_AEC_STATS`, `OPENIMP_SOURCE_STATS`, `OPENIMP_T31_FULL_FRAME_STATS`, `OPENIMP_T23_RC_STATS`, `OPENIMP_T20_RC_STATS` | periodic statistics output | debug-only |
 | `OPENIMP_HELIX_SOC` | `t10`/`t20` overrides the SoC probe of the combined T10/T20 build | debug-only |
+| `OPENIMP_AEC` | `aecm` selects the old WebRTC AECM instead of the `libaudioProcess.so` AEC that `IMP_AI_EnableAec` runs by default since 2026-11-17 (T10-T31, #666) | fallback / A-B test |
 | `OPENIMP_T30_HELIX_TIMEOUT_MS`, `OPENIMP_T23_HELIX_TIMEOUT_MS` | shorter Helix wait than the OEM 20 s (100..20000), for testing the failure limit | debug-only |
 | `OPENIMP_T23_*`, `OPENIMP_HELIX_*`, `OPENIMP_P1_*`, `OPENIMP_P2_*` | internal bring-up/trace switches, not documented | internal |
 

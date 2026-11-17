@@ -1,6 +1,6 @@
 # Module parameters: complete list (generated)
 
-Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts of open-tx-isp `next` (2026-11-14, `driver/<soc>/`); the curated explanation of the parameters that matter is on [Module Parameters](Module-Parameters). **Default** is the initial value of the variable in the source (the declaration just above the `module_param`); a few parameters are overwritten at load time by SoC code, and callback parameters (`module_param_cb`) show "see source". **Perm** is the sysfs permission (`0` = not in sysfs, `0444` read-only, `0644` writable at run time under `/sys/module/<module>/parameters/`). Parameters marked **bring-up** exist only in a build with the SoC's `TX_ISP_<SOC>_BRINGUP_PARAMS=y` switch (not in firmware images; they are listed by name at the end of each SoC section). T10 is built from the T20 sources. Read-only counters and telemetry (`*_now`, `*_last_*`, `*_hits`, ...) are included. A 3.10 kernel refuses to load a module given an unknown parameter, so only pass names that this list shows for the SoC.
+Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts of open-tx-isp `next` (2026-11-17, `driver/<soc>/`); the curated explanation of the parameters that matter is on [Module Parameters](Module-Parameters). **Default** is the initial value of the variable in the source (the declaration just above the `module_param`); a few parameters are overwritten at load time by SoC code, and callback parameters (`module_param_cb`) show "see source". **Perm** is the sysfs permission (`0` = not in sysfs, `0444` read-only, `0644` writable at run time under `/sys/module/<module>/parameters/`). Parameters marked **bring-up** exist only in a build with the SoC's `TX_ISP_<SOC>_BRINGUP_PARAMS=y` switch (not in firmware images; they are listed by name at the end of each SoC section). T10 is built from the T20 sources. Read-only counters and telemetry (`*_now`, `*_last_*`, `*_hits`, ...) are included. A 3.10 kernel refuses to load a module given an unknown parameter, so only pass names that this list shows for the SoC.
 
 
 ## T10 / T20 (one driver source tree)
@@ -60,12 +60,12 @@ Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts
 | `t20_iridix_rgb2rec709_signature` | uint | 0444 | 0 |  |
 | `t20_irq_allow_mask` | uint | 0644 | 0xffff | temporary T20 bring-up mask for ISP-core interrupt dispatch |
 | `t20_mesh_scale_cur` | uint | 0444 | 0xff | lens-shading scale last written by SetMeshShadingScale (255 = none) |
-| `t20_park_fw_after_first_pass` | bool | 0644 | 1 | park the recovered T20 firmware thread after its proven-good first pass (only with t20_simple_awb=1) |
+| `t20_park_fw_after_first_pass` | bool | 0444 | 1 | park the recovered T20 firmware thread after its proven-good first pass (only with t20_simple_ae=1 and t20_simple_awb=1) |
 | `t20_runtime_trace` | int | 0644 | 0 | 1: log T20 IRQ/I2C/top-IRQ progress traces |
 | `t20_sensor_rearm_count` | uint | 0444 | 0 |  |
 | `t20_sensor_rearm_writes` | uint | 0444 | 0 |  |
-| `t20_simple_ae` | bool | 0644 | 1 | use bounded histogram AE instead of the recovered OEM AE state graph |
-| `t20_simple_awb` | bool | 0644 | 1 | use bounded metering feedback instead of the recovered OEM AWB state graph |
+| `t20_simple_ae` | bool | 0444 | 0 | use bounded histogram AE instead of the recovered OEM AE state graph |
+| `t20_simple_awb` | bool | 0444 | 1 | use bounded metering feedback instead of the recovered OEM AWB state graph |
 | `t20_simple_awb_static_only` | bool | 0644 | 0 | hold the four active IQ static-WB gains for bounded AWB diagnostics |
 | `t20_simple_nr` | bool | 0644 | 1 | apply gain-driven ISP denoise from the active IQ calibration tables |
 | `t20_simple_sharpen` | bool | 0644 | 0 | always apply gain-driven ISP sharpening from the compact AE (it already runs whenever the firmware thread is parked) |
@@ -325,7 +325,7 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 
 ## T40
 
-269 parameters in a default build, 377 more in a bring-up build.
+274 parameters in a default build, 377 more in a bring-up build.
 
 | Parameter | Type | Perm | Default | Description |
 |---|---|---|---|---|
@@ -549,6 +549,9 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 | `t40_ev_follow` | bool | 0644 | 1 |  |
 | `t40_ev_now` | uint | 0444 | 0 |  |
 | `t40_exit_stats_off` | bool | 0644 | 1 | exit: also clear the AE/AWB statistics enables (0x19000/0x18000) before freeing their buffers |
+| `t40_expo_fs` | bool | 0644 | 1 | expo_fs sensors: AE exposure written by the frame-start worker like the vendor. default 1 |
+| `t40_expo_fs_armed` | uint | 0444 | see source |  |
+| `t40_expo_fs_direct` | uint | 0444 | see source |  |
 | `t40_force_active` | uint | 0644 | 0x6020U |  |
 | `t40_force_bypass` | uint | 0644 | 0x20000U |  |
 | `t40_gamma_ev` | bool | 0644 | 1 | T40: OEM gamma EV follow-up (bin strength nodes; 0 = fixed bin curve, the pre-#204 behaviour) |
@@ -585,6 +588,8 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 | `t40_vawb_frames` | uint | 0444 | see source |  |
 | `t40_vawb_loop_trips` | uint | 0444 | see source |  |
 | `t40_vawb_tbuf` | callback | 0444 | see source (callback) |  |
+| `t40_vic_fs_count` | uint | 0444 | see source |  |
+| `t40_vic_fs_irq` | bool | 0644 | 1 | VIC frame-start interrupt + frame-start works like the vendor (read at stream start). default 1 |
 | `t40_ysp_on` | bool | 0644 | 1 | 1 lets the bin gates enable YSP (sharpening) despite t40_force_bypass bit 17; active only after a successful init (default 1) |
 | `tisp_main_init_csc_version_value` | uint | 0644 | 2 |  |
 | `tisp_main_init_reg88_override` | uint | 0644 | 0xffffffffU |  |

@@ -14,7 +14,7 @@ starts. At most 16 binds exist at a time.
 fallback test frame, are described on the [FrameSource page](API-FrameSource) and in
 [Beyond the Vendor](Beyond-the-Vendor).
 
-Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-07. Part of the [API reference](API-Reference).
+Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-16. Part of the [API reference](API-Reference).
 
 ## Contents
 
@@ -24,7 +24,7 @@ Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-07. Part of the [
 - [Register access](#register-access) (2)
 - [Memory pools](#memory-pools) (16)
 - [Logging](#logging) (1)
-- [Decoder (T10, T20, T21, T23)](#decoder-t10-t20-t21-t23) (8)
+- [Decoder (T10, T20, T21, T23, T30)](#decoder-t10-t20-t21-t23-t30) (8)
 - [System utilities (SU)](#system-utilities-su) (19)
 
 Status symbols are those of the [feature matrix](https://lu-fi.github.io/openimp/feature-matrix.html) (API coverage tables):
@@ -44,7 +44,7 @@ Status symbols are those of the [feature matrix](https://lu-fi.github.io/openimp
 - `❌` not exported by OpenIMP
 - `·` function does not exist on this SoC (not in that SoC's vendor API; not a gap)
 - `?` state not determined
-- `📋` no OpenIMP build for this SoC yet (planned)
+- `📋` function not provided by the SoC build yet (T32/T33 have a QEMU-only build)
 
 ## Start and stop
 
@@ -833,9 +833,9 @@ Tested (tool, date, camera, what was checked):
 
 **Difference from the vendor library:** The vendor library starts with no fields and prints everything it has; OpenIMP is quiet by default so a camera is not flooded.
 
-## Decoder (T10, T20, T21, T23)
+## Decoder (T10, T20, T21, T23, T30)
 
-A JPEG decoder on channel 0, implemented by OpenIMP on T10, T20, T21 and T23 (the T40 and T41 vendor libraries do not export it; OpenIMP answers -1/ENOTSUP there). The vendor libimp of T10, T20 and T21 decodes in the VPU (ijpegd); OpenIMP builds of these SoCs use the software decoder only. It decodes JPEG pictures into NV12, NV21 or YUV420P. The vendor library decodes on the VPU; OpenIMP decodes in its own software decoder (baseline JPEG, gray or YCbCr, 4:4:4, 4:2:2, 4:4:0 or 4:2:0, restart intervals; progressive and arithmetic-coded files are refused) in the calling thread. A build with the OEM helper process (`OPENIMP_T23_HELIX_BRIDGE=1`) uses the helper's VPU decoder instead and falls back to the software decoder when the helper cannot be started. The picture is always 4:2:0 with the width and height of the file (no alignment padding), the colour planes taken straight from the file's Cb and Cr.
+A JPEG decoder on channel 0, implemented by OpenIMP on T10, T20, T21, T23 and T30 (the T40 and T41 vendor libraries do not export it; OpenIMP answers -1/ENOTSUP there). The vendor libimp of T10, T20 and T21 decodes in the VPU (ijpegd); OpenIMP builds of these SoCs use the software decoder only. It decodes JPEG pictures into NV12, NV21 or YUV420P. The vendor library decodes on the VPU; OpenIMP decodes in its own software decoder (baseline JPEG, gray or YCbCr, 4:4:4, 4:2:2, 4:4:0 or 4:2:0, restart intervals; progressive and arithmetic-coded files are refused) in the calling thread. A build with the OEM helper process (`OPENIMP_T23_HELIX_BRIDGE=1`) uses the helper's VPU decoder instead and falls back to the software decoder when the helper cannot be started. The picture is always 4:2:0 with the width and height of the file (no alignment padding), the colour planes taken straight from the file's Cb and Cr.
 
 ### IMP_Decoder_CreateChn
 
@@ -852,7 +852,7 @@ Creates the decoder channel 0 (software decoder, or the OEM helper when built in
 
 **Returns:** -1 for another channel, another payload type or pixel format, a zero size, an existing channel or when the worker cannot be started.
 
-**SoC:** Implemented by OpenIMP on T10, T20, T21 and T23 (software decoder). T30 does not export it; T40 and T41 export it as -1 with errno ENOTSUP (no vendor decoder there).
+**SoC:** Implemented by OpenIMP on T10, T20, T21, T23 and T30 (software decoder; on T30 since 2026-11-12, the vendor 1.0.5 library exports it too). T40 and T41 export it as -1 with errno ENOTSUP (no vendor decoder there).
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -880,7 +880,7 @@ Destroys the channel (stops the helper when one is used) and releases all frames
 
 **Returns:** -1 for another channel or a channel that does not exist.
 
-**SoC:** Implemented by OpenIMP on T10, T20, T21 and T23 (software decoder). T30 does not export it; T40 and T41 export it as -1 with errno ENOTSUP (no vendor decoder there).
+**SoC:** Implemented by OpenIMP on T10, T20, T21, T23 and T30 (software decoder; on T30 since 2026-11-12, the vendor 1.0.5 library exports it too). T40 and T41 export it as -1 with errno ENOTSUP (no vendor decoder there).
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -908,7 +908,7 @@ Marks the channel as receiving.
 
 **Returns:** -1 for another channel or a channel that does not exist.
 
-**SoC:** Implemented by OpenIMP on T10, T20, T21 and T23 (software decoder). T30 does not export it; T40 and T41 export it as -1 with errno ENOTSUP (no vendor decoder there).
+**SoC:** Implemented by OpenIMP on T10, T20, T21, T23 and T30 (software decoder; on T30 since 2026-11-12, the vendor 1.0.5 library exports it too). T40 and T41 export it as -1 with errno ENOTSUP (no vendor decoder there).
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -936,7 +936,7 @@ Marks the channel as not receiving and wakes any waiting caller.
 
 **Returns:** -1 for another channel or a channel that does not exist.
 
-**SoC:** Implemented by OpenIMP on T10, T20, T21 and T23 (software decoder). T30 does not export it; T40 and T41 export it as -1 with errno ENOTSUP (no vendor decoder there).
+**SoC:** Implemented by OpenIMP on T10, T20, T21, T23 and T30 (software decoder; on T30 since 2026-11-12, the vendor 1.0.5 library exports it too). T40 and T41 export it as -1 with errno ENOTSUP (no vendor decoder there).
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -971,7 +971,7 @@ Decodes one JPEG picture. It waits up to the timeout for a free picture buffer, 
 
 Number of pictures that can be held at once is the `nrKeepStream` of the channel attribute (at least 1). Give every picture back with `ReleaseFrame`.
 
-**SoC:** Implemented by OpenIMP on T10, T20, T21 and T23 (software decoder). T30 does not export it; T40 and T41 export it as -1 with errno ENOTSUP (no vendor decoder there).
+**SoC:** Implemented by OpenIMP on T10, T20, T21, T23 and T30 (software decoder; on T30 since 2026-11-12, the vendor 1.0.5 library exports it too). T40 and T41 export it as -1 with errno ENOTSUP (no vendor decoder there).
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -999,7 +999,7 @@ Waits until a decoded picture is ready.
 
 **Returns:** 0 when ready; -1 on timeout, for another channel or when the channel does not exist.
 
-**SoC:** Implemented by OpenIMP on T10, T20, T21 and T23 (software decoder). T30 does not export it; T40 and T41 export it as -1 with errno ENOTSUP (no vendor decoder there).
+**SoC:** Implemented by OpenIMP on T10, T20, T21, T23 and T30 (software decoder; on T30 since 2026-11-12, the vendor 1.0.5 library exports it too). T40 and T41 export it as -1 with errno ENOTSUP (no vendor decoder there).
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -1027,7 +1027,7 @@ Hands out the oldest decoded picture (a pointer to its frame info with address a
 
 **Returns:** -1 when none is ready, for another channel, NULL or when the channel does not exist.
 
-**SoC:** Implemented by OpenIMP on T10, T20, T21 and T23 (software decoder). T30 does not export it; T40 and T41 export it as -1 with errno ENOTSUP (no vendor decoder there).
+**SoC:** Implemented by OpenIMP on T10, T20, T21, T23 and T30 (software decoder; on T30 since 2026-11-12, the vendor 1.0.5 library exports it too). T40 and T41 export it as -1 with errno ENOTSUP (no vendor decoder there).
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -1055,7 +1055,7 @@ Gives a picture back so the buffer can be reused.
 
 **Returns:** -1 for another channel, NULL, or a frame that was not handed out.
 
-**SoC:** Implemented by OpenIMP on T10, T20, T21 and T23 (software decoder). T30 does not export it; T40 and T41 export it as -1 with errno ENOTSUP (no vendor decoder there).
+**SoC:** Implemented by OpenIMP on T10, T20, T21, T23 and T30 (software decoder; on T30 since 2026-11-12, the vendor 1.0.5 library exports it too). T40 and T41 export it as -1 with errno ENOTSUP (no vendor decoder there).
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|

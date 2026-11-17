@@ -21,7 +21,7 @@ Many diagnostic parameters exist per SoC (T23 regtrace `source_*`/`direct_*`, T4
 | Parameter | Default | Meaning |
 |---|---|---|
 | `isp_mmap_pool_kb` | 0 | Size of the optional V4L2-MMAP frame pool (T10/T20) in KiB. OpenIMP uses USERPTR buffers from rmem and never needs it, so it is off; a V4L2 MMAP client gets -ENOMEM and one log line with the size to set (e.g. `set isp_mmap_pool_kb=8104`). Before 2026-10-04 the default was 8192 and cost 8 MB of lowmem. |
-| `t20_simple_ae` | 1 | Load-time only (0444 since 2026-11-16, #627: a runtime change never unparked the firmware thread). Bounded histogram AE instead of the recovered OEM AE state graph. |
+| `t20_simple_ae` | 0 | Load-time only (0444 since 2026-11-16, #627: a runtime change never unparked the firmware thread). Default 0 since 2026-11-17 (#609, #657): the exposure runs the recovered vendor AE graph as the vendor firmware; the firmware thread never parks. 1 = bounded histogram AE (compact AE) instead. |
 | `t20_simple_awb` | 1 | Load-time only (0444 since 2026-11-16, #627). Bounded metering-feedback AWB instead of the OEM AWB state graph. |
 | `t20_simple_awb_static_only` | 0 | Hold the four static WB gains of the active IQ file (AWB diagnostics). |
 | `t20_simple_nr` | 1 | Gain-driven ISP denoise from the active IQ tables. |

@@ -8,6 +8,7 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 
 ## Contents
 
+- [2026-11-17: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-11-17-after-rc3-openimp-and-open-tx-isp-next-not-released)
 - [2026-11-16: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-11-16-after-rc3-openimp-and-open-tx-isp-next-not-released)
 - [2026-11-15: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-11-15-after-rc3-openimp-and-open-tx-isp-next-not-released)
 - [2026-11-13 to 2026-11-14: after RC3 (not released)](#2026-11-13-to-2026-11-14-after-rc3-openimp-and-open-tx-isp-next-not-released)
@@ -33,6 +34,15 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 - Dated log of the campaign, newest first (2026-10-10 back to 2026-09-30)
 
 Status words such as "in branch, not yet in an aggregate" in the dated log are historic and describe the moment of writing. What RC1 contains is defined by the RC1 section below and its "Next" list.
+
+## 2026-11-17: after RC3 (OpenIMP and open-tx-isp `next`, not released)
+
+Issue numbers refer to https://github.com/Lu-Fi/openimp/issues.
+
+- **T33 first device API test on the T33L module (bench, no light box, #99):** all areas of the apitest ran on the module with the installed open-tx-isp `next` (`f96210bc`) and the OpenIMP `next` libimp (and the installed one, same result): PASS 476 / FAIL 11 / N/A 13 / SKIP 37, 0 oops. 227 API cells moved qemu -> dev, the T33 streamer functions that work went from 18 to 143 of 258 (the matrix row reads "T33 (T33L module, bench, no light box)"). 10 of 10 planned module reload cycles (streamer stopped first) without oops. Real FAILs: #522 (`SetChnMaxPictureSize`) and #523 (OSD callback and regions) were open already; new: #672 (`GetAEFlickerFlag` writes outside its struct), #673 (`SetGammaAttr` restore with the original curve leaves the picture dark; the module-control and face-AE cases fail as a consequence), #674 (the thingino image has no audio driver: `IMP_AI_Enable` -1), #675 (the snapshot 14 s after a reload is black). The light-box runner's bench A/B run of the same day (36 pass / 11 fail) lowers two cells: forced night (#670) and mirror / flip through the streamer (#669), both from ✅ to ⚠️; #671 (FixQP 15 at 1080p, RTSP 503).
+- **T10 / T20 exposure runs the vendor AE graph by default (open-tx-isp, #609 #657):** `t20_simple_ae` now defaults to 0 (AE statistics event, `ae_calculate_exposure`, exposure event, CMOS allocators, sensor writes at frame start, as the vendor firmware); `t20_simple_ae=1` restores the compact histogram AE. The compact AWB stays on (`t20_simple_awb=1`); its colour-matrix update runs from the AWB irq only while the firmware thread is parked, so the vendor colour-matrix FSM is the only writer otherwise (#657). T10 light box 3000 K and 5000 K 2026-11-17: 37 pass / 0 fail each. The full vendor AWB as default needs its own light-box run (#665).
+- **T10-T31 audio follows the vendor libimp (T30X b96 / b98, #272 #660 #661 #666 #667 #668):** `IMP_AI_EnableAec` runs the AEC of the installed `libaudioProcess.so` like the vendor libimp (the old AECM stays as fallback, `OPENIMP_AEC=aecm`); ERLE open vs vendor 32.3 / 14.0 dB vs 34.5 / 16.5 dB (noise / speech, within 3 dB). AI volume is kept per device, the AI effects run NS -> AGC -> HPF as the vendor. NS / AGC / HPF still run on AEC frames (beyond vendor, decision B, #667, see Beyond the Vendor). T30 echo cancellation ⚠️ -> ✅ (the b94 / b95 gaps were a lab analysis fault, #668: band-limited analysis now).
+- **Light box and tools:** published reports keep the box pictures (bench runs outside the box publish numbers only); numeric rows with a direction get a vendor-relative verdict (open worse than the vendor by more than 10 % = warn, more than 25 % = fail). T33L bench report: https://lu-fi.github.io/openimp/lightbox/t33l-cv2005-2026-11-17-5000.html.
 
 ## 2026-11-16: after RC3 (OpenIMP and open-tx-isp `next`, not released)
 

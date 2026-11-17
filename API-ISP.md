@@ -20,7 +20,7 @@ to the value; check the vendor header of the SoC you build for. On T10 to T31 a 
 return their own negative codes for some failures (for example -4 for a video input number that is out of range).
 On T10 to T31 every `Tuning` call made outside the `EnableTuning` / `DisableTuning` window returns -1.
 
-Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-07. Part of the [API reference](API-Reference).
+Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-16. Part of the [API reference](API-Reference).
 
 ## Contents
 
@@ -55,7 +55,7 @@ Status symbols are those of the [feature matrix](https://lu-fi.github.io/openimp
 - `❌` not exported by OpenIMP
 - `·` function does not exist on this SoC (not in that SoC's vendor API; not a gap)
 - `?` state not determined
-- `📋` no OpenIMP build for this SoC yet (planned)
+- `📋` function not provided by the SoC build yet (T32/T33 have a QEMU-only build)
 
 ## Open, sensor and tuning session
 
@@ -5318,7 +5318,7 @@ Online lens correction for one video input (T32, T33), before `IMP_ISP_AddSensor
 
 **Returns:** 0 on success; 0xfffff008 before `IMP_ISP_Open`, 0xfffff009 after `AddSensor` of that input or when the mode is not online, 0xfffff004 for NULL or another function.
 
-The settings are kept; the open T32/T33 kernel module does not serve the online LUT requests yet, so they are not applied at `AddSensor` (the picture effect needs that driver part and a camera).
+The settings are kept and `IMP_ISP_AddSensor` sends them to the driver (online LDC state, LUT, attribute). The open-tx-isp module answers these requests and switches online LDC on at ISP init (QEMU only; the picture effect needs a camera).
 
 **SoC:** T32, T33
 

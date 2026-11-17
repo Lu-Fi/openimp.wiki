@@ -13,7 +13,7 @@ are `FIXQP`, `CBR`, `VBR`, `CAPPED_VBR` and `CAPPED_QUALITY` (some SoCs also `SM
 library (closed-loop capped modes, HEVC on T31, telemetry) is collected in [Beyond the Vendor](Beyond-the-Vendor).
 Calls whose status is `·` on a SoC do not exist in that SoC's vendor library.
 
-Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-07. Part of the [API reference](API-Reference).
+Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-16. Part of the [API reference](API-Reference).
 
 ## Contents
 
@@ -23,7 +23,7 @@ Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-07. Part of the [
 - [Rate control](#rate-control) (9)
 - [GOP, key frames and frame rate](#gop-key-frames-and-frame-rate) (11)
 - [Quantiser, regions and picture quality](#quantiser-regions-and-picture-quality) (19)
-- [H.264 and H.265 options](#h264-and-h265-options) (7)
+- [H.264 and H.265 options](#h264-and-h265-options) (19)
 - [JPEG](#jpeg) (5)
 - [Unbound encoding of own frames (YUV interface)](#unbound-encoding-of-own-frames-yuv-interface) (21)
 - [Memory, buffer sharing and pools](#memory-buffer-sharing-and-pools) (10)
@@ -46,7 +46,7 @@ Status symbols are those of the [feature matrix](https://lu-fi.github.io/openimp
 - `❌` not exported by OpenIMP
 - `·` function does not exist on this SoC (not in that SoC's vendor API; not a gap)
 - `?` state not determined
-- `📋` no OpenIMP build for this SoC yet (planned)
+- `📋` function not provided by the SoC build yet (T32/T33 have a QEMU-only build)
 
 ## Groups and channels
 
@@ -1069,7 +1069,7 @@ Sets or reads gradual decoder refresh, which refreshes the picture in slices ove
 
 With `enable` set, a `gdrCycle` outside 3 to 65535 becomes 120 and a `gdrFrames` outside 2 to 10 becomes 6. Setting `enable` to 0 switches it off. Get returns the values as stored. `Encoder_RequestGDR` starts one refresh on demand.
 
-**SoC:** T23
+**SoC:** T23, T32, T33 (#480)
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -1096,7 +1096,7 @@ Starts a gradual refresh cycle (GDR) of the given number of frames: instead of o
 
 T23 only; the request is passed to the encoder with the frame control of the next picture. Checked in the userspace audit only.
 
-**SoC:** T23
+**SoC:** T23, T32, T33 (#480)
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -1429,7 +1429,7 @@ Sets a region of interest from a map with one entry per macroblock; H.264 channe
 
 The map is copied. On T40 the function can be switched off with `OPENIMP_T40_ROI=0`.
 
-**SoC:** T40, T41
+**SoC:** T40, T41, T32, T33 (#480)
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -1455,7 +1455,7 @@ Makes the encoder code an H.264 picture without colour (the chroma plane is neut
 
 The enable flag is stored and read back. On T10, T20 and T21 it is applied from the next IDR picture on, and only on an H.264 channel; on T23 it is passed to the encoder worker.
 
-**SoC:** T10, T20, T21, T23, T30
+**SoC:** T10, T20, T21, T23, T30, T32, T33 (#480)
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -1484,7 +1484,7 @@ Reads or sets the encoder-side noise filter (type and the QP values for I and P 
 
 The on/off switch of the filter is the one given at channel creation; the setter changes only the type and the QP values. T20 and T21 check the combination of values in the same way as the vendor library. On T10 and T20 the 3.9.0 names `Get/SetChnH264Denoise` are the same functions.
 
-**SoC:** T10, T20, T21, T23
+**SoC:** T10, T20, T21, T23, T32, T33 (#480)
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -1588,7 +1588,7 @@ Sets or reads the crop window (x, y, w, h and an enable flag) at the encoder inp
 
 Get on a non-H.264 channel returns zero values. The window is passed to the running encoder. On T10, T20 and T21 (exported by the vendor library without a header) x, y, w and h must be multiples of 16 (any other value is -1, also with enable 0), a channel that was never created answers 0 and does nothing, and an enabled window must be non-empty and inside the picture. The window is the visible rectangle of the stream: it is written as frame cropping into the SPS, applied between two pictures, and the next picture is an IDR. Only H.264 channels; JPEG channels answer 0 without effect.
 
-**SoC:** T10, T20, T21, T23
+**SoC:** T10, T20, T21, T23, T32, T33 (#480)
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -1694,7 +1694,7 @@ Reads or sets the H.264 chroma QP index offset.
 
 The offset applies from the next IDR picture on (written into the picture parameter set). Stored and read back on T23 and T30; T10, T20 and T21 follow the vendor library (see the SoC notes).
 
-**SoC:** T10, T20, T21, T23
+**SoC:** T10, T20, T21, T23, T32, T33 (#480)
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -1724,7 +1724,7 @@ Reads or sets the H.265 chroma QP offsets for Cb and Cr. Stored and read back on
 
 **Returns:** 0 on success. -1 for an invalid channel or a NULL pointer; on T30 also a channel that was not created or an offset outside -12 to 12. T21 and T23 check only channel and pointer, store nothing, and the getter returns zeros.
 
-**SoC:** T20, T21, T23
+**SoC:** T20, T21, T23, T32, T33 (#480)
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -1798,7 +1798,7 @@ Inserts user data into the stream before the next picture, as a user_data_unregi
 
 The data goes into the channel's user-data cache (the number and size of the payloads come from `userData.maxUserDataCnt` / `maxUserDataSize` in the channel attribute, two payloads in the vendor library) and is written in front of the next picture; the application finds it in the next frames of the stream. Checked with the API test on T10, T20, T21 and T23.
 
-**SoC:** T10, T20, T21, T23
+**SoC:** T10, T20, T21, T23, T32, T33 (#480)
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -1852,6 +1852,204 @@ Splits the encoder memory into `cnt` sections of `size` KiB. Kept only on T23: t
 Tested (tool, date, camera, what was checked):
 
 - **T23**: apitest case multisection_t23 2026-11-12 .30
+
+### IMP_Encoder_GetH264Vui
+
+```c
+/* IMP_Encoder_GetH264Vui: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Reads the VUI fields of an H.264 channel's sequence parameter set (aspect ratio, timing, video signal type, bitstream restriction).
+
+**Returns:** 0 on success; 0x80040001 for a channel of 16 or more, 0x80040010 for a NULL pointer, 0x80040008 for a channel that does not exist. On an H.265 channel 0 and the structure is left alone.
+
+After SetH264Vui the getter shows the new values only from the next IDR picture on, as vendor libimp 2.0.2.1.
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_Encoder_SetH264Vui
+
+```c
+/* IMP_Encoder_SetH264Vui: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Sets the VUI of an H.264 channel; it goes into the SPS of the next IDR picture.
+
+**Returns:** As GetH264Vui.
+
+As vendor libimp 2.0.2.1 (QEMU stream comparison, #480): the aspect ratio comes from `sar_width`/`sar_height` (both set: written with the table index, e.g. 4:3 = 14, else 255 and the SAR; the flag and idc fields are not used); format and full range are taken while `video_signal_type_present_flag` is set and the signal type is written when they differ from the default (format 5, limited range); the colour description is never written; `bitstream_restriction_flag` writes the restriction with max_dec_frame_buffering 1. Timing stays the channel's frame rate.
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_Encoder_GetH265Vui
+
+```c
+/* IMP_Encoder_GetH265Vui: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Reads the VUI fields of an H.265 channel's sequence parameter set.
+
+**Returns:** As GetH264Vui; on an H.264 channel 0 and the structure is left alone.
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_Encoder_SetH265Vui
+
+```c
+/* IMP_Encoder_SetH265Vui: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Sets the VUI of an H.265 channel; it goes into the SPS of the next IDR picture (aspect ratio flag and idc as given, video signal type, bitstream restriction; no colour description), as vendor libimp 2.0.2.1.
+
+**Returns:** As GetH264Vui.
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_Encoder_GetSrdCfg
+
+```c
+/* IMP_Encoder_GetSrdCfg: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Reads the static-scene bitrate reduction (SRD) setting of an H.265 channel.
+
+**Returns:** 0 on success; 0x80040001, 0x80040010 (NULL), 0x80040008 (no channel), 0x80040080 on an H.264 or JPEG channel.
+
+OpenIMP stores the setting (the getter shows it from the next IDR on, as the vendor); the HERA engine is not programmed with it yet.
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_Encoder_SetSrdCfg
+
+```c
+/* IMP_Encoder_SetSrdCfg: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Sets the static-scene bitrate reduction (SRD) of an H.265 channel (enable, level 0 to 3).
+
+**Returns:** As GetSrdCfg; the level is not checked (as the vendor).
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_Encoder_GetMotionQuality
+
+```c
+/* IMP_Encoder_GetMotionQuality: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Reads the motion-quality optimisation setting (enable, level 0 to 3).
+
+**Returns:** 0 on success; 0x80040001, 0x80040010 (NULL), 0x80040008 (no channel), 0x80048000 when SetMotionQualityEnable was not called before CreateChn (the structure is left alone).
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_Encoder_SetMotionQuality
+
+```c
+/* IMP_Encoder_SetMotionQuality: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Sets the motion-quality optimisation; stored only (not applied to the encoder yet).
+
+**Returns:** As GetMotionQuality; 0x80040002 for a level above 3.
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_Encoder_SetChnQpgAI
+
+```c
+/* IMP_Encoder_SetChnQpgAI: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Hands an AI foreground/background map to the channel's QP generation; stored only (not applied to the encoder yet).
+
+**Returns:** 0 on success; 0x80040001, 0x80040010 (NULL), 0x80040008 (no channel), 0x80048000 without SetChnQpgAIEnable before CreateChn, 0x80040080 on a JPEG channel.
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_Encoder_GetPskipCfg
+
+```c
+/* IMP_Encoder_GetPskipCfg: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Reads the adaptive P-skip setting (enable, maximum skip frames, bitrate threshold in percent).
+
+**Returns:** 0 on success; 0x80040001, 0x80040010 (NULL), 0x80040008 (no channel).
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_Encoder_SetPskipCfg
+
+```c
+/* IMP_Encoder_SetPskipCfg: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Sets the adaptive P-skip mode; stored only (not applied to the encoder yet).
+
+**Returns:** As GetPskipCfg; 0x80040002 (setting kept) for a maximum below 1 or a negative threshold; enable 0 switches it off and keeps the other fields.
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_Encoder_RequestPskip
+
+```c
+/* IMP_Encoder_RequestPskip: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Asks for a P-skip picture; accepted but not applied yet on T32/T33.
+
+**Returns:** 0 on success; 0x80040001, 0x80040008 (no channel).
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
 
 ## JPEG
 
@@ -2807,10 +3005,14 @@ NCU denoise exists on CPU ids 3..5 only and needs the NCU parameter set of the t
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ? | ? | ? | ? | ✅ | · | · | · |
+| ✅○ | ✅○ | ✅○ | ✅○ | ✅ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
+- **T10**: RE 2026-11-16 (#629, vendor libimp 3.12.0, T10 = T20 binary md5 da38e940): IMP_Encoder_EnableAllNCUDenoise (0x4e000) returns -1 unless get_ncu_params() (0x55638) holds a parameter set; that set is loaded only by init_ncu_params() (0x57c00 ...
+- **T20**: RE 2026-11-16 (#629, vendor libimp 3.12.0, T10 = T20 binary md5 da38e940): IMP_Encoder_EnableAllNCUDenoise (0x4e000) returns -1 unless get_ncu_params() (0x55638) holds a parameter set; that set is loaded only by init_ncu_params() (0x57c00 ...
+- **T21**: vendor T21 1.0.33 (0x4c6a0): the NCU denoise exists for CPU ids 3..5 only; on a T21 both calls log and return -1, as OpenIMP (#629): vendor no-op, matched.
+- **T23**: vendor T23 1.3.0: both calls return -1 (no NCU), as OpenIMP (#629): vendor no-op, matched.
 - **T30**: apitest/extras T30X b68 2026-11-13 (audit/t30/b68, one power cycle, vendor 1.0.5 stack then OpenIMP next c3319ab1 libimp + b67 ko, no flash, 0 oopses in su/encx): encx enchelp_t23: vendor -1 and open -1 (no ncu_sc4236.bin, stock behaviour) ...
 
 ### IMP_Encoder_DisableAllNCUDenoise
@@ -2827,10 +3029,14 @@ NCU denoise exists on CPU ids 3..5 only and needs the NCU parameter set of the t
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ? | ? | ? | ? | ✅ | · | · | · |
+| ✅○ | ✅○ | ✅○ | ✅○ | ✅ | · | · | · |
 
 Tested (tool, date, camera, what was checked):
 
+- **T10**: RE 2026-11-16 (#629, vendor libimp 3.12.0, T10 = T20 binary md5 da38e940): IMP_Encoder_DisableAllNCUDenoise (0x4e1cc) returns -1 unless get_ncu_params() (0x55638) holds a parameter set; that set is loaded only by init_ncu_params() (0x57c00 ...
+- **T20**: RE 2026-11-16 (#629, vendor libimp 3.12.0, T10 = T20 binary md5 da38e940): IMP_Encoder_DisableAllNCUDenoise (0x4e1cc) returns -1 unless get_ncu_params() (0x55638) holds a parameter set; that set is loaded only by init_ncu_params() (0x57c00 ...
+- **T21**: vendor T21 1.0.33 (0x4c6a0): the NCU denoise exists for CPU ids 3..5 only; on a T21 both calls log and return -1, as OpenIMP (#629): vendor no-op, matched.
+- **T23**: vendor T23 1.3.0: both calls return -1 (no NCU), as OpenIMP (#629): vendor no-op, matched.
 - **T30**: apitest/extras T30X b68 2026-11-13 (audit/t30/b68, one power cycle, vendor 1.0.5 stack then OpenIMP next c3319ab1 libimp + b67 ko, no flash, 0 oopses in su/encx): encx enchelp_t23: vendor -1 and open -1 (no ncu_sc4236.bin, stock behaviour) ...
 
 ### IMP_Encoder_PadFrame
@@ -2845,7 +3051,7 @@ Hands a processed copy of a captured frame (with a release callback) to the enco
 
 The pad frame uses the encoder input layout (luma width x height rounded up to 16, chroma behind it). Matching follows the stock arithmetic: in time-stamp mode a pad frame is taken when its time stamp is within the tolerance of the capture, a newer one waits, an older one is released. The time stamp sits at +0x28 of the frame on T23 and at +0x20 on T10, T20 and T21. Device-tested on T10, T20 and T21: free mode encodes the pad frames (a black pad frame cost 26 to 51 bytes against 1000 to 8000 for the scene), stale frames in time-stamp mode are refused and released, nothing stays in flight after `DestroyChn`.
 
-**SoC:** T10, T20, T21, T23
+**SoC:** T10, T20, T21, T23, T32, T33 (#480)
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -2869,7 +3075,7 @@ Switches pad frames on or off for an H.264 channel and stores the 32-byte attrib
 
 **Returns:** 0 on success, -1 for an invalid channel (6 or more on T10, T20 and T21, 9 or more on T23).
 
-**SoC:** T10, T20, T21, T23
+**SoC:** T10, T20, T21, T23, T32, T33 (#480)
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|

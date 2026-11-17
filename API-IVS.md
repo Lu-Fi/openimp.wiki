@@ -22,7 +22,7 @@ On errors the calls return -1 and set `errno`.
 OpenIMP also offers `OpenIMP_IVS_Move*Ex` functions (a richer motion result with objects and a runtime
 configuration), see [Beyond the Vendor](Beyond-the-Vendor).
 
-Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-07. Part of the [API reference](API-Reference).
+Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-16. Part of the [API reference](API-Reference).
 
 ## Contents
 
@@ -48,7 +48,7 @@ Status symbols are those of the [feature matrix](https://lu-fi.github.io/openimp
 - `❌` not exported by OpenIMP
 - `·` function does not exist on this SoC (not in that SoC's vendor API; not a gap)
 - `?` state not determined
-- `📋` no OpenIMP build for this SoC yet (planned)
+- `📋` function not provided by the SoC build yet (T32/T33 have a QEMU-only build)
 
 ## Ready-made interfaces
 

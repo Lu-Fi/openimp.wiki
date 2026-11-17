@@ -13,7 +13,7 @@ OpenIMP also offers a fallback frame (a test image delivered while the sensor st
 environment variable `OPENIMP_FALLBACK_FRAME` and the OpenIMP extension `OpenIMP_FrameSource_SetFallback`, see
 [Beyond the Vendor](Beyond-the-Vendor).
 
-Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-07. Part of the [API reference](API-Reference).
+Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-16. Part of the [API reference](API-Reference).
 
 ## Contents
 
@@ -43,7 +43,7 @@ Status symbols are those of the [feature matrix](https://lu-fi.github.io/openimp
 - `❌` not exported by OpenIMP
 - `·` function does not exist on this SoC (not in that SoC's vendor API; not a gap)
 - `?` state not determined
-- `📋` no OpenIMP build for this SoC yet (planned)
+- `📋` function not provided by the SoC build yet (T32/T33 have a QEMU-only build)
 
 ## Channel lifecycle
 
@@ -411,7 +411,7 @@ Captures `count` RAW frames of a sensor into reserved memory (T32, T33; exported
 
 **Returns:** 0 with `count`, `size` (one frame), `paddr` and `vaddr` filled; 0xfffff008 before `IMP_ISP_Open`, -1 for NULL, a sensor above 4096 pixels, missing memory or a driver refusal.
 
-The vendor library uses its reuse block (free reserved memory) as the buffer, OpenIMP allocates it (kept until the next Start). The open T32/T33 kernel module does not serve the two RAW requests yet (0xc004548e / 0xc004548f): -1 there.
+The vendor library uses its reuse block (free reserved memory) as the buffer, OpenIMP allocates it (kept until the next Start). The open-tx-isp T32/T33 module serves the two RAW requests (0xc004548e / 0xc004548f) since 2026-11-14 (QEMU only); a module without them makes the call return -1.
 
 **SoC:** T32, T33
 
@@ -902,6 +902,9 @@ Tested (tool, date, camera, what was checked):
 
 - **T40**: apitest t40pass 2026-11-04 .184
 - **T41**: apitest t41pass 2026-11-04 .34 .32
+
+**Difference from the vendor library:** 
+See [Beyond the Vendor](Beyond-the-Vendor): [Behaviour that differs from the vendor (better or deviating on purpose)](Beyond-the-Vendor#behaviour-that-differs-from-the-vendor-better-or-deviating-on-purpose).
 
 ### IMP_FrameSource_ExternInject_DisableChn
 

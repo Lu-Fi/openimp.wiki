@@ -6,7 +6,7 @@ Reference of the public OpenIMP API for people who build streamers and tools on 
 |---|---|---|
 | [ISP (including ISP tuning)](API-ISP) | 227 | 227 |
 | [FrameSource](API-FrameSource) | 46 | 46 |
-| [Encoder](API-Encoder) | 111 | 111 |
+| [Encoder](API-Encoder) | 123 | 123 |
 | [OSD](API-OSD) | 33 | 33 |
 | [IVS](API-IVS) | 17 | 17 |
 | [Audio (AI, AO, AENC, ADEC)](API-Audio) | 93 | 93 |
@@ -32,6 +32,6 @@ Status symbols are those of the [feature matrix](https://lu-fi.github.io/openimp
 - `❌` not exported by OpenIMP
 - `·` function does not exist on this SoC (not in that SoC's vendor API; not a gap)
 - `?` state not determined
-- `📋` no OpenIMP build for this SoC yet (planned)
+- `📋` function not provided by the SoC build yet (T32/T33 have a QEMU-only build)
 
 The pages are generated from the OpenIMP sources (`tools/gen_api_wiki.py`); the descriptions live in `docs/api_reference/*.yaml`. Differences from the vendor library that go beyond a single call are collected in [Beyond the Vendor](Beyond-the-Vendor).
