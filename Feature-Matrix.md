@@ -2,9 +2,9 @@
 
 **Current matrix (generated, filterable):** https://lu-fi.github.io/openimp/feature-matrix.html. It is generated from the status data (`docs/status/features.yaml`, 46 features x SoCs, plus the API evidence per vendor function) and shows: works / not working / in progress (construction sign = open issue labelled `type:wip`) / vendor-equal or better (✅+), the open items with issue numbers, the streamer priorities, the release gates ([Release Gates](Release-Gates)) and badges for cells that changed since RC1 or RC2. Every cell explains itself on hover or click (state, evidence, note, issue). The Markdown source in the repository is `docs/FEATURE_MATRIX.md` (branch `next`); project board: https://github.com/users/Lu-Fi/projects/1.
 
-**State 2026-11-17 (`next` after RC3): the matrix below is current.** RC3 `v2026.11.07-rc3` is tagged and released (same tag in OpenIMP and open-tx-isp); the RC3 gate is GREEN: 2017 of 2017 streamer-function cells work on the eight gate SoCs, no open critical/high issue, RC3 milestone empty (the last blockers #84, #94 and #108 were closed on 2026-11-07). Counts and gates: [Per-SoC Status](Per-SoC-Status), [Release Gates](Release-Gates). Since RC3 the T30 column was re-judged on the T30X lab runs (up to b88; WDR / ADR / DRC is now supported, four rows stay planned); the T32 and T33 columns show planned (QEMU only).
+**State 2026-11-18 (`next` after RC3): the matrix below is current.** RC3 `v2026.11.07-rc3` is tagged and released (same tag in OpenIMP and open-tx-isp); the RC3 gate is GREEN: 2017 of 2017 streamer-function cells work on the eight gate SoCs, no open critical/high issue, RC3 milestone empty (the last blockers #84, #94 and #108 were closed on 2026-11-07). Counts and gates: [Per-SoC Status](Per-SoC-Status), [Release Gates](Release-Gates). Since RC3 the T30 column was re-judged on the T30X lab runs (up to b88; WDR / ADR / DRC is now supported, four rows stay planned); the T32 and T33 columns show planned (QEMU only).
 
-## Current matrix (OpenIMP `next`, 2026-11-17, after RC3)
+## Current matrix (OpenIMP `next`, 2026-11-18, after RC3)
 
 Copied from the generated `docs/FEATURE_MATRIX.md`; every row links to its detail section (full per-SoC text, evidence, vendor behaviour). T32 (QEMU only) and T33 (T33L module on the bench, no light box) are in development (not a release gate) and not part of RC3.
 
@@ -22,10 +22,10 @@ Copied from the generated `docs/FEATURE_MATRIX.md`; every row links to its detai
 |  | **Colour and image quality** |  |  |  |  |  |  |  |  |  |  |
 | 8 | [White balance (AWB, presets, manual)](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#8-white-balance-awb-presets-manual) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🔧 | 🔧 | ✅ | ✅ |
 | 9 | [CCM / LSC (lens shading)](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#9-ccm--lsc-lens-shading) | ✅+ | ✅ | ✅ | ✅ | ✅ | ✅ | 🔧 | 🔧 | ✅+ | ✅ |
-| 10 | [Day/night switching (ISP side)](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#10-daynight-switching-isp-side) | ✅ | ✅ | ✅ | ✅+ | ✅ | ✅ | 🔧 | ⚠️ | ✅ | ✅ |
+| 10 | [Day/night switching (ISP side)](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#10-daynight-switching-isp-side) | ✅ | ✅ | ✅ | ✅+ | ✅ | ✅ | 🔧 | ✅ | ✅ | ✅ |
 | 11 | [IR cut / IR LED](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#11-ir-cut--ir-led) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🔧 | 🔧 | ✅ | ✅ |
 | 12 | [Brightness / contrast / saturation / sharpness / hue](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#12-brightness--contrast--saturation--sharpness--hue) | ✅ | ✅ | ✅+ | ✅ | ✅ | ✅ | 🔧 | 🔧 | ✅ | ✅ |
-| 13 | [Mirror / flip](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#13-mirror--flip) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🔧 | ⚠️ | ✅ | ✅ |
+| 13 | [Mirror / flip](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#13-mirror--flip) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🔧 | ✅ | ✅ | ✅ |
 | 14 | [WDR / ADR / DRC](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#14-wdr--adr--drc) | ✅ | ✅+ | ✅ | ✅ | ✅ | ✅ | 🔧 | 🔧 | ✅ | ✅ |
 | 15 | [Defog](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#15-defog) | ✅ | ✅+ | ? | ✅ | ✅ | ✅ | 🔧 | 🔧 | — | ✅+ |
 | 16 | [Noise reduction (2DNR/3DNR, Sinter, Temper)](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#16-noise-reduction-2dnr3dnr-sinter-temper) | ✅+ | ✅+ | ✅+ | ✅ | ✅ | ✅ | 🔧 | 🔧 | ✅ | ✅ |
@@ -63,10 +63,12 @@ Copied from the generated `docs/FEATURE_MATRIX.md`; every row links to its detai
 | 44 | [Encoder telemetry / diagnostics](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#44-encoder-telemetry--diagnostics) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅+ | 📋 | 📋 | ✅ | ✅ |
 |  | **Region of interest** |  |  |  |  |  |  |  |  |  |  |
 | 45 | [Encoder ROI (region QP)](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#45-encoder-roi-region-qp) | ✅ | ✅ | ✅+ | ✅ | ✅ | ✅+ | 📋 | 📋 | ✅ | ✅+ |
+|  | **Stability, helper libraries, telemetry** |  |  |  |  |  |  |  |  |  |  |
+| 46 | [Vendor PC ISP tuning tool support](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md#46-vendor-pc-isp-tuning-tool-support) | — | — | — | — | — | — | — | — | — | — |
 
 ## How to read it
 
-RC3 gate SoCs (`v2026.11.07-rc3`): **T10, T20, T21, T23, T30, T31, T40, T41**; T32 (QEMU only, no camera) and T33 (T33L module on the bench, no light box; first device API test 2026-11-17: 143 of 258 streamer functions work) are in development (not a release gate, no OpenIMP release). T30 has a lab camera (T30X) since 2026-11-03; its column follows the device runs of that camera. Totals of the 46 x 8 gate cells on 2026-11-17: ✅ 258, ✅+ 71, 🔧 2, 📋 3 (all T30), ? 1, — 33 (including the 8 cells of row 46, vendor PC tuning tool, not provided).
+RC3 gate SoCs (`v2026.11.07-rc3`): **T10, T20, T21, T23, T30, T31, T40, T41**; T32 (QEMU only, no camera) and T33 (T33L module on the bench, no light box; device API tests 2026-11-17 / 18: 222 of 258 streamer functions work, mirror / flip and day / night ✅) are in development (not a release gate, no OpenIMP release). T30 has a lab camera (T30X) since 2026-11-03; its column follows the device runs of that camera. Totals of the 46 x 8 gate cells on 2026-11-17: ✅ 258, ✅+ 71, 🔧 2, 📋 3 (all T30), ? 1, — 33 (including the 8 cells of row 46, vendor PC tuning tool, not provided).
 
 | Symbol | Meaning |
 |---|---|

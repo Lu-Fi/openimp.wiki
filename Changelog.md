@@ -35,6 +35,15 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 
 Status words such as "in branch, not yet in an aggregate" in the dated log are historic and describe the moment of writing. What RC1 contains is defined by the RC1 section below and its "Next" list.
 
+## 2026-11-18: after RC3 (OpenIMP and open-tx-isp `next`, not released)
+
+Issue numbers refer to https://github.com/Lu-Fi/openimp/issues.
+
+- **T33 mirror / flip and day / night back to ✅ (docs round 15, #669, #670; T33L module):** the sensor mirror / flip of `IMP_ISP_Tuning_SetHVFLIP` now runs the vendor `tx_isp_core_shvflip` flow (open-tx-isp `7c5a54588`; binary oracle block `hvflip`): `image.hflip` mirrored 8 of 8 within 1-2 s. The earlier day / night deviation was a lab-runner misread (#670, fixed in the runner): forced night 8 of 8, day 8 of 8.
+- **T33 ISP OSD and IVDC direct mode (#680, #679):** both MSCA channels start on the vendor list path with `direct_mode=1` and the ISP OSD no longer stops channel 1 (open-tx-isp `52ad22893`); `IMP_OSD_Init_ISP` re-initialises with the pool size set last as the vendor (OpenIMP `2598c12e`). Device (buffered mode): ISP OSD region visible (luma 65 -> 233), 5 of 5 flow checks, 5 API cells to dev; with the vendor direct_mode=1 glue the region is still not visible in the snapshot (open).
+- **T33 AEC pointer, flicker flag, stale stream, IQ-bin leak (#681, #672, #691, #684 / #690):** `IMP_AI_EnableAec` passes the AEC offset pointer as the vendor (`EnableAec` / `EnableAecRefFrame` return 0, silent AO / AEC run 106 PASS / 0 FAIL); `GetAEFlickerFlag` copies only the flag (beyond vendor, user OK); `IMP_Encoder_StopRecvPic` drains the queued streams as the vendor so the first snapshot after the idle linger is fresh (16 of 16, was 0 of 4); the IQ-bin buffer no longer leaks an order-6 block per streamer start (30 of 30 restarts, free memory flat).
+- **Other:** T40 VBR / capped EP3 targets from `uMaxPictureSize` (#677, host, `OPENIMP_T40_VBR_MAXPIC=0` restores the old targets); apitest guards for the gamma restore (#673) and `SetFaceAe` at the exposure limit (#685); untracked test binary (#683). Docs round 15: T33 symbols ⚠️ 2 -> 0, ✅ +2, T33 streamer functions 215 -> 222 of 258, API cells 381 -> 389 of 571.
+
 ## 2026-11-17: after RC3 (OpenIMP and open-tx-isp `next`, not released)
 
 Issue numbers refer to https://github.com/Lu-Fi/openimp/issues.
