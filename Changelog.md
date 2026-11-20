@@ -35,6 +35,15 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 
 Status words such as "in branch, not yet in an aggregate" in the dated log are historic and describe the moment of writing. What RC1 contains is defined by the RC1 section below and its "Next" list.
 
+## 2026-11-20: after RC3 (OpenIMP and open-tx-isp `next`, not released)
+
+Issue numbers refer to https://github.com/Lu-Fi/openimp/issues.
+
+- **T30 (#697, #700):** the shared bitstream buffer is width x height x 2 of the largest channel and the Temper buffer width x height x 4 as the vendor (1080p + 360p needs about 25.8 MB of rmem instead of about 32.5 MB); `IMP_ISP_Tuning_SetSinterStrength` / `SetTemperStrength` take the vendor percentage (100 = tuning table, cap 200). The T30 `isp_gap_test` follows that scale.
+- **T31 / T41 CBR HWRC QP word (#604, partial):** the first-IDR QP is held in bits 23:16 (T31 and T41) and T31 uses the channel-attribute QP window as T40; device-checked on a T31 and a T41 camera. `OPENIMP_HWRC_VENDOR_QP=0` restores the old word. Other HWRC words stay open.
+- **Encoder / headers:** `IMP_Encoder_StopRecvPic` drops an unread stream as the vendor (#693, host); T20/T21/T30 public headers declare `IMPISPITAttr` and `IMP_ISP_Tuning_Set/GetIntegrationTime` (#696); host test for H.265 `SetChnMaxPictureSize` on T32/T33 (#538, silicon check open); T33 crop warning only for a real crop (#528).
+- **Driver side:** T30 core crop parameters and the stream-on restore keep the crop / scaler bypass (#695); vdiff compares the T10/T20 frame-end flip countdown (#664).
+
 ## 2026-11-18: after RC3 (OpenIMP and open-tx-isp `next`, not released)
 
 Issue numbers refer to https://github.com/Lu-Fi/openimp/issues.
