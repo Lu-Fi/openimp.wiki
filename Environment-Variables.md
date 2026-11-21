@@ -99,6 +99,8 @@ Behaviour switches (RC2/RC3 work, `next`):
 | `OPENIMP_T30_BLACK_START` | T30 H.264: black pictures until the open AE settled (at most 8 pictures / 0.5 s), then a live IDR with a fresh controller; `0` = live from picture 0 | on | user-facing |
 | `OPENIMP_T30_START_FLOOR` | T30 H.264: the controller's min QP is the start QP for the first GOP after a controller start; `0` off | on | user-facing |
 | `OPENIMP_T30_FSC` | T30: hexadecimal word for the P-picture `REG_MCE_FSC` register (override of the vendor value `0x08080303`; test hook) | vendor word | debug-only |
+| `OPENIMP_HWRC_VENDOR_QP` | T31/T41 CBR hardware rate control words as the vendor (#604): first-IDR QP in the QP word, channel-attribute QP window, T41 P target = 5/7 of the I max picture size; `0` restores the old words | on | debug-only (A/B) |
+| `OPENIMP_HEVC_VENDOR_HDR` | T31/T41 H.265 stream as the vendor (#604): headers (High tier, level 5, 10-bit POC lsb, default scaling lists + EP1 tables, deblocking override, lists_modification_present; T31 transform skip), POC 2n, command words; `0` restores the old H.265 stream | on | debug-only (A/B) |
 | `OPENIMP_WM_PARTS` | watermark (`SetFisheyeEnableStatus`) parts on T31/T40: bit 0 luma marks of I pictures, bit 1 QP table entries (#402) | 3 | debug-only |
 | `OPENIMP_T30_H265` | T30: `0` disables the Radix H.265 path (`PT_H265` refused, `OpenIMP_Cap_H265` = 0) | on | user-facing |
 | `OPENIMP_T32_HERA_SECTION_KB` | T32 (in development, QEMU only): size of one HERA bitstream section in KiB; test hook for the BSFULL path (#293) | engine default | debug-only |

@@ -8,6 +8,7 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 
 ## Contents
 
+- [2026-11-21: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-11-21-after-rc3-openimp-and-open-tx-isp-next-not-released)
 - [2026-11-17: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-11-17-after-rc3-openimp-and-open-tx-isp-next-not-released)
 - [2026-11-16: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-11-16-after-rc3-openimp-and-open-tx-isp-next-not-released)
 - [2026-11-15: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-11-15-after-rc3-openimp-and-open-tx-isp-next-not-released)
@@ -34,6 +35,23 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 - Dated log of the campaign, newest first (2026-10-10 back to 2026-09-30)
 
 Status words such as "in branch, not yet in an aggregate" in the dated log are historic and describe the moment of writing. What RC1 contains is defined by the RC1 section below and its "Next" list.
+
+## 2026-11-21: after RC3 (OpenIMP and open-tx-isp `next`, not released)
+
+Issue numbers refer to https://github.com/Lu-Fi/openimp/issues.
+
+- **T31 / T41 H.265 like the vendor (#604):** VPS / SPS / PPS are byte-identical to the vendor captures, with High tier, level 5, a 10-bit POC lsb, default scaling lists, deblocking override and lists_modification_present; T31 also has transform skip. Slices use POC 2n, and the scaling-list tables in EP1 are equal to the vendor function's output. The encoder command words follow the vendor too. Device-checked on a T41 and a T31 camera: clean decode, no drift. `OPENIMP_HEVC_VENDOR_HDR=0` restores the old stream.
+- **T41 CBR HWRC (#604):** P pictures get 5/7 of the I max picture size, and the QP window comes from the channel attributes as on the vendor. Device-checked.
+- **T30 (#700, #701, #702, #705):**
+  - `Set(Sinter|Temper)Strength` take the vendor percentage. The strength is re-applied after a day / night switch, which is beyond vendor (the vendor loses it). Both are device-proven on a T30N.
+  - NCU denoise engine like the vendor libimp 1.0.4: oracle + QEMU, device test pending. Its status lines are logged at notice level.
+  - The black start needs no extra buffer.
+- **T33 (#706, #712, #675):**
+  - H.264 rate control writes the revision-7 row block like the vendor, so MaxPictureSize caps the IDR (device: 3102 B for a 3750 B limit). H.265 is not capped yet.
+  - AEC reference frames and the AI / AO device handles work like the vendor; GetFrameAndRef gives the 1280-byte reference.
+  - OSD is drawn by the CPU as the vendor does.
+  - T33 matrix: sensor register, sharpness and gamma cells are device-checked.
+- **Docs:** feature matrix round 17 (no symbol change).
 
 ## 2026-11-20: after RC3 (OpenIMP and open-tx-isp `next`, not released)
 

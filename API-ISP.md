@@ -20,7 +20,7 @@ to the value; check the vendor header of the SoC you build for. On T10 to T31 a 
 return their own negative codes for some failures (for example -4 for a video input number that is out of range).
 On T10 to T31 every `Tuning` call made outside the `EnableTuning` / `DisableTuning` window returns -1.
 
-Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-16. Part of the [API reference](API-Reference).
+Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-18. Part of the [API reference](API-Reference).
 
 ## Contents
 
@@ -853,8 +853,8 @@ Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_
 ### IMP_ISP_Tuning_Get/SetIntegrationTime
 
 ```c
-/* IMP_ISP_Tuning_GetIntegrationTime: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
-/* IMP_ISP_Tuning_SetIntegrationTime: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+int IMP_ISP_Tuning_GetIntegrationTime(IMPISPITAttr *itattr);
+int IMP_ISP_Tuning_SetIntegrationTime(IMPISPITAttr *itattr);
 ```
 
 Sets or reads the exposure integration time of the legacy interface, either as a fixed value or as an upper limit for the auto exposure.
@@ -1428,6 +1428,9 @@ T41: the structure goes to the ISP module unchanged (tuning control 0x800003a, o
 Tested (tool, date, camera, what was checked):
 
 - **T41**: apitest t41pass 2026-11-04 .34
+
+**Difference from the vendor library:** 
+See [Beyond the Vendor](Beyond-the-Vendor): [Behaviour that differs from the vendor (better or deviating on purpose)](Beyond-the-Vendor#behaviour-that-differs-from-the-vendor-better-or-deviating-on-purpose).
 
 ### IMP_ISP_Tuning_GetAeBv
 
