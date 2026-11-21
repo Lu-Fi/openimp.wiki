@@ -44,9 +44,12 @@ Issue numbers refer to https://github.com/Lu-Fi/openimp/issues.
   - H.264 rate control reads the HERA statistics and IDR row sizes (#706), and pictures larger than one 250 KiB HERA section are no longer lost (#742).
   - H.265 applies MaxPictureSize (#714), keeps the controller state on run-time RC setters (#718) and follows the motion level in the MD QP table (#719).
   - SetChnROI feeds the controller and the EFE ROI (#726; T32 #734). SetRdBufShare(0) clears BUF_SHARE (#736).
-  - Encoder Query words and the stream buffer size match the vendor (#738, #740); the JPEG Query words are still open (#741).
+  - Encoder Query words and the stream buffer size match the vendor (#738, #740); the JPEG Query words follow in #741 (QEMU).
   - The software OSD costs less CPU in timps (#737), and the T33 uses the unified SetChnRotate path (#731).
   - T32: H.265 RC registers added to the HERA list (#720).
+- **T33 JPEG and ISP OSD (QEMU / bench):** `IMP_Encoder_Query` JPEG words like the vendor (#741), the HERA section test knob works for H.26x again (#746), the ISP OSD takes 4 regions per channel (#754). T32 encoder stream buffers sit on the heap and are sized like vendor 2.2.0 (#743).
+- **T32 / T33 YUV encoder exports (#752 stage 1, host test):** `Encoder_YuvInit/Encode/Exit/RequestIDR/Get/SetCrop`, `Encoder_InputJpege` and `SetChnQpgAI_Yuv` are exported with the vendor argument checks and return codes; no encoder back end yet, the issue stays open.
+- **Thread priority (#747, beyond vendor):** the vendor `IMP_Encoder_PollingStream` switches the caller to `SCHED_RR` at maximum priority. OpenIMP keeps normal priority: on the T33L the real-time variant gave no gain and the camera hung after about 193 s (see [Beyond the Vendor](Beyond-the-Vendor)).
 - **T32 / T33 audio (#667, beyond vendor, user decision 2026-11-21):** NS / AGC / HPF also run after the AEC, as on T10-T31. The apitest expects EnableAecRefFrame = -1 while the AEC runs, like the vendor (#712).
 - **Driver side (details in the open-tx-isp Changelog):**
   - T31: ae0_weight_mean2 vendor-equal (#748, T31 day check pending) and line time write-back (#733).

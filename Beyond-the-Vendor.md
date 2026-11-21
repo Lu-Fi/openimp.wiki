@@ -188,6 +188,10 @@ T21/T23: reference frames shared between streams, about 1.5 MB less video memory
 - Smaller binaries: libimp about 0.47-0.73 MB depending on the SoC (T41 465,728 B, T23 726 KB) instead of 1.0-1.3 MB.
 - Measured against the vendor stack on T20 (night scene, same application): application CPU 10.5 % instead of 25.2 %, snapshot latency 0.20 s instead of 0.45 s; free memory about 5 MB lower because the open module is larger.
 
+## Normal thread priority for polling and encoder threads (T32/T33, #747)
+
+The vendor `IMP_Encoder_PollingStream` sets `SCHED_RR` at the maximum priority on the calling thread, and the vendor JPEG thread does the same. OpenIMP keeps `SCHED_OTHER`. Measured on the T33L (1080p25 H.264 CBR 8000 kbps plus a JPEG loop, 300 s): real-time priority gave the same frame jitter, slower web and ssh, and the camera stopped answering and was rebooted by the watchdog after about 193 s; normal priority ran clean (24.99 fps, no gap over 100 ms, 246 of 246 snapshots). The T31/T40/T41 vendor behaviour was not checked.
+
 ## Known deviations (less than vendor)
 
 Real WDR on T23 is missing, T31 CBR writes no filler (a static scene stays below the target bit rate) and CappedQuality behaves like CappedVBR. (The RC1 list also named a T40 CBR at 20 % of the target, no T40 H.265 and a T41 flip without effect: all three are fixed, see [Per-SoC Status](Per-SoC-Status).) The T10/T20 vendor two-pass encoder denoise is not built. The feature matrix keeps the current list.
