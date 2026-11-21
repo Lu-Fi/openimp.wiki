@@ -40,6 +40,19 @@ Status words such as "in branch, not yet in an aggregate" in the dated log are h
 
 Issue numbers refer to https://github.com/Lu-Fi/openimp/issues.
 
+- **T33 encoder like vendor 2.0.2.1 (QEMU + T33L):**
+  - H.264 rate control reads the HERA statistics and IDR row sizes (#706), and pictures larger than one 250 KiB HERA section are no longer lost (#742).
+  - H.265 applies MaxPictureSize (#714), keeps the controller state on run-time RC setters (#718) and follows the motion level in the MD QP table (#719).
+  - SetChnROI feeds the controller and the EFE ROI (#726; T32 #734). SetRdBufShare(0) clears BUF_SHARE (#736).
+  - Encoder Query words and the stream buffer size match the vendor (#738, #740); the JPEG Query words are still open (#741).
+  - The software OSD costs less CPU in timps (#737), and the T33 uses the unified SetChnRotate path (#731).
+  - T32: H.265 RC registers added to the HERA list (#720).
+- **T32 / T33 audio (#667, beyond vendor, user decision 2026-11-21):** NS / AGC / HPF also run after the AEC, as on T10-T31. The apitest expects EnableAecRefFrame = -1 while the AEC runs, like the vendor (#712).
+- **Driver side (details in the open-tx-isp Changelog):**
+  - T31: ae0_weight_mean2 vendor-equal (#748, T31 day check pending) and line time write-back (#733).
+  - T33: VIC hold flow (#692), CSCCR (#536), LSC flip (#727) and SetSensorFPS (#725).
+  - T32: setters and glue (#711, #716, #717, #721, #722, #724, #730) and the day/night step 2a (#534).
+
 - **T31 / T41 H.265 like the vendor (#604):** VPS / SPS / PPS are byte-identical to the vendor captures, with High tier, level 5, a 10-bit POC lsb, default scaling lists, deblocking override and lists_modification_present; T31 also has transform skip. Slices use POC 2n, and the scaling-list tables in EP1 are equal to the vendor function's output. The encoder command words follow the vendor too. Device-checked on a T41 and a T31 camera: clean decode, no drift. `OPENIMP_HEVC_VENDOR_HDR=0` restores the old stream.
 - **T41 CBR HWRC (#604):** P pictures get 5/7 of the I max picture size, and the QP window comes from the channel attributes as on the vendor. Device-checked.
 - **T30 (#700, #701, #702, #705):**
