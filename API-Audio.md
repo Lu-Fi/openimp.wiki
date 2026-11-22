@@ -23,7 +23,7 @@ few more calls (digital gain, raw capture, codec select).
 **Audio output tests** on cameras in the OpenIMP test fleet are silence-only; the play path was verified with
 zero-valued frames, not with audible sound.
 
-Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-18. Part of the [API reference](API-Reference).
+Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-22. Part of the [API reference](API-Reference).
 
 ## Contents
 
@@ -984,14 +984,14 @@ Set it before `AO_Enable`. `numPerFrm` times the channel count sets the size of 
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅rt | ✅rt | ✅rt | ✅ | ✅rt | ✅rt | ✅rt | ✅rt |
+| ✅rt | ✅rt | ✅rt | ✅ | ✅ | ✅rt | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
 - **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
 - **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
-- **T30**: apitest t30b27 2026-11-05 .231 (API round trip, no visible effect expected)
+- **T30**: timps v1.13.0 backchannel (BC_WS) 2026-11-21 on an ABUS T30 camera, OpenIMP libimp 58fdb82e: 100 frames, 0 drops, 1 kHz FFT bin 20000 (was 3); needs spk_gpio=63; AEC on T30 not tested
 - **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
 - **T40**: apitest rc3-cases/T40-audio 2026-10-27 .184 (API round trip, no visible effect expected; muted, volume at the minimum, zero-filled PCM only; the audible effect and the echo cancellation are not tested by the no-sound rule)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
@@ -1010,11 +1010,11 @@ Opens the sound device for playback and programs the format.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ✅rt | ✅ | ✅rt | ✅rt |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
-- **T30**: apitest t30b27 2026-11-05 .231 (API round trip, no visible effect expected)
+- **T30**: timps v1.13.0 backchannel (BC_WS) 2026-11-21 on an ABUS T30 camera, OpenIMP libimp 58fdb82e: 100 frames, 0 drops, 1 kHz FFT bin 20000 (was 3); needs spk_gpio=63; AEC on T30 not tested
 - **T40**: apitest rc3-cases/T40-audio 2026-10-27 .184 (API round trip, no visible effect expected; muted, volume at the minimum, zero-filled PCM only; the audible effect and the echo cancellation are not tested by the no-sound rule)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
 
@@ -1058,11 +1058,11 @@ Opens the channel for `SendFrame`.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ✅rt | ✅ | ✅rt | ✅rt |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
-- **T30**: apitest t30b27 2026-11-05 .231 (API round trip, no visible effect expected)
+- **T30**: timps v1.13.0 backchannel (BC_WS) 2026-11-21 on an ABUS T30 camera, OpenIMP libimp 58fdb82e: 100 frames, 0 drops, 1 kHz FFT bin 20000 (was 3); needs spk_gpio=63; AEC on T30 not tested
 - **T40**: apitest rc3-cases/T40-audio 2026-10-27 .184 (API round trip, no visible effect expected; muted, volume at the minimum, zero-filled PCM only; the audible effect and the echo cancellation are not tested by the no-sound rule)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
 
@@ -1115,11 +1115,11 @@ On T10 to T31 volume, mute and the high-pass/AGC effects are applied to each blo
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅ | ✅ | ✅ | ✅ | ✅rt | ✅ | ✅rt | ✅rt |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
-- **T30**: apitest t30b27 2026-11-05 .231 (API round trip, no visible effect expected)
+- **T30**: timps v1.13.0 backchannel (BC_WS) 2026-11-21 on an ABUS T30 camera, OpenIMP libimp 58fdb82e: 100 frames, 0 drops, 1 kHz FFT bin 20000 (was 3); needs spk_gpio=63; AEC on T30 not tested
 - **T40**: apitest rc3-cases/T40-audio 2026-10-27 .184 (API round trip, no visible effect expected; muted, volume at the minimum, zero-filled PCM only; the audible effect and the echo cancellation are not tested by the no-sound rule)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
 
@@ -1311,14 +1311,14 @@ T10 to T31 apply the value to the samples before the driver write. T40 and T41 c
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅rt | ✅rt | ✅rt | ✅ | ✅rt | ✅rt | ✅ | ✅rt |
+| ✅rt | ✅rt | ✅rt | ✅ | ✅ | ✅rt | ✅ | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
 - **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
 - **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
-- **T30**: apitest t30b27 2026-11-05 .231 (API round trip, no visible effect expected)
+- **T30**: timps v1.13.0 backchannel (BC_WS) 2026-11-21 on an ABUS T30 camera, OpenIMP libimp 58fdb82e: 100 frames, 0 drops, 1 kHz FFT bin 20000 (was 3); needs spk_gpio=63; AEC on T30 not tested
 - **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
 - **T40**: light-box audio phase 2026-11-15 Eufy T40XP, run-t40-1115-1225 (AO read-back vendor = open)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)
@@ -1338,14 +1338,14 @@ Analog gain of the speaker output, 0 to 31.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| ✅rt | ✅rt | ✅rt | ✅ | ✅rt | ✅rt | ✅rt | ✅rt |
+| ✅rt | ✅rt | ✅rt | ✅ | ✅ | ✅rt | ✅rt | ✅rt |
 
 Tested (tool, date, camera, what was checked):
 
 - **T10**: apitest rc3-cases 2026-10-26 .31 (API round trip, no visible effect expected)
 - **T20**: apitest rc3-cases 2026-10-26 .107 (API round trip, no visible effect expected)
 - **T21**: apitest rc3-cases 2026-10-27 .24 (API round trip, no visible effect expected)
-- **T30**: apitest t30b27 2026-11-05 .231 (API round trip, no visible effect expected)
+- **T30**: timps v1.13.0 backchannel (BC_WS) 2026-11-21 on an ABUS T30 camera, OpenIMP libimp 58fdb82e: 100 frames, 0 drops, 1 kHz FFT bin 20000 (was 3); needs spk_gpio=63; AEC on T30 not tested
 - **T31**: apitest rc3-cases 2026-10-27 .26 (API round trip, no visible effect expected)
 - **T40**: apitest rc3-cases/T40-audio 2026-10-27 .184 (API round trip, no visible effect expected; muted, volume at the minimum, zero-filled PCM only; the audible effect and the echo cancellation are not tested by the no-sound rule)
 - **T41**: apitest rc3-cases 2026-10-27 .34 (API round trip, no visible effect expected)

@@ -1,6 +1,6 @@
 # Environment variables of OpenIMP
 
-OpenIMP reads many `OPENIMP_*` variables; this page lists the documented ones up to **`next` of 2026-11-14** (RC3 `v2026.11.07-rc3` plus the work after it): the first table was checked against `src/` and `docs/OPENIMP_BEYOND_VENDOR.md` at RC1, the section "Added after RC1" against `getenv` in `src/` of `next` (RC2/RC3 switches, including the T30 variables). Capability symbols that an application can probe are listed at the end. They are read by `libimp.so` inside the application process, so set them in the application's init script or environment, not in your login shell.
+OpenIMP reads many `OPENIMP_*` variables; this page lists the documented ones up to **`next` of 2026-11-22** (RC3 `v2026.11.07-rc3` plus the work after it): the first table was checked against `src/` and `docs/OPENIMP_BEYOND_VENDOR.md` at RC1, the section "Added after RC1" against `getenv` in `src/` of `next` (RC2/RC3 switches, including the T30 variables). Capability symbols that an application can probe are listed at the end. They are read by `libimp.so` inside the application process, so set them in the application's init script or environment, not in your login shell.
 
 Class: **user-facing** means safe to set in production. **debug-only** means diagnostics or A/B rollback; do not set in production.
 
@@ -58,6 +58,10 @@ Note on `OPENIMP_T10_RC` / `OPENIMP_T20_RC`: the OEM-style controller is the def
 | `OPENIMP_DEBUG_TRACE`, `OPENIMP_STARTUP_TRACE` | very verbose tracing | debug-only |
 | `OPENIMP_MOTION_V2_LOG` | `1` = one stderr line per change of the vendor or v2 motion decision | debug-only |
 | `OPENIMP_T23_HELIX_BSF` | `1` hard bitstream limit on T23; needs a patched kernel, device test open | debug-only (opt-in) |
+| `OPENIMP_HELIX_LAZY_CREATE` | `1` creates the T21 / T23 Helix encoder at the first picture again; default since #799 is at `IMP_Encoder_CreateChn`, in channel order (a channel that does not fit fails its CreateChn with the rmem numbers) | debug-only (rollback) |
+| `OPENIMP_T23_EMC` | EMC scratch layout of the T23 Helix encoder: unset = the T21 layout (24/64/16/20 bytes per macroblock and one page, 720p 468 KiB), `t23` = the earlier larger layout, `vendor` = the stock 1.3.0 layout (research only: it broke the bitstream and hung the VPU on a T23N, #774) | debug-only |
+| `OPENIMP_T23_EMC_EXTENT` | `1` / `2`: fill the EMC scratch with 0x00 / 0xa5 and log how far the VPU writes into each buffer (device check of #799) | debug-only |
+| `OPENIMP_T23_EMC_CANARY` | `1` with `OPENIMP_T23_EMC=vendor`: pattern past the vendor layout tail, reports writes there (research, #774) | debug-only |
 | `OPENIMP_T31_DUMP_SOURCE_DIR` | dump source frames to a directory | debug-only |
 | `OPENIMP_T31_VBR_LOOP` | `0` forces open-loop VBR on T31 | debug-only |
 | `OPENIMP_T31_AVC_LEGACY` | `1` restores the pre-fix T31 H.264 recovery path | debug-only |

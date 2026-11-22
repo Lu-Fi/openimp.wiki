@@ -1,6 +1,6 @@
 # Supported SoCs and sensors
 
-**RC3 (v2026.11.07-rc3), state of `next` 2026-11-16:** gate SoCs T10, T20, T21, T23, T30 (lab camera), T31, T40 and T41; T32/T33 in development (not a release gate; T32 QEMU only, T33 also on a T33L module, no release; the open-tx-isp driver port is merged in `next`). Per-SoC detail: [Per-SoC Status](Per-SoC-Status); per-feature detail: [Feature Matrix](Feature-Matrix).
+**RC3 (v2026.11.07-rc3), state of `next` 2026-11-22:** gate SoCs T10, T20, T21, T23, T30 (lab camera), T31, T40 and T41; T32/T33 in development (not a release gate; T32 QEMU only, T33 also on a T33L module, no release; the open-tx-isp driver port is merged in `next`). Per-SoC detail: [Per-SoC Status](Per-SoC-Status); per-feature detail: [Feature Matrix](Feature-Matrix).
 
 The open stack consists of **open-tx-isp** (kernel driver) and **OpenIMP** (userspace `libimp.so`), used in thingino firmware. Camera names in these pages are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-E (T10), cam-F (T41), cam-K (T40).
 
@@ -17,7 +17,7 @@ The open stack consists of **open-tx-isp** (kernel driver) and **OpenIMP** (user
 | T40 | yes | yes | 4.4.94 | RC3 gate; open driver on the Eufy T40XP (sc830ai): H.264 and H.265, vendor-equal picture in the fair light-box pass (#84); only the sc830ai board is device-tested |
 | T41 | yes | yes (H.264 and H.265 on the AVPU) | 4.4.94 | RC3 gate (complete against the matrix since RC2); fully open from a flashed image (cam-F and a Cinnado sc5336 camera); fair light-box comparison against the vendor still open (#230) |
 | T32 | ported driver in `next` (builds on the 3.10.14 vendor tree) | first build (in development) | 3.10.14 | in development, not a release gate: QEMU only (vendor libimp 2.2.0 and the vendor module as reference), no camera, no release |
-| T33 | ported driver in `next` | first build (in development) | - | in development, not a release gate: QEMU against the vendor libimp 2.0.2.1 plus device checks on a T33L module since 2026-11-14 (H.264, sub-stream, JPEG, day / night, mirror / flip, privacy mask and the picture tuning calls work on the device); no release |
+| T33 | ported driver in `next` | first build (in development) | - | in development, not a release gate: QEMU against the vendor libimp 2.0.2.1 plus device checks on a T33L module since 2026-11-14 (H.264, H.265, sub-stream, JPEG, day / night, mirror / flip, privacy mask, the picture tuning calls and custom AE / AWB libraries work on the device); no release |
 
 C100 is not covered. The thingino Kconfig gates are `BR2_PACKAGE_OPEN_TX_ISP_SUPPORTED` and `BR2_PACKAGE_OPENIMP_SUPPORTED` (branch `aperto`).
 

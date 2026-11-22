@@ -13,7 +13,7 @@ are `FIXQP`, `CBR`, `VBR`, `CAPPED_VBR` and `CAPPED_QUALITY` (some SoCs also `SM
 library (closed-loop capped modes, HEVC on T31, telemetry) is collected in [Beyond the Vendor](Beyond-the-Vendor).
 Calls whose status is `·` on a SoC do not exist in that SoC's vendor library.
 
-Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-18. Part of the [API reference](API-Reference).
+Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-22. Part of the [API reference](API-Reference).
 
 ## Contents
 
@@ -25,7 +25,7 @@ Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-18. Part of the [
 - [Quantiser, regions and picture quality](#quantiser-regions-and-picture-quality) (19)
 - [H.264 and H.265 options](#h264-and-h265-options) (19)
 - [JPEG](#jpeg) (5)
-- [Unbound encoding of own frames (YUV interface)](#unbound-encoding-of-own-frames-yuv-interface) (21)
+- [Unbound encoding of own frames (YUV interface)](#unbound-encoding-of-own-frames-yuv-interface) (22)
 - [Memory, buffer sharing and pools](#memory-buffer-sharing-and-pools) (10)
 - [Other](#other) (10)
 
@@ -409,6 +409,7 @@ Tested (tool, date, camera, what was checked):
 Used by: prudynt, raptor, timps.
 
 **Difference from the vendor library:** On T40 the wait honours its timeout even when the ISP delivers no frames.
+See [Beyond the Vendor](Beyond-the-Vendor): [Normal thread priority for polling and encoder threads (T32/T33, #747)](Beyond-the-Vendor#normal-thread-priority-for-polling-and-encoder-threads-t32t33-747).
 
 See also: [`IMP_Encoder_GetStream`](#imp_encoder_getstream)
 
@@ -2025,7 +2026,7 @@ Reads the adaptive P-skip setting (enable, maximum skip frames, bitrate threshol
 /* IMP_Encoder_SetPskipCfg: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Sets the adaptive P-skip mode; stored only (not applied to the encoder yet).
+Sets the adaptive P-skip mode. T32 / T33: applied to the H.264 encoder like the vendor (threshold from the bit rate, enable, request, maximum frames); H.265 skipped pictures are not coded yet.
 
 **Returns:** As GetPskipCfg; 0x80040002 (setting kept) for a maximum below 1 or a negative threshold; enable 0 switches it off and keeps the other fields.
 
@@ -2041,7 +2042,7 @@ Sets the adaptive P-skip mode; stored only (not applied to the encoder yet).
 /* IMP_Encoder_RequestPskip: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
 ```
 
-Asks for a P-skip picture; accepted but not applied yet on T32/T33.
+Asks for a P-skip picture; on T32 / T33 the request is taken and cleared by the next H.264 picture (H.265 not yet).
 
 **Returns:** 0 on success; 0x80040001, 0x80040008 (no channel).
 
@@ -2168,7 +2169,7 @@ Encodes one NV12 picture to a baseline JPEG without an encoder channel. The chro
 
 On T41 the picture is coded by the software JPEG encoder; the vendor library ignores `q` there, OpenIMP honours it. On T23 the Helix hardware codes the picture, with the software encoder as a fallback, and the quality scales the quantisation tables.
 
-**SoC:** T23, T41
+**SoC:** T23, T32, T33, T41
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -2194,7 +2195,7 @@ int IMP_Encoder_InputJpege_Ex(uint8_t *src, uint8_t *dst, int src_w, int src_h, 
 
 Client side of the multi-process JPEG request (T32, T33; queue 0x12354645): a picture in reserved memory is encoded by the server process.
 
-**Returns:** 0 with `*stream_length` set; -1 without a server or when the server fails (the OpenIMP server has no unbound JPEG encoder on T32/T33 yet and answers failed).
+**Returns:** 0 with `*stream_length` set; -1 without a server or when the server fails (the OpenIMP multi-process server still answers failed on T32/T33; the in-process `InputJpege` encodes).
 
 **SoC:** T32, T33
 
@@ -2225,7 +2226,7 @@ Creates an encoder context for frames supplied by the application, without a Fra
 
 On T40 and T41 the context runs the same codec as a bound channel, so rate control and GOP behave the same. On T41 a user buffer given in `encIn` has to come from `VbmAlloc`.
 
-**SoC:** T23, T40, T41
+**SoC:** T23, T32, T33, T40, T41
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -2260,7 +2261,7 @@ Encodes one frame with the context and copies the finished stream into the calle
 
 Use frame memory from `VbmAlloc` where possible. On T40/T41 a frame outside reserved memory, or whose chroma plane follows a luma plane of exactly `width * height` bytes, is copied into the layout the encoder reads. On T23 the frame size and dimensions must match the context, and `outLen` must be non-zero on entry.
 
-**SoC:** T23, T40, T41
+**SoC:** T23, T32, T33, T40, T41
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -2372,7 +2373,7 @@ Same as `YuvInit`, but returns a small integer handle (0 to 7) instead of a poin
 
 **Returns:** 0 on success, -1 on the errors of `YuvInit`, when all 8 handles are in use, or in a process without the encoder (errno ENOTSUP).
 
-T32 and T33: a client of the multi-process encoder server (`MultiProcessInit` in another process, System V message queue 0x24861357); -1 when no server runs. The OpenIMP server answers these requests with "failed" (no unbound YUV encoder on T32/T33 yet).
+T32 and T33: a client of the multi-process encoder server (`MultiProcessInit` in another process, System V message queue 0x24861357); -1 when no server runs. The OpenIMP server still answers these requests with "failed"; use the in-process calls on T32/T33.
 
 **SoC:** only in the vendor API of T41
 
@@ -2581,7 +2582,7 @@ Starts the multi-process encoder server in this process (T32, T33): reserved-mem
 
 **Returns:** 0 on success, 0x80040080 after `IMP_System_Init` (call it before), 0x80042000 when a server thread cannot start.
 
-YUV and JPEG requests are answered failed: the unbound encoders are not on T32/T33 yet.
+YUV and JPEG requests are still answered failed by this server; the in-process `YuvInit` / `InputJpege` work on T32/T33.
 
 **SoC:** T32, T33
 
@@ -2600,6 +2601,29 @@ See also: [`IMP_Encoder_MultiProcessExit`](#imp_encoder_multiprocessexit)
 Stops the server threads of `MultiProcessInit`.
 
 **Returns:** 0 on success, non-zero on error (mostly -1; T40 and T41 return their own error codes for some failures).
+
+**SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_Encoder_SetChnQpgAI_Yuv
+
+```c
+/* IMP_Encoder_SetChnQpgAI_Yuv: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Hands a QP-grouping (QpgAI) map to the unbound YUV encoder context.
+
+**Parameters**
+
+- `h`: Context handle from `YuvInit`.
+- `q`: Map size and mode (`IMPEncoderQpgAICfg`); the map is copied.
+
+**Returns:** 0 on success (also for a context that is neither H.264 nor H.265, as the vendor); 0x80040010 for a NULL handle; 0x80040002 for a NULL map with a size or a foreign handle.
+
+T32 / T33: the map is stored per handle but, as on bound channels, not applied to the macroblock QP yet.
 
 **SoC:** T32, T33
 
@@ -2886,7 +2910,7 @@ Lets the JPEG encoder write its bitstream in sections (mode < 4, section size); 
 
 **Returns:** 0 on success; 0x80040080 after `IMP_System_Init`, 0x80040002 for a mode of 4 or more.
 
-T32 / T33: stored; the JPEG path does not use sections yet (cell cache).
+T32 / T33: applied like the vendor: mode on = the JPEG engine stops at section boundaries, mode off = one buffer of `SetJpegBsSize` bytes and a picture over that limit is dropped with an error (the vendor aborts the process).
 
 **SoC:** T32, T33
 

@@ -18,7 +18,7 @@ The previous tag is **`v2026.10.25-rc2`** (2026-10-25): OpenIMP `e4d11eee` (code
 Next steps are gates, not dates ([Release Gates](Release-Gates)):
 
 - **RC3 (reached, tagged 2026-11-07):** every vendor function a streamer calls works on T10, T20, T21, T23, T30, T31, T40 and T41 (2017 of 2017 cells).
-- **Release 1:** RC3 published, then the image built from the RC3 tag runs 14 days on the fleet (at least one camera per SoC, 0 unplanned reboots, 0 oopses).
+- **Release 1:** RC3 published, then the image built from the RC3 tag runs 3 days (72 h) on the fleet (at least one camera per SoC, 0 unplanned reboots, 0 oopses) and every gate SoC has one green light-box run (since 2026-11-21, #760; before: 14 days).
 
 **Upgrade notes RC1 to RC2** (changed defaults, full table in the release note): `t41_defog=1`; T41/T40 bring-up parameters only with `TX_ISP_T41_BRINGUP_PARAMS=y` / `TX_ISP_T40_BRINGUP_PARAMS=y` (scripts that set such parameters must be updated); `t31_awb_impl=2`; `fcrop_upscale_pct=100` (T31); `t40_dmsc_follow=1`; T40/T41 default stream-buffer count 4 to 2; `OpenIMPEncoderTelemetry` is versioned (rebuild streamers built against the unversioned layout); T23 OEM Helix bridge off; `OPENIMP_LOG_LEVEL` default 5. Module and library must come from the same tag. **Known RC2 limitations:** T31 long-term stability (one unexplained reboot 2026-10-17), T40 manual CCM effect small and sharpness 4-5 % below the vendor, T21 VIC quiesce QEMU-tested only.
 

@@ -14,7 +14,7 @@ starts. At most 16 binds exist at a time.
 fallback test frame, are described on the [FrameSource page](API-FrameSource) and in
 [Beyond the Vendor](Beyond-the-Vendor).
 
-Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-18. Part of the [API reference](API-Reference).
+Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-22. Part of the [API reference](API-Reference).
 
 ## Contents
 

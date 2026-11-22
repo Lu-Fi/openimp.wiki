@@ -8,6 +8,7 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 
 ## Contents
 
+- [2026-11-22: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-11-22-after-rc3-openimp-and-open-tx-isp-next-not-released)
 - [2026-11-21: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-11-21-after-rc3-openimp-and-open-tx-isp-next-not-released)
 - [2026-11-17: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-11-17-after-rc3-openimp-and-open-tx-isp-next-not-released)
 - [2026-11-16: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-11-16-after-rc3-openimp-and-open-tx-isp-next-not-released)
@@ -35,6 +36,25 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 - Dated log of the campaign, newest first (2026-10-10 back to 2026-09-30)
 
 Status words such as "in branch, not yet in an aggregate" in the dated log are historic and describe the moment of writing. What RC1 contains is defined by the RC1 section below and its "Next" list.
+
+## 2026-11-22: after RC3 (OpenIMP and open-tx-isp `next`, not released)
+
+Issue numbers refer to https://github.com/Lu-Fi/openimp/issues. Includes the merges of the evening of 2026-11-21 that the previous pass did not list.
+
+- **T23 IVDC direct mode (#767, #774, #786, #787, #795, #770; Tapo C500 T23N):**
+  - With `tx-isp-t23 direct_mode=1` FrameSource channel 0 goes through the IVDC block to the encoder, as the vendor libimp 1.3.0: `/dev/misc-ivdc` ioctls, DDR ring handed over at EnableChn, frames without memory in the VBM pool, JPEG snapshot / MJPEG of IVDC frames through the encoder fan-out. 10 min main + sub + JPEG on the device: no hang, decode clean; `direct_mode=0` unchanged. A picture with IVDC status bit 31 is dropped and the first 3 frames are skipped, as the vendor (#786).
+  - The vendor "small" EMC layout is only on request (`OPENIMP_T23_EMC=vendor`): it broke the bitstream and hung the VPU on the device (#774).
+  - **Flips:** with `direct_mode=1` HFLIP stays in the MSCA and VFLIP goes to the sensor (beyond vendor, #787); a lost MSCA flip update is fixed, so **H+V flip now flips both axes** (#795, upgrade note in the Release 1 draft); new read-only module parameter `sensor_mount_flip` for sensor drivers that flip at init (3 for thingino sc2336 / sc2336p).
+  - The module parameters `direct_mode` / `ivdc_mem_line` / `ivdc_threshold_line` / `isp_memopt` have their own storage (0444), lifted vendor code can no longer overwrite them (#770).
+- **T23 memory (#768, #799):** the Helix bitstream area is sized to the largest picture (beyond vendor, #768); encoder buffers are created at `IMP_Encoder_CreateChn` in channel order, the bitstream area exists from the first encoder channel and JPEG shares it, EMC scratch in the T21 layout (720p 468 KiB instead of 936 KiB). A stream set at `rmem=8M` that failed before now fits with 652 KiB free (host test + QEMU; device check of the EMC extent on a T23N). New switches in [Environment Variables](Environment-Variables).
+- **T33 encoder like vendor 2.0.2.1 (#784 parts 1-8, QEMU against the vendor library, T33L where noted):** OSD ISP region cells, `SetChnCrop`, H.264 / H.265 transform configuration, GDR (intra refresh, #794 bit-23 fix), P-skip, RC trigger level / SuperFrame / QPG mode, multi-section mode and bitstream pool sizes, `SetChnFrmUsedMode` is a vendor no-op, custom AE / AWB library threads. A JPEG over the `SetJpegBsSize` limit is dropped instead of aborting the process (beyond vendor).
+- **T32 / T33 stand-alone encoder (#752):** `IMP_Encoder_YuvInit/YuvEncode/YuvExit`, `InputJpege` and `SetChnQpgAI_Yuv` encode now (H.264 / H.265 / JPEG on caller-supplied NV12). QEMU equal to the vendor in all 12 return-code cases; T33L: H.264 / H.265 decode clean, PSNR 50-54 dB.
+- **T33 custom AE / AWB (#805, beyond vendor) and `SetYuvAlign` (#803, beyond vendor):** the custom algorithm callbacks get live statistics and drive the exposure and white balance (open-tx-isp `tx_isp_t32_calgo.c`, parameter `t33_calgo_wait_ms`); `EnableChn` keeps running after `SetYuvAlign`.
+- **T32 / T33 driver (open-tx-isp):** flip work under the core lock and IVDC `SET_MODE` validated before it is published (#779, #780), IVDC mode locked while streaming (#783, beyond vendor), IVDC reset wait bounded and `-110` at stream-on on a timeout (#756), CSCCR stream-on refresh and MDNS list 15 (#755), top IPC words at GET / SET_ISP_IPC_MEM (#759), AF per-frame algorithm (#437), online LDC at ISP init (#751, QEMU); T30 module: init / boot trace prints go to `pr_debug` like the vendor (#757).
+- **T31 CBR (#604, #804):** IDR distance rounded to whole seconds, HWRC IDR / P target words, EP3 base and the start QP like vendor 1.1.6 (host tests + T31L capture).
+- **T33 face AE at night (#685, beyond vendor)** and the `afmetric` API test case (#437); T30 AO playback device-proven on a T30 camera (timps backchannel tone, 0 drops).
+- **Release 1 gate (#760):** the 14-day soak is replaced by one green light-box run per gate SoC and 72 h without a reset ([Release Gates](Release-Gates)). Release 1 draft note with the T23 flip upgrade note (#795).
+- **Docs:** feature matrix round 21 (no symbol moved), T32 / T33 API reference (`Encoder_YuvInit`, `InputJpege`, P-skip), README counts, new T23 / T33 module parameters.
 
 ## 2026-11-21: after RC3 (OpenIMP and open-tx-isp `next`, not released)
 

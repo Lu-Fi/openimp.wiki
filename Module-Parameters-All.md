@@ -1,6 +1,6 @@
 # Module parameters: complete list (generated)
 
-Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts of open-tx-isp `next` (2026-11-21, `driver/<soc>/`); the curated explanation of the parameters that matter is on [Module Parameters](Module-Parameters). **Default** is the initial value of the variable in the source (the declaration just above the `module_param`); a few parameters are overwritten at load time by SoC code, and callback parameters (`module_param_cb`) show "see source". **Perm** is the sysfs permission (`0` = not in sysfs, `0444` read-only, `0644` writable at run time under `/sys/module/<module>/parameters/`). Parameters marked **bring-up** exist only in a build with the SoC's `TX_ISP_<SOC>_BRINGUP_PARAMS=y` switch (not in firmware images; they are listed by name at the end of each SoC section). T10 is built from the T20 sources. Read-only counters and telemetry (`*_now`, `*_last_*`, `*_hits`, ...) are included. A 3.10 kernel refuses to load a module given an unknown parameter, so only pass names that this list shows for the SoC.
+Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts of open-tx-isp `next` (2026-11-22, `driver/<soc>/`); the curated explanation of the parameters that matter is on [Module Parameters](Module-Parameters). **Default** is the initial value of the variable in the source (the declaration just above the `module_param`); a few parameters are overwritten at load time by SoC code, and callback parameters (`module_param_cb`) show "see source". **Perm** is the sysfs permission (`0` = not in sysfs, `0444` read-only, `0644` writable at run time under `/sys/module/<module>/parameters/`). Parameters marked **bring-up** exist only in a build with the SoC's `TX_ISP_<SOC>_BRINGUP_PARAMS=y` switch (not in firmware images; they are listed by name at the end of each SoC section). T10 is built from the T20 sources. Read-only counters and telemetry (`*_now`, `*_last_*`, `*_hits`, ...) are included. A 3.10 kernel refuses to load a module given an unknown parameter, so only pass names that this list shows for the SoC.
 
 
 ## T10 / T20 (one driver source tree)
@@ -96,7 +96,7 @@ Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts
 
 ## T23
 
-94 parameters in a default build, 109 more in a bring-up build.
+96 parameters in a default build, 109 more in a bring-up build.
 
 | Parameter | Type | Perm | Default | Description |
 |---|---|---|---|---|
@@ -116,7 +116,7 @@ Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts
 | `crumb_addr` | uint | 0644 | 0 | crumbs=2: physical address of the crumb page (outside kernel RAM) |
 | `crumb_phys` | uint | 0444 | 0 | physical address of the attached crumb page (read only, 0 = none) |
 | `crumbs` | int | 0644 | 0 | hang step markers: 0 off (default), 1 rmem page after the MDNS buffer, 2 page at crumb_addr |
-| `direct_mode` | int | 0 (not in sysfs) | 0 | isp direct mode |
+| `direct_mode` | int | 0444 | 0 | isp direct mode |
 | `fcrop_upscale_pct` | uint | 0644 | 0 | front crop: allowed MSCA upscale in percent (0 = none, capped at 100) |
 | `isp_bypass_graph` | int | 0444 | 0 | Enable the vendor ISP bypass graph (link config 1: raw RG12 frames from the VIC on frame channel 0) (default: 0) |
 | `isp_ch0_pre_dequeue_interrupt_process` | int | 0 (not in sysfs) | 0 | isp pre dequeue interrupt process |
@@ -126,10 +126,11 @@ Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts
 | `isp_clk` | int | 0 (not in sysfs) | 153000000 | isp clock freq |
 | `isp_clka` | int | 0 (not in sysfs) | 416000000 | isp aclock freq |
 | `isp_day_night_switch_drop_frame_num` | int | 0 (not in sysfs) | 0 | isp day night switch drop frame number |
-| `isp_memopt` | int | 0 (not in sysfs) | 0 | isp memory optimize |
+| `isp_memopt` | int | 0444 | 0 | isp memory optimize |
 | `isp_osd` | bool | 0644 | 1 | write ISP OSD pictures into the MSCA per frame (1, default) or only store them (0) |
-| `ivdc_mem_line` | int | 0 (not in sysfs) | 0 | ivdc mem line |
-| `ivdc_threshold_line` | int | 0 (not in sysfs) | 0 | ivdc threshold line |
+| `ivdc_frames` | uint | 0444 | 0 | channel 0 frames completed at the ISP frame start in direct mode (read only) |
+| `ivdc_mem_line` | int | 0444 | 0 | ivdc mem line |
+| `ivdc_threshold_line` | int | 0444 | 0 | ivdc threshold line |
 | `mask_commits` | uint | 0444 | 0 |  |
 | `mdns_ref_hold` | callback | 0644 | see source (callback) | MDNS reference weight hold bitmask, default 0 = driver computed: 1 luma/chroma ref weight max (0x799c/0x7a6c), 2 fake/mv weight max, 4 r_max/r_min max |
 | `msca_fifo_rearm` | bool | 0644 | 0 | 1: clear and refill a stopped channel's MSCA address FIFO at STREAMON (default 0 = stock, debug) |
@@ -155,6 +156,7 @@ Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts
 | `print_level` | int | 0 (not in sysfs) | 1 | isp print level |
 | `qbuf_cache_inv` | bool | 0644 | 1 | 1 (default, stock): invalidate the buffer's cache lines at QBUF; 0 off (debug) |
 | `qbuf_guard` | bool | 0644 | 1 | Reject framechan QBUF buffers outside rmem (default 1) |
+| `sensor_mount_flip` | uint | 0444 | 0 | flip the sensor driver applies itself with shvflip=1 (bit 0 H, bit 1 V); 3 for thingino sc2336/sc2336p |
 | `snapraw_buffer_bytes` | uint | 0444 | 4 * 1024 * 1024 | bytes of DMA memory allocated per snapraw capture (lazily) |
 | `snapraw_phys_addr` | uint | 0444 | 0 | physical base of a caller-reserved snapraw DMA region |
 | `source_adr_dynamic` | bool | 0644 | 0 |  |
@@ -275,7 +277,7 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 
 ## T32
 
-35 parameters in a default build, 0 more in a bring-up build.
+39 parameters in a default build, 0 more in a bring-up build.
 
 | Parameter | Type | Perm | Default | Description |
 |---|---|---|---|---|
@@ -291,7 +293,7 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 | `direct_mode` | uint | 0444 | see source | isp direct mode (1: channel 0 over the IVDC to the encoder) |
 | `driver_soc` | charp | 0444 | T32_SOC_NAME | SoC name answered to DRIVER_VERSION |
 | `driver_version` | charp | 0444 | "20251107a" | ISP driver version answered to DRIVER_VERSION (must match libimp) |
-| `isp_cache_line` | int | 0444 | see source | isp cache line (accepted, unused) |
+| `isp_cache_line` | int | 0444 | see source | isp cache line (top IPC memory lines, #759) |
 | `isp_ch0_pre_dequeue_time` | int | 0444 | see source | isp pre dequeue time, unit ms (accepted, unused) |
 | `isp_clk` | int | 0444 | see source | isp clock freq |
 | `isp_clka` | int | 0444 | see source | axi clock freq |
@@ -303,14 +305,18 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 | `ivdc_irq` | int | 0444 | 8 + T32_IRQ_IVDC | Linux IRQ of the IVDC (INTC 57) |
 | `ivdc_mem_line` | uint | 0444 | see source | ivdc mem line |
 | `ivdc_mem_stride` | uint | 0444 | see source | ivdc mem stride |
+| `ivdc_test_reset_timeouts` | uint | 0644 | see source | test: the next N IVDC reset waits time out (2: the stream on fails with -110) |
 | `ivdc_threshold_line` | uint | 0444 | see source | ivdc threshold line |
+| `ivdc_trace` | int | 0644 | 0 |  |
 | `ldc_irq` | int | 0444 | 8 + T32_IRQ_ISP_M1 | Linux IRQ of the LDC (isp-m1, INTC 38) |
 | `listen_timeout_ms` | uint | 0644 | 2000 | LISTEN_BUF wait limit |
 | `lsc_ct` | uint | 0644 | 5000 | colour temperature for the LSC mesh at stream-on (vendor init: 5000) |
 | `print_level` | int | 0644 | 1 | isp_printf threshold: 0 info, 1 warning, 2 error |
+| `srbc_debug` | int | 0644 | 0 | log CPM/SRBC state around the ISP reset (openimp #625) |
 | `t32_isposd_trace` | uint | 0644 | 0 | 1: log every ISP OSD request and every MSCA OSD commit |
 | `t32_ported_paths` | uint | 0644 | 1 | 1 (default): every wired per-frame block on its ported path; 0: all on the old path; else bit mask, bit 1+n = block n (0 dmsc, 1 ysp, 2 cdns, 3 ydns, 4 sdns, 5 mdns, 6 dpc, 7 gi... |
 | `t32_trace` | int | 0644 | 1 | log every ioctl (S1 bring-up) |
+| `t33_calgo_wait_ms` | uint | 0644 | 500 | T33 custom AE / AWB library: longest wait of a get for the next statistics frame (ms) |
 | `tisp_tgain` | uint | 0644 | 0x10000 | total gain handed to the per-frame refresh until the vendor AE runs (default 0x10000) |
 | `vic_irq` | int | 0444 | 8 + T32_IRQ_VIC | Linux IRQ of the VIC (INTC 30) |
 | `zeratul_open` | int | 0444 | see source | zeratul open (accepted, unused) |

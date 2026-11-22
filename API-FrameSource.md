@@ -13,7 +13,7 @@ OpenIMP also offers a fallback frame (a test image delivered while the sensor st
 environment variable `OPENIMP_FALLBACK_FRAME` and the OpenIMP extension `OpenIMP_FrameSource_SetFallback`, see
 [Beyond the Vendor](Beyond-the-Vendor).
 
-Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-18. Part of the [API reference](API-Reference).
+Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-22. Part of the [API reference](API-Reference).
 
 ## Contents
 
@@ -238,7 +238,8 @@ Tested (tool, date, camera, what was checked):
 
 - **T41**: apitest t41pass 2026-11-04 .34 .32 (API round trip, no visible effect expected)
 
-**Difference from the vendor library:** Refuses padding that the channel would need; the open frame channel cannot pad.
+**Difference from the vendor library:** Refuses padding that the channel would need; the open frame channel cannot pad. Better than the vendor on T33.
+See [Beyond the Vendor](Beyond-the-Vendor): [Behaviour that differs from the vendor (better or deviating on purpose)](Beyond-the-Vendor#behaviour-that-differs-from-the-vendor-better-or-deviating-on-purpose).
 
 ## Getting frames
 
@@ -1155,6 +1156,9 @@ Call it before `System_Init`; it does not change a running system. Read the acti
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | · | · | · | · |
+
+**Difference from the vendor library:** 
+See [Beyond the Vendor](Beyond-the-Vendor): [Behaviour that differs from the vendor (better or deviating on purpose)](Beyond-the-Vendor#behaviour-that-differs-from-the-vendor-better-or-deviating-on-purpose).
 
 ### IMP_FrameSource_SetIvdcMemLine
 

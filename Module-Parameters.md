@@ -66,7 +66,9 @@ Stock-like defaults of RC1 (they ran overnight plus many application restarts). 
 | `fcrop_upscale_pct` | 0 | see "Common to all SoCs" |
 | `crumbs`, `t23_runtime_trace` | 0 | hang analysis markers, informational logging |
 | `isp_day_night_switch_drop_frame_num`, `isp_ch1_dequeue_delay_time`, `isp_ch0_pre_dequeue_*` | int | frame pacing around day/night switch and channel dequeue |
-| `ivdc_threshold_line`, `ivdc_mem_line` | int | IVDC (direct mode) line thresholds |
+| `direct_mode`, `ivdc_threshold_line`, `ivdc_mem_line`, `isp_memopt` | int, 0444 | `direct_mode=1` sends FrameSource channel 0 through the IVDC block to the encoder like the vendor module (OpenIMP #767); the line values are the IVDC ring height and lead threshold of that mode. Since #770 the four have their own storage (read-only, load-time values), the lifted vendor code can no longer overwrite them |
+| `sensor_mount_flip` | uint, 0444, default 0 | Flip the sensor driver applies itself at init (bit 0 horizontal, bit 1 vertical); `3` for the thingino sc2336 / sc2336p drivers with `shvflip=1`. The module XORs it into the flip it sends to the sensor (#787) |
+| `ivdc_frames` | uint, 0444 | Counter: channel 0 frames completed at the ISP frame start in direct mode |
 | `text_watch`, `enable_irqs_on_streamon`, `log_framechan_payloads`, `direct_*`, `source_*` | bool/uint | register-trace and bring-up switches |
 
 ## T30
@@ -174,7 +176,10 @@ Many `enable_*`, `ae_soft_*`, `awb_*`, `bcsh_*`, `ccm_*` parameters used while t
 | `t40_ae_isp_dgain_max_bin` | T40 | 1 (0644) | The ISP digital-gain ceiling of the AE comes from the live tuning bank (AE limit block, `tisp_ae_sensor_inform` "Long max isp dg"; sc830ai: day 5x, night 4x) instead of the fixed `ae_isp_dgain_max`; `0` restores the parameter. Read-only `t40_ae_isp_dgain_max_now` shows the ceiling in use (#483). |
 | `t40_defog_trans_day` | T40 | 1 (0644) | Defog transmission of cell luma >= 180 from the day-bank levels, kept across EV and day/night changes like the OEM cache; `0` = the active bank for all luma (#332, #462). |
 | `t41_raw_irq`, `t41_raw_sync`, `t41_raw_disable_ms` | T41 | 1, 1, 1000 (0644) | RAW ring (#320, #345): `t41_raw_irq` calls the RAW WDMA/RDMA frame-done callbacks from the ISR; `t41_raw_sync` writes the frame back from the CPU cache before the RDMA reads it; `t41_raw_disable_ms` is the longest wait for an RDMA frame done when the ring is disabled (`0` = the vendor, no limit). `t41_raw_trace` and `t41_raw_diag` are debug (log the first N ring calls, counters). |
-| `ldc_irq`, `ivdc_irq`, `direct_mode` | T32, T33 (0444) | (in development, QEMU only) | Linux IRQ of the LDC (isp-m1, INTC 38) and of the IVDC (INTC 57); `direct_mode=1` routes channel 0 over the IVDC to the encoder. No device evidence (no T32/T33 camera). `aec_trace` (T33, 0644) logs the first N AE frames, `t32_isposd_trace` (0644) every ISP OSD request. |
+| `ldc_irq`, `ivdc_irq`, `direct_mode` | T32, T33 (0444) | (in development, QEMU only) | Linux IRQ of the LDC (isp-m1, INTC 38) and of the IVDC (INTC 57); `direct_mode=1` routes channel 0 over the IVDC to the encoder. T33 direct mode is device-checked on the T33L module, T32 is QEMU only. `aec_trace` (T33, 0644) logs the first N AE frames, `t32_isposd_trace` (0644) every ISP OSD request. |
+| `t33_calgo_wait_ms` | T33 (0644) | 500 | Longest wait (ms) of a custom AE / AWB library get for the next statistics frame, then EAGAIN (OpenIMP #805, beyond vendor: the vendor module has no algorithm behind these commands) |
+| `ivdc_test_reset_timeouts` | T32, T33 (0644) | 0 | Test only: the next N IVDC reset waits time out; with 2 the stream on fails with -110 instead of falling back (#756) |
+| `srbc_debug` | T33 (0644) | 0 | Log CPM / SRBC state around the ISP reset (#625) |
 | `t20_ae_flip_guard` | T10, T20 | 1 (0644) | A one-step flip of the IQ AE-correction curve is held until the exposure moved 1/16 stop (beyond vendor, #267; T10 light box brightness p-p 0.65 -> 0.28); `0` = the vendor behaviour. |
 
 **Build option (not a module parameter):** `TX_ISP_T30_OS=y` is the default for the T30 module since 2026-11-13 (#274, #487): the recovered unit is built at `-Os` like the common objects (loaded size about 343 KB against about 628 KB at `-O0`, vendor about 348 KB; device-tested on the T30X, 35 min soak); `TX_ISP_T30_OS=n` builds the old `-O0` unit. `build_local.sh` defaults the build id to `local` (a short id, so a local module gets the firmware layout).

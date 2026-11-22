@@ -6,7 +6,7 @@ Reference of the public OpenIMP API for people who build streamers and tools on 
 |---|---|---|
 | [ISP (including ISP tuning)](API-ISP) | 227 | 227 |
 | [FrameSource](API-FrameSource) | 46 | 46 |
-| [Encoder](API-Encoder) | 123 | 123 |
+| [Encoder](API-Encoder) | 124 | 124 |
 | [OSD](API-OSD) | 33 | 33 |
 | [IVS](API-IVS) | 17 | 17 |
 | [Audio (AI, AO, AENC, ADEC)](API-Audio) | 93 | 93 |
