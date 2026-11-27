@@ -20,7 +20,7 @@ to the value; check the vendor header of the SoC you build for. On T10 to T31 a 
 return their own negative codes for some failures (for example -4 for a video input number that is out of range).
 On T10 to T31 every `Tuning` call made outside the `EnableTuning` / `DisableTuning` window returns -1.
 
-Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-22. Part of the [API reference](API-Reference).
+Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-27. Part of the [API reference](API-Reference).
 
 ## Contents
 
@@ -35,8 +35,8 @@ Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-22. Part of the [
 - [Autofocus statistics](#autofocus-statistics) (7)
 - [Statistics and reading the ISP state](#statistics-and-reading-the-isp-state) (17)
 - [OSD, masks and drawing](#osd-masks-and-drawing) (16)
-- [Lens correction, bypass and raw](#lens-correction-bypass-and-raw) (21)
-- [Board hooks and internals](#board-hooks-and-internals) (31)
+- [Lens correction, bypass and raw](#lens-correction-bypass-and-raw) (26)
+- [Board hooks and internals](#board-hooks-and-internals) (35)
 
 Status symbols are those of the [feature matrix](https://lu-fi.github.io/openimp/feature-matrix.html) (API coverage tables):
 
@@ -5277,6 +5277,96 @@ Tested (tool, date, camera, what was checked):
 
 - **T41**: apitest 2026-11-02 .32 (Vanhua T55A T41 gc5603, runtime swap of open-tx-isp next + c30c00ff and a test libimp, case t41isp with APITEST_RISKY=1, dead-man armed): returns 0 (frames flow, no oopses, stock module restored); QEMU T41 the same ...
 
+### IMP_ISP_LDC_OnlineGetFunc
+
+```c
+/* IMP_ISP_LDC_OnlineGetFunc: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+PRJ008 only: reads the online LDC function. On PRJ007 (T32) the call only logs and answers 0xfffff003.
+
+**Returns:** 0xfffff003 on T32 for every argument.
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+See also: [`IMP_ISP_LDC_OnlineInit`](#imp_isp_ldc_onlineinit)
+
+### IMP_ISP_LDC_OnlineGetState
+
+```c
+/* IMP_ISP_LDC_OnlineGetState: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+PRJ008 only: reads the online LDC on/off state. On PRJ007 (T32) 0xfffff003.
+
+**Returns:** 0xfffff003 on T32 for every argument.
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+See also: [`IMP_ISP_LDC_OnlineSetState`](#imp_isp_ldc_onlinesetstate)
+
+### IMP_ISP_LDC_OnlineSetState
+
+```c
+/* IMP_ISP_LDC_OnlineSetState: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+PRJ008 only: switches the online LDC on or off. On PRJ007 (T32) 0xfffff003.
+
+**Returns:** 0xfffff003 on T32 for every argument.
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+See also: [`IMP_ISP_LDC_OnlineGetState`](#imp_isp_ldc_onlinegetstate)
+
+### IMP_ISP_LDC_OnlineGetLutBufMode
+
+```c
+/* IMP_ISP_LDC_OnlineGetLutBufMode: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+PRJ008 only: reads the LUT buffer mode (double / single). On PRJ007 (T32) 0xfffff003.
+
+**Returns:** 0xfffff003 on T32 for every argument.
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+See also: [`IMP_ISP_LDC_OnlineSetLutBufMode`](#imp_isp_ldc_onlinesetlutbufmode)
+
+### IMP_ISP_LDC_OnlineSetLutBufMode
+
+```c
+/* IMP_ISP_LDC_OnlineSetLutBufMode: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+PRJ008 only: sets the LUT buffer mode before AddSensor. On PRJ007 (T32) 0xfffff003.
+
+**Returns:** 0xfffff003 on T32 for every argument.
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+See also: [`IMP_ISP_LDC_OnlineGetLutBufMode`](#imp_isp_ldc_onlinegetlutbufmode)
+
 ### IMP_ISP_LDC_SetMode
 
 ```c
@@ -5913,6 +6003,84 @@ Reads whether the ISP driver runs continuously (normal) or in one-shot mode (T32
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | · | · | · | · |
+
+### IMP_ISP_SetFrameDropOnce
+
+```c
+/* IMP_ISP_SetFrameDropOnce: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Like `IMP_ISP_SetFrameDrop`, but the drop pattern is consumed once (3 x {enable, line size, frame mark}); the module clears the request after it ran.
+
+**Returns:** 0 on success; 0xfffff008 before `IMP_ISP_Open`, 0xfffff009 for a NULL attribute, 0xfffff00c for a VI >= 4, 0xfffff004 for a line size above 15, 0xfffff001 when the driver refuses.
+
+Request 0xc00454cd. The `enable` word of a read-back may already be 0 when the request was consumed.
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+See also: [`IMP_ISP_GetFrameDropOnce`](#imp_isp_getframedroponce), [`IMP_ISP_SetFrameDrop`](#imp_isp_setframedrop)
+
+### IMP_ISP_GetFrameDropOnce
+
+```c
+/* IMP_ISP_GetFrameDropOnce: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Reads the pending "once" drop block; the line sizes are clamped to 15.
+
+**Returns:** 0 on success; 0xfffff008, 0xfffff009, 0xfffff00c as `IMP_ISP_SetFrameDropOnce`, 0xfffff001 when the driver refuses.
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+See also: [`IMP_ISP_SetFrameDropOnce`](#imp_isp_setframedroponce)
+
+### IMP_ISP_OneShotDropCnt
+
+```c
+/* IMP_ISP_OneShotDropCnt: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Asks the driver to drop `cnt` frames around a one-shot capture.
+
+**Returns:** 0 on success; 0xfffff008 before `IMP_ISP_Open` or for cnt <= 0, 0xfffff001 when the driver refuses.
+
+The value cnt is the argument of request 0xc004543e (no pointer). Neither the vendor tx-isp-t32.ko nor the open module has a handler for it (unknown requests answer 0), so the call returns 0 without an effect on both.
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+See also: [`IMP_ISP_OneShotEnable`](#imp_isp_oneshotenable)
+
+### IMP_ISP_PM_SetOneByOneCallback
+
+```c
+/* IMP_ISP_PM_SetOneByOneCallback: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Registers one callback (num, mode, data) that `IMP_ISP_PM_SetMode` runs around the one-shot switch: mode SLAVE (1) before leaving one-shot, MASTER (0) after entering it, before the first tick.
+
+**Returns:** 0 on success; 0xfffff008 before `IMP_ISP_Open`, 0xfffff005 while tuning is not enabled.
+
+One slot, a later call replaces the callback; NULL removes it.
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+See also: [`IMP_ISP_PM_SetMode`](#imp_isp_pm_setmode)
 
 ### IMP_ISP_OneShotEnable
 

@@ -13,7 +13,7 @@ are `FIXQP`, `CBR`, `VBR`, `CAPPED_VBR` and `CAPPED_QUALITY` (some SoCs also `SM
 library (closed-loop capped modes, HEVC on T31, telemetry) is collected in [Beyond the Vendor](Beyond-the-Vendor).
 Calls whose status is `·` on a SoC do not exist in that SoC's vendor library.
 
-Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-22. Part of the [API reference](API-Reference).
+Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-27. Part of the [API reference](API-Reference).
 
 ## Contents
 
@@ -23,7 +23,7 @@ Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-22. Part of the [
 - [Rate control](#rate-control) (9)
 - [GOP, key frames and frame rate](#gop-key-frames-and-frame-rate) (11)
 - [Quantiser, regions and picture quality](#quantiser-regions-and-picture-quality) (19)
-- [H.264 and H.265 options](#h264-and-h265-options) (19)
+- [H.264 and H.265 options](#h264-and-h265-options) (20)
 - [JPEG](#jpeg) (5)
 - [Unbound encoding of own frames (YUV interface)](#unbound-encoding-of-own-frames-yuv-interface) (22)
 - [Memory, buffer sharing and pools](#memory-buffer-sharing-and-pools) (10)
@@ -1871,6 +1871,26 @@ After SetH264Vui the getter shows the new values only from the next IDR picture 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | · | · | · | · | · | · | · | · |
+
+### IMP_Encoder_SetAutoVui
+
+```c
+/* IMP_Encoder_SetAutoVui: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Switches the automatic VUI video signal on or off: while on, the encode loop follows the ISP colour gamut of the frames and updates the VUI of the channel when it changes.
+
+**Returns:** 0 on success; 0x80040001 for a channel of 16 and more, 0x80040008 for a channel that is not created.
+
+On a gamut change (first frame included) the VUI is read, video_signal_type_present 1, full range 1 unless the gamut is a limited one, colour_description_present 1, matrix 5 (BT601) / 9 (BT2020) / 1 are set (colour primaries and transfer 1 on the first update) and written back as by SetH264Vui / SetH265Vui, i.e. effective at the next IDR. T32 only; the T32 SPS now carries the colour description (the T33 2.0.2.1 vendor library does not write it).
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+See also: [`IMP_Encoder_SetH264Vui`](#imp_encoder_seth264vui), [`IMP_Encoder_SetH265Vui`](#imp_encoder_seth265vui)
 
 ### IMP_Encoder_SetH264Vui
 

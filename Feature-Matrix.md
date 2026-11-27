@@ -6,7 +6,7 @@
 
 ## Current matrix (OpenIMP `next`, 2026-11-21, after RC3)
 
-Copied from the generated `docs/FEATURE_MATRIX.md`; every row links to its detail section (full per-SoC text, evidence, vendor behaviour). T32 (QEMU only) and T33 (T33L module on the bench, no light box) are in development (not a release gate) and not part of RC3.
+Copied from the generated `docs/FEATURE_MATRIX.md`; every row links to its detail section (full per-SoC text, evidence, vendor behaviour). T32 (PRJ007 module) and T33 (T33L module) are on the bench, no light box yet; both joined the Release 1 gate on 2026-11-25 and were not part of RC3.
 
 | # | Feature | T10 | T20 | T21 | T23 | T30 | T31 | T32 | T33 | T40 | T41 |
 |--:|---|---|---|---|---|---|---|---|---|---|---|
@@ -68,7 +68,7 @@ Copied from the generated `docs/FEATURE_MATRIX.md`; every row links to its detai
 
 ## How to read it
 
-RC3 gate SoCs (`v2026.11.07-rc3`): **T10, T20, T21, T23, T30, T31, T40, T41**; T32 (QEMU only, no camera) and T33 (T33L module on the bench, no light box; device API tests up to 2026-11-22: 255 of 258 streamer functions work, mirror / flip and day / night ✅) are in development (not a release gate, no OpenIMP release). T30 has a lab camera (T30X) since 2026-11-03; its column follows the device runs of that camera. Totals of the 46 x 8 gate cells on 2026-11-22: ✅ 256, ✅+ 73, 🔧 2, 📋 3 (all T30), ? 1, — 33 (including the 8 cells of row 46, vendor PC tuning tool, not provided).
+RC3 gate SoCs (`v2026.11.07-rc3`): **T10, T20, T21, T23, T30, T31, T40, T41**; T32 (PRJ007 module since 2026-11-24, QEMU for the rest) and T33 (T33L module on the bench, no light box; device API tests up to 2026-11-22: 255 of 258 streamer functions work, mirror / flip and day / night ✅) are Release 1 gate SoCs since 2026-11-25 (no OpenIMP release yet; counts of 2026-11-27 over all 10 SoCs: ✅ 283, ✅+ 81, 🔧 39, 📋 13, ? 1, — 43). T30 has a lab camera (T30X) since 2026-11-03; its column follows the device runs of that camera. Totals of the 46 x 8 gate cells on 2026-11-22: ✅ 256, ✅+ 73, 🔧 2, 📋 3 (all T30), ? 1, — 33 (including the 8 cells of row 46, vendor PC tuning tool, not provided).
 
 | Symbol | Meaning |
 |---|---|

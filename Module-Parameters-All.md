@@ -1,6 +1,6 @@
 # Module parameters: complete list (generated)
 
-Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts of open-tx-isp `next` (2026-11-22, `driver/<soc>/`); the curated explanation of the parameters that matter is on [Module Parameters](Module-Parameters). **Default** is the initial value of the variable in the source (the declaration just above the `module_param`); a few parameters are overwritten at load time by SoC code, and callback parameters (`module_param_cb`) show "see source". **Perm** is the sysfs permission (`0` = not in sysfs, `0444` read-only, `0644` writable at run time under `/sys/module/<module>/parameters/`). Parameters marked **bring-up** exist only in a build with the SoC's `TX_ISP_<SOC>_BRINGUP_PARAMS=y` switch (not in firmware images; they are listed by name at the end of each SoC section). T10 is built from the T20 sources. Read-only counters and telemetry (`*_now`, `*_last_*`, `*_hits`, ...) are included. A 3.10 kernel refuses to load a module given an unknown parameter, so only pass names that this list shows for the SoC.
+Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts of open-tx-isp `next` (2026-11-27, `driver/<soc>/`); the curated explanation of the parameters that matter is on [Module Parameters](Module-Parameters). **Default** is the initial value of the variable in the source (the declaration just above the `module_param`); a few parameters are overwritten at load time by SoC code, and callback parameters (`module_param_cb`) show "see source". **Perm** is the sysfs permission (`0` = not in sysfs, `0444` read-only, `0644` writable at run time under `/sys/module/<module>/parameters/`). Parameters marked **bring-up** exist only in a build with the SoC's `TX_ISP_<SOC>_BRINGUP_PARAMS=y` switch (not in firmware images; they are listed by name at the end of each SoC section). T10 is built from the T20 sources. Read-only counters and telemetry (`*_now`, `*_last_*`, `*_hits`, ...) are included. A 3.10 kernel refuses to load a module given an unknown parameter, so only pass names that this list shows for the SoC.
 
 
 ## T10 / T20 (one driver source tree)
@@ -96,7 +96,7 @@ Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts
 
 ## T23
 
-96 parameters in a default build, 109 more in a bring-up build.
+99 parameters in a default build, 109 more in a bring-up build.
 
 | Parameter | Type | Perm | Default | Description |
 |---|---|---|---|---|
@@ -128,8 +128,11 @@ Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts
 | `isp_day_night_switch_drop_frame_num` | int | 0 (not in sysfs) | 0 | isp day night switch drop frame number |
 | `isp_memopt` | int | 0444 | 0 | isp memory optimize |
 | `isp_osd` | bool | 0644 | 1 | write ISP OSD pictures into the MSCA per frame (1, default) or only store them (0) |
+| `ivdc_bits_lost` | uint | 0444 | 0 | channel 0 IVDC addresses about to reach a non-direct MSCA, re-inited first (read only, #800) |
 | `ivdc_frames` | uint | 0444 | 0 | channel 0 frames completed at the ISP frame start in direct mode (read only) |
+| `ivdc_fs_fixes` | uint | 0444 | 0 | frame starts with channel 0 on and no IVDC direct bits, restored by the ISR (read only, #800) |
 | `ivdc_mem_line` | int | 0444 | 0 | ivdc mem line |
+| `ivdc_reinits` | uint | 0444 | 0 | IVDC direct-mode re-inits after a core start (read only, #800) |
 | `ivdc_threshold_line` | int | 0444 | 0 | ivdc threshold line |
 | `mask_commits` | uint | 0444 | 0 |  |
 | `mdns_ref_hold` | callback | 0644 | see source (callback) | MDNS reference weight hold bitmask, default 0 = driver computed: 1 luma/chroma ref weight max (0x799c/0x7a6c), 2 fake/mv weight max, 4 r_max/r_min max |
@@ -219,7 +222,7 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 | `ispw` | int | 0 (not in sysfs) | 0 | The width of isp's output |
 | `print_level` | int | 0 (not in sysfs) | 1 | isp print level |
 | `simple_3a` | bool | 0 (not in sysfs) | 1 | use the calibration-driven recovery AE/AWB path |
-| `simple_awb` | bool | 0644 | 1 | enable calibration-driven recovery AWB updates |
+| `simple_awb` | bool | 0444 | 0 | 1 = compact recovery AWB instead of the vendor AWB graph (default 0) |
 
 ## T31
 
@@ -277,7 +280,7 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 
 ## T32
 
-39 parameters in a default build, 0 more in a bring-up build.
+40 parameters in a default build, 0 more in a bring-up build.
 
 | Parameter | Type | Perm | Default | Description |
 |---|---|---|---|---|
@@ -317,6 +320,7 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 | `t32_ported_paths` | uint | 0644 | 1 | 1 (default): every wired per-frame block on its ported path; 0: all on the old path; else bit mask, bit 1+n = block n (0 dmsc, 1 ysp, 2 cdns, 3 ydns, 4 sdns, 5 mdns, 6 dpc, 7 gi... |
 | `t32_trace` | int | 0644 | 1 | log every ioctl (S1 bring-up) |
 | `t33_calgo_wait_ms` | uint | 0644 | 500 | T33 custom AE / AWB library: longest wait of a get for the next statistics frame (ms) |
+| `t33_defog_pf` | bool | 0644 | 1 | T33 per-frame defog (irq 10 / event 3 / irq 47 as the vendor, openimp #878); 0 = init only |
 | `tisp_tgain` | uint | 0644 | 0x10000 | total gain handed to the per-frame refresh until the vendor AE runs (default 0x10000) |
 | `vic_irq` | int | 0444 | 8 + T32_IRQ_VIC | Linux IRQ of the VIC (INTC 30) |
 | `zeratul_open` | int | 0444 | see source | zeratul open (accepted, unused) |

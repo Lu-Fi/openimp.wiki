@@ -8,6 +8,7 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 
 ## Contents
 
+- [2026-11-27: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-11-27-after-rc3-openimp-and-open-tx-isp-next-not-released)
 - [2026-11-22: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-11-22-after-rc3-openimp-and-open-tx-isp-next-not-released)
 - [2026-11-21: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-11-21-after-rc3-openimp-and-open-tx-isp-next-not-released)
 - [2026-11-17: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-11-17-after-rc3-openimp-and-open-tx-isp-next-not-released)
@@ -36,6 +37,25 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 - Dated log of the campaign, newest first (2026-10-10 back to 2026-09-30)
 
 Status words such as "in branch, not yet in an aggregate" in the dated log are historic and describe the moment of writing. What RC1 contains is defined by the RC1 section below and its "Next" list.
+
+## 2026-11-27: after RC3 (OpenIMP and open-tx-isp `next`, not released)
+
+Issue numbers refer to https://github.com/Lu-Fi/openimp/issues (open-tx-isp issues are named). Covers the merges of 2026-11-23 to 2026-11-27 (the wiki pages were last refreshed on 2026-11-22); the full per-day text is in the repository files `CHANGELOG.md` of both projects.
+
+- **Release gates and light box:** T32 and T33 joined the Release 1 gate on 2026-11-25 (T32 PRJ007 module, T33L module). Light-box gate runs are GATE PASS (open stack vendor-equal or better, 0 worse) for T21 (2026-11-23/24), T10 (2026-11-24/26, 5000 K and 3000 K) and T20 (2026-11-26/27, 5000 K and 3000 K; #230). The T20 rows that first failed (#944 AE highlight knee, #945 white-balance settle, #946 AE response, #947 sharpness) came from the AE working point and a test-state fault (module reloaded on a camera that had streamed); fixed in OpenIMP and in the runner (fresh-boot guard).
+- **T10/T20 capture, encode and push model (#896, #916-#918, #922, #934, #940, #956):** capture worker waits in `LISTEN_BUF`, one encode thread per channel, frame given back in a release thread, GetFrame with a frame depth gets every frame next to a full-rate encoder; since 2026-11-27 no `malloc` in the capture / encode / release path (late DQBUF under a CPU burst), and `DisableChn` ends the `LISTEN_BUF` wait like the vendor (`pthread_cancel` of the capture thread). EncoderExit waits for kicks in flight (#920).
+- **T10/T20 JPEG (#939, #954):** the Helix JPEG picture is encoded in one VPU job like the vendor (stripe fallback when the previous picture of that size used more than a third of the stream buffer), the capture frame is lent again; snapshot requests take 42-78 ms instead of 168-181 ms and leave no gap train. Beyond the vendor as a guard, see [Beyond the Vendor](Beyond-the-Vendor). `OPENIMP_HELIX_JPEG_ONE_JOB` / `OPENIMP_HELIX_JPEG_SRC_COPY` switch it ([Environment Variables](Environment-Variables)).
+- **ISP flips (#944, #948):** `SetISPHflip` / `Vflip` / `HVflip` follow the vendor Temper guard and the 120 ms wait on T10/T20/T21/T30.
+- **T31 (#942):** `SetMaxStreamCnt(N)` holds N distinct streams like the vendor count (default 2); the vendor hands the same stream out N times and aborts on the second release, OpenIMP gives distinct pictures (Beyond the Vendor). FrameSource keeps capturing when the encoder stops reading (#908, also T21 and T23 #905).
+- **T21/T23/T30/T31 FrameSource (#932):** GetFrame with a frame depth and a bound encoder both get every frame (vendor frame-depth list).
+- **T20/T21/T23/T30 Helix (#958, #799, #767):** command word 0x4010c carries the soc_vpu channel_id like the vendor SliceInit; T23 0x5004c follows the picture size.
+- **T23 (open-tx-isp):** IVDC direct mode fixes (#800 core start, #910 irq, #914 ring after free), read-only `/proc/jz/isp/isp-ivdc` with the vendor IVDC counters (#4), frame-drop counter wrap (#5), placeholder writes of ccm / csccr / msca init (#6); #7 closed without a change (vendor ISR counts every set bit exactly like the port). Flip controls give one picture orientation when HV_FLIP and HFLIP/VFLIP are mixed (#829, beyond the vendor); Helix EMC scratch and reference ring in the vendor sizes (#774).
+- **T32 PRJ007 module (open stack since 2026-11-24, device API test #99, 258 of 258 streamer functions):** ISP core runs (#850), register lists, defog, night mode grey, AE histogram, VIC error recovery (#897, #915), sensor flip ABI (#898), restart after `kill -9` (#830); rate control proven against vendor 2.2.0 (#295, #906); SetMaxStreamCnt before CreateChn, PollingStream / FlushStream codes, SetChnAttr on a running channel (#936-#938), EnableChn on an enabled channel returns 0x80010040 (#960, T32 and T33). gc4653 sensor port follows the vendor stream-on/off lists, vts-8 limits and analog again table (#923, #924; merged, device proof pending).
+- **T33 (T33L module):** H.265 stand-alone encoder items (MotionQuality #784, IDR QP #912), PollingStream / FlushStream codes (#957), `IMP_ISP_Set/GetFrameDropOnce` plus the module ioctls on T32 and T33 (#929), stream-on register-list wait like SDK 2.1.0 (#927), cv2005 vendor-ko again table order (#925), online-LDC reset on the last close for T32 / T33 (#926); device proof of the last three pending.
+- **open-tx-isp low findings (#919):** T23 IVDC probe error path and rmmod, T32/T33 rmmod waits one frame before freeing the DMA buffers.
+- **apitest and API cells:** new `carrier` case (the vendor reference-app usage patterns, #931, QEMU, vendor libraries as reference), SU_Key_EnableEvent / SU_Base_Suspend / SU_Base_Shutdown device cells (#99). Host tests of the push model made load-independent (#959).
+- **Kernel 4.4.94 (thingino aperto, Lu-Fi fork):** the sdhci-ingenic clock leak that ended in an OOM reset after about 4 h on a T41 camera without SD card is fixed (#950, slab flat after the fix; T32 #953, compile-checked); T41 reset-surviving last-panic record (#952, off by default, device proof pending). See [Troubleshooting](Troubleshooting).
+- **Also in this period:** T30 vendor AWB graph by default (#840) and vendor AE with `simple_3a=0` (#620), T21 lowered `max_again` cap and `SetAeComp` on the AE target (#827, #775, beyond the vendor), kernel 3.10 IPU holds the AHB1 gate during an op (#875, beyond the vendor), T32 keeps two IVS groups (#883, documented extension), multi-process server answers a failed `YuvInit` "failed" (#782, beyond the vendor), T10 AEC locks at every start (#640).
 
 ## 2026-11-22: after RC3 (OpenIMP and open-tx-isp `next`, not released)
 

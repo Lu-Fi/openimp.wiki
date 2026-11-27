@@ -25,7 +25,7 @@ codes of that SDK generation instead (for example 0x80020001 for a bad group, 0x
 0x80020008 for a region that does not exist, 0x80020010 for a NULL pointer). Test for "not 0", not for -1, in code
 that runs on both families. The `_ISP` calls always return -1.
 
-Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-22. Part of the [API reference](API-Reference).
+Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-27. Part of the [API reference](API-Reference).
 
 ## Contents
 

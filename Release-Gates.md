@@ -10,7 +10,7 @@ Where to look:
 
 ## Gate SoCs
 
-T10, T20, T21, T23, T30, T31, T40, T41. T32 and T33 are not part of RC3 or Release 1. T30 joined the gate on 2026-11-03 (a T30X lab camera exists now; every T30 cell must be verified on the device).
+T10, T20, T21, T23, T30, T31, T40, T41 for RC3. T32 and T33 joined the Release 1 gate on 2026-11-25 (user decision; both run the open stack on hardware, T32 PRJ007 module and T33L module; light box and 72 h are open for them). T30 joined the gate on 2026-11-03 (a T30X lab camera exists now; every T30 cell must be verified on the device).
 
 ## RC3
 
@@ -30,6 +30,17 @@ State of `next` on 2026-11-07 (unchanged on 2026-11-14): **the RC3 gate is GREEN
 | T41 | 253/253 | 0 |
 
 **RC3 is tagged and released: `v2026.11.07-rc3` (2026-11-07)**, same tag in OpenIMP and open-tx-isp; release note [docs/releases/RC3.md](https://github.com/Lu-Fi/openimp/blob/next/docs/releases/RC3.md), [GitHub release](https://github.com/Lu-Fi/openimp/releases/tag/v2026.11.07-rc3). Release 1 counts 14 days from the image built from the RC3 tag. Some cells count as working at the evidence level "API round trip" (for example `DMIC_*` on T31, T40 and T41) or as a matched vendor no-op; the matrix shows which. The ISP bypass is one of the matched cases: on T21, T23 and T31 `SetISPBypass(ENABLE)` (full ISP, the streamer's start-up call) is a no-op returning 0 and `DISABLE` (the real bypass) is refused with -1 like the vendor T21 library (issues 119 and 126); on T10 and T20 the mode goes to the driver like the vendor library (camera-proven); on T41 Set 0 works and Set 1 is refused with -1 (issue 125). A working real bypass on T21, T23 and T31 is issue 129: a vendor reference from a T31L camera shows it works there (raw frames bypass the ISP core when `DISABLE` precedes the channel setup), the bypass graph is an optional, large, long-term item without a consumer. State 2026-11-02: #65 and #76 (AE / AWB algorithm callbacks on T40 and T41) are closed.
+
+## Light-box gate state (2026-11-27)
+
+Per gate SoC one published light-box report where the open stack is vendor-equal or better with no open-only fail rows (`lightbox_runs` in `docs/status/release.yaml`):
+
+| SoC | Report | Result |
+|---|---|---|
+| T10 | 2026-11-24..26, 5000 K + 3000 K | GATE PASS (3000 K: one row accepted by the user, #230) |
+| T20 | 2026-11-26/27, 5000 K + 3000 K | GATE PASS (5000 K: 9 better incl. 1 beyond the vendor, 146 equal, 0 worse; 3000 K: 8 better, 144 equal, 0 worse) |
+| T21 | 2026-11-23/24, 5000 K + 3000 K | GATE PASS |
+| T23, T30, T31, T40, T41, T32, T33 | none yet | open |
 
 ## Board statuses
 

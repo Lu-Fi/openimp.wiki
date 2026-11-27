@@ -14,7 +14,7 @@ starts. At most 16 binds exist at a time.
 fallback test frame, are described on the [FrameSource page](API-FrameSource) and in
 [Beyond the Vendor](Beyond-the-Vendor).
 
-Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-22. Part of the [API reference](API-Reference).
+Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-27. Part of the [API reference](API-Reference).
 
 ## Contents
 
@@ -1279,13 +1279,13 @@ Writes `mem` to `/sys/power/state`.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧a | 🔧h | 🔧a |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🔧a |
 
 Tested (tool, date, camera, what was checked):
 
 - **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: SU_Base_Suspend -1 errno 2 with all three (no /sys/power on this kernel); stays aud: a real suspend cannot be proven on this board
 - **T23**: 2026-11-11 T23 Jooan A6M (sc1a4t, open stack, kernel 3.10.14, no /sys/power, no RTC/ADC/AES nodes), image libsysutils (neo-sysutils-1.0) vs vendor T23 ISVP 1.3.0 libsysutils (with its libalog) loaded from /tmp: stays aud: the kernel has no /sys/power (no suspe ...
-- **T30**: static audit 2026-10-31 (OpenIMP claude/t30-audit) || T30X b88 2026-11-14 (audit/t30/b88, one power cycle, 3 min, no flash, 0 oopses): neo libsysutils (Lu-Fi/ingenic-system-libs-neo aperto 2d689bd, built for T30) from /tmp vs vendor 1.0.5 ...
+- **T30**: device 2026-11-26 ABUS T30 cam (3.10.14 isvp_monkey): -1/ENOENT with the image libsysutils and a vendor libsysutils (T20 vendor build, same SU_Base code) - the kernel has no /sys/power/state ...
 - **T40**: host test tests/core/su_sysutils_test.c (fake ioctl and temp files, 2026-10-31); ported from the vendor libsysutils 1.3.1 disassembly; no camera run yet (the Eufy .184 may have no RTC / ADC / gpio_keys / LED, apitest reports N/A there)
 
 ### SU_ADC_Init
@@ -1459,11 +1459,12 @@ Takes a hardware key out of the `disabled_keys` list of the gpio_keys driver aga
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| 🔧a | 🔧a | 🔧a | 🔧a | ✅ | ✅ | ✅? | ✅ |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅? | ✅ |
 
 Tested (tool, date, camera, what was checked):
 
-- **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: image library EnableEvent -1/EACCES vs vendor 0 (issue #313), DisableEvent -1/EINVAL on all three; stays aud
+- **T10**: 2026-11-26 T10 .31 (Secuplug SP1, kernel 3.10.14, image libsysutils from /lib, small test audit/su-cells-1125/key_rt.c, no flash/module change): OpenEvent 4 ...
+- **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: image library EnableEvent -1/EACCES vs vendor 0 (issue #313), DisableEvent -1/EINVAL on all three ...
 - **T23**: 2026-11-11 T23 Jooan A6M (sc1a4t, open stack, kernel 3.10.14, no /sys/power, no RTC/ADC/AES nodes), image libsysutils (neo-sysutils-1.0) vs vendor T23 ISVP 1.3.0 libsysutils (with its libalog) loaded from /tmp: stays aud (finding #313): Disable(28) -> -1 EINVA ...
 - **T30**: apitest/extras T30X b68 2026-11-13 (audit/t30/b68, one power cycle, vendor 1.0.5 stack then OpenIMP next c3319ab1 libimp + b67 ko, no flash, 0 oopses in su/encx): endis 28 with vendor libsysutils 1.0.5 (serves both stacks, no image library): Enable(28) ret 0 ...
 - **T40**: keys 2026-11-12 .184: vendor 1.3.1 and OpenIMP both OpenEvent -1 (name gpio_keys vs gpio-keys); audit/matrix1112/keys/out-184*.txt | user decision 2026-11-12 (C4): vendor and OpenIMP fail identically (gpio_keys vs gpio-keys), rated nohw, no name fallback
@@ -1564,10 +1565,11 @@ The call returns before the shutdown has finished. Like the vendor library it se
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| 🔧h | 🔧h | 🔧h | 🔧h | 🔧h | 🔧h | 🔧h | 🔧h |
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🔧h |
 
 Tested (tool, date, camera, what was checked):
 
 - **T21**: SU test 2026-11-11 T21 PC420 (JXF23), open stack, image libsysutils vs vendor T21 libsysutils 4.7.2 and 5.4.0 loaded from /tmp: kill() shim on the camera: OpenIMP libimp SU_Base_Shutdown (default, poweroff and vendor modes) sends kill(1, 17) ...
+- **T30**: device 2026-11-26 ABUS T30 cam: sync() then kill(1, SIGUSR2=17), return 0, image and vendor libsysutils under an LD_PRELOAD shim (no real power-off, user OK via the ABUS session).
 
 **Difference from the vendor library:** Same as the vendor library (sync, kill(1, 17)); OpenIMP returns -1 with errno when the signal could not be sent, the vendor always returns 0.

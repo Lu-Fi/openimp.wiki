@@ -99,6 +99,8 @@ Behaviour switches (RC2/RC3 work, `next`):
 | `OPENIMP_T41_FIXQP_LDA` | `0` uses the integer lambda table instead of the vendor dynamic lambda under FixQP | on | debug-only |
 | `OPENIMP_T41_FIXQP_HWRC` | `1` keeps the hardware rate control under FixQP | off | debug-only |
 | `OPENIMP_HELIX_JPEG_BUSY_WAIT_MS` | Helix JPEG (T20/T21/T30): how long a JPEG that may be replaced by the last picture waits for the VPU before it is skipped (0 = never wait); used to force the path of `OpenIMP_Encoder_StreamIsReused` | 200 | debug-only |
+| `OPENIMP_HELIX_JPEG_ONE_JOB` | Helix JPEG: `1` = one VPU job per picture like the vendor while the last picture of the same size and tables used at most 1/3 of the stream buffer, else the worst-case stripes; `0` = always stripes. Default 1 on T10/T20, 0 on T21/T30. |
+| `OPENIMP_HELIX_JPEG_SRC_COPY` | T10/T20 Helix JPEG: `1` = copy the source frame and give the capture frame back at once (interim flow of #939); default 0 = lend the frame for a one-job picture. |
 | `OPENIMP_T30_START_QP` | T30 H.264 first-IDR QP: unset/`auto` = from bits per pixel (map fitted on the SC4236), `10`..`51` fixed, `vendor` = 26 (#216) | auto | user-facing |
 | `OPENIMP_T30_BLACK_START` | T30 H.264: black pictures until the open AE settled (at most 8 pictures / 0.5 s), then a live IDR with a fresh controller; `0` = live from picture 0 | on | user-facing |
 | `OPENIMP_T30_START_FLOOR` | T30 H.264: the controller's min QP is the start QP for the first GOP after a controller start; `0` off | on | user-facing |
