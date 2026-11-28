@@ -13,7 +13,7 @@ are `FIXQP`, `CBR`, `VBR`, `CAPPED_VBR` and `CAPPED_QUALITY` (some SoCs also `SM
 library (closed-loop capped modes, HEVC on T31, telemetry) is collected in [Beyond the Vendor](Beyond-the-Vendor).
 Calls whose status is `·` on a SoC do not exist in that SoC's vendor library.
 
-Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-27. Part of the [API reference](API-Reference).
+Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-28. Part of the [API reference](API-Reference).
 
 ## Contents
 

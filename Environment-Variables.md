@@ -17,6 +17,7 @@ Class: **user-facing** means safe to set in production. **debug-only** means dia
 | `OPENIMP_T10_RC_SUPERFRM` | `0` restores vendor-exact T10 VBR (only inside the OEM controller) | on | user-facing |
 | `OPENIMP_T20_RC_IAWARE` | `0` vendor P budget, `1` also for VBR/SMART (inside the OEM controller) | on for CBR | user-facing |
 | `OPENIMP_T31_RC_CORE` | `legacy` restores the pre-Allegro rate-control core | allegro | user-facing |
+| `OPENIMP_ENC_FPS_MASK` | `0` uses the wall-clock timer instead of the vendor frame-count keep mask for encoder output rates below the sensor rate | 1 (mask, timer fallback where the vendor fails) | user-facing |
 | `OPENIMP_T21_EPRC` | T21: `0` restores the old GOP controller (vendor-identical eprc is the default) | on | user-facing |
 | `OPENIMP_T23_EPRC` | T23: `1` runs eprc for CBR/VBR too, `0` never; unset = eprc for SMART only | SMART only | user-facing |
 | `OPENIMP_T20_MBRC` | `1` forces the macroblock-level rate control inside the T20 OEM controller on, any other value off; unset = follows `IMP_Encoder_SetMbRC` (default on, as the vendor) | on | user-facing |

@@ -13,7 +13,7 @@ OpenIMP also offers a fallback frame (a test image delivered while the sensor st
 environment variable `OPENIMP_FALLBACK_FRAME` and the OpenIMP extension `OpenIMP_FrameSource_SetFallback`, see
 [Beyond the Vendor](Beyond-the-Vendor).
 
-Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-27. Part of the [API reference](API-Reference).
+Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-28. Part of the [API reference](API-Reference).
 
 ## Contents
 
@@ -21,7 +21,7 @@ Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-27. Part of the [
 - [Channel attributes](#channel-attributes) (2)
 - [Getting frames](#getting-frames) (9)
 - [Delay FIFO and timed frames](#delay-fifo-and-timed-frames) (4)
-- [Rotate, flip and mirror](#rotate-flip-and-mirror) (2)
+- [Rotate, flip and mirror](#rotate-flip-and-mirror) (5)
 - [Buffer memory](#buffer-memory) (2)
 - [External injection (T40 and T41)](#external-injection-t40-and-t41) (7)
 - [Other](#other) (16)
@@ -64,7 +64,7 @@ Creates a channel with the given attributes and registers it as a module that ca
 
 **Returns:** 0 on success, -1 on an invalid channel number, a NULL attribute, a width that is not a multiple of 16 (not for raw), or a channel 0 that is not of type `FS_PHY_CHANNEL`. On T31 a size above 1280x720 is refused. On T40 and T41 a channel that already exists also returns -1.
 
-The width must be a multiple of 16 unless the format is raw, and channel 0 has to be the physical channel. The structure layout differs between SoC families (T40 and T41 put an I2D block in front, T23 and newer add a frame crop), so build against the header of the SoC you target. A frame rate of `outFrmRateNum/outFrmRateDen` below the sensor rate drops frames; it never raises the rate above the sensor rate.
+The width must be a multiple of 16 unless the format is raw, and channel 0 has to be the physical channel. The structure layout differs between SoC families (T40 and T41 put an I2D block in front, T23 and newer add a frame crop), so build against the header of the SoC you target. A frame rate of `outFrmRateNum/outFrmRateDen` below the sensor rate drops frames; it never raises the rate above the sensor rate. T32 and T33 (2.x libraries) are different: the FrameSource channel passes every sensor frame on whatever its rate, and a bound encoder drops to its own rate against the sensor rate.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -722,6 +722,68 @@ Tested (tool, date, camera, what was checked):
 - **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: raptor.
+
+### IMP_FrameSource_SetChnAttr_Expand
+
+```c
+/* IMP_FrameSource_SetChnAttr_Expand: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Stores the LDC attribute of a channel (enable, priority, LUT block size, LUT file name; 140 bytes).
+
+**Parameters**
+
+- `chnNum`: Channel number.
+- `ldc_attr`: `IMPFSChnLdcAttr`.
+
+**Returns:** 0 on success, 0x80010010 for NULL, 0x80010001 for a channel number of 12 or more.
+
+Stored only: the vendor `EnableChn` turns an enabled attribute into an offline LDC job and the frame thread submits it per frame; OpenIMP does not port that data path yet (matrix cell cache).
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_FrameSource_GetChnAttr_Expand
+
+```c
+/* IMP_FrameSource_GetChnAttr_Expand: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Reads the LDC attribute of a channel back (see `SetChnAttr_Expand`).
+
+**Returns:** 0 on success, 0x80010010 for NULL, 0x80010001 for a channel number of 12 or more.
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_FrameSource_UpdateChnLut
+
+```c
+/* IMP_FrameSource_UpdateChnLut: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Replaces the LUT file name of the LDC attribute of a channel and passes it to `ISP_LDC_OfflineUpdateLutToJob`.
+
+**Parameters**
+
+- `chnNum`: Channel number.
+- `lut_name`: Absolute path of the LUT table (128 bytes).
+
+**Returns:** 0 on success (the result of the job update is ignored, as the vendor), 0x80010001 for a channel number of 12 or more, 0x80010010 for NULL.
+
+Without the LDC job of the data path (see `SetChnAttr_Expand`) the job handle is 0 and the update only stores the name.
+
+**SoC:** T32
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
 
 ## Buffer memory
 

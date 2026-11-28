@@ -22,7 +22,7 @@ On errors the calls return -1 and set `errno`.
 OpenIMP also offers `OpenIMP_IVS_Move*Ex` functions (a richer motion result with objects and a runtime
 configuration), see [Beyond the Vendor](Beyond-the-Vendor).
 
-Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-27. Part of the [API reference](API-Reference).
+Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-28. Part of the [API reference](API-Reference).
 
 ## Contents
 

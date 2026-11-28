@@ -20,7 +20,7 @@ to the value; check the vendor header of the SoC you build for. On T10 to T31 a 
 return their own negative codes for some failures (for example -4 for a video input number that is out of range).
 On T10 to T31 every `Tuning` call made outside the `EnableTuning` / `DisableTuning` window returns -1.
 
-Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-27. Part of the [API reference](API-Reference).
+Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-28. Part of the [API reference](API-Reference).
 
 ## Contents
 
@@ -35,7 +35,7 @@ Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-27. Part of the [
 - [Autofocus statistics](#autofocus-statistics) (7)
 - [Statistics and reading the ISP state](#statistics-and-reading-the-isp-state) (17)
 - [OSD, masks and drawing](#osd-masks-and-drawing) (16)
-- [Lens correction, bypass and raw](#lens-correction-bypass-and-raw) (26)
+- [Lens correction, bypass and raw](#lens-correction-bypass-and-raw) (27)
 - [Board hooks and internals](#board-hooks-and-internals) (35)
 
 Status symbols are those of the [feature matrix](https://lu-fi.github.io/openimp/feature-matrix.html) (API coverage tables):
@@ -5514,6 +5514,24 @@ Creates an offline LDC job (function, input size, LUT block size, LUT source).
 The job protocol behind an open node is not implemented yet (0xfffff001); with the open module the node never exists.
 
 **SoC:** T32, T33
+
+| T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
+|---|---|---|---|---|---|---|---|
+| · | · | · | · | · | · | · | · |
+
+### IMP_ISP_LDC_OfflineCreateJobExt
+
+```c
+/* IMP_ISP_LDC_OfflineCreateJobExt: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+```
+
+Creates an offline LDC job with separate source and destination sizes (full-featured variant of `OfflineCreateJob`).
+
+**Returns:** 0xfffff008 when the node is not open, otherwise 0xffffffff.
+
+Not supported on T32 (the vendor 2.2.0 library logs and answers 0xffffffff on the T32 device kind, header: not supported on T32V); OpenIMP does the same. Not exported by the T33 build.
+
+**SoC:** T32
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|

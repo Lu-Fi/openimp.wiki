@@ -4,8 +4,8 @@ Reference of the public OpenIMP API for people who build streamers and tools on 
 
 | Module | Entries | Described |
 |---|---|---|
-| [ISP (including ISP tuning)](API-ISP) | 236 | 236 |
-| [FrameSource](API-FrameSource) | 46 | 46 |
+| [ISP (including ISP tuning)](API-ISP) | 237 | 237 |
+| [FrameSource](API-FrameSource) | 49 | 49 |
 | [Encoder](API-Encoder) | 125 | 125 |
 | [OSD](API-OSD) | 33 | 33 |
 | [IVS](API-IVS) | 17 | 17 |
