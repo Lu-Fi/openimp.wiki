@@ -5,7 +5,7 @@
 | Codename | What | Status |
 |---|---|---|
 | `oimp_ae_plus` | AE speed switch (`ae_speed`) | merged; T31 default 1, others 0 |
-| `oimp_awb_plus` | AWB set (T31) | in progress, not merged; default off |
+| `oimp_awb_plus` | AWB study switches (T31; T21, T23, T10, T20, T30) | merged into `next` 2026-12-03, default off; box results pending |
 
 ## oimp_ae_plus
 
@@ -13,6 +13,15 @@ The AE speed switch, module parameter `ae_speed` (+ `ae_speed_dn/_dnk/_min/_boos
 
 ## oimp_awb_plus
 
-The AWB set of the T31 tuning (#1133, #1136). **In progress, not merged into `next` yet**; host prototypes and a replay tool exist, light-box results are pending, default off (vendor AWB). The parameters are listed here once they are on `next`.
+The AWB study switches (#1133). **Merged into open-tx-isp `next` on 2026-12-03 (e506ce692), every switch default 0 = vendor AWB**, switchable at runtime via `/sys/module/<module>/parameters/`. Light-box results (T31, per mode vs the vendor) are pending.
+
+| Parameter | SoC | Default | Values |
+|---|---|---|---|
+| `awb_gw_fallback` | T31 | 0 | On a failed colour-temperature detection: 0 = vendor static point, 1 = gray world, 2 = hold the last good point, 3 = gray world then hold |
+| `awb_ev_blend` | T31, T21, T23 | 0 | 0 = vendor hard switch at the EV thresholds; 1 = CT tables / CT prior blended over the EV like the T23 vendor (T23: zone-weight mesh blend only) |
+| `awb_sat_weight` | T31, T21, T23 | 0 | 0 = vendor; 1 = saturated zones weighed down (min/max), 2 = min/mean |
+| `awb_hold_last` | T10, T20, T30 | 0 | 0 = vendor calibrated fallback point when no zone has weight; 1 = hold the last good point |
+
+Read-only T31 counters: `awb_gwfb_detect_fail`, `awb_gwfb_used`, `awb_gwfb_gw_fail`, `awb_gwfb_shifted`, `awb_gwfb_held`. Any non-zero default needs the user's OK.
 
 See also: [Beyond the Vendor](Beyond-the-Vendor), [Module Parameters](Module-Parameters).
