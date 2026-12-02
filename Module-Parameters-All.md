@@ -586,7 +586,7 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 | `t40_quality_profile` | uint | 0644 | 1 |  |
 | `t40_quality_top40_override` | uint | 0644 | 0 |  |
 | `t40_release_reset_count` | uint | 0444 | 0 |  |
-| `t40_rmmod_skip_slake` | bool | 0644 | 1 |  |
+| `t40_rmmod_skip_slake` | bool | 0644 | 0 |  |
 | `t40_runtime_trace` | int | 0644 | 0 | 1 = log bring-up and progress notes (default 0: only warnings and errors) |
 | `t40_sensor_stream_off_on_stop` | bool | 0644 | 1 |  |
 | `t40_stock_host_init_mask` | uint | 0644 | 0 |  |

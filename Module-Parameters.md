@@ -125,10 +125,11 @@ Many `enable_*`, `ae_soft_*`, `awb_*`, `bcsh_*`, `ccm_*` parameters used while t
 | `t40_ev_follow` | 1 | The AE exposure value is fanned out to defog, ADR, CCM and BCSH like the OEM; 0 restores the frozen parameters (A/B). |
 | `t40_clm` | T40 | 1 | CLM colour LUT (TOP bit 16) from the bank flag with the vendor colour-temperature follow-up; 0 = CLM bypassed. |
 | `t40_force_bypass`, `t40_force_active` | T40 | 0x20000, 0x6020 (0644) | Bit masks over the TOP word: force a unit off (bypass bits forced set, default bit 17 = YSP, which stays off while it is unsafe; bits 14 / 18 = YDNS / SDNS) / on (default bits 5, 13 and 14) against the tuning bank flag; 0 = follow the bin. Since 2026-11-04 CDNS follows the bank flag like the vendor (no `enable_cdns` opt-in needed); bit 19 of these two overrides it. |
+| `ae_speed` | T21, T23, T31, T40, T41 (runtime, sysfs) | 0; **T31: 1** since 2026-12-02 (#1104) | Faster AE fall after a brightness rise (beyond the vendor, documented in Beyond-the-Vendor): 0 = bin values, 1 = T40-equal fall step set (T31 light-box run: fall 1.04 s vs vendor 3.34 s, 0 % overshoot), 2 = fast (on T31 without the rise flash, #1126), 3 = custom `ae_speed_dn/_dnk/_min/_boost/_hist`. |
 | `t40_adr_ev_shift` | 0 | Scales the EV fed to the ADR chain (diagnosis only). |
 | `t40_c2_flip` | 0 | Sensor flip through the sensor register profile; off like the vendor, which ignores the sensor flip on the sc830ai. |
 | `t40_csc_unsafe` | 0 | 1 re-enables the lifted 92-byte CSC path that overran a stack slot (do not use). |
-| `t40_rmmod_skip_slake` | 1 | Skips the slake step on unload. |
+| `t40_rmmod_skip_slake` | 0 (since #1128, 2026-12-02) | 0 = the stock slake runs on unload; 1 skips it (old behaviour). |
 | `t40_c2_state` | read-only | State of the CCM/CSC/gamma/flip section. |
 
 ## Added or changed after RC1 (verified against the driver sources of `next`)

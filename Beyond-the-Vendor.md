@@ -187,6 +187,7 @@ T21/T23: reference frames shared between streams, about 1.5 MB less video memory
 
 ## Robustness
 
+- Driver (2026-12-02): T31 `ae_speed` defaults to 1 (AE fall 1.04 s vs vendor 3.34 s in the light-box run; `ae_speed=2` without the rise flash), T40 `/proc/jz/isp/isp-fs` shows the open frame ring (display only). Details: open-tx-isp wiki, Beyond-the-Vendor.
 - T40 reload and restart (evening 2026-10-24): 10 reloads, 10 `kill -9` + reload and 10 streamer restarts in one boot, 0 oops, memory flat (the vendor T40 module oopses on rmmod); a streamer killed while streaming no longer leaves the video path busy; tuning calls that used to oops the open T40 module (`SetModuleControl`, `SetMask`, `SetScalerLv`, CCM/CSC) return a result.
 - T31 front crop: a window that would enlarge more than 2.0x per axis returns `-EINVAL` instead of hanging the multi-scaler (2.0x is accepted by default).
 - T41 rate control: after a sudden light step OpenIMP recovers in about a second, the vendor holds the maximum QP for about 2.5 s; the remaining RC parameters equal the vendor library.

@@ -39,6 +39,17 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 
 Status words such as "in branch, not yet in an aggregate" in the dated log are historic and describe the moment of writing. What RC1 contains is defined by the RC1 section below and its "Next" list.
 
+## 2026-12-02: after RC3 (OpenIMP `next`, not released)
+
+Condensed from the repository CHANGELOG.md of 2026-12-02 (2026-11-29 to 2026-12-02).
+
+- T32: FrameSource Get/SetChnAttr_Expand and UpdateChnLut proven on the PRJ007 module (apitest A/B against vendor 2.2.0, 37 case lines equal, #99); offline LDC parameter files and blocks the engine can never finish are refused before they reach the driver (#978, beyond vendor); ExternInject works with the open module (#979, beyond vendor); device-proof helpers in `tools/t32/t32_trace_sample.c`.
+- T32 / T33: `SetH264Vui` / `SetH265Vui` write the next IDR's SPS like the vendor (#1105).
+- Encoder: a 1080p snapshot no longer costs the other channel frames on T21 / T20 / T30 (#1072); FIFO hand-over of the encoder core lock (#1064, #1072, beyond vendor); T41 H.265 command words 28 and 33 like the vendor (#604).
+- T32 / T33 audio: `IMP_AI_SetChnParam` checks and the reference ring like the vendor (#931).
+- Driver side (details in the open-tx-isp wiki): T31 `ae_speed` default 1, T40 `isp-fs` ring counters, T40 `t40_rmmod_skip_slake` default 0, T10/T20 ISR hardening (#1090, #1091, #1098), many lift fixes (#1103 to #1132). See Beyond-the-Vendor 6.26.
+- Release 1 light-box gate for the T23 (sc2336p) passes at 5000 K and 3000 K (better 7 / equal 134 / worse 0).
+
 ## 2026-11-28: after RC3 (OpenIMP `next`, not released)
 
 Condensed from the repository CHANGELOG.md of 2026-11-28.
