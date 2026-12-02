@@ -43,6 +43,7 @@ This section is the state at RC1 and is kept for history; everything in it is su
 - [Module Parameters: complete list](Module-Parameters-All) - every parameter of every SoC with type, permission and default (generated)
 - [Environment Variables](Environment-Variables) - OPENIMP_* switches
 - [Beyond the Vendor](Beyond-the-Vendor) - extra features and how applications use them
+- [OIMP Plus](OIMP-Plus) - codename of the beyond-vendor 3A switches (`oimp_ae_plus`, `oimp_awb_plus`)
 - [API Reference](API-Reference) - every ISP, FrameSource, Encoder, OSD, IVS, Audio, DMIC and System function explained, with per-SoC status ([ISP](API-ISP), [FrameSource](API-FrameSource), [Encoder](API-Encoder), [OSD](API-OSD), [IVS](API-IVS), [Audio](API-Audio), [DMIC](API-DMIC), [System](API-System))
 - [Memory](Memory) - rmem, ispmem, MMAP pool, shortfall log lines
 - [Troubleshooting](Troubleshooting) - log lines and their meaning

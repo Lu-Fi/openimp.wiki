@@ -11,6 +11,7 @@
 * [Module Parameters: complete list](Module-Parameters-All)
 * [Environment Variables](Environment-Variables)
 * [Beyond the Vendor](Beyond-the-Vendor)
+* [OIMP Plus](OIMP-Plus)
 * [API reference](API-Reference)
 * [Memory](Memory)
 * [Troubleshooting](Troubleshooting)

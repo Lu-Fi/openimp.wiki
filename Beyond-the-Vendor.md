@@ -185,6 +185,10 @@ ABI rules: every struct starts with `size` and `version`; fields are only append
 
 T21/T23: reference frames shared between streams, about 1.5 MB less video memory, on by default (`OPENIMP_REF_SHARE=0` disables). Not applicable to T10/T20/T31.
 
+## OIMP Plus
+
+Codename for the beyond-vendor 3A switches, see [OIMP Plus](OIMP-Plus): `oimp_ae_plus` = the AE speed switch, module parameter `ae_speed` (+ `ae_speed_dn/_dnk/_min/_boost/_hist` for set 3). Sets: 0 = vendor bin values, 1 = T40-equal fall step set, 2 = fast (T31: boost on the fall only, one run lowers the EV by at most half), 3 = custom. Default: **T31 = 1**, all other SoCs 0 (T21, T23, T40, T41 have it as an option; T10/T20/T30 excluded; T32/T33 not wired). T31 light-box run: AE fall after a brightness rise 1.04 s vs vendor 3.34 s, rise 5.31 s vs 6.84 s, 0 % overshoot (#1104, #1126, #1127). Back to the vendor values: `ae_speed=0` (runtime, sysfs). `oimp_awb_plus` = the AWB set of the T31 tuning (#1133, #1136). **In progress, not merged into `next` yet**; host prototypes and a replay tool exist, light-box results are pending, default off (vendor AWB). The parameters are listed here once they are on `next`.
+
 ## Robustness
 
 - Driver (2026-12-02): T31 `ae_speed` defaults to 1 (AE fall 1.04 s vs vendor 3.34 s in the light-box run; `ae_speed=2` without the rise flash), T40 `/proc/jz/isp/isp-fs` shows the open frame ring (display only). Details: open-tx-isp wiki, Beyond-the-Vendor.

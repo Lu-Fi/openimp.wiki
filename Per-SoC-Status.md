@@ -1,5 +1,7 @@
 # Per-SoC status
 
+**Update 2026-12-02, evening (docs round 24): ✅ 303, ✅+ 84, 🔧 17: T21 JPEG / MJPEG / snapshot ✅ -> ✅+ (#1072 fix B, channel 1 skips 0.40 % vs vendor 0.55 %). Codename OIMP Plus for the 3A switches, see [OIMP Plus](OIMP-Plus).**
+
 **Update 2026-12-02 (docs round 23): matrix symbols over the 46 features x 10 SoCs: ✅ 304, ✅+ 83, 🔧 17 (against the 2026-11-29 re-judge ✅ 305, ✅+ 82): T31 AE control ✅ -> ✅+ (`ae_speed` default 1, light-box run, #1104 / #1126). T32 FrameSource Expand attr / UpdateChnLut API cells -> device (#99). T40 `isp-fs` ring counters (display only), T40 `t40_rmmod_skip_slake` default 0. See the Changelog.**
 
 **Update 2026-11-28 (docs, #99): matrix symbols over the 46 features x 10 SoCs: ✅ 283, ✅+ 82, 🔧 39, 📋 11, ? 1, — 44 (against 2026-11-27: T32 row 34 libimp size 📋 -> ✅+ on the build size measurement 777 against 2089 KB, T32 row 39 kernel Helix hardening 📋 -> — (user decisions 2026-11-28), T33 row 34 ✅+). Per SoC (✅ / ✅+ / 🔧 / 📋): T10 32/10/0/0, T20 32/10/0/0, T21 25/16/1/0, T23 33/10/0/0, T30 35/5/0/3, T31 34/9/0/0, T32 12/1/20/7, T33 15/8/17/1, T40 31/8/1/0, T41 34/5/0/0. T32 API cells Encoder_Get/SetQpgMode, SetChnMapRoi and SetChnQpgAI cache -> qemu (QEMU HERA command lists equal to vendor 2.2.0, #977).**

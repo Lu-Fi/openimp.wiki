@@ -63,6 +63,11 @@ Collect first: `dmesg`, the application log (OpenIMP prints to stderr, optionall
 
 Build once with `BR2_PACKAGE_THINGINO_ISP_OPEN_VENDOR_LIBIMP=y` (open driver, vendor libimp). If the problem stays, it is in the driver; if it disappears, look at OpenIMP. The reverse test is the vendor stack image.
 
+## Low-memory boards and silent resets
+
+- **32 MB boards (T23DL class) lose the agent after hours:** the Android low-memory killer kills the biggest process with `oom_score_adj >= 800`. The firmware now keeps the agent daemons at 0 on LOWMEM boards (like the web server), only the per-request shell adapter raises itself to 800 (#1143).
+- **Silent resets on T20 / T21:** the diagnostics options record the reset reason in the reset PC (see [Reset Diagnostics](Reset-Diagnostics)); T20 (#1142) and T21 (#1083) have them since 2026-12-02. Boards with a small Linux RAM use a compact sled layout with 16-byte steps (#1145).
+
 ## Reporting a problem
 
 Open an issue at https://github.com/Lu-Fi/openimp/issues (userspace, encoder, integration) or https://github.com/Lu-Fi/open-tx-isp/issues (kernel driver, ISP, memory); when unsure, use openimp. Provide: SoC and sensor, image revisions of open-tx-isp and OpenIMP, `dmesg`, application log, stream set (resolutions, codecs), rmem/ispmem values and the rmem peak line. Do not post addresses, credentials or location names.
