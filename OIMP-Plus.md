@@ -9,7 +9,7 @@
 
 ## oimp_ae_plus
 
-The AE speed switch, module parameter `ae_speed` (+ `ae_speed_dn/_dnk/_min/_boost/_hist` for set 3). Sets: 0 = vendor bin values, 1 = T40-equal fall step set, 2 = fast (T31: boost on the fall only, one run lowers the EV by at most half), 3 = custom. Default: **T31 = 1**, all other SoCs 0 (T21, T23, T40, T41 have it as an option; T10/T20/T30 excluded; T32/T33 not wired). T31 light-box run: AE fall after a brightness rise 1.04 s vs vendor 3.34 s, rise 5.31 s vs 6.84 s, 0 % overshoot (#1104, #1126, #1127). Back to the vendor values: `ae_speed=0` (runtime, sysfs).
+The AE speed switch, module parameter `ae_speed` (+ `ae_speed_dn/_dnk/_min/_boost/_hist` for set 3). Sets: 0 = vendor bin values, 1 = T40-equal fall step set, 2 = fast (boost on the fall only, one run lowers the EV by at most half: T31, T21 and T23 (hooks in the lifted stock law), T40 (rise boost; its own law keeps the fall at >= 0.5); on T41 set 2 runs as set 1, #1157), 3 = custom (words clamped: dn <= 0x3ff, knee <= 0x200, min <= 0x100, boost <= 128, history <= 15, #1160). Default: **T31 = 1**, all other SoCs 0 (T21, T23, T40, T41 have it as an option; T10/T20/T30 excluded; T32/T33 not wired). T31 light-box run: AE fall after a brightness rise 1.04 s vs vendor 3.34 s, rise 5.31 s vs 6.84 s, 0 % overshoot (#1104, #1126, #1127). Back to the vendor values: `ae_speed=0` (runtime, sysfs). The bin values are kept per word: a partial writer (tuning tool, a day/night reload an AE run falls into) no longer turns set values into "the bin", and a full bank reload re-snapshots all words (#1160).
 
 ## oimp_awb_plus
 
@@ -26,11 +26,11 @@ The CT detection never failed in the box scene (driver counter `awb_gwfb_detect_
 
 | Parameter | SoC | Default | Values |
 |---|---|---|---|
-| `awb_gw_fallback` | T31 | 0 | On a failed colour-temperature detection: 0 = vendor static point, 1 = gray world, 2 = hold the last good point, 3 = gray world then hold |
+| `awb_gw_fallback` | T31 | 0 | On a failed colour-temperature detection: 0 = vendor static point, 1 = gray world, 2 = hold the last good point, 3 = gray world then hold. The held point is the mean of the last 4 good detections and is dropped on a bank reload (day/night switch, stream start) |
 | `awb_ev_blend` | T31, T21, T23 | 0 | 0 = vendor hard switch at the EV thresholds; 1 = CT tables / CT prior blended over the EV like the T23 vendor (T23: zone-weight mesh blend only) |
-| `awb_sat_weight` | T31, T21, T23 | 0 | 0 = vendor; 1 = saturated zones weighed down (min/max), 2 = min/mean |
-| `awb_hold_last` | T10, T20, T30 | 0 | 0 = vendor calibrated fallback point when no zone has weight; 1 = hold the last good point |
+| `awb_sat_weight` | T31, T21, T23 | 0 | 0 = vendor; 1 = saturated zones weighed down (min/max), 2 = min/mean. Review 2026-12-03: the vendor-form input (unit gains like T41 / T32) replayed on three box recordings is not better than the current one; stays 0, keep / drop decided by a colour-rich grey-dE row |
+| `awb_hold_last` | T10, T20, T30 | 0 | 0 = vendor calibrated fallback point when no zone has weight; 1 = hold the last good point (mean of the last 4, dropped on an AWB re-init) |
 
-Read-only T31 counters: `awb_gwfb_detect_fail`, `awb_gwfb_used`, `awb_gwfb_gw_fail`, `awb_gwfb_shifted`, `awb_gwfb_held`. Any non-zero default needs the user's OK.
+Read-only T31 counters: `awb_gwfb_detect_fail`, `awb_gwfb_used`, `awb_gwfb_gw_fail`, `awb_gwfb_shifted`, `awb_gwfb_held`, `awb_t1x_blend_frames`, `awb_t1x_satw_frames`, `awb_t1x_restore_skip`, and `awb_det_ev` (the EV the AWB detector compares with `_awb_mode`); the light-box recorder logs them and marks a row whose switch never acted. Any non-zero default needs the user's OK.
 
 See also: [Beyond the Vendor](Beyond-the-Vendor), [Module Parameters](Module-Parameters).
