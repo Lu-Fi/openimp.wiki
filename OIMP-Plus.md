@@ -11,6 +11,12 @@
 
 The AE speed switch, module parameter `ae_speed` (+ `ae_speed_dn/_dnk/_min/_boost/_hist` for set 3). Sets: 0 = vendor bin values, 1 = T40-equal fall step set, 2 = fast (boost on the fall only, one run lowers the EV by at most half: T31, T21 and T23 (hooks in the lifted stock law), T40 (rise boost; its own law keeps the fall at >= 0.5); on T41 set 2 runs as set 1, #1157), 3 = custom (words clamped: dn <= 0x3ff, knee <= 0x200, min <= 0x100, boost <= 128, history <= 15, #1160). Default: **T31 = 1**, all other SoCs 0 (T21, T23, T40, T41 have it as an option; T10/T20/T30 excluded; T32/T33 not wired). T31 light-box run: AE fall after a brightness rise 1.04 s vs vendor 3.34 s, rise 5.31 s vs 6.84 s, 0 % overshoot (#1104, #1126, #1127). Back to the vendor values: `ae_speed=0` (runtime, sysfs). The bin values are kept per word: a partial writer (tuning tool, a day/night reload an AE run falls into) no longer turns set values into "the bin", and a full bank reload re-snapshots all words (#1160).
 
+**2026-12-03 (#1155, #1156, #1158, open-tx-isp `next`):**
+- Sets 1 / 2 (T31 default 1) keep the per-run EV factor in 0.5..1.5 like the T40 law and set the rise words (up knee 0.1, rise step 0.1; the T31 / T23 bins carry 0.05) on T21, T23 and T31: the rise after a darkening is now as fast as the fall without overshoot (sim, EffectFrame 2: lamp to 1/4 3.13 -> 0.53 s, AE comp rise 5.40 -> 3.73 s, falls unchanged).
+- Hunting guard (T31): sets 1 / 2 decide "hold" on the bin's 15-run luma mean while the step uses the newest luma, and fall back to the vendor words for 300 AE runs after 3 EV reversals within 60 runs (read-only counter `ae_speed_trips`). Under mains-flicker beats and low-light noise the steady state now equals the vendor set (sim, 22 cases); before, set 1 pumped (luma p-p up to 82 % vs 58 %).
+- New `ae_speed=4` (T31, never a default): latency-compensated step law using the vendor's own delay line (`ev0_cache`, EffectFrame of the sensor bin): medium steps about 2x faster than set 1 (lamp to 1/4 0.27 s, AE comp rise 2.00 s), falls equal. Other SoCs run 4 as set 1.
+- Device proof owed: T31 light box (next box slot).
+
 ## oimp_awb_plus
 
 The AWB study switches (#1133). **Merged into open-tx-isp `next` on 2026-12-03 (e506ce692), every switch default 0 = vendor AWB**, switchable at runtime via `/sys/module/<module>/parameters/`. T31 light-box pass 2026-12-03 (vendor x3 vs open x2 per mode, ABBA; lower = better):
