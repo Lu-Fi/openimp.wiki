@@ -5,7 +5,7 @@
 | Codename | What | Status |
 |---|---|---|
 | `oimp_ae_plus` | AE speed switch (`ae_speed`) | merged; T31 default 1, others 0 |
-| `oimp_awb_plus` | AWB study switches (T31; T21, T23, T10, T20, T30) | merged into `next` 2026-12-03, default off; box results pending |
+| `oimp_awb_plus` | AWB study switches (T31; T21, T23, T10, T20, T30) | merged into `next` 2026-12-03, default off; T31 box pass 2026-12-03 done (see below) |
 
 ## oimp_ae_plus
 
@@ -13,7 +13,16 @@ The AE speed switch, module parameter `ae_speed` (+ `ae_speed_dn/_dnk/_min/_boos
 
 ## oimp_awb_plus
 
-The AWB study switches (#1133). **Merged into open-tx-isp `next` on 2026-12-03 (e506ce692), every switch default 0 = vendor AWB**, switchable at runtime via `/sys/module/<module>/parameters/`. Light-box results (T31, per mode vs the vendor) are pending.
+The AWB study switches (#1133). **Merged into open-tx-isp `next` on 2026-12-03 (e506ce692), every switch default 0 = vendor AWB**, switchable at runtime via `/sys/module/<module>/parameters/`. T31 light-box pass 2026-12-03 (vendor x3 vs open x2 per mode, ABBA; lower = better):
+
+| Row | Vendor | stock | gw1 / gw2 / gw3 | evb | sat1 |
+|---|---|---|---|---|---|
+| AWB settle 3000 -> 5000 K (s) | 0.61 | 0.61 equal | 0.61 / 0.66 / 0.61 equal | 0.66 equal | 0.61 equal |
+| AWB settle 5000 -> 3000 K (s) | 1.32 | 0.71 equal | 0.81 / 0.81 / 0.61 equal | 0.71 equal | 0.61 equal |
+| AWB gain step across the EV thresholds (% per 100 ms) | 2.31 | 2.93 equal | 3.03 / 2.61 / 2.75 equal | 3.04 equal | 2.89 equal |
+| AWB gain excursion over a dimming sweep (%) | 8.39 | 9.71 equal | 8.86 / 9.90 / 10.17 equal | 9.39 equal | 11.59 **worse** |
+
+The CT detection never failed in the box scene (driver counter `awb_gwfb_detect_fail` 0), so the gray-world / hold modes never engaged; a colour-card scene (needs a person) is still to be measured. `awb_sat_weight=1` widens the WB excursion under dimming. No default change: every switch stays 0 (vendor) until the user decides.
 
 | Parameter | SoC | Default | Values |
 |---|---|---|---|

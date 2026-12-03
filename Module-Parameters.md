@@ -39,7 +39,7 @@ T10/T20 in RC1: `/proc/jz/isp/isp-m0` ("MAX SENSOR analog gain") reports the ana
 | `adr_bypass` | 0 | Diagnostic: force the ADR bit in the top bypass register off. |
 | `awb_lux_hyst` | 10 (percent) | AWB lux/low-light threshold hysteresis band; `0` = vendor behaviour. |
 | `awb_ir_freeze` | 1 | Freeze AWB at night and restore the day gains on return to day; `0` = vendor behaviour. |
-| `awb_gw_fallback` | 0 | **oimp_awb_plus** (see [OIMP Plus](OIMP-Plus)): on a failed CT detection 1 = gray world, 2 = hold last, 3 = both; 0 = vendor static point (#1133, beyond vendor, merged 2026-12-03, box results pending) (T31 (runtime, sysfs)) |
+| `awb_gw_fallback` | 0 | **oimp_awb_plus** (see [OIMP Plus](OIMP-Plus)): on a failed CT detection 1 = gray world, 2 = hold last, 3 = both; 0 = vendor static point (#1133, beyond vendor, merged 2026-12-03; T31 box results on [OIMP Plus](OIMP-Plus)) (T31 (runtime, sysfs)) |
 | `awb_ev_blend` | 0 | **oimp_awb_plus**: CT tables / CT prior blended over the EV like the T23 vendor (T23: mesh blend only); 0 = vendor hard switch (T31, T21, T23 (runtime, sysfs)) |
 | `awb_sat_weight` | 0 | **oimp_awb_plus**: saturated zones weighed down, 1 = min/max, 2 = min/mean; 0 = vendor (T31, T21, T23 (runtime, sysfs)) |
 | `awb_hold_last` | 0 | **oimp_awb_plus**: hold the last good point when no zone has mesh weight; 0 = vendor calibrated fallback point (T10, T20, T30 (runtime, sysfs)) |
