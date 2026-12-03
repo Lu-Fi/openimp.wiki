@@ -7,6 +7,7 @@
 | `oimp_ae_plus` | AE speed switch (`ae_speed`) | merged; T31 default 1, others 0 |
 | `oimp_awb_plus` | AWB study switches (T31; T21, T23, T10, T20, T30) | merged into `next` 2026-12-03, default off; T31 box pass 2026-12-03 done (see below) |
 | `oimp_flicker_plus` | mains-flicker detector + antiflicker AUTO (`ae_flicker_detect`, `antiflicker_auto`; T31, T23, T21) | merged into `next` 2026-12-03, default off; host-proven, light-box rows owed (needs a flicker lamp) |
+| `oimp_gamma_plus` | EV-driven gamma strength (`gamma_ev_knot`, `gamma_ev_str`; T31, T23, T21) | merged into `next` 2026-12-03, default = vendor LUT (all strengths 255); host-proven, light-box rows owed |
 
 ## oimp_ae_plus
 
@@ -50,3 +51,14 @@ Mains-flicker detection and antiflicker AUTO for T31, T23 and T21 (openimp #1161
 - **AUTO** (`antiflicker_auto=1`, with antiflicker 50 / 60 Hz on): when the scene needs less exposure than one flicker period, the integration time may go below it (no clipped highlights outdoors) as long as no flicker is detected. A detection keeps the integration time on the flicker grid for `antiflicker_auto_hold` AE runs (1500, about 60 s at 25 fps).
 - **Limits** (the vendor law, kept exact): bands that stand still (frame rate a divisor of twice the mains frequency, e.g. 100 Hz light at 20 or 25 fps) cause no frame-to-frame change and are not detected; very deep modulation can overflow the vendor arithmetic and is missed; the threshold is the T41 value and still needs a light-box calibration on the old SoCs.
 - **Proof so far**: host only (byte-exact against the T41 vendor function, synthetic scenes, AUTO-off identical to the vendor AE). Light-box rows need a flickering lamp.
+
+## oimp_gamma_plus
+
+EV-driven gamma strength for T31, T23 and T21 (openimp #1163), from the T40 / T41 vendor gamma. Default: all ten strengths 255, which writes the vendor gamma LUT unchanged (byte-identical registers).
+
+- **What it does**: on every exposure change the driver picks a strength 0..255 from ten EV knots (`gamma_ev_knot`, unit integration lines x gain, strictly increasing) and ten strengths (`gamma_ev_str`), with the T41 vendor interpolation. Below 255 the gamma curve is blended towards a linear curve (255 = the bin curve, 0 = linear): less contrast boost in the shadows, so less visible noise at high gain, at the price of darker shadows. Example (sc4336p curve, input 1/16): 807 at 255, 753 at 230, 646 at 180.
+- **Scope**: linear (non-WDR) LUT only. A user curve (`IMP_ISP_Tuning_SetGammaAttr`) stops the law like the T41 fixed curve (`gamma_ev_fixed=1`; write 0 to resume). Changes take effect on the next EV change.
+- **Read back**: `gamma_ev_strength` (strength now), `gamma_ev_now` (EV seen), `gamma_ev_updates` (LUT rewrites).
+- **Suggested values** (recommendations only, derived from the T41 stock bins; not defaults): sc4336p (T31): knots `50,300,800,1600,3200,6400,12800,25600,51200,81940`, strengths `252,252,252,252,252,245,230,215,200,180` (T41 sc4336p night bank at high EV, day bank 252 below). sc2336p / sc1a4t (T23) and jxf23 (T21): the T41 sc2336 bin keeps 255 everywhere (the vendor does not reduce gamma for this sensor class); for a trial only, the same knots with `255,255,255,255,255,245,230,215,200,180`. No T41 bin exists for sc1a4t or jxf23.
+- **Proof so far**: host only (the core equals the T41 gamma functions on 22 000 cases; default identity asserted). Light-box rows owed: noise rows and night rows with a tuned set, day rows unchanged.
+
