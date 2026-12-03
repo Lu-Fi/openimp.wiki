@@ -6,6 +6,7 @@
 |---|---|---|
 | `oimp_ae_plus` | AE speed switch (`ae_speed`) | merged; T31 default 1, others 0 |
 | `oimp_awb_plus` | AWB study switches (T31; T21, T23, T10, T20, T30) | merged into `next` 2026-12-03, default off; T31 box pass 2026-12-03 done (see below) |
+| `oimp_flicker_plus` | mains-flicker detector + antiflicker AUTO (`ae_flicker_detect`, `antiflicker_auto`; T31, T23, T21) | merged into `next` 2026-12-03, default off; host-proven, light-box rows owed (needs a flicker lamp) |
 
 ## oimp_ae_plus
 
@@ -40,3 +41,12 @@ The CT detection never failed in the box scene (driver counter `awb_gwfb_detect_
 Read-only T31 counters: `awb_gwfb_detect_fail`, `awb_gwfb_used`, `awb_gwfb_gw_fail`, `awb_gwfb_shifted`, `awb_gwfb_held`, `awb_t1x_blend_frames`, `awb_t1x_satw_frames`, `awb_t1x_restore_skip`, and `awb_det_ev` (the EV the AWB detector compares with `_awb_mode`); the light-box recorder logs them and marks a row whose switch never acted. Any non-zero default needs the user's OK.
 
 See also: [Beyond the Vendor](Beyond-the-Vendor), [Module Parameters](Module-Parameters).
+
+## oimp_flicker_plus
+
+Mains-flicker detection and antiflicker AUTO for T31, T23 and T21 (openimp #1161). Both switches default to 0, which is the vendor behaviour.
+
+- **Detector** (`ae_flicker_detect=1`): the T41 vendor flicker detector (`tisp_ae_fliker_detect`), ported byte for byte from the T41 module, runs on the 15 x 15 AE zone means of the old SoCs. It only reports: `ae_flicker_state` (1 = flicker detected), `ae_flicker_figure` (the detector figure, compared with `ae_flicker_thr`) and `ae_flicker_raised` (read only, sysfs). Tuning: `ae_flicker_thr` / `_tol` / `_n` / `_hist` (T41 vendor values 20 / 30 / 14 / 5).
+- **AUTO** (`antiflicker_auto=1`, with antiflicker 50 / 60 Hz on): when the scene needs less exposure than one flicker period, the integration time may go below it (no clipped highlights outdoors) as long as no flicker is detected. A detection keeps the integration time on the flicker grid for `antiflicker_auto_hold` AE runs (1500, about 60 s at 25 fps).
+- **Limits** (the vendor law, kept exact): bands that stand still (frame rate a divisor of twice the mains frequency, e.g. 100 Hz light at 20 or 25 fps) cause no frame-to-frame change and are not detected; very deep modulation can overflow the vendor arithmetic and is missed; the threshold is the T41 value and still needs a light-box calibration on the old SoCs.
+- **Proof so far**: host only (byte-exact against the T41 vendor function, synthetic scenes, AUTO-off identical to the vendor AE). Light-box rows need a flickering lamp.
