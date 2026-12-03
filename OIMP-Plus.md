@@ -8,6 +8,7 @@
 | `oimp_awb_plus` | AWB study switches (T31; T21, T23, T10, T20, T30) | merged into `next` 2026-12-03, default off; T31 box pass 2026-12-03 done (see below) |
 | `oimp_flicker_plus` | mains-flicker detector + antiflicker AUTO (`ae_flicker_detect`, `antiflicker_auto`; T31, T23, T21) | merged into `next` 2026-12-03, default off; host-proven, light-box rows owed (needs a flicker lamp) |
 | `oimp_gamma_plus` | EV-driven gamma strength (`gamma_ev_knot`, `gamma_ev_str`; T31, T23, T21) | merged into `next` 2026-12-03, default = vendor LUT (all strengths 255); host-proven, light-box rows owed |
+| `oimp_dn_plus` | day/night: IR-corrected visible-light figure (`dn_vis`, T31; observer only) | part 1 merged into `next` 2026-12-03, default off; decision logic = timps design (#1162 open) |
 
 ## oimp_ae_plus
 
