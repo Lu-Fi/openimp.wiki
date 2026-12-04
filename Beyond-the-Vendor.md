@@ -207,6 +207,10 @@ Codename for the beyond-vendor 3A switches, see [OIMP Plus](OIMP-Plus): `oimp_ae
 
 The vendor `IMP_Encoder_PollingStream` sets `SCHED_RR` at the maximum priority on the calling thread, and the vendor JPEG thread does the same. OpenIMP keeps `SCHED_OTHER`. Measured on the T33L (1080p25 H.264 CBR 8000 kbps plus a JPEG loop, 300 s): real-time priority gave the same frame jitter, slower web and ssh, and the camera stopped answering and was rebooted by the watchdog after about 193 s; normal priority ran clean (24.99 fps, no gap over 100 ms, 246 of 246 snapshots). The T31/T40/T41 vendor behaviour was not checked.
 
+## T23 vendor frame path: error-path fixes (`frame_path=1`, `fast_start=1`, #1173)
+
+The opt-in T23 vendor frame path is the vendor code lifted bit-exact, with four deliberate differences on error paths (three approved by the user 2026-12-04): a queue request with a non-NV12 format releases the channel lock (vendor returns with it held); a failed probe of `framechan0` stops its unwind at record 0 (vendor counts down from index -1); the event record handed from the core interrupt is zero-initialised; the channel file ops carry a module owner, so an open channel pins the module. The success path is the vendor's. See [T23 fast start](https://github.com/Lu-Fi/open-tx-isp/blob/next/docs/T23_FAST_START.md).
+
 ## Known deviations (less than vendor)
 
 Real WDR on T23 is missing, T31 CBR writes no filler (a static scene stays below the target bit rate) and CappedQuality behaves like CappedVBR. (The RC1 list also named a T40 CBR at 20 % of the target, no T40 H.265 and a T41 flip without effect: all three are fixed, see [Per-SoC Status](Per-SoC-Status).) The T10/T20 vendor two-pass encoder denoise is not built. The feature matrix keeps the current list.

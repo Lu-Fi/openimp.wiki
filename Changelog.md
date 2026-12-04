@@ -8,6 +8,7 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 
 ## Contents
 
+- [2026-12-04: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-12-04-after-rc3-openimp-and-open-tx-isp-next-not-released)
 - [2026-11-28: after RC3 (OpenIMP `next`, not released)](#2026-11-28-after-rc3-openimp-next-not-released)
 - [2026-11-27: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-11-27-after-rc3-openimp-and-open-tx-isp-next-not-released)
 - [2026-11-22: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-11-22-after-rc3-openimp-and-open-tx-isp-next-not-released)
@@ -38,6 +39,18 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 - Dated log of the campaign, newest first (2026-10-10 back to 2026-09-30)
 
 Status words such as "in branch, not yet in an aggregate" in the dated log are historic and describe the moment of writing. What RC1 contains is defined by the RC1 section below and its "Next" list.
+
+## 2026-12-04: after RC3 (OpenIMP and open-tx-isp `next`, not released)
+
+Condensed from the repository CHANGELOG.md of 2026-12-04 (2026-12-03 to 2026-12-04).
+
+- T23 kernel fast start (#1173, opt-in, default off): open-tx-isp `fast_start=1` runs the vendor Zeratul prime of frame channel 0 in the kernel right after the sensor module loads; OpenIMP reserves the primed buffers and adopts them as the first pool like the vendor RVBMPool0 (`[VBM] CreatePool: chn=0 adopts the kernel fast-start buffers`). T23 test camera, runtime insmod: first snapshot 459-470 ms after module load vs 579-589 ms without; boot-to-first-frame from a flashed image will follow. User page: [T23 fast start](https://github.com/Lu-Fi/open-tx-isp/blob/next/docs/T23_FAST_START.md); the lifted vendor frame path behind `frame_path=1` has three approved error-path fixes (see [Beyond the Vendor](Beyond-the-Vendor), 6.28).
+- T-series `IMP_FrameSource_EnableChn`: the fixed 20 ms and 5 ms sleeps are gone like in the vendor library (#1179).
+- T40 / T41 `IMP_AO_GetGain` / `IMP_AI_GetGain` read back the kept gain like the vendor (#1175).
+- T41 (open-tx-isp): manual exposure under the vendor AE (#1177, #1176), AE compensation reaches the vendor AE (#1172), `/proc/jz/sensor/sensor0` reports the loaded sensor (#1171), CCM / BCSH follow the AE EV (`t41_vae_colour_ev`, vendor-equal, #1178), anchor accesses named (#1169); light-box gate 5000 K 12 better / 94 equal / 0 worse, 3000 K 10 / 95 / 0 worse.
+- T23 channel 1 maximum 1920x1080 like the vendor (#1174); T21 `isp-w00` sensor register read / write handler (#1103).
+- DeepCode / Sonnet de-lift batches (#539): T23 142, T41 75, T40 53 functions readable, all bit-exact.
+- Docs: feature matrix re-judged, no symbol moved (303 / 84 / 17 as before); module parameters `frame_path`, `fast_start`, `init_vw` / `init_vh` / `nrvbs`, `t41_vae_colour_ev` added to [Module Parameters](Module-Parameters).
 
 ## 2026-12-02: after RC3 (OpenIMP `next`, not released)
 
