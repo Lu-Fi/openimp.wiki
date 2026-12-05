@@ -1,14 +1,27 @@
 # Module parameters: complete list (generated)
 
-Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts of open-tx-isp `next` (2026-11-27, `driver/<soc>/`); the curated explanation of the parameters that matter is on [Module Parameters](Module-Parameters). **Default** is the initial value of the variable in the source (the declaration just above the `module_param`); a few parameters are overwritten at load time by SoC code, and callback parameters (`module_param_cb`) show "see source". **Perm** is the sysfs permission (`0` = not in sysfs, `0444` read-only, `0644` writable at run time under `/sys/module/<module>/parameters/`). Parameters marked **bring-up** exist only in a build with the SoC's `TX_ISP_<SOC>_BRINGUP_PARAMS=y` switch (not in firmware images; they are listed by name at the end of each SoC section). T10 is built from the T20 sources. Read-only counters and telemetry (`*_now`, `*_last_*`, `*_hits`, ...) are included. A 3.10 kernel refuses to load a module given an unknown parameter, so only pass names that this list shows for the SoC.
+Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts of open-tx-isp `next` (2026-12-05, `driver/<soc>/`); the curated explanation of the parameters that matter is on [Module Parameters](Module-Parameters). **Default** is the initial value of the variable in the source (the declaration just above the `module_param`); a few parameters are overwritten at load time by SoC code, and callback parameters (`module_param_cb`) show "see source". **Perm** is the sysfs permission (`0` = not in sysfs, `0444` read-only, `0644` writable at run time under `/sys/module/<module>/parameters/`). Parameters marked **bring-up** exist only in a build with the SoC's `TX_ISP_<SOC>_BRINGUP_PARAMS=y` switch (not in firmware images; they are listed by name at the end of each SoC section). T10 is built from the T20 sources. Read-only counters and telemetry (`*_now`, `*_last_*`, `*_hits`, ...) are included. A 3.10 kernel refuses to load a module given an unknown parameter, so only pass names that this list shows for the SoC.
 
 
 ## T10 / T20 (one driver source tree)
 
-62 parameters in a default build, 0 more in a bring-up build.
+78 parameters in a default build, 0 more in a bring-up build.
 
 | Parameter | Type | Perm | Default | Description |
 |---|---|---|---|---|
+| `ae_speed` | int | 0644 | 0 | oimp_ae_plus: AE fall speed: 0 = vendor (default), 1 = clipped pictures fall faster, 2 = fast, 3 = custom (ae_speed_dn / ae_speed_boost); beyond vendor |
+| `ae_speed_boost` | uint | 0644 | see source | oimp_ae_plus set 3: extra fall gain Q8 at a fully clipped picture (x top-bin share^2, <= 4096, 0 = 512) |
+| `ae_speed_boosted` | uint | 0444 | see source |  |
+| `ae_speed_clamped` | uint | 0444 | see source |  |
+| `ae_speed_dn` | uint | 0644 | see source | oimp_ae_plus set 3: fall step gain Q8 (256 = vendor, 256..2048, 0 = 256) |
+| `ae_speed_k` | int | 0444 | see source |  |
+| `ae_speed_runs` | uint | 0444 | see source |  |
+| `awb_gw_fallback` | uint | 0644 | 0 | oimp_awb_plus: AWB update without weighted zone: 0 = vendor calibrated point (default), 1 = gray world, 2 = hold the last good point, 3 = gray world, else hold (beyond vendor) |
+| `awb_gwfb_gw_fail` | uint | 0444 | see source |  |
+| `awb_gwfb_used` | uint | 0444 | see source |  |
+| `awb_hold_held` | uint | 0444 | see source |  |
+| `awb_hold_last` | uint | 0644 | 0 | oimp_awb_plus: AWB update without weighted zone: 0 = vendor calibrated fallback point (default), 1 = hold the last good point (beyond vendor) |
+| `awb_sat_weight` | uint | 0644 | 0 | oimp_awb_plus: saturated zones weigh less: 0 = vendor (default), 1 = min/max, 2 = min/mean (beyond vendor) |
 | `isp_clk` | int | 0 (not in sysfs) | 90000000 / ISP_CLK_1080P_MODE | isp core clock |
 | `isp_mmap_pool_kb` | uint | 0444 | 0 | V4L2 MMAP frame pool in KiB (default 0: none, USERPTR only; 8192 fits 2x1080p NV12 + sub-streams) |
 | `qbuf_guard` | bool | 0644 | 1 | Reject framechan QBUF buffers outside rmem (default 1) |
@@ -40,6 +53,7 @@ Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts
 | `t20_ccm_frame_updates` | uint | 0444 | 0 |  |
 | `t20_ccm_last_light_source` | uint | 0444 | 3 |  |
 | `t20_cmos_irq_stage` | uint | 0644 | 9 | temporary T20 bring-up limit for the CMOS frame-start path |
+| `t20_core_isr_skipped` | uint | 0444 | 0 | top interrupts without a pending ISP source the core ISR skipped (openimp #1090) |
 | `t20_frame_end_stage` | uint | 0644 | 9 | temporary T20 bring-up stage gate for frame-end IRQ processing |
 | `t20_fsm_event_allow_mask` | uint | 0644 | 0x3fff | temporary T20 bring-up mask for queued firmware event consumers |
 | `t20_fsm_irq_allow_mask` | uint | 0644 | 0xff | temporary T20 bring-up mask for firmware IRQ consumers |
@@ -67,22 +81,55 @@ Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts
 | `t20_simple_ae` | bool | 0444 | 0 | use bounded histogram AE instead of the recovered OEM AE state graph |
 | `t20_simple_awb` | bool | 0444 | 1 | use bounded metering feedback instead of the recovered OEM AWB state graph |
 | `t20_simple_awb_static_only` | bool | 0644 | 0 | hold the four active IQ static-WB gains for bounded AWB diagnostics |
+| `t20_simple_awb_thread_runs` | uint | 0444 | 0 | compact AWB calculations run in the firmware thread (openimp #1092) |
 | `t20_simple_nr` | bool | 0644 | 1 | apply gain-driven ISP denoise from the active IQ calibration tables |
 | `t20_simple_sharpen` | bool | 0644 | 0 | always apply gain-driven ISP sharpening from the compact AE (it already runs whenever the firmware thread is parked) |
+| `t20_top_irq_none` | uint | 0444 | 0 |  |
 | `t20_trace` | int | 0644 | 0 | 1: log the T20TRACE bring-up trace lines |
 | `t20_trace_events` | int | 0644 | 0 | trace T20 firmware event dispatch |
 
 ## T21
 
-15 parameters in a default build, 0 more in a bring-up build.
+46 parameters in a default build, 0 more in a bring-up build.
 
 | Parameter | Type | Perm | Default | Description |
 |---|---|---|---|---|
 | `adr_bypass` | int | 0644 | 0 | T21: force TOP bypass bit 4 (ADR) off (diagnostic, default 0) |
+| `ae_flicker_detect` | int | 0644 | 0 | oimp_flicker_plus: 1 = run the T41 mains-flicker detector on the AE zone means (observer only), 0 = off (vendor) |
+| `ae_flicker_figure` | uint | 0444 | see source | oimp_flicker_plus: last detector figure, compared with ae_flicker_thr (read only) |
+| `ae_flicker_hist` | uint | 0644 | see source | oimp_flicker_plus: figure history length, 2..10 (T41 vendor 5) |
+| `ae_flicker_n` | uint | 0644 | see source | oimp_flicker_plus: largest differences averaged per zone row, 1..15 (T41 vendor 14) |
+| `ae_flicker_raised` | uint | 0444 | see source | oimp_flicker_plus: times the flag rose (read only) |
+| `ae_flicker_state` | uint | 0444 | see source | oimp_flicker_plus: 1 = mains flicker detected (read only) |
+| `ae_flicker_thr` | uint | 0644 | see source | oimp_flicker_plus: figure threshold (T41 vendor 20) |
+| `ae_flicker_tol` | uint | 0644 | see source | oimp_flicker_plus: history tolerance (T41 vendor 30) |
+| `ae_speed` | int | 0644 | 0 | oimp_ae_plus: AE fall speed after a brightness rise: 0 = vendor bin (default), 1 = T40-equal, 2 = fast, 3 = custom (ae_speed_dn/_dnk/_min/_boost/_hist) |
+| `ae_speed_boost` | uint | 0644 | see source | ae_speed=3: over-exposed share boost (_exp_parameter[8], acts while [7] == 1; jxf23 bin 2), 0 = bin |
+| `ae_speed_dn` | uint | 0644 | see source | ae_speed=3: fall coefficient, Q10 (jxf23 bin 0x78), 0 = bin |
+| `ae_speed_dnk` | uint | 0644 | see source | ae_speed=3: linear/quadratic knee, Q10 (bin 0x200), 0 = bin |
+| `ae_speed_hist` | uint | 0644 | see source | ae_speed=3: luma history length (ae_switch_night_mode[0], 1..15; bin 0/1 = 1), 0 = bin |
+| `ae_speed_min` | uint | 0644 | see source | ae_speed=3: minimum step, Q10 (bin 4), 0 = bin |
+| `antiflicker_auto` | int | 0644 | 0 | oimp_flicker_plus: 1 = antiflicker AUTO: with antiflicker 50/60 Hz on, the integration time may go below one flicker period while no flicker is detected (runs the detector), 0 =... |
+| `antiflicker_auto_hold` | uint | 0644 | 1500 | oimp_flicker_plus: AE runs AUTO stays on the flicker grid after a detection (1500) |
+| `awb_ev_blend` | uint | 0644 | 0 | oimp_awb_plus: T21: AWB EV blend of the CT tables (0 = vendor hard switch + awb_lux_hyst, default; 1 = T23-vendor blend + mesh blend, beyond vendor) |
+| `awb_gw_fallback` | uint | 0644 | 0 | oimp_awb_plus: T21: AWB on a failed CT detection: 0 = vendor static point (default), 1 = gray world, 2 = hold last, 3 = gray world then hold (1-3 beyond vendor) |
+| `awb_gwfb_detect_fail` | uint | 0444 | see source |  |
+| `awb_gwfb_gw_fail` | uint | 0444 | see source |  |
+| `awb_gwfb_held` | uint | 0444 | see source |  |
+| `awb_gwfb_shifted` | uint | 0444 | see source |  |
+| `awb_gwfb_used` | uint | 0444 | see source |  |
 | `awb_ir_freeze` | uint | 0644 | 1 | T21: freeze AWB in night mode and restore the day gains on return to day (default 1, 0 = stock) |
 | `awb_lux_hyst` | uint | 0644 | 10 | T21: AWB lux/low-light threshold hysteresis band in percent (default 10, 0 = stock) |
+| `awb_sat_weight` | uint | 0644 | 0 | oimp_awb_plus: T21: AWB saturation weighting of the zones (0 = vendor, default; 1 = min/max, 2 = min/mean, beyond vendor) |
+| `awb_t1x_blend_frames` | uint | 0444 | see source |  |
+| `awb_t1x_restore_skip` | uint | 0444 | see source |  |
+| `awb_t1x_satw_frames` | uint | 0444 | see source |  |
 | `ct_event_thresh` | uint | 0644 | 50 | T21: skip the CT->CCM/LSC update while the AWB CT moved by at most this many Kelvin (default 50, 0 = stock: every frame) |
 | `free_watch` | bool | 0444 | 0 |  |
+| `gamma_ev_fixed` | uint | 0644 | see source | oimp_gamma_plus: 1 = a user gamma curve stopped the EV law (write 0 to resume) |
+| `gamma_ev_now` | uint | 0444 | see source |  |
+| `gamma_ev_strength` | uint | 0444 | see source |  |
+| `gamma_ev_updates` | uint | 0444 | see source |  |
 | `irqoff_max_us` | uint | 0644 | 0 | T21 debug: max IRQs-off time of the ISP event thread in us (irqoff_stat=1; write 0 to reset) |
 | `irqoff_stat` | bool | 0644 | 0 | T21 debug: measure the max IRQs-off time of the ISP event thread (default 0) |
 | `isp_clk` | int | 0 (not in sysfs) | 100000000 | isp clock freq |
@@ -96,14 +143,43 @@ Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts
 
 ## T23
 
-99 parameters in a default build, 109 more in a bring-up build.
+143 parameters in a default build, 109 more in a bring-up build.
 
 | Parameter | Type | Perm | Default | Description |
 |---|---|---|---|---|
+| `ae_flicker_detect` | int | 0644 | 0 | oimp_flicker_plus: 1 = run the T41 mains-flicker detector on the AE zone means (observer only), 0 = off (vendor) |
+| `ae_flicker_figure` | uint | 0444 | see source | oimp_flicker_plus: last detector figure, compared with ae_flicker_thr (read only) |
+| `ae_flicker_hist` | uint | 0644 | see source | oimp_flicker_plus: figure history length, 2..10 (T41 vendor 5) |
+| `ae_flicker_n` | uint | 0644 | see source | oimp_flicker_plus: largest differences averaged per zone row, 1..15 (T41 vendor 14) |
+| `ae_flicker_raised` | uint | 0444 | see source | oimp_flicker_plus: times the flag rose (read only) |
+| `ae_flicker_state` | uint | 0444 | see source | oimp_flicker_plus: 1 = mains flicker detected (read only) |
+| `ae_flicker_thr` | uint | 0644 | see source | oimp_flicker_plus: figure threshold (T41 vendor 20) |
+| `ae_flicker_tol` | uint | 0644 | see source | oimp_flicker_plus: history tolerance (T41 vendor 30) |
 | `ae_oem_debug` | bool | 0644 | 0 | log the lifted stock AE0's exposure and gain changes |
+| `ae_speed` | int | 0644 | 0 | oimp_ae_plus: AE fall speed after a brightness rise: 0 = vendor bin (default), 1 = T40-equal, 2 = fast, 3 = custom (ae_speed_dn/_dnk/_min/_boost/_hist) |
+| `ae_speed_boost` | uint | 0644 | see source | ae_speed=3: over-exposed share boost (_exp_parameter[7]/[8], bin 1-2), 0 = bin |
+| `ae_speed_dn` | uint | 0644 | see source | ae_speed=3: fall coefficient, Q10 (bin 0x9a), 0 = bin |
+| `ae_speed_dnk` | uint | 0644 | see source | ae_speed=3: linear/quadratic knee, Q10 (bin 0x200), 0 = bin |
+| `ae_speed_hist` | uint | 0644 | see source | ae_speed=3: luma history length (_exp_parameter[2], bin 1 or 15), 0 = bin |
+| `ae_speed_min` | uint | 0644 | see source | ae_speed=3: minimum step, Q10 (bin 4), 0 = bin |
 | `algo_get_wait` | bool | 0644 | 1 | custom AE/AWB get-handle ioctls wait for the next AE/AWB run (default 1); 0 = stock: answer at once |
+| `antiflicker_auto` | int | 0644 | 0 | oimp_flicker_plus: 1 = antiflicker AUTO: with antiflicker 50/60 Hz on, the integration time may go below one flicker period while no flicker is detected (runs the detector), 0 =... |
+| `antiflicker_auto_hold` | uint | 0644 | 1500 | oimp_flicker_plus: AE runs AUTO stays on the flicker grid after a detection (1500) |
+| `awb_ct_prior_runs` | uint | 0444 | see source | T23: AWB frames with the vendor CT prior active (bin CT-prior enable, _awb_ct_wgt_inter[0] == 1; vendor step, #1136) |
+| `awb_ev_blend` | uint | 0644 | 0 | oimp_awb_plus: T23: AWB zone-weight mesh blend over the EV (0 = vendor mesh switch, default; 1 = blend, beyond vendor) |
+| `awb_gw_fallback` | uint | 0644 | 0 | oimp_awb_plus: T23: AWB on a failed CT detection: 0 = vendor static point (default), 1 = gray world, 2 = hold last, 3 = gray world then hold (1-3 beyond vendor) |
+| `awb_gwfb_detect_fail` | uint | 0444 | see source |  |
+| `awb_gwfb_gw_fail` | uint | 0444 | see source |  |
+| `awb_gwfb_held` | uint | 0444 | see source |  |
+| `awb_gwfb_shifted` | uint | 0444 | see source |  |
+| `awb_gwfb_used` | uint | 0444 | see source |  |
 | `awb_lum_th_last` | uint | 0444 | 0 | last 0xb038 value written by the AWB interrupt |
 | `awb_lum_th_runs` | uint | 0444 | 0 | AWB interrupts that rewrote 0xb038 (stock tiziano_awb_set_lum_th_freq) |
+| `awb_mode_flag` | uint | 0444 | 0 | AWB ModeFlag: 1 = low-light statistics thresholds |
+| `awb_mode_switches` | uint | 0444 | 0 | AWB low-light ModeFlag changes (stock JZ_Isp_Awb) |
+| `awb_sat_weight` | uint | 0644 | 0 | oimp_awb_plus: T23: AWB saturation weighting of the zones (0 = vendor, default; 1 = min/max, 2 = min/mean, beyond vendor) |
+| `awb_x_blend_frames` | uint | 0444 | see source |  |
+| `awb_x_satw_frames` | uint | 0444 | see source |  |
 | `bypass_frames` | uint | 0444 | 0 | frames completed by the bypass graph (read only) |
 | `bypass_lost` | uint | 0444 | 0 | bypass graph frame-done interrupts without a buffer owner (read only) |
 | `chan_drain_ticks_max` | uint | 0444 | 0 | longest STREAMOFF drain wait in 10 ms steps (read only) |
@@ -117,7 +193,18 @@ Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts
 | `crumb_phys` | uint | 0444 | 0 | physical address of the attached crumb page (read only, 0 = none) |
 | `crumbs` | int | 0644 | 0 | hang step markers: 0 off (default), 1 rmem page after the MDNS buffer, 2 page at crumb_addr |
 | `direct_mode` | int | 0444 | 0 | isp direct mode |
+| `fast_start` | int | 0444 | 0 | kernel fast start of frame channel 0 like the vendor Zeratul SDK (implies frame_path=1), default 0 (openimp #1173) |
 | `fcrop_upscale_pct` | uint | 0644 | 0 | front crop: allowed MSCA upscale in percent (0 = none, capped at 100) |
+| `frame_path` | int | 0444 | 0 | frame data path: 0 = regtrace (default), 1 = vendor frame channel + ISR (openimp #1173) |
+| `fs_chn0_paddr` | uint | 0444 | 0 | fast_start: physical address of the primed channel 0 buffers (0 = not primed) |
+| `fs_ncu_size` | uint | 0444 | 0 | fast_start: size of the kernel NCU (MDNS) buffer at the rmem head |
+| `gamma_ev_fixed` | uint | 0644 | see source | oimp_gamma_plus: 1 = a user gamma curve stopped the EV law (write 0 to resume) |
+| `gamma_ev_now` | uint | 0444 | see source |  |
+| `gamma_ev_strength` | uint | 0444 | see source |  |
+| `gamma_ev_updates` | uint | 0444 | see source |  |
+| `init_vh` | int | 0444 | 0 | fast_start channel 0 height (else cmdline init_vh=, else sensor height) |
+| `init_vw` | int | 0444 | 0 | fast_start channel 0 width (else cmdline init_vw=, else sensor width) |
+| `isp_block_reset` | bool | 0644 | 1 | 1 (default, stock): ISP block stop/ack/soft reset before each core start; 0 release kept outputs with a FIFO clear (debug, #800) |
 | `isp_bypass_graph` | int | 0444 | 0 | Enable the vendor ISP bypass graph (link config 1: raw RG12 frames from the VIC on frame channel 0) (default: 0) |
 | `isp_ch0_pre_dequeue_interrupt_process` | int | 0 (not in sysfs) | 0 | isp pre dequeue interrupt process |
 | `isp_ch0_pre_dequeue_time` | int | 0 (not in sysfs) | 0 | isp pre dequeue time, unit ms |
@@ -154,12 +241,15 @@ Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts
 | `msca_scratch_settle_timeouts` | uint | 0444 | 0 | input stops that found a scratch address still in an address FIFO after the wait (read only) |
 | `msca_scratch_skips` | uint | 0444 | 0 | STREAMOFFs that wanted to park but had no (large enough) scratch area (read only) |
 | `msca_session_release` | bool | 0644 | 1 | 1 (default): tx-isp STREAMON with the input stopped switches off MSCA outputs left enabled and clears their FIFOs; 0 off (debug) |
+| `nrvbs` | int | 0444 | 0 | fast_start channel 0 buffers (else cmdline nrvbs=, else 2) |
 | `osd_busy_skips` | uint | 0444 | 0 |  |
 | `osd_commits` | uint | 0444 | 0 |  |
 | `print_level` | int | 0 (not in sysfs) | 1 | isp print level |
 | `qbuf_cache_inv` | bool | 0644 | 1 | 1 (default, stock): invalidate the buffer's cache lines at QBUF; 0 off (debug) |
 | `qbuf_guard` | bool | 0644 | 1 | Reject framechan QBUF buffers outside rmem (default 1) |
 | `sensor_mount_flip` | uint | 0444 | 0 | flip the sensor driver applies itself with shvflip=1 (bit 0 H, bit 1 V); 3 for thingino sc2336/sc2336p |
+| `sensor_session_reinit` | bool | 0644 | 1 | 1 (default, stock): a new IMP session initialises the sensor again (mode table, no exposure replay); 0 keep it (debug) |
+| `sensor_session_reinits` | uint | 0444 | 0 |  |
 | `snapraw_buffer_bytes` | uint | 0444 | 4 * 1024 * 1024 | bytes of DMA memory allocated per snapraw capture (lazily) |
 | `snapraw_phys_addr` | uint | 0444 | 0 | physical base of a caller-reserved snapraw DMA region |
 | `source_adr_dynamic` | bool | 0644 | 0 |  |
@@ -182,6 +272,7 @@ Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts
 | `source_awb_last_bgain` | uint | 0444 | 0x858 |  |
 | `source_awb_last_rgain` | uint | 0444 | 0x820 |  |
 | `source_awb_lum_th` | bool | 0644 | 1 | stock per-interrupt AWB luminance threshold 0xb038 from the AE mean (default 1); 0 = fixed startup value |
+| `source_awb_stock_th` | bool | 0644 | 1 | AWB statistics thresholds 0xb028..0xb034 and low-light mode like stock (default 1); 0 = whole range |
 | `source_bcsh_trace` | bool | 0644 | 0 |  |
 | `source_ccm_tuning_init` | bool | 0644 | 1 |  |
 | `source_core_bayer` | uint | 0644 | UINT_MAX | T23 Bayer index override; 0xffffffff uses the media-bus code |
@@ -197,17 +288,31 @@ Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts
 | `source_sensor_fps` | uint | 0644 | 0 |  |
 | `source_sharpen_tuning_init` | bool | 0644 | 1 |  |
 | `source_total_gain_q16` | uint | 0644 | 0 |  |
-| `t23_isr_enable` | callback | 0644 | see source (callback) | ISP core interrupt enable word (0xb0); default masks the unused sources 12, 13, 16, stock is 0xffffffff |
+| `t23_isr_enable` | callback | 0644 | see source (callback) | ISP core interrupt enable word (0xb0); default masks the unused sources 12, 16, stock is 0xffffffff |
 | `t23_runtime_trace` | int | 0644 | 0 | enable T23 informational driver logging (KERN_INFO and allow-listed progress notes), default 0 |
 
 Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`, `direct_enable_clks`, `direct_msca_cfg_load`, `direct_msca_qbuf`, `direct_msca_start`, `direct_sensor_stream`, `direct_tisp_stream_regs`, `direct_vic_start`, `enable_irqs_on_streamon`, `log_framechan_payloads`, `real_platforms`, `recovered_child_probes`, `sensor_i2c_adapter`, `source_adr_height`, `source_adr_initialized`, `source_adr_tuning_init`, `source_adr_width`, `source_ae_hlil_deadband`, `source_ae_hlil_drops`, `source_ae_hlil_ev`, `source_ae_hlil_fast_interval`, `source_ae_hlil_runs`, `source_ae_hlil_sat_permille`, `source_ae_hlil_state`, `source_ae_hlil_status`, `source_ae_hlil_updates`, `source_ae_stats_irqs`, `source_ae_stats_snapshots`, `source_awb_bootstrap_bgain`, `source_awb_bootstrap_rgain`, `source_awb_hlil_bg`, `source_awb_hlil_ct`, `source_awb_hlil_drops`, `source_awb_hlil_min_pixels`, `source_awb_hlil_rg`, `source_awb_last_mf_bg`, `source_awb_last_mf_rg`, `source_awb_profile_bbias`, `source_awb_profile_rbias`, `source_awb_static_init`, `source_awb_stats_init`, `source_awb_stats_irqs`, `source_awb_stats_processed_tap`, `source_awb_stats_snapshots`, `source_awb_stats_wide_thresholds`, `source_bcsh_ct_events`, `source_bcsh_ct_region`, `source_bcsh_ev_events`, `source_bcsh_events`, `source_bcsh_neutral`, `source_bcsh_runtime`, `source_bcsh_tuning_init`, `source_ccm_event_count`, `source_ccm_events`, `source_ccm_runtime_ct`, `source_clm_event_count`, `source_clm_events`, `source_clm_region`, `source_clm_runtime_ct`, `source_clm_startup_ct`, `source_clm_tuning_init`, `source_core_bypass`, `source_core_bypass_from_tuning`, `source_core_mode`, `source_core_start`, `source_csccr_init`, `source_csi_stream`, `source_defog_geometry_init`, `source_defog_geometry_runs`, `source_defog_height`, `source_defog_initialized`, `source_defog_tuning_init`, `source_defog_width`, `source_dmsc_sharpness`, `source_dmsc_tuning_init`, `source_dpc_tuning_init`, `source_frame_done`, `source_gamma_tuning_init`, `source_gib_tuning_init`, `source_lsc_event_count`, `source_lsc_events`, `source_lsc_gain_events`, `source_lsc_runtime_ct`, `source_lsc_tuning_init`, `source_mdns_gain_old`, `source_mdns_internal_enable`, `source_mdns_mode`, `source_mdns_paddr`, `source_mdns_restore_count`, `source_mdns_set_count`, `source_mdns_size`, `source_mdns_top_control`, `source_mdns_top_override`, `source_mdns_tuning_init`, `source_mdns_used`, `source_mdns_uv`, `source_msca_curves`, `source_msca_init`, `source_sdns_gain_old`, `source_sdns_tuning_init`, `source_sensor_stream`, `source_stock_stream_regs`, `source_vic_stream`, `source_wb_mode`, `source_ydns_tuning_init`, `text_watch`, `vic_irq_unmask_all`.
 
 ## T30
 
-15 parameters in a default build, 0 more in a bring-up build.
+29 parameters in a default build, 0 more in a bring-up build.
 
 | Parameter | Type | Perm | Default | Description |
 |---|---|---|---|---|
+| `ae_speed` | int | 0644 | 0 | oimp_ae_plus: AE fall speed: 0 = vendor (default), 1 = clipped pictures fall faster, 2 = fast, 3 = custom (ae_speed_dn / ae_speed_boost); beyond vendor |
+| `ae_speed_boost` | uint | 0644 | see source | oimp_ae_plus set 3: extra fall gain Q8 at a fully clipped picture (x top-bin share^2, <= 4096, 0 = 512) |
+| `ae_speed_boosted` | uint | 0444 | see source |  |
+| `ae_speed_clamped` | uint | 0444 | see source |  |
+| `ae_speed_dn` | uint | 0644 | see source | oimp_ae_plus set 3: fall step gain Q8 (256 = vendor, 256..2048, 0 = 256) |
+| `ae_speed_k` | int | 0444 | see source |  |
+| `ae_speed_runs` | uint | 0444 | see source |  |
+| `awb_gw_fallback` | uint | 0644 | 0 | oimp_awb_plus: T30: AWB frame without weighted zone: 0 = vendor calibrated point (default), 1 = gray world, 2 = hold the last good point, 3 = gray world, else hold (beyond vendor) |
+| `awb_gwfb_gw_fail` | uint | 0444 | see source |  |
+| `awb_gwfb_used` | uint | 0444 | see source |  |
+| `awb_hold_fallback` | uint | 0444 | see source |  |
+| `awb_hold_held` | uint | 0444 | see source |  |
+| `awb_hold_last` | uint | 0644 | 0 | oimp_awb_plus: T30: AWB frame without weighted zone: 0 = vendor calibrated fallback point (default), 1 = hold the last good point (beyond vendor) |
+| `awb_sat_weight` | uint | 0644 | 0 | oimp_awb_plus: T30: saturated zones weigh less: 0 = vendor (default), 1 = min/max, 2 = min/mean (beyond vendor) |
 | `isp_clk` | int | 0 (not in sysfs) | 90000000 | isp core clock |
 | `isp_m1_bufs` | int | 0 (not in sysfs) | 2 | isp m1 inter buffers |
 | `isp_m2_bufs` | int | 0 (not in sysfs) | 2 | isp inter buffers |
@@ -226,18 +331,63 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 
 ## T31
 
-47 parameters in a default build, 0 more in a bring-up build.
+100 parameters in a default build, 0 more in a bring-up build.
 
 | Parameter | Type | Perm | Default | Description |
 |---|---|---|---|---|
 | `ae_effect_frame_override` | uint | 0644 | 0 | Override sensor gain effect delay (0 = tuning, max 14 frames) |
 | `ae_fifo_depth_override` | uint | 0644 | 0 | Override the tuning binary's measured-luma FIFO depth (0 = tuning, max 15) |
+| `ae_flicker_detect` | int | 0644 | 0 | oimp_flicker_plus: 1 = run the T41 mains-flicker detector on the AE zone means (observer only), 0 = off (vendor) |
+| `ae_flicker_figure` | uint | 0444 | see source | oimp_flicker_plus: last detector figure, compared with ae_flicker_thr (read only) |
+| `ae_flicker_hist` | uint | 0644 | see source | oimp_flicker_plus: figure history length, 2..10 (T41 vendor 5) |
+| `ae_flicker_n` | uint | 0644 | see source | oimp_flicker_plus: largest differences averaged per zone row, 1..15 (T41 vendor 14) |
+| `ae_flicker_raised` | uint | 0444 | see source | oimp_flicker_plus: times the flag rose (read only) |
+| `ae_flicker_state` | uint | 0444 | see source | oimp_flicker_plus: 1 = mains flicker detected (read only) |
+| `ae_flicker_thr` | uint | 0644 | see source | oimp_flicker_plus: figure threshold (T41 vendor 20) |
+| `ae_flicker_tol` | uint | 0644 | see source | oimp_flicker_plus: history tolerance (T41 vendor 30) |
 | `ae_freeze` | int | 0644 | 0 | Hold the current sensor exposure tuple (0 = auto, 1 = frozen) |
 | `ae_freeze_gain` | int | 0644 | 0 | Hold only the current sensor and ISP gain tuple (0 = auto, 1 = frozen) |
 | `ae_freeze_integration` | int | 0644 | 0 | Hold only the current sensor integration time (0 = auto, 1 = frozen) |
 | `ae_full_frame_mean` | int | 0644 | 0 | Use the unweighted full-frame AE mean instead of the OEM zone map |
+| `ae_speed` | int | 0644 | 1 | oimp_ae_plus: AE speed: 0 = vendor bin, 1 = T40-equal (T31 default), 2 = fast, 3 = custom (ae_speed_dn/_dnk/_min/_boost/_hist), 4 = latency-compensated (#1158) |
+| `ae_speed_boost` | uint | 0644 | see source | ae_speed=3: over-exposed share boost (_exp_parameter[7]/[8]; bins 1/2, sc2336 1/30), max 128, 0 = bin |
+| `ae_speed_dn` | uint | 0644 | see source | ae_speed=3: fall coefficient, Q10 (bin 0x9a), 0 = bin |
+| `ae_speed_dnk` | uint | 0644 | see source | ae_speed=3: linear/quadratic knee, Q10 (bin 0x200), 0 = bin |
+| `ae_speed_guard_hold` | uint | 0444 | see source | oimp_ae_plus: AE runs left on the vendor words after a guard trip (read only, 0 = the set runs, #1156) |
+| `ae_speed_hist` | uint | 0644 | see source | ae_speed=3: luma history length (_exp_parameter[2]; T31 bins 0xd2a, used as 15), max 15, 0 = bin |
+| `ae_speed_min` | uint | 0644 | see source | ae_speed=3: minimum step, Q10 (bin 4), 0 = bin |
+| `ae_speed_trips` | uint | 0444 | see source | oimp_ae_plus: times the hunting guard put sets 1 / 2 back to the vendor words (read only, #1156) |
+| `antiflicker_auto` | int | 0644 | 0 | oimp_flicker_plus: 1 = antiflicker AUTO: with antiflicker 50/60 Hz on, the integration time may go below one flicker period while no flicker is detected (runs the detector), 0 =... |
+| `antiflicker_auto_blind` | uint | 0444 | see source | oimp_flicker_plus: AE runs AUTO stayed on the flicker grid (frame rate divides 2 x mains: detector blind) |
+| `antiflicker_auto_hold` | uint | 0644 | 1500 | oimp_flicker_plus: AE runs AUTO stays on the flicker grid after a detection (1500) |
+| `awb_det_ev` | uint | 0444 | see source | oimp_awb_plus diagnostics: the EV the AWB detector compares with _awb_mode (read-only, #1133) |
+| `awb_ev_blend` | uint | 0644 | 0 | oimp_awb_plus: AWB EV blend of the CT tables (0 = vendor hard switch, default; 1 = T23-vendor blend + mesh blend, beyond vendor) |
+| `awb_gw_fallback` | uint | 0644 | 0 | oimp_awb_plus: AWB on a failed CT detection: 0 = vendor static point (default), 1 = gray world, 2 = hold last, 3 = gray world then hold (1-3 beyond vendor) |
+| `awb_gwfb_detect_fail` | uint | 0444 | see source |  |
+| `awb_gwfb_gw_fail` | uint | 0444 | see source |  |
+| `awb_gwfb_held` | uint | 0444 | see source |  |
+| `awb_gwfb_shifted` | uint | 0444 | see source |  |
+| `awb_gwfb_used` | uint | 0444 | see source |  |
+| `awb_sat_weight` | uint | 0644 | 0 | oimp_awb_plus: AWB saturation weighting of the zones (0 = vendor, default; 1 = min/max, 2 = min/mean, beyond vendor) |
+| `awb_t1x_blend_frames` | uint | 0444 | see source |  |
+| `awb_t1x_restore_skip` | uint | 0444 | see source |  |
+| `awb_t1x_satw_frames` | uint | 0444 | see source |  |
 | `csi_dump_enable` | int | 0444 | 0 | Enable CSI periodic dump to /opt/csi.txt (0=off, 1=on) |
 | `csi_dump_interval_ms` | int | 0444 | 1000 | CSI dump interval in milliseconds |
+| `dn_vis` | uint | 0644 | 0 | oimp_dn_plus: 1 = compute the IR-corrected visible-light figure from the AWB zones (default 0 = off, beyond vendor) |
+| `dn_vis_bg` | uint | 0444 | see source |  |
+| `dn_vis_empty` | uint | 0444 | see source | oimp_dn_plus: frames without a valid zone (figure kept from an earlier frame) |
+| `dn_vis_figure` | uint | 0444 | see source |  |
+| `dn_vis_frames` | uint | 0444 | see source |  |
+| `dn_vis_ir_bg` | uint | 0644 | see source | oimp_dn_plus: IR point raw B/G, Q10 |
+| `dn_vis_ir_rg` | uint | 0644 | see source | oimp_dn_plus: IR point raw R/G, Q10 (0 with dn_vis_ir_bg 0 = not set, offset 0) |
+| `dn_vis_min_g` | uint | 0644 | see source | oimp_dn_plus: zone green mean floor (8-bit zone mean unit, default 4) |
+| `dn_vis_offset` | uint | 0444 | see source |  |
+| `dn_vis_rg` | uint | 0444 | see source |  |
+| `dn_vis_sat_g` | uint | 0644 | see source | oimp_dn_plus: zone green mean ceiling (default 250, 0 = none) |
+| `dn_vis_snapshot` | callback | 0444 | see source (callback) | oimp_dn_plus: figure spread offset rg bg zones frames empty of one frame (read only) |
+| `dn_vis_spread` | uint | 0444 | see source |  |
+| `dn_vis_zones` | uint | 0444 | see source |  |
 | `fcrop_upscale_pct` | uint | 0644 | 100 | front crop: allowed MSCA upscale in percent (default 100 = 2.0x like the vendor, 0 = none, capped at 100) |
 | `force_bypass_adr` | int | 0644 | 0 | Force ADR bypass (default: 0 — keep OEM ADR path live unless explicitly isolating it) |
 | `force_bypass_defog` | int | 0644 | 0 | Force Defog bypass (default: 0 — match the OEM T31 pipeline) |
@@ -256,6 +406,13 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 | `force_ccm_rg` | int | 0644 | 0 | Forced CCM red-from-green coefficient (signed, 0x400 = unity) |
 | `force_identity_ccm` | int | 0644 | 0 | Force CCM output to the diagnostic matrix (defaults to identity; default: 0 keeps the OEM CCM path) |
 | `force_raw_correction_gain` | int | 0644 | -1 | Override GIB/DPC gain for raw-correction diagnosis (-1: disabled) |
+| `gamma_ev_fixed` | uint | 0644 | see source | oimp_gamma_plus: 1 = a user gamma curve stopped the EV law (write 0 to resume) |
+| `gamma_ev_knot` | uint | NULL | TX_ISP_GAMMA_PLUS_KNOT_INIT | oimp_gamma_plus: 10 EV knots (integration lines x gain, strictly increasing) |
+| `gamma_ev_now` | uint | 0444 | see source |  |
+| `gamma_ev_str` | uint | NULL | TX_ISP_GAMMA_PLUS_STR_INIT | oimp_gamma_plus: 10 gamma strengths 0..255 at the EV knots (all 255 = vendor LUT, default; below 255 beyond vendor) |
+| `gamma_ev_strength` | uint | 0444 | see source |  |
+| `gamma_ev_updates` | uint | 0444 | see source |  |
+| `gamma_ev_user_stops` | uint | 0444 | see source | oimp_gamma_plus: times a user gamma curve (SetGamma) stopped the EV law (read only; resume: gamma_ev_fixed=0) |
 | `isp_ae_log` | int | 0644 | 0 | Log per-frame AE diagnostics (0 = off, >= 2: AE_TRACE every N frames) |
 | `isp_bypass_all` | int | 0644 | 0 |  |
 | `isp_bypass_graph` | int | 0444 | 0 | Enable the vendor ISP bypass graph (link config 1: raw frames from the VIC on channel 0) (default: 0) |
@@ -266,11 +423,12 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 | `isp_ch1_dequeue_delay_time` | int | 0444 | 0 | isp pre dequeue time, unit ms |
 | `isp_clk` | int | 0444 | 200000000 | isp clock freq |
 | `isp_day_night_switch_drop_frame_num` | int | 0444 | 0 | isp day night switch drop frame number |
-| `isp_memopt` | int | 0444 | 1 | isp memory optimize, default 1 (0 = off) |
+| `isp_memopt` | int | 0444 | see source | isp memory optimize |
 | `msca_flip_state` | callback | 0444 | see source (callback) | read-only: flip done by sensor/ISP, bits 0 sensor_h, 1 sensor_v, 2 isp_h, 3 isp_v |
 | `print_level` | int | 0444 | 0x1 | isp print level |
 | `qbuf_guard` | bool | 0644 | 1 | Reject framechan QBUF buffers outside rmem (default 1) |
 | `sensor_expo_catchups` | uint | 0444 | 0 | Exposure requests caught while an earlier sensor write was running |
+| `t31_ae_fs_expo` | bool | 0644 | 1 | 1 = AE exposure reaches the sensor at the stock time (frame IRQ), 0 = at once (A/B) |
 | `t31_awb_impl` | callback | 0644 | see source (callback) | AWB CT detection: 0=reference C, 1=fast C, 2=MXU2 (default; after selftest, fast C otherwise), all bit-exact |
 | `t31_awb_selftest` | callback | 0644 | see source (callback) | write 1: compare reference/fast/MXU2 AWB CT detection on random scenes and time them (dmesg) |
 | `t31_awb_selftest_state` | int | 0444 | see source | 0 not run, 1 passed, -1 failed |
@@ -335,7 +493,7 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 
 ## T40
 
-274 parameters in a default build, 377 more in a bring-up build.
+280 parameters in a default build, 377 more in a bring-up build.
 
 | Parameter | Type | Perm | Default | Description |
 |---|---|---|---|---|
@@ -350,6 +508,12 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 | `ae_soft_min_it_from_sensor` | bool | 0644 | 1 |  |
 | `ae_soft_target` | uint | 0644 | 140 |  |
 | `ae_soft_updates` | uint | 0444 | 0 |  |
+| `ae_speed` | int | 0644 | 0 | oimp_ae_plus: AE fall speed after a brightness rise: 0 = vendor bin (default), 1 = T40-equal, 2 = fast, 3 = custom (ae_speed_dn/_dnk/_min/_boost/_hist) |
+| `ae_speed_boost` | uint | 0644 | see source | ae_speed=3: over-exposed share boost (mp48[7]/[8], bin 2), 0 = bin |
+| `ae_speed_dn` | uint | 0644 | see source | ae_speed=3: fall coefficient, Q10 (bin 0x9a), 0 = bin |
+| `ae_speed_dnk` | uint | 0644 | see source | ae_speed=3: linear/quadratic knee, Q10 (bin 0x200), 0 = bin |
+| `ae_speed_hist` | uint | 0644 | see source | ae_speed=3: luma history length (mp48[2], bin 1), 0 = bin |
+| `ae_speed_min` | uint | 0644 | see source | ae_speed=3: minimum step, Q10 (bin 4), 0 = bin |
 | `ae_target_comp` | uint | 0444 | 128 |  |
 | `ae_user_max_again_x1024` | uint | 0444 | 0 |  |
 | `ae_user_max_isp_dgain_x1024` | uint | 0444 | 0 |  |
@@ -618,10 +782,16 @@ Bring-up build only: `activate_core_clk_mask`, `activate_core_direct`, `activate
 
 ## T41
 
-173 parameters in a default build, 81 more in a bring-up build.
+179 parameters in a default build, 81 more in a bring-up build.
 
 | Parameter | Type | Perm | Default | Description |
 |---|---|---|---|---|
+| `ae_speed` | int | 0644 | 0 | oimp_ae_plus: AE fall speed after a brightness rise: 0 = vendor bin (default), 1 = T40-equal, 2 = runs as 1 on T41 (#1157), 3 = custom (ae_speed_dn/_dnk/_min/_boost; _hist has n... |
+| `ae_speed_boost` | uint | 0644 | see source | ae_speed=3: over-exposed share boost (bank +0x664 / +0x668), 0 = bin |
+| `ae_speed_dn` | uint | 0644 | see source | ae_speed=3: fall coefficient, Q10, 0 = bin |
+| `ae_speed_dnk` | uint | 0644 | see source | ae_speed=3: linear/quadratic knee, Q10, 0 = bin |
+| `ae_speed_hist` | uint | 0644 | see source | ae_speed=3: luma history length - no T41 word, ignored |
+| `ae_speed_min` | uint | 0644 | see source | ae_speed=3: minimum step, Q10, 0 = bin |
 | `af_bad_index` | uint | 0444 | 0 |  |
 | `af_irqs` | uint | 0444 | 0 |  |
 | `af_live` | int | 0444 | 0 |  |
@@ -750,7 +920,7 @@ Bring-up build only: `activate_core_clk_mask`, `activate_core_direct`, `activate
 | `t41_raw_ring` | bool | 0644 | 1 | serve the RAW ring controls 0x80000a7/0x80000a8 of IMP_ISP_RAW_RwControl (default 1; 0 answers -EPERM) |
 | `t41_raw_sync` | int | 0644 | 1 | RAW ring: write back the frame from the CPU cache before the RDMA reads it (default 1) |
 | `t41_raw_trace` | int | 0644 | 0 | log the first N RAW ring control/get/set calls (default 0) |
-| `t41_rawinject_mb` | uint | 0444 | 10 << 20 |  |
+| `t41_rawinject_mb` | uint | 0444 | 0 | RAW inject: MiB of DMA buffer to reserve at load (debug), default 0 = allocate on 'alloc' |
 | `t41_reboot_quiesce` | bool | 0644 | 1 | stop and soft-reset the ISP bus master before restart/halt (default 1) |
 | `t41_runtime_trace` | int | 0644 | 0 | enable verbose T41 frame/remote-event/IRQ recovery tracing |
 | `t41_safe_ae_effective_target_q8` | uint | 0444 | ~0 | current attenuation-adjusted safe-AE target in Q8 units |
@@ -766,6 +936,7 @@ Bring-up build only: `activate_core_clk_mask`, `activate_core_direct`, `activate
 | `t41_tmo_on_change` | int | 0644 | 0 | 1=TMO gain/EV interpolation and default registers only on change (stock-like) |
 | `t41_tmo_ram_fast` | int | 0644 | 0 | 1=write TMO RAM data words without a barrier per store (stock-like) |
 | `t41_tone_trigger` | int | 0644 | 1 | 1 also runs the per-frame tone worker from the AE statistics interrupt (default 1; 0: TMO interrupt only) |
+| `t41_vae_colour_ev` | uint | 0644 | 1 | vendor AE: CCM/BCSH follow the AE EV like stock (1, openimp #1178; 0 = A/B) |
 | `t41_vae_events` | uint | 0644 | 0 | vendor AE: forward OEM AE event ids (bitmask, default 0) |
 | `t41_vendor_ae` | int | 0444 | 1 | run the translated vendor AE per frame (default 1; 0 = safe AE controller) |
 | `t41_video_link_dry_run` | int | 0644 | -1 | resolve and inspect video-pad links without mutating pad state |
@@ -781,7 +952,6 @@ Bring-up build only: `activate_core_clk_mask`, `activate_core_direct`, `activate
 | `tone_gated` | uint | 0444 | 0 |  |
 | `tone_kicks` | uint | 0444 | 0 |  |
 | `tx_isp_bringup_level` | int | 0 (not in sysfs) | 3 | bring-up gate: -1 exports only, 0 shallow, 1 graph, 2 mem, 3 core tuning (default) |
-| `tx_isp_core_ioctl_mask` | int | 0 (not in sysfs) | 0 | isp ioctl calls mask |
 | `unresolved_jalr_count` | uint | 0444 | 0 |  |
 | `v4l2_autostart` | bool | 0644 | 1 | start the configured sensor when V4L2 is the first ISP consumer |
 | `v4l2_channel` | uint | 0444 | 0 | first frame-source channel registered through V4L2 (all three exported) |
@@ -800,7 +970,7 @@ Bring-up build only: `t41_ae_calibrated_metering`, `t41_ae_cap_again`, `t41_ae_c
 
 ## Shared code (all SoCs)
 
-27 parameters in a default build, 0 more in a bring-up build.
+40 parameters in a default build, 0 more in a bring-up build.
 
 | Parameter | Type | Perm | Default | Description |
 |---|---|---|---|---|
@@ -809,6 +979,19 @@ Bring-up build only: `t41_ae_calibrated_metering`, `t41_ae_cap_again`, `t41_ae_c
 | `awb_info_addr` | ulong | 0400 | 0 |  |
 | `core_only` | bool | 0644 | 0 |  |
 | `dmsc_info_addr` | ulong | 0400 | 0 |  |
+| `dn_vis` | uint | 0644 | 0 |  |
+| `dn_vis_bg` | uint | 0444 | see source |  |
+| `dn_vis_empty` | uint | 0444 | see source | oimp_dn_plus: frames without a valid zone (figure kept from an earlier frame) |
+| `dn_vis_figure` | uint | 0444 | see source |  |
+| `dn_vis_frames` | uint | 0444 | see source |  |
+| `dn_vis_ir_bg` | uint | 0644 | see source | oimp_dn_plus: IR point raw B/G, Q10 |
+| `dn_vis_ir_rg` | uint | 0644 | see source | oimp_dn_plus: IR point raw R/G, Q10 (0 with dn_vis_ir_bg 0 = not set, offset 0) |
+| `dn_vis_min_g` | uint | 0644 | see source | oimp_dn_plus: zone green mean floor (8-bit zone mean unit, default 4) |
+| `dn_vis_offset` | uint | 0444 | see source |  |
+| `dn_vis_rg` | uint | 0444 | see source |  |
+| `dn_vis_sat_g` | uint | 0644 | see source | oimp_dn_plus: zone green mean ceiling (default 250, 0 = none) |
+| `dn_vis_spread` | uint | 0444 | see source |  |
+| `dn_vis_zones` | uint | 0444 | see source |  |
 | `gamma_info_addr` | ulong | 0400 | 0 |  |
 | `gib_info_addr` | ulong | 0400 | 0 |  |
 | `interval_ms` | uint | 0644 | 1000 |  |
