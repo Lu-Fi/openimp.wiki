@@ -1,6 +1,6 @@
 # Module parameters: complete list (generated)
 
-Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts of open-tx-isp `next` (2026-12-05, `driver/<soc>/`); the curated explanation of the parameters that matter is on [Module Parameters](Module-Parameters). **Default** is the initial value of the variable in the source (the declaration just above the `module_param`); a few parameters are overwritten at load time by SoC code, and callback parameters (`module_param_cb`) show "see source". **Perm** is the sysfs permission (`0` = not in sysfs, `0444` read-only, `0644` writable at run time under `/sys/module/<module>/parameters/`). Parameters marked **bring-up** exist only in a build with the SoC's `TX_ISP_<SOC>_BRINGUP_PARAMS=y` switch (not in firmware images; they are listed by name at the end of each SoC section). T10 is built from the T20 sources. Read-only counters and telemetry (`*_now`, `*_last_*`, `*_hits`, ...) are included. A 3.10 kernel refuses to load a module given an unknown parameter, so only pass names that this list shows for the SoC.
+Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts of open-tx-isp `next` (2026-12-06, `driver/<soc>/`); the curated explanation of the parameters that matter is on [Module Parameters](Module-Parameters). **Default** is the initial value of the variable in the source (the declaration just above the `module_param`); a few parameters are overwritten at load time by SoC code, and callback parameters (`module_param_cb`) show "see source". **Perm** is the sysfs permission (`0` = not in sysfs, `0444` read-only, `0644` writable at run time under `/sys/module/<module>/parameters/`). Parameters marked **bring-up** exist only in a build with the SoC's `TX_ISP_<SOC>_BRINGUP_PARAMS=y` switch (not in firmware images; they are listed by name at the end of each SoC section). T10 is built from the T20 sources. Read-only counters and telemetry (`*_now`, `*_last_*`, `*_hits`, ...) are included. A 3.10 kernel refuses to load a module given an unknown parameter, so only pass names that this list shows for the SoC.
 
 
 ## T10 / T20 (one driver source tree)
@@ -9,7 +9,7 @@ Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts
 
 | Parameter | Type | Perm | Default | Description |
 |---|---|---|---|---|
-| `ae_speed` | int | 0644 | 0 | oimp_ae_plus: AE fall speed: 0 = vendor (default), 1 = clipped pictures fall faster, 2 = fast, 3 = custom (ae_speed_dn / ae_speed_boost); beyond vendor |
+| `ae_speed` | int | 0644 | 0 | oimp_ae_plus: AE fall speed: 0 = vendor (default), 1 = clipped pictures fall faster, 2 = fast, 3 = custom (ae_speed_dn / ae_speed_boost), other values (also 4) = 0; beyond vendor |
 | `ae_speed_boost` | uint | 0644 | see source | oimp_ae_plus set 3: extra fall gain Q8 at a fully clipped picture (x top-bin share^2, <= 4096, 0 = 512) |
 | `ae_speed_boosted` | uint | 0444 | see source |  |
 | `ae_speed_clamped` | uint | 0444 | see source |  |
@@ -103,7 +103,7 @@ Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts
 | `ae_flicker_state` | uint | 0444 | see source | oimp_flicker_plus: 1 = mains flicker detected (read only) |
 | `ae_flicker_thr` | uint | 0644 | see source | oimp_flicker_plus: figure threshold (T41 vendor 20) |
 | `ae_flicker_tol` | uint | 0644 | see source | oimp_flicker_plus: history tolerance (T41 vendor 30) |
-| `ae_speed` | int | 0644 | 0 | oimp_ae_plus: AE fall speed after a brightness rise: 0 = vendor bin (default), 1 = T40-equal, 2 = fast, 3 = custom (ae_speed_dn/_dnk/_min/_boost/_hist) |
+| `ae_speed` | int | 0644 | 0 | oimp_ae_plus: AE fall speed after a brightness rise: 0 = vendor bin (default), 1 = T40-equal, 2 = fast, 3 = custom (ae_speed_dn/_dnk/_min/_boost/_hist), 4 = runs as 1 here (the ... |
 | `ae_speed_boost` | uint | 0644 | see source | ae_speed=3: over-exposed share boost (_exp_parameter[8], acts while [7] == 1; jxf23 bin 2), 0 = bin |
 | `ae_speed_dn` | uint | 0644 | see source | ae_speed=3: fall coefficient, Q10 (jxf23 bin 0x78), 0 = bin |
 | `ae_speed_dnk` | uint | 0644 | see source | ae_speed=3: linear/quadratic knee, Q10 (bin 0x200), 0 = bin |
@@ -156,7 +156,7 @@ Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts
 | `ae_flicker_thr` | uint | 0644 | see source | oimp_flicker_plus: figure threshold (T41 vendor 20) |
 | `ae_flicker_tol` | uint | 0644 | see source | oimp_flicker_plus: history tolerance (T41 vendor 30) |
 | `ae_oem_debug` | bool | 0644 | 0 | log the lifted stock AE0's exposure and gain changes |
-| `ae_speed` | int | 0644 | 0 | oimp_ae_plus: AE fall speed after a brightness rise: 0 = vendor bin (default), 1 = T40-equal, 2 = fast, 3 = custom (ae_speed_dn/_dnk/_min/_boost/_hist) |
+| `ae_speed` | int | 0644 | 0 | oimp_ae_plus: AE fall speed after a brightness rise: 0 = vendor bin (default), 1 = T40-equal, 2 = fast, 3 = custom (ae_speed_dn/_dnk/_min/_boost/_hist), 4 = runs as 1 here (the ... |
 | `ae_speed_boost` | uint | 0644 | see source | ae_speed=3: over-exposed share boost (_exp_parameter[7]/[8], bin 1-2), 0 = bin |
 | `ae_speed_dn` | uint | 0644 | see source | ae_speed=3: fall coefficient, Q10 (bin 0x9a), 0 = bin |
 | `ae_speed_dnk` | uint | 0644 | see source | ae_speed=3: linear/quadratic knee, Q10 (bin 0x200), 0 = bin |
@@ -299,7 +299,7 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 
 | Parameter | Type | Perm | Default | Description |
 |---|---|---|---|---|
-| `ae_speed` | int | 0644 | 0 | oimp_ae_plus: AE fall speed: 0 = vendor (default), 1 = clipped pictures fall faster, 2 = fast, 3 = custom (ae_speed_dn / ae_speed_boost); beyond vendor |
+| `ae_speed` | int | 0644 | 0 | oimp_ae_plus: AE fall speed: 0 = vendor (default), 1 = clipped pictures fall faster, 2 = fast, 3 = custom (ae_speed_dn / ae_speed_boost), other values (also 4) = 0; beyond vendor |
 | `ae_speed_boost` | uint | 0644 | see source | oimp_ae_plus set 3: extra fall gain Q8 at a fully clipped picture (x top-bin share^2, <= 4096, 0 = 512) |
 | `ae_speed_boosted` | uint | 0444 | see source |  |
 | `ae_speed_clamped` | uint | 0444 | see source |  |
@@ -493,7 +493,7 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 
 ## T40
 
-280 parameters in a default build, 377 more in a bring-up build.
+286 parameters in a default build, 377 more in a bring-up build.
 
 | Parameter | Type | Perm | Default | Description |
 |---|---|---|---|---|
@@ -508,7 +508,7 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 | `ae_soft_min_it_from_sensor` | bool | 0644 | 1 |  |
 | `ae_soft_target` | uint | 0644 | 140 |  |
 | `ae_soft_updates` | uint | 0444 | 0 |  |
-| `ae_speed` | int | 0644 | 0 | oimp_ae_plus: AE fall speed after a brightness rise: 0 = vendor bin (default), 1 = T40-equal, 2 = fast, 3 = custom (ae_speed_dn/_dnk/_min/_boost/_hist) |
+| `ae_speed` | int | 0644 | 0 | oimp_ae_plus: AE fall speed after a brightness rise: 0 = vendor bin (default), 1 = T40-equal, 2 = fast, 3 = custom (ae_speed_dn/_dnk/_min/_boost/_hist), 4 = runs as 1 here (the ... |
 | `ae_speed_boost` | uint | 0644 | see source | ae_speed=3: over-exposed share boost (mp48[7]/[8], bin 2), 0 = bin |
 | `ae_speed_dn` | uint | 0644 | see source | ae_speed=3: fall coefficient, Q10 (bin 0x9a), 0 = bin |
 | `ae_speed_dnk` | uint | 0644 | see source | ae_speed=3: linear/quadratic knee, Q10 (bin 0x200), 0 = bin |
@@ -715,6 +715,8 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 | `t40_dmsc_day_follow` | bool | 0644 | 1 | 1 (default): with t40_dmsc_follow the literal DMSC chain also runs in day mode (OEM behaviour); 0: static day DMSC block |
 | `t40_dmsc_day_restores` | uint | 0444 | 0 |  |
 | `t40_dmsc_follow` | bool | 0644 | 1 | 1 (default): DMSC follows the active day/night bank and the total gain like the OEM (literal chain); 0 = old profile-1 behaviour (static DMSC) |
+| `t40_dn_gib` | bool | 0644 | 1 |  |
+| `t40_dn_gib_calls` | uint | 0444 | 0 |  |
 | `t40_dn_keep_awb1` | bool | 0644 | 0 | 0 (default, #332): AWB1 (TOP bit 6) follows the bank like the vendor (TOP written before the AWB refresh at the switch); 1: keep AWB1 at the day-bank state at night (pre-#332) |
 | `t40_dn_top_first` | bool | 0644 | 1 |  |
 | `t40_dns_ev_boost` | uint | 0644 | 0 |  |
@@ -742,6 +744,9 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 | `t40_msca_fifo_addr_tag_mode` | uint | 0644 | 0 |  |
 | `t40_msca_vendor_fixups` | bool | 0644 | 0 |  |
 | `t40_nv12_height_align` | uint | 0644 | 0 |  |
+| `t40_pipe_park` | bool | 0644 | 1 | 1 (default): keep sensor/CSI/VIC/core running when the last frame channel stops (vendor-equal, #1207); 0: stop them with the last channel |
+| `t40_pipe_park_count` | uint | 0444 | see source |  |
+| `t40_pipe_unpark_count` | uint | 0444 | see source |  |
 | `t40_profile_direct_vic_feed` | bool | 0644 | 0 |  |
 | `t40_profile_force_vic_mdma_qbuf_ring` | bool | 0644 | 0 |  |
 | `t40_profile_isp_irq_passthrough` | bool | 0644 | 1 |  |
@@ -754,6 +759,7 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 | `t40_runtime_trace` | int | 0644 | 0 | 1 = log bring-up and progress notes (default 0: only warnings and errors) |
 | `t40_sensor_stream_off_on_stop` | bool | 0644 | 1 |  |
 | `t40_stock_host_init_mask` | uint | 0644 | 0 |  |
+| `t40_tisp_boot_skip_count` | uint | 0444 | 0 |  |
 | `t40_tisp_par` | int | 0444 | 0 | 1 enables /dev/tisp parameter get/set (debug build only, needs CAP_SYS_RAWIO) |
 | `t40_tisp_stream_vendor` | bool | 0644 | 0 |  |
 | `t40_tuning_bin_path` | charp | 0644 | 0 |  |
@@ -782,7 +788,7 @@ Bring-up build only: `activate_core_clk_mask`, `activate_core_direct`, `activate
 
 ## T41
 
-179 parameters in a default build, 81 more in a bring-up build.
+180 parameters in a default build, 81 more in a bring-up build.
 
 | Parameter | Type | Perm | Default | Description |
 |---|---|---|---|---|
@@ -809,6 +815,7 @@ Bring-up build only: `activate_core_clk_mask`, `activate_core_direct`, `activate
 | `clks_name` | charp | 0 (not in sysfs) | "sclka" | select the scaler parent clock |
 | `csc_latch_skipped` | uint | 0444 | 0 |  |
 | `csc_latches` | uint | 0444 | 0 |  |
+| `csccr_mode` | uint | 0444 | ~0 |  |
 | `defog_evs` | uint | 0444 | see source |  |
 | `defog_frames` | uint | 0444 | see source |  |
 | `defog_irqs` | uint | 0444 | see source |  |
@@ -868,7 +875,7 @@ Bring-up build only: `activate_core_clk_mask`, `activate_core_direct`, `activate
 | `t41_dmsc_error` | int | 0444 | -ENODEV |  |
 | `t41_dmsc_gain` | uint | 0444 | ~0 |  |
 | `t41_dn_apply_ae_irq` | int | 0644 | 1 | 1 = additionally step the day/night transition from the per-frame AE statistics interrupt while no frame-completion interrupt has arrived for 250 ms (idle camera without a consu... |
-| `t41_dn_bank` | int | 0644 | 0x3ffff | night/day parameter bank switch steps (bit0 copy, 1 awb, 2 lsc, 3 adr, 4 dmsc, 5 gamma, 6 ccm, 7 bcsh, 8 clm, 9 ysp, 10 mdns, 11 ydns, 12 cdns, 13 sdns, 14 lce, 15 dpc, 16 tmo, ... |
+| `t41_dn_bank` | int | 0644 | 0xfffff | night/day parameter bank switch steps (bit0 copy, 1 awb, 2 lsc, 3 adr, 4 dmsc, 5 gamma, 6 ccm, 7 bcsh, 8 clm, 9 ysp, 10 mdns, 11 ydns, 12 cdns, 13 sdns, 14 lce, 15 dpc, 16 tmo, ... |
 | `t41_dn_bank_count` | uint | 0444 | 0 |  |
 | `t41_dn_bank_ret` | int | 0444 | 0 |  |
 | `t41_dn_top` | int | 0644 | 1 | apply the night/day bank TOP module bypass on a running-mode switch (1 = like stock) |
