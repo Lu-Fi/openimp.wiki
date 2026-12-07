@@ -8,6 +8,7 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 
 ## Contents
 
+- [2026-12-07: after RC3 (OpenIMP `next`, not released)](#2026-12-07-after-rc3-openimp-next-not-released)
 - [2026-12-06: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-12-06-after-rc3-openimp-and-open-tx-isp-next-not-released)
 - [2026-12-04: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-12-04-after-rc3-openimp-and-open-tx-isp-next-not-released)
 - [2026-11-28: after RC3 (OpenIMP `next`, not released)](#2026-11-28-after-rc3-openimp-next-not-released)
@@ -40,6 +41,12 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 - Dated log of the campaign, newest first (2026-10-10 back to 2026-09-30)
 
 Status words such as "in branch, not yet in an aggregate" in the dated log are historic and describe the moment of writing. What RC1 contains is defined by the RC1 section below and its "Next" list.
+
+## 2026-12-07: after RC3 (OpenIMP `next`, not released)
+
+Condensed from the repository CHANGELOG.md of 2026-12-07.
+
+- Readable-C (driver de-lift) matrix data refreshed again (#539); no symbol moved, no behaviour change.
 
 ## 2026-12-06: after RC3 (OpenIMP and open-tx-isp `next`, not released)
 
