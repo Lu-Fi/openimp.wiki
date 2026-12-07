@@ -47,6 +47,9 @@ Status words such as "in branch, not yet in an aggregate" in the dated log are h
 Condensed from the repository CHANGELOG.md of 2026-12-07.
 
 - Readable-C (driver de-lift) matrix data refreshed again (#539); no symbol moved, no behaviour change.
+- wpa_supplicant stall fix (#1249, T21 WLAN): with two or more enabled networks, wpa_supplicant 2.12 could stay disconnected forever after a failed first join; backport of the upstream fix (firmware Lu-Fi next, upstream pull requests thingino-firmware#2394, #2395, #2396). T21 test camera: 30 reboots, 0 stalls (before: 8 of 10 forced reboots stalled). No OpenIMP change.
+- sc5336 sensor revision race (#1195, T41, beyond vendor, user-approved): the chip-revision timing set is now read with a poll and written with read-back, so framing and analogue settings are the same on every streamer restart (10/10 starts identical on the T41NQ test camera). Sensor-module fix in the firmware tree, no OpenIMP code change.
+- T21 push wake-up split (#1147, `OPENIMP_P2_LOCKSTAT=1`): diagnostics only, no behaviour change.
 
 ## 2026-12-06: after RC3 (OpenIMP and open-tx-isp `next`, not released)
 
