@@ -1,5 +1,7 @@
 # Per-SoC status
 
+**Update 2026-12-08 (docs round 28): ✅ 303, ✅+ 84, 🔧 17, no symbol moved: T41 JPEG over IVDC on by default again (#1276, device-proven, vendor-equal), T41 IVDC direct mode deltas (#1257), T30 first picture (#1265 / #1266, device proof owed).**
+
 **Update 2026-12-02, evening (docs round 24): ✅ 303, ✅+ 84, 🔧 17: T21 JPEG / MJPEG / snapshot ✅ -> ✅+ (#1072 fix B, channel 1 skips 0.40 % vs vendor 0.55 %). Codename OIMP Plus for the 3A switches, see [OIMP Plus](OIMP-Plus).**
 
 **Update 2026-12-02 (docs round 23): matrix symbols over the 46 features x 10 SoCs: ✅ 304, ✅+ 83, 🔧 17 (against the 2026-11-29 re-judge ✅ 305, ✅+ 82): T31 AE control ✅ -> ✅+ (`ae_speed` default 1, light-box run, #1104 / #1126). T32 FrameSource Expand attr / UpdateChnLut API cells -> device (#99). T40 `isp-fs` ring counters (display only), T40 `t40_rmmod_skip_slake` default 0. See the Changelog.**

@@ -67,6 +67,10 @@ Collect first: `dmesg`, the application log (OpenIMP prints to stderr, optionall
 
 Build once with `BR2_PACKAGE_THINGINO_ISP_OPEN_VENDOR_LIBIMP=y` (open driver, vendor libimp). If the problem stays, it is in the driver; if it disappears, look at OpenIMP. The reverse test is the vendor stack image.
 
+## T41: JPEG over IVDC gives no pictures
+
+With `direct_mode=1` a JPEG channel on the IVDC source codes on VPU1. If the log says "JPEG over IVDC (VPU1) is not available", `OPENIMP_T41_IVDC_JPEG=0` is set (kill switch); unset it. Before 2026-12-08 the path was off by default and needed `OPENIMP_T41_IVDC_JPEG=1`.
+
 ## Low-memory boards and silent resets
 
 - **32 MB boards (T23DL class) lose the agent after hours:** the Android low-memory killer kills the biggest process with `oom_score_adj >= 800`. The firmware now keeps the agent daemons at 0 on LOWMEM boards (like the web server), only the per-request shell adapter raises itself to 800 (#1143).
