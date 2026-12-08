@@ -1,6 +1,6 @@
 # Module parameters: complete list (generated)
 
-Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts of open-tx-isp `next` (2026-12-07, `driver/<soc>/`); the curated explanation of the parameters that matter is on [Module Parameters](Module-Parameters). **Default** is the initial value of the variable in the source (the declaration just above the `module_param`); a few parameters are overwritten at load time by SoC code, and callback parameters (`module_param_cb`) show "see source". **Perm** is the sysfs permission (`0` = not in sysfs, `0444` read-only, `0644` writable at run time under `/sys/module/<module>/parameters/`). Parameters marked **bring-up** exist only in a build with the SoC's `TX_ISP_<SOC>_BRINGUP_PARAMS=y` switch (not in firmware images; they are listed by name at the end of each SoC section). T10 is built from the T20 sources. Read-only counters and telemetry (`*_now`, `*_last_*`, `*_hits`, ...) are included. A 3.10 kernel refuses to load a module given an unknown parameter, so only pass names that this list shows for the SoC.
+Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts of open-tx-isp `next` (2026-12-08, `driver/<soc>/`); the curated explanation of the parameters that matter is on [Module Parameters](Module-Parameters). **Default** is the initial value of the variable in the source (the declaration just above the `module_param`); a few parameters are overwritten at load time by SoC code, and callback parameters (`module_param_cb`) show "see source". **Perm** is the sysfs permission (`0` = not in sysfs, `0444` read-only, `0644` writable at run time under `/sys/module/<module>/parameters/`). Parameters marked **bring-up** exist only in a build with the SoC's `TX_ISP_<SOC>_BRINGUP_PARAMS=y` switch (not in firmware images; they are listed by name at the end of each SoC section). T10 is built from the T20 sources. Read-only counters and telemetry (`*_now`, `*_last_*`, `*_hits`, ...) are included. A 3.10 kernel refuses to load a module given an unknown parameter, so only pass names that this list shows for the SoC.
 
 
 ## T10 / T20 (one driver source tree)
@@ -295,7 +295,7 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 
 ## T30
 
-29 parameters in a default build, 0 more in a bring-up build.
+30 parameters in a default build, 0 more in a bring-up build.
 
 | Parameter | Type | Perm | Default | Description |
 |---|---|---|---|---|
@@ -313,6 +313,7 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 | `awb_hold_held` | uint | 0444 | see source |  |
 | `awb_hold_last` | uint | 0644 | 0 | oimp_awb_plus: T30: AWB frame without weighted zone: 0 = vendor calibrated fallback point (default), 1 = hold the last good point (beyond vendor) |
 | `awb_sat_weight` | uint | 0644 | 0 | oimp_awb_plus: T30: saturated zones weigh less: 0 = vendor (default), 1 = min/max, 2 = min/mean (beyond vendor) |
+| `csi_reset_us` | int | 0444 | 0 | CSI PHY/controller reset waits in us (0 = vendor 10 ms) |
 | `isp_clk` | int | 0 (not in sysfs) | 90000000 | isp core clock |
 | `isp_m1_bufs` | int | 0 (not in sysfs) | 2 | isp m1 inter buffers |
 | `isp_m2_bufs` | int | 0 (not in sysfs) | 2 | isp inter buffers |
@@ -788,11 +789,12 @@ Bring-up build only: `activate_core_clk_mask`, `activate_core_direct`, `activate
 
 ## T41
 
-180 parameters in a default build, 81 more in a bring-up build.
+184 parameters in a default build, 81 more in a bring-up build.
 
 | Parameter | Type | Perm | Default | Description |
 |---|---|---|---|---|
-| `ae_speed` | int | 0644 | 0 | oimp_ae_plus: AE fall speed after a brightness rise: 0 = vendor bin (default), 1 = T40-equal, 2 = runs as 1 on T41 (#1157), 3 = custom (ae_speed_dn/_dnk/_min/_boost; _hist has n... |
+| `ae1259_arm` | callback | 0644 | see source (callback) |  |
+| `ae_speed` | int | 0644 | 1 | oimp_ae_plus: AE fall speed after a brightness rise: 0 = vendor bin, 1 = T40-equal (T41 default), 2 = runs as 1 on T41 (#1157), 3 = custom (ae_speed_dn/_dnk/_min/_boost; _hist h... |
 | `ae_speed_boost` | uint | 0644 | see source | ae_speed=3: over-exposed share boost (bank +0x664 / +0x668), 0 = bin |
 | `ae_speed_dn` | uint | 0644 | see source | ae_speed=3: fall coefficient, Q10, 0 = bin |
 | `ae_speed_dnk` | uint | 0644 | see source | ae_speed=3: linear/quadratic knee, Q10, 0 = bin |
@@ -809,7 +811,10 @@ Bring-up build only: `activate_core_clk_mask`, `activate_core_direct`, `activate
 | `awb_diag_frz_th` | uint | 0444 | 0 |  |
 | `awb_diag_mode` | uint | 0444 | 0 |  |
 | `awb_diag_rgain` | uint | 0444 | 0 |  |
+| `awb_dim` | uint | 0644 | 0 | oimp_awb_plus: 1 = at high sensor gain weight the AWB zones by brightness (dark zones drift to the noise floor, openimp #1271); 0 = vendor (default) |
 | `awb_dump_req` | uint | 0644 | 0 |  |
+| `awb_mix` | uint | 0644 | 0 | oimp_mix_plus: mixed-light AWB = T41 detector mode 2 (ranked illuminants): 0 = bin (default, vendor), 1 = mode 2 with the bin policy, 2 = blend the two largest illuminants, 3 / ... |
+| `awb_sat_weight` | uint | 0644 | 0 | oimp_awb_plus: zone saturation weighting: 0 = bin (default, vendor), 1 = min/max, 2 = min/mean (vendor, raw colour), 3 = min/max, 4 = min/mean in white-balanced space |
 | `clk_name` | charp | 0 (not in sysfs) | "vpll" | select the isp parent clock |
 | `clka_name` | charp | 0 (not in sysfs) | "sclka" | select the axi bus parent clock |
 | `clks_name` | charp | 0 (not in sysfs) | "sclka" | select the scaler parent clock |
