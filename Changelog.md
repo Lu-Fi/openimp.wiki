@@ -8,6 +8,7 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 
 ## Contents
 
+- [2026-12-10: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-12-10-after-rc3-openimp-and-open-tx-isp-next-not-released)
 - [2026-12-08: after RC3 (OpenIMP `next`, not released)](#2026-12-08-after-rc3-openimp-next-not-released)
 - [2026-12-07: after RC3 (OpenIMP `next`, not released)](#2026-12-07-after-rc3-openimp-next-not-released)
 - [2026-12-06: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-12-06-after-rc3-openimp-and-open-tx-isp-next-not-released)
@@ -42,6 +43,12 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 - Dated log of the campaign, newest first (2026-10-10 back to 2026-09-30)
 
 Status words such as "in branch, not yet in an aggregate" in the dated log are historic and describe the moment of writing. What RC1 contains is defined by the RC1 section below and its "Next" list.
+
+## 2026-12-10: after RC3 (OpenIMP and open-tx-isp `next`, not released)
+
+- **PollingStream on the T21 family (#1306, vendor-equal):** the push model `push_cond` is initialised with the monotonic clock in every `P2_PUSH` build (it was only T20 / T41 / T40), so `IMP_Encoder_PollingStream(ch, N)` no longer returns -1 at once on T10 / T20 / T21; source guard with mutation, T21 device proof owed.
+- **Project site:** readable-C cards (what is really left of the driver de-lift, gain of the last 24 hours, count with percentage on the start page); docs / tools only.
+- **Driver de-lift batches (#1288 / #539):** T21, T23, T31 and T41 readable-C conversions in open-tx-isp, object-code identical, see the [driver Changelog](https://github.com/Lu-Fi/open-tx-isp/wiki/Changelog).
 
 ## 2026-12-08: after RC3 (OpenIMP `next`, not released)
 
