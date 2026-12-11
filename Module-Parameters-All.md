@@ -1,11 +1,11 @@
 # Module parameters: complete list (generated)
 
-Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts of open-tx-isp `next` (2026-12-10, `driver/<soc>/`); the curated explanation of the parameters that matter is on [Module Parameters](Module-Parameters). **Default** is the initial value of the variable in the source (the declaration just above the `module_param`); a few parameters are overwritten at load time by SoC code, and callback parameters (`module_param_cb`) show "see source". **Perm** is the sysfs permission (`0` = not in sysfs, `0444` read-only, `0644` writable at run time under `/sys/module/<module>/parameters/`). Parameters marked **bring-up** exist only in a build with the SoC's `TX_ISP_<SOC>_BRINGUP_PARAMS=y` switch (not in firmware images; they are listed by name at the end of each SoC section). T10 is built from the T20 sources. Read-only counters and telemetry (`*_now`, `*_last_*`, `*_hits`, ...) are included. A 3.10 kernel refuses to load a module given an unknown parameter, so only pass names that this list shows for the SoC.
+Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts of open-tx-isp `next` (2026-12-11, `driver/<soc>/`); the curated explanation of the parameters that matter is on [Module Parameters](Module-Parameters). **Default** is the initial value of the variable in the source (the declaration just above the `module_param`); a few parameters are overwritten at load time by SoC code, and callback parameters (`module_param_cb`) show "see source". **Perm** is the sysfs permission (`0` = not in sysfs, `0444` read-only, `0644` writable at run time under `/sys/module/<module>/parameters/`). Parameters marked **bring-up** exist only in a build with the SoC's `TX_ISP_<SOC>_BRINGUP_PARAMS=y` switch (not in firmware images; they are listed by name at the end of each SoC section). T10 is built from the T20 sources. Read-only counters and telemetry (`*_now`, `*_last_*`, `*_hits`, ...) are included. A 3.10 kernel refuses to load a module given an unknown parameter, so only pass names that this list shows for the SoC.
 
 
 ## T10 / T20 (one driver source tree)
 
-78 parameters in a default build, 0 more in a bring-up build.
+82 parameters in a default build, 0 more in a bring-up build.
 
 | Parameter | Type | Perm | Default | Description |
 |---|---|---|---|---|
@@ -22,6 +22,10 @@ Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts
 | `awb_hold_held` | uint | 0444 | see source |  |
 | `awb_hold_last` | uint | 0644 | 0 | oimp_awb_plus: AWB update without weighted zone: 0 = vendor calibrated fallback point (default), 1 = hold the last good point (beyond vendor) |
 | `awb_sat_weight` | uint | 0644 | 0 | oimp_awb_plus: saturated zones weigh less: 0 = vendor (default), 1 = min/max, 2 = min/mean (beyond vendor) |
+| `gamma_ev_fixed` | uint | 0644 | see source | oimp_gamma_plus: 1 = a user gamma curve stopped the EV law (write 0 to resume) |
+| `gamma_ev_now` | uint | 0444 | see source |  |
+| `gamma_ev_strength` | uint | 0444 | see source |  |
+| `gamma_ev_updates` | uint | 0444 | see source |  |
 | `isp_clk` | int | 0 (not in sysfs) | 90000000 / ISP_CLK_1080P_MODE | isp core clock |
 | `isp_mmap_pool_kb` | uint | 0444 | 0 | V4L2 MMAP frame pool in KiB (default 0: none, USERPTR only; 8192 fits 2x1080p NV12 + sub-streams) |
 | `qbuf_guard` | bool | 0644 | 1 | Reject framechan QBUF buffers outside rmem (default 1) |
@@ -295,7 +299,7 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 
 ## T30
 
-30 parameters in a default build, 0 more in a bring-up build.
+34 parameters in a default build, 0 more in a bring-up build.
 
 | Parameter | Type | Perm | Default | Description |
 |---|---|---|---|---|
@@ -314,6 +318,10 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 | `awb_hold_last` | uint | 0644 | 0 | oimp_awb_plus: T30: AWB frame without weighted zone: 0 = vendor calibrated fallback point (default), 1 = hold the last good point (beyond vendor) |
 | `awb_sat_weight` | uint | 0644 | 0 | oimp_awb_plus: T30: saturated zones weigh less: 0 = vendor (default), 1 = min/max, 2 = min/mean (beyond vendor) |
 | `csi_reset_us` | int | 0444 | 0 | CSI PHY/controller reset waits in us (0 = vendor 10 ms) |
+| `gamma_ev_fixed` | uint | 0644 | see source | oimp_gamma_plus: 1 = a user gamma curve stopped the EV law (write 0 to resume) |
+| `gamma_ev_now` | uint | 0444 | see source |  |
+| `gamma_ev_strength` | uint | 0444 | see source |  |
+| `gamma_ev_updates` | uint | 0444 | see source |  |
 | `isp_clk` | int | 0 (not in sysfs) | 90000000 | isp core clock |
 | `isp_m1_bufs` | int | 0 (not in sysfs) | 2 | isp m1 inter buffers |
 | `isp_m2_bufs` | int | 0 (not in sysfs) | 2 | isp inter buffers |
@@ -439,11 +447,19 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 
 ## T32
 
-40 parameters in a default build, 0 more in a bring-up build.
+53 parameters in a default build, 0 more in a bring-up build.
 
 | Parameter | Type | Perm | Default | Description |
 |---|---|---|---|---|
+| `ae_speed` | int | 0644 | 0 | oimp_ae_plus: AE fall speed after a brightness rise: 0 = vendor bin (default), 1 = T40-equal, 2 = runs as 1 (#1157), 3 = custom (ae_speed_dn/_dnk/_min/_boost; _hist has no word ... |
+| `ae_speed_boost` | uint | 0644 | see source | ae_speed=3: over-exposed share boost (T + 1644 / 1648), 0 = bin |
+| `ae_speed_dn` | uint | 0644 | see source | ae_speed=3: fall coefficient, Q10, 0 = bin |
+| `ae_speed_dnk` | uint | 0644 | see source | ae_speed=3: linear/quadratic knee, Q10, 0 = bin |
+| `ae_speed_hist` | uint | 0644 | see source | ae_speed=3: luma history length - no word here, ignored |
+| `ae_speed_min` | uint | 0644 | see source | ae_speed=3: minimum step, Q10, 0 = bin |
 | `atlas_open` | int | 0444 | see source | atlas open (accepted, unused) |
+| `awb_mxu` | uint | 0644 | 1 | 1 (default): AWB ct detection candidate refinement with MXU2 like the vendor (after a bit-exact selftest per stream); 0: scalar C |
+| `awb_sat_weight` | uint | 0644 | 0 | oimp_awb_plus: T32: AWB saturation weighting of the zones (0 = tuning bin = vendor, default; 1 = min/max, 2 = min/mean, beyond vendor) |
 | `bin_version` | charp | 0444 | "1.00" | IQ bin format version the driver accepts |
 | `bringup_ae` | uint | 0644 | 0 | 1: bring-up exposure controller (not the vendor AE), default 0 |
 | `bringup_target` | uint | 0644 | 64 | bring-up controller target mean AE histogram bin (0..255) |
@@ -455,6 +471,10 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 | `direct_mode` | uint | 0444 | see source | isp direct mode (1: channel 0 over the IVDC to the encoder) |
 | `driver_soc` | charp | 0444 | T32_SOC_NAME | SoC name answered to DRIVER_VERSION |
 | `driver_version` | charp | 0444 | "20251107a" | ISP driver version answered to DRIVER_VERSION (must match libimp) |
+| `gamma_ev_fixed` | uint | 0644 | see source | oimp_gamma_plus: T32: 1 = a user gamma curve stopped the EV law (write 0 to resume) |
+| `gamma_ev_now` | uint | 0444 | see source |  |
+| `gamma_ev_strength` | uint | 0444 | see source |  |
+| `gamma_ev_updates` | uint | 0444 | see source |  |
 | `isp_cache_line` | int | 0444 | see source | isp cache line (top IPC memory lines, #759) |
 | `isp_ch0_pre_dequeue_time` | int | 0444 | see source | isp pre dequeue time, unit ms (accepted, unused) |
 | `isp_clk` | int | 0444 | see source | isp clock freq |
@@ -470,6 +490,7 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 | `ivdc_test_reset_timeouts` | uint | 0644 | see source | test: the next N IVDC reset waits time out (2: the stream on fails with -110) |
 | `ivdc_threshold_line` | uint | 0444 | see source | ivdc threshold line |
 | `ivdc_trace` | int | 0644 | 0 |  |
+| `lce_mxu` | uint | 0644 | 1 | 1 (default): LCE v4 tile groups with MXU2 like the vendor (after a bit-exact selftest per stream); 0: scalar C |
 | `ldc_irq` | int | 0444 | 8 + T32_IRQ_ISP_M1 | Linux IRQ of the LDC (isp-m1, INTC 38) |
 | `listen_timeout_ms` | uint | 0644 | 2000 | LISTEN_BUF wait limit |
 | `lsc_ct` | uint | 0644 | 5000 | colour temperature for the LSC mesh at stream-on (vendor init: 5000) |
@@ -486,11 +507,12 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 
 ## T33
 
-1 parameters in a default build, 0 more in a bring-up build.
+2 parameters in a default build, 0 more in a bring-up build.
 
 | Parameter | Type | Perm | Default | Description |
 |---|---|---|---|---|
 | `aec_trace` | uint | 0644 | 0 | T33 AE: log the first N AE frames (debug), default 0 |
+| `awb_mxu` | uint | 0644 | 0 | 1: AWB ct detection candidate refinement with MXU2 like the vendor (after a bit-exact selftest per stream); 0 (default until the T33 device proof): scalar C |
 
 ## T40
 
