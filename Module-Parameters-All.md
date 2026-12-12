@@ -1,6 +1,6 @@
 # Module parameters: complete list (generated)
 
-Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts of open-tx-isp `next` (2026-12-11, `driver/<soc>/`); the curated explanation of the parameters that matter is on [Module Parameters](Module-Parameters). **Default** is the initial value of the variable in the source (the declaration just above the `module_param`); a few parameters are overwritten at load time by SoC code, and callback parameters (`module_param_cb`) show "see source". **Perm** is the sysfs permission (`0` = not in sysfs, `0444` read-only, `0644` writable at run time under `/sys/module/<module>/parameters/`). Parameters marked **bring-up** exist only in a build with the SoC's `TX_ISP_<SOC>_BRINGUP_PARAMS=y` switch (not in firmware images; they are listed by name at the end of each SoC section). T10 is built from the T20 sources. Read-only counters and telemetry (`*_now`, `*_last_*`, `*_hits`, ...) are included. A 3.10 kernel refuses to load a module given an unknown parameter, so only pass names that this list shows for the SoC.
+Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts of open-tx-isp `next` (2026-12-12, `driver/<soc>/`); the curated explanation of the parameters that matter is on [Module Parameters](Module-Parameters). **Default** is the initial value of the variable in the source (the declaration just above the `module_param`); a few parameters are overwritten at load time by SoC code, and callback parameters (`module_param_cb`) show "see source". **Perm** is the sysfs permission (`0` = not in sysfs, `0444` read-only, `0644` writable at run time under `/sys/module/<module>/parameters/`). Parameters marked **bring-up** exist only in a build with the SoC's `TX_ISP_<SOC>_BRINGUP_PARAMS=y` switch (not in firmware images; they are listed by name at the end of each SoC section). T10 is built from the T20 sources. Read-only counters and telemetry (`*_now`, `*_last_*`, `*_hits`, ...) are included. A 3.10 kernel refuses to load a module given an unknown parameter, so only pass names that this list shows for the SoC.
 
 
 ## T10 / T20 (one driver source tree)
@@ -447,19 +447,27 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 
 ## T32
 
-53 parameters in a default build, 0 more in a bring-up build.
+61 parameters in a default build, 0 more in a bring-up build.
 
 | Parameter | Type | Perm | Default | Description |
 |---|---|---|---|---|
-| `ae_speed` | int | 0644 | 0 | oimp_ae_plus: AE fall speed after a brightness rise: 0 = vendor bin (default), 1 = T40-equal, 2 = runs as 1 (#1157), 3 = custom (ae_speed_dn/_dnk/_min/_boost; _hist has no word ... |
+| `ae_speed` | int | 0644 | 0 | oimp_ae_plus: T32: 0 = vendor (default), 1 = bin words + latency-compensated luma while the exposure rises (ae_speed_lat, #1351), 2 / 4 = as 1, 3 = custom words (ae_speed_dn/_dn... |
 | `ae_speed_boost` | uint | 0644 | see source | ae_speed=3: over-exposed share boost (T + 1644 / 1648), 0 = bin |
 | `ae_speed_dn` | uint | 0644 | see source | ae_speed=3: fall coefficient, Q10, 0 = bin |
 | `ae_speed_dnk` | uint | 0644 | see source | ae_speed=3: linear/quadratic knee, Q10, 0 = bin |
 | `ae_speed_hist` | uint | 0644 | see source | ae_speed=3: luma history length - no word here, ignored |
+| `ae_speed_lat` | uint | 0644 | 3 | T32 ae_speed 1/2/4: AE runs between an exposure write and the luma it gives (1..8, default 3) |
 | `ae_speed_min` | uint | 0644 | see source | ae_speed=3: minimum step, Q10, 0 = bin |
+| `ae_speed_runs` | uint | 0444 | 0 | T32: AE runs in which ae_speed changed the AE input (read-only) |
+| `ae_speed_trips` | uint | 0444 | see source | T32: times the ae_speed hunting guard fell back to the vendor input (channel 0, read-only) |
 | `atlas_open` | int | 0444 | see source | atlas open (accepted, unused) |
+| `awb_diag` | uint | 0644 | 0 | oimp_awb_plus: T32: AWB decision ring (awb_diag_ring): 0 = off (default), N = one record every N AWB frames |
+| `awb_diag_ring` | callback | 0444 | see source (callback) | oimp_awb_plus: T32: last AWB decisions (awb_diag > 0), oldest first: frame rc path valid0 d gR gB/wb_r wb_b cnt have calm ringeq/avg_r avg_b ct gain_r gain_b |
 | `awb_mxu` | uint | 0644 | 1 | 1 (default): AWB ct detection candidate refinement with MXU2 like the vendor (after a bit-exact selftest per stream); 0: scalar C |
-| `awb_sat_weight` | uint | 0644 | 0 | oimp_awb_plus: T32: AWB saturation weighting of the zones (0 = tuning bin = vendor, default; 1 = min/max, 2 = min/mean, beyond vendor) |
+| `awb_recover` | uint | 0644 | see source | oimp_awb_plus: T32: 0 = vendor (default); N = restart the AWB history after N AWB frames held while the zone means moved (beyond vendor) |
+| `awb_recover_fired` | uint | 0444 | see source | oimp_awb_plus: T32: times awb_recover restarted the AWB history (read-only) |
+| `awb_sat_bin` | uint | 0444 | 0 | oimp_awb_plus: T32: read-only, the tuning bin's saturation weighting word (0 none, 1 min/max, 2 min/mean) |
+| `awb_sat_weight` | uint | 0644 | 0 | oimp_awb_plus: T32: AWB saturation weighting of the zones (0 = tuning bin word = vendor, default, see awb_sat_bin; beyond vendor: 1 = min/max, 2 = min/mean on RAW colour, 3 = mi... |
 | `bin_version` | charp | 0444 | "1.00" | IQ bin format version the driver accepts |
 | `bringup_ae` | uint | 0644 | 0 | 1: bring-up exposure controller (not the vendor AE), default 0 |
 | `bringup_target` | uint | 0644 | 64 | bring-up controller target mean AE histogram bin (0..255) |
@@ -516,7 +524,7 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 
 ## T40
 
-286 parameters in a default build, 377 more in a bring-up build.
+289 parameters in a default build, 377 more in a bring-up build.
 
 | Parameter | Type | Perm | Default | Description |
 |---|---|---|---|---|
@@ -740,6 +748,9 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 | `t40_dmsc_follow` | bool | 0644 | 1 | 1 (default): DMSC follows the active day/night bank and the total gain like the OEM (literal chain); 0 = old profile-1 behaviour (static DMSC) |
 | `t40_dn_gib` | bool | 0644 | 1 |  |
 | `t40_dn_gib_calls` | uint | 0444 | 0 |  |
+| `t40_dn_hldc` | bool | 0644 | 1 |  |
+| `t40_dn_hldc_calls` | uint | 0444 | 0 |  |
+| `t40_dn_hldc_sum` | uint | 0444 | see source |  |
 | `t40_dn_keep_awb1` | bool | 0644 | 0 | 0 (default, #332): AWB1 (TOP bit 6) follows the bank like the vendor (TOP written before the AWB refresh at the switch); 1: keep AWB1 at the day-bank state at night (pre-#332) |
 | `t40_dn_top_first` | bool | 0644 | 1 |  |
 | `t40_dns_ev_boost` | uint | 0644 | 0 |  |
