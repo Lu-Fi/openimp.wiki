@@ -59,6 +59,13 @@ RC3 is green (reached) **and published (tag)**, and the image built from that ta
 
 Release 1 = RC3 tag + 72 h on the fleet and one green light-box run per SoC, for the eight gate SoCs (changed on 2026-11-21 from 14 days, #760). RC3 was published on 2026-11-07 (`rc3_tag: v2026.11.07-rc3` in `docs/status/release.yaml`); the stable-days counter runs on the image built from that tag once it is entered as `release_image` and the soak sampler logs it. Current state: section "Release gates" of the [feature matrix](https://lu-fi.github.io/openimp/feature-matrix.html). The soak data is refreshed daily (`make status-soak`). **State 2026-11-14 (soak as of 06:59): Release 1 is not started and red**: `release_image` is not set yet (no image built from the RC3 tag is entered), so no camera counts days on it, and 0 of the 8 gate SoCs had reached the stable days then (the threshold is 3 days since 2026-11-21) and no light-box run is entered yet. RC3 itself stays green (2017 of 2017 cells, 0 critical/high issues, RC3 milestone empty).
 
+## State 2026-12-12
+
+- **Soak rule (user decision 2026-12-11):** a completed clean soak (at least 72 h, 0 unplanned reboots, 0 oops) passes for good. Later images or tests on that camera do not reset it and the camera is free for other work.
+- **Release 1 per SoC (light-box run + soak of the box camera):** soak passed on T10, T20, T21, T23 and T31; T41 has a green box run and its soak started 2026-12-11; T32 has a green box run (2026-12-11, GATE PASS: better 9 incl. 2 beyond vendor, equal 99, worse 0) and its soak is still to come; T30, T33 and T40 have no green box run yet.
+- **RC3 gate:** all streamer-used function cells work on all ten SoCs; the red light is only the open high-severity issues (see the generated matrix).
+- The generated tables stay the reference: https://lu-fi.github.io/openimp/feature-matrix.html.
+
 ## How a user can help
 
 Run the device test app on a camera of your SoC ([Testing](Testing)) and attach `apitest.json` to an issue: a PASS on a camera turns a cell from "implemented, not device-tested" into evidence.

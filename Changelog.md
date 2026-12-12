@@ -8,6 +8,7 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 
 ## Contents
 
+- [2026-12-12: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-12-12-after-rc3-openimp-and-open-tx-isp-next-not-released)
 - [2026-12-10: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-12-10-after-rc3-openimp-and-open-tx-isp-next-not-released)
 - [2026-12-08: after RC3 (OpenIMP `next`, not released)](#2026-12-08-after-rc3-openimp-next-not-released)
 - [2026-12-07: after RC3 (OpenIMP `next`, not released)](#2026-12-07-after-rc3-openimp-next-not-released)
@@ -43,6 +44,17 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 - Dated log of the campaign, newest first (2026-10-10 back to 2026-09-30)
 
 Status words such as "in branch, not yet in an aggregate" in the dated log are historic and describe the moment of writing. What RC1 contains is defined by the RC1 section below and its "Next" list.
+
+## 2026-12-12: after RC3 (OpenIMP and open-tx-isp `next`, not released)
+
+- **Helix create time (#1275, vendor-equal):** T21 / T23 / T10 no longer zero the VPU-only buffers at `IMP_Encoder_CreateChn` (reference ring, EMC scratch, T23 bitstream area, T10 padded planes; cache-invalidate only, the VPU writes each before it is read). Device, runtime libimp: Helix create time T21 1080p 5.5 -> 1.6 ms, T23 720p 2.1 -> 1.0 ms, T10 720p 4.0 -> 1.1 ms, streams decode clean with a poison fill.
+- **OIMP Plus flicker, option B (#1200, beyond vendor, default off = vendor):** the T10 / T20 / T30 userspace detector (`OPENIMP_FLICKER_PLUS`) compares frame pairs chosen from the measured frame rate instead of samples one second apart (which were blind at every whole frame rate); AUTO has a relapse backoff. Host-tested, device proof owed (matrix cell stays in progress).
+- **OIMP Plus parity on T10 / T20 / T30 and T32 / T33 (#1337, #1341, #1343, #1335, beyond vendor, default = vendor):** `oimp_gamma_plus` (`gamma_ev_*`), `awb_sat_weight`, `ae_speed` on T32 / T33; T32 gets the vendor gamma EV update wired (#1343, vendor-equal). See [Beyond the Vendor](Beyond-the-Vendor) and [Module Parameters](Module-Parameters).
+- **T32 H.264 `GetChnAttrRcMode` (#1324, vendor-equal):** reads the live encoder parameters like vendor libimp 1.0.5 (a CBR request with qualityLvl 2 reads back 6 as on the vendor stack); read-back only.
+- **T41 / T40 push model follow-ups (#1319, vendor-equal):** a pushed IVDC JPEG channel never reads the FrameSource, JPEG skips are dropped like the vendor, full-ring and teardown fixes.
+- **Release gates:** a completed clean 72 h soak passes for good (user decision 2026-12-11); T23 and T31 passed, the T41 light-box soak started 2026-12-11. The T32 light-box run of 2026-12-11 is a GATE PASS (better 9 incl. 2 beyond vendor, equal 99, worse 0). See [Release Gates](Release-Gates).
+- **Tests (#1339):** `p2_lock_order_t21_test` is load tolerant (time dilation + retry); no code change.
+- **Matrix:** 0 cells raised to a better symbol by this round; the new OIMP Plus rows are in progress (device proof owed). Driver side: see the [driver Changelog](https://github.com/Lu-Fi/open-tx-isp/wiki/Changelog).
 
 ## 2026-12-10: after RC3 (OpenIMP and open-tx-isp `next`, not released)
 
