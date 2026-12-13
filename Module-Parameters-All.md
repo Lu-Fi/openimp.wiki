@@ -1,6 +1,6 @@
 # Module parameters: complete list (generated)
 
-Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts of open-tx-isp `next` (2026-12-12, `driver/<soc>/`); the curated explanation of the parameters that matter is on [Module Parameters](Module-Parameters). **Default** is the initial value of the variable in the source (the declaration just above the `module_param`); a few parameters are overwritten at load time by SoC code, and callback parameters (`module_param_cb`) show "see source". **Perm** is the sysfs permission (`0` = not in sysfs, `0444` read-only, `0644` writable at run time under `/sys/module/<module>/parameters/`). Parameters marked **bring-up** exist only in a build with the SoC's `TX_ISP_<SOC>_BRINGUP_PARAMS=y` switch (not in firmware images; they are listed by name at the end of each SoC section). T10 is built from the T20 sources. Read-only counters and telemetry (`*_now`, `*_last_*`, `*_hits`, ...) are included. A 3.10 kernel refuses to load a module given an unknown parameter, so only pass names that this list shows for the SoC.
+Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts of open-tx-isp `next` (2026-12-13, `driver/<soc>/`); the curated explanation of the parameters that matter is on [Module Parameters](Module-Parameters). **Default** is the initial value of the variable in the source (the declaration just above the `module_param`); a few parameters are overwritten at load time by SoC code, and callback parameters (`module_param_cb`) show "see source". **Perm** is the sysfs permission (`0` = not in sysfs, `0444` read-only, `0644` writable at run time under `/sys/module/<module>/parameters/`). Parameters marked **bring-up** exist only in a build with the SoC's `TX_ISP_<SOC>_BRINGUP_PARAMS=y` switch (not in firmware images; they are listed by name at the end of each SoC section). T10 is built from the T20 sources. Read-only counters and telemetry (`*_now`, `*_last_*`, `*_hits`, ...) are included. A 3.10 kernel refuses to load a module given an unknown parameter, so only pass names that this list shows for the SoC.
 
 
 ## T10 / T20 (one driver source tree)
@@ -524,7 +524,7 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 
 ## T40
 
-289 parameters in a default build, 377 more in a bring-up build.
+291 parameters in a default build, 377 more in a bring-up build.
 
 | Parameter | Type | Perm | Default | Description |
 |---|---|---|---|---|
@@ -687,6 +687,9 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 | `panic_dump_phys` | uint | 0644 | 0xe9f0000U |  |
 | `print_level` | int | 0 (not in sysfs) | 1 | isp print level |
 | `proc_live_reads` | bool | 0644 | 0 |  |
+| `pset_recorded` | uint | 0444 | see source |  |
+| `pset_replay_failed` | uint | 0444 | see source |  |
+| `pset_replayed` | uint | 0444 | see source |  |
 | `running_mode` | uint | 0444 | 0 |  |
 | `sensor_full_height_override` | uint | 0644 | 0 |  |
 | `sensor_full_width_override` | uint | 0644 | 0 |  |
@@ -730,7 +733,6 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 | `t40_bringup_profile` | bool | 0644 | 1 |  |
 | `t40_c2_flip` | uint | 0644 | 0 |  |
 | `t40_c2_state` | callback | 0444 | see source (callback) |  |
-| `t40_c2_stray` | uint | 0644 | 0 |  |
 | `t40_clm` | bool | 0644 | 1 | 1 (default): CLM colour LUT (TOP bit 16) from the bank flag with the vendor CT follow-up like the OEM; 0: CLM bypassed |
 | `t40_core_fixup_shadow0` | bool | 0644 | 0 |  |
 | `t40_csc_unsafe` | uint | 0644 | see source | allow the lifted OEM CSC get/set (stack/bss overflow, debug only) |
@@ -822,7 +824,7 @@ Bring-up build only: `activate_core_clk_mask`, `activate_core_direct`, `activate
 
 ## T41
 
-184 parameters in a default build, 81 more in a bring-up build.
+185 parameters in a default build, 80 more in a bring-up build.
 
 | Parameter | Type | Perm | Default | Description |
 |---|---|---|---|---|
@@ -913,9 +915,10 @@ Bring-up build only: `activate_core_clk_mask`, `activate_core_direct`, `activate
 | `t41_dmsc_error` | int | 0444 | -ENODEV |  |
 | `t41_dmsc_gain` | uint | 0444 | ~0 |  |
 | `t41_dn_apply_ae_irq` | int | 0644 | 1 | 1 = additionally step the day/night transition from the per-frame AE statistics interrupt while no frame-completion interrupt has arrived for 250 ms (idle camera without a consu... |
-| `t41_dn_bank` | int | 0644 | 0xfffff | night/day parameter bank switch steps (bit0 copy, 1 awb, 2 lsc, 3 adr, 4 dmsc, 5 gamma, 6 ccm, 7 bcsh, 8 clm, 9 ysp, 10 mdns, 11 ydns, 12 cdns, 13 sdns, 14 lce, 15 dpc, 16 tmo, ... |
+| `t41_dn_bank` | int | 0644 | 0x3fffff | night/day parameter bank switch steps (bit0 copy, 1 awb, 2 lsc, 3 adr, 4 dmsc, 5 gamma, 6 ccm, 7 bcsh, 8 clm, 9 ysp, 10 mdns, 11 ydns, 12 cdns, 13 sdns, 14 lce, 15 dpc, 16 tmo, ... |
 | `t41_dn_bank_count` | uint | 0444 | 0 |  |
 | `t41_dn_bank_ret` | int | 0444 | 0 |  |
+| `t41_dn_frame_count` | uint | 0444 | 0 |  |
 | `t41_dn_top` | int | 0644 | 1 | apply the night/day bank TOP module bypass on a running-mode switch (1 = like stock) |
 | `t41_dn_top_last` | uint | 0444 | 0 |  |
 | `t41_dpc_error` | int | 0444 | -ENODEV |  |
@@ -962,7 +965,7 @@ Bring-up build only: `activate_core_clk_mask`, `activate_core_direct`, `activate
 | `t41_raw_diag` | uint | 0644 | see source |  |
 | `t41_raw_disable_ms` | uint | 0644 | 1000 | RAW ring disable: max wait for an RDMA frame done in ms (default 1000; 0 = vendor, no limit) |
 | `t41_raw_irq` | bool | 0644 | 1 | call the RAW WDMA/RDMA frame-done callbacks (irq_func_cb[68]/[69]) from the ISR (default 1) |
-| `t41_raw_ring` | bool | 0644 | 1 | serve the RAW ring controls 0x80000a7/0x80000a8 of IMP_ISP_RAW_RwControl (default 1; 0 answers -EPERM) |
+| `t41_raw_ring` | bool | 0644 | 1 | serve the RAW controls 0x80000a7/0x80000a8 (IMP_ISP_RAW_RwControl) and 0x80000a9 (IMP_ISP_RAW_RowControl) (default 1; 0 answers -EPERM) |
 | `t41_raw_sync` | int | 0644 | 1 | RAW ring: write back the frame from the CPU cache before the RDMA reads it (default 1) |
 | `t41_raw_trace` | int | 0644 | 0 | log the first N RAW ring control/get/set calls (default 0) |
 | `t41_rawinject_mb` | uint | 0444 | 0 | RAW inject: MiB of DMA buffer to reserve at load (debug), default 0 = allocate on 'alloc' |
@@ -1011,7 +1014,7 @@ Bring-up build only: `activate_core_clk_mask`, `activate_core_direct`, `activate
 | `v4l2_sensor_reset_gpio` | int | 0644 | -1 | sensor reset GPIO (-1 disables) |
 | `v4l2_sensor_video_interface` | int | 0644 | 0 | sensor video input interface |
 
-Bring-up build only: `t41_ae_calibrated_metering`, `t41_ae_cap_again`, `t41_ae_cap_integration`, `t41_ae_comp`, `t41_ae_flicker_ceiling_lines`, `t41_ae_flicker_floor_lines`, `t41_ae_flicker_frequency_hz`, `t41_ae_flicker_gib_gain_q10`, `t41_ae_flicker_profile`, `t41_ae_target_q8`, `t41_ae_update_frames`, `t41_awb_gain_trigger`, `t41_awb_min_pixels`, `t41_awb_min_zones`, `t41_awb_update_irqs`, `t41_awb_warmup_irqs`, `t41_bcsh_color_model`, `t41_bcsh_error`, `t41_ccm_error`, `t41_cdns_error`, `t41_cdns_gain`, `t41_color_blue_correction_q10`, `t41_color_green_correction_q10`, `t41_defer_csi_start`, `t41_defer_isp_fw_thread`, `t41_defer_isp_start`, `t41_defer_sensor_start`, `t41_defer_vic_irq`, `t41_defer_vic_start`, `t41_ev_fanout_trigger`, `t41_gain_fanout_trigger`, `t41_gamma_error`, `t41_gamma_ev`, `t41_gamma_strength_value`, `t41_gamma_updates`, `t41_mdns_error`, `t41_mdns_gain`, `t41_msca_frame_shadow_commit`, `t41_native_awb`, `t41_safe_ae_again`, `t41_safe_ae_controller`, `t41_safe_ae_gain_q16`, `t41_safe_ae_integration`, `t41_safe_ae_last_mean_q8`, `t41_safe_awb_bank`, `t41_safe_awb_bgain`, `t41_safe_awb_irq_count`, `t41_safe_awb_raw_b_q10`, `t41_safe_awb_raw_r_q10`, `t41_safe_awb_reject_count`, `t41_safe_awb_rgain`, `t41_safe_awb_update_count`, `t41_safe_ev_fanout_mask`, `t41_safe_gain_fanout_mask`, `t41_safe_msca_start`, `t41_safe_tisp_teardown`, `t41_safe_tmo_irq_stats`, `t41_safe_tuning_events`, `t41_sdns_error`, `t41_sdns_gain`, `t41_sensor_limits_error`, `t41_stat_y_out`, `t41_stock_adr_profile`, `t41_stock_awb_gain_a`, `t41_stock_awb_gain_b`, `t41_stock_cdns_profile`, `t41_stock_dmsc_profile`, `t41_stock_mdns_profile`, `t41_stock_spatial_profile`, `t41_stock_tmo_profile`, `t41_stock_ysp_profile`, `t41_stock_ysp_unbypass`, `t41_tmo_dropped`, `t41_tmo_error`, `t41_tmo_frames`, `t41_tmo_replay_trigger`, `t41_vic_frame_sync_work`, `t41_ydns_error`, `t41_ydns_gain`, `t41_ysp_error`, `t41_ysp_gain`.
+Bring-up build only: `t41_ae_calibrated_metering`, `t41_ae_cap_again`, `t41_ae_cap_integration`, `t41_ae_comp`, `t41_ae_flicker_ceiling_lines`, `t41_ae_flicker_floor_lines`, `t41_ae_flicker_frequency_hz`, `t41_ae_flicker_gib_gain_q10`, `t41_ae_flicker_profile`, `t41_ae_target_q8`, `t41_ae_update_frames`, `t41_awb_gain_trigger`, `t41_awb_min_pixels`, `t41_awb_min_zones`, `t41_awb_update_irqs`, `t41_awb_warmup_irqs`, `t41_bcsh_color_model`, `t41_bcsh_error`, `t41_ccm_error`, `t41_cdns_error`, `t41_cdns_gain`, `t41_color_blue_correction_q10`, `t41_color_green_correction_q10`, `t41_defer_csi_start`, `t41_defer_isp_fw_thread`, `t41_defer_isp_start`, `t41_defer_sensor_start`, `t41_defer_vic_irq`, `t41_defer_vic_start`, `t41_ev_fanout_trigger`, `t41_gain_fanout_trigger`, `t41_gamma_error`, `t41_gamma_ev`, `t41_gamma_strength_value`, `t41_gamma_updates`, `t41_mdns_error`, `t41_mdns_gain`, `t41_msca_frame_shadow_commit`, `t41_safe_ae_again`, `t41_safe_ae_controller`, `t41_safe_ae_gain_q16`, `t41_safe_ae_integration`, `t41_safe_ae_last_mean_q8`, `t41_safe_awb_bank`, `t41_safe_awb_bgain`, `t41_safe_awb_irq_count`, `t41_safe_awb_raw_b_q10`, `t41_safe_awb_raw_r_q10`, `t41_safe_awb_reject_count`, `t41_safe_awb_rgain`, `t41_safe_awb_update_count`, `t41_safe_ev_fanout_mask`, `t41_safe_gain_fanout_mask`, `t41_safe_msca_start`, `t41_safe_tisp_teardown`, `t41_safe_tmo_irq_stats`, `t41_safe_tuning_events`, `t41_sdns_error`, `t41_sdns_gain`, `t41_sensor_limits_error`, `t41_stat_y_out`, `t41_stock_adr_profile`, `t41_stock_awb_gain_a`, `t41_stock_awb_gain_b`, `t41_stock_cdns_profile`, `t41_stock_dmsc_profile`, `t41_stock_mdns_profile`, `t41_stock_spatial_profile`, `t41_stock_tmo_profile`, `t41_stock_ysp_profile`, `t41_stock_ysp_unbypass`, `t41_tmo_dropped`, `t41_tmo_error`, `t41_tmo_frames`, `t41_tmo_replay_trigger`, `t41_vic_frame_sync_work`, `t41_ydns_error`, `t41_ydns_gain`, `t41_ysp_error`, `t41_ysp_gain`.
 
 ## Shared code (all SoCs)
 
