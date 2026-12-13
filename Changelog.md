@@ -8,6 +8,7 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 
 ## Contents
 
+- [2026-12-13: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-12-13-after-rc3-openimp-and-open-tx-isp-next-not-released)
 - [2026-12-12: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-12-12-after-rc3-openimp-and-open-tx-isp-next-not-released)
 - [2026-12-10: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-12-10-after-rc3-openimp-and-open-tx-isp-next-not-released)
 - [2026-12-08: after RC3 (OpenIMP `next`, not released)](#2026-12-08-after-rc3-openimp-next-not-released)
@@ -44,6 +45,13 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 - Dated log of the campaign, newest first (2026-10-10 back to 2026-09-30)
 
 Status words such as "in branch, not yet in an aggregate" in the dated log are historic and describe the moment of writing. What RC1 contains is defined by the RC1 section below and its "Next" list.
+
+## 2026-12-13: after RC3 (OpenIMP and open-tx-isp `next`, not released)
+
+- **T41 `IMP_ISP_RAW_RowControl` (#1385, vendor-equal, host-tested):** the call that the vendor 1.2.5 library exports is provided (RAW row control 0x80000a9). One "iraw" and one "oraw" rmem block are kept: a held block of the same size is reused (same RAW file is not read again), a block of another size is freed first; open / read of the RAW file are checked (short read -4094); the driver bounds the stop wait by `t41_raw_disable_ms`. Device proof of the row control is still owed, so the T41 RAW cells keep their symbols. Listed in [Beyond the Vendor](Beyond-the-Vendor).
+- **Release gates:** the rule "a completed clean 72 h soak passes for good" is in the gate tooling (`tools/release_gates.py`, `docs/status/release.yaml`); T23 and T31 count as passed, the T41 light-box soak is entered. See [Release Gates](Release-Gates).
+- **Driver de-lift:** T41 dead lifted `tx_isp_core_ops_g_ctrl` removed (#1410), T40 ADR helpers vendor-equal (#1392), T23 `t23_core_device` gap like the vendor (#1411), oracle generator rounds (#1291); details in the [driver Changelog](https://github.com/Lu-Fi/open-tx-isp/wiki/Changelog).
+- **Matrix:** 0 cells moved; counts and the readable-C table refreshed (all ten SoCs 100.0 % of the vendor functions working, round-trip-only cells counted as working).
 
 ## 2026-12-12: after RC3 (OpenIMP and open-tx-isp `next`, not released)
 
