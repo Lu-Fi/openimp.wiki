@@ -5155,7 +5155,7 @@ Call it after `IMP_ISP_Open`, and not together with `IMP_ISP_Tuning_SetISPBypass
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
-| · | · | · | · | · | · | ✅ | · |
+| · | · | · | · | · | · | ⚠s | · |
 
 ### IMP_ISP_GetRaw
 
