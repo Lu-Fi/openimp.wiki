@@ -46,6 +46,14 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 
 Status words such as "in branch, not yet in an aggregate" in the dated log are historic and describe the moment of writing. What RC1 contains is defined by the RC1 section below and its "Next" list.
 
+## 2026-12-14: after RC3 (OpenIMP and open-tx-isp `next`, not released)
+
+- **T40 `IMP_ISP_DelSensor` (#1437, vendor-equal, host-tested):** deselects the input and sends RELEASE_SENSOR like vendor 1.3.1; a failed ioctl returns -1 and keeps the sensor added. Needs the open driver's sensor i2c client release (#1430). Device loop proof owed.
+- **T33 H.265 P pictures (#1443, vendor-equal):** ODMA word 0x10188 as vendor 2.0.2.1; 95 of 95 device-captured list words identical. Box PSNR re-check owed.
+- **T33 JPEG over IVDC (#1442, vendor-equal):** the JPEG picture is handed to the JPEG thread and the encoder group is released, so the H.264 channel keeps its frame rate during snapshots. Box proof owed.
+- **Driver de-lift:** T30 tuning controls, NCU events, VIC probe, T21 defog oracle explanation (#539, #1444, #1440); see the [driver Changelog](https://github.com/Lu-Fi/open-tx-isp/wiki/Changelog).
+- **Matrix:** 0 cells moved.
+
 ## 2026-12-13: after RC3 (OpenIMP and open-tx-isp `next`, not released)
 
 - **T41 `IMP_ISP_RAW_RowControl` (#1385, vendor-equal, host-tested):** the call that the vendor 1.2.5 library exports is provided (RAW row control 0x80000a9). One "iraw" and one "oraw" rmem block are kept: a held block of the same size is reused (same RAW file is not read again), a block of another size is freed first; open / read of the RAW file are checked (short read -4094); the driver bounds the stop wait by `t41_raw_disable_ms`. Device proof of the row control is still owed, so the T41 RAW cells keep their symbols. Listed in [Beyond the Vendor](Beyond-the-Vendor).
