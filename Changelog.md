@@ -46,6 +46,12 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 
 Status words such as "in branch, not yet in an aggregate" in the dated log are historic and describe the moment of writing. What RC1 contains is defined by the RC1 section below and its "Next" list.
 
+## 2026-12-15: after RC3 (OpenIMP and open-tx-isp `next`, not released)
+
+- **T10/T20 day/night switch (#1449, driver bug fix):** the sinter/temper ratio re-apply no longer allocates with `GFP_KERNEL` while interrupts are off (`GFP_ATOMIC` there); source guard added, T20 device proof owed. See the [driver Changelog](https://github.com/Lu-Fi/open-tx-isp/wiki/Changelog).
+- **Driver de-lift:** readable-C matrix data refreshed (#539).
+- **Matrix:** 0 cells moved.
+
 ## 2026-12-14: after RC3 (OpenIMP and open-tx-isp `next`, not released)
 
 - **T40 `IMP_ISP_DelSensor` (#1437, vendor-equal, host-tested):** deselects the input and sends RELEASE_SENSOR like vendor 1.3.1; a failed ioctl returns -1 and keeps the sensor added. Needs the open driver's sensor i2c client release (#1430). Device loop proof owed.
