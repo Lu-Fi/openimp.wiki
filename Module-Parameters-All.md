@@ -463,7 +463,7 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 | `atlas_open` | int | 0444 | see source | atlas open (accepted, unused) |
 | `awb_diag` | uint | 0644 | 0 | oimp_awb_plus: T32: AWB decision ring (awb_diag_ring): 0 = off (default), N = one record every N AWB frames |
 | `awb_diag_ring` | callback | 0444 | see source (callback) | oimp_awb_plus: T32: last AWB decisions (awb_diag > 0), oldest first: frame rc path valid0 d gR gB/wb_r wb_b cnt have calm ringeq/avg_r avg_b ct gain_r gain_b |
-| `awb_mxu` | uint | 0644 | 1 | 1 (default): AWB ct detection candidate refinement with MXU2 like the vendor (after a bit-exact selftest per stream); 0: scalar C |
+| `awb_mxu` | uint | 0644 | 1 | 1 (default): AWB ct detection candidate refinement and weighted sums with MXU2 like the vendor (after a bit-exact selftest per stream); 0: scalar C |
 | `awb_recover` | uint | 0644 | see source | oimp_awb_plus: T32: 0 = vendor (default); N = restart the AWB history after N AWB frames held while the zone means moved (beyond vendor) |
 | `awb_recover_fired` | uint | 0444 | see source | oimp_awb_plus: T32: times awb_recover restarted the AWB history (read-only) |
 | `awb_sat_bin` | uint | 0444 | 0 | oimp_awb_plus: T32: read-only, the tuning bin's saturation weighting word (0 none, 1 min/max, 2 min/mean) |
@@ -521,7 +521,7 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 | Parameter | Type | Perm | Default | Description |
 |---|---|---|---|---|
 | `aec_trace` | uint | 0644 | 0 | T33 AE: log the first N AE frames (debug), default 0 |
-| `awb_mxu` | uint | 0644 | 0 | 1: AWB ct detection candidate refinement with MXU2 like the vendor (after a bit-exact selftest per stream); 0 (default until the T33 device proof): scalar C |
+| `awb_mxu` | uint | 0644 | 0 | 1: AWB ct detection candidate refinement and weighted sums with MXU2 like the vendor (after a bit-exact selftest per stream); 0 (default until the T33 device proof): scalar C |
 | `tgain_keep` | uint | 0644 | 0 | T33: 1 = keep the last AE gain / EV gates across streams as the vendor (blocks can stay at the init gain, openimp #1454), default 0 |
 
 ## T40
