@@ -48,6 +48,8 @@ Status words such as "in branch, not yet in an aggregate" in the dated log are h
 
 ## 2026-12-15: after RC3 (OpenIMP and open-tx-isp `next`, not released)
 
+- **T21/T23/T31 GetFrame with a frame depth and no puller (#1478, vendor-equal):** the capture worker no longer parks frames when `GetFrame` is the only reader; the frame is published once for the depth copy and handed back to the driver, like the vendor group update. T23 device proof: GetFrame ch0 5/5 in 200 ms (was 2/5 in 6 s); T21 / T31 device proof owed.
+- **T32/T33 flicker plus (open-tx-isp):** parameters and detector moved into an own unit, `ACCESS_ONCE` for the 3.10 kernel; build structure only, no behaviour change.
 - **T10/T20 day/night switch (#1449, driver bug fix):** the sinter/temper ratio re-apply no longer allocates with `GFP_KERNEL` while interrupts are off (`GFP_ATOMIC` there); source guard added, T20 device proof owed. See the [driver Changelog](https://github.com/Lu-Fi/open-tx-isp/wiki/Changelog).
 - **Driver de-lift:** readable-C matrix data refreshed (#539).
 - **Matrix:** 0 cells moved.
