@@ -1,6 +1,6 @@
 # Module parameters: complete list (generated)
 
-Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts of open-tx-isp `next` (2026-12-15, `driver/<soc>/`); the curated explanation of the parameters that matter is on [Module Parameters](Module-Parameters). **Default** is the initial value of the variable in the source (the declaration just above the `module_param`); a few parameters are overwritten at load time by SoC code, and callback parameters (`module_param_cb`) show "see source". **Perm** is the sysfs permission (`0` = not in sysfs, `0444` read-only, `0644` writable at run time under `/sys/module/<module>/parameters/`). Parameters marked **bring-up** exist only in a build with the SoC's `TX_ISP_<SOC>_BRINGUP_PARAMS=y` switch (not in firmware images; they are listed by name at the end of each SoC section). T10 is built from the T20 sources. Read-only counters and telemetry (`*_now`, `*_last_*`, `*_hits`, ...) are included. A 3.10 kernel refuses to load a module given an unknown parameter, so only pass names that this list shows for the SoC.
+Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts of open-tx-isp `next` (2026-12-16, `driver/<soc>/`); the curated explanation of the parameters that matter is on [Module Parameters](Module-Parameters). **Default** is the initial value of the variable in the source (the declaration just above the `module_param`); a few parameters are overwritten at load time by SoC code, and callback parameters (`module_param_cb`) show "see source". **Perm** is the sysfs permission (`0` = not in sysfs, `0444` read-only, `0644` writable at run time under `/sys/module/<module>/parameters/`). Parameters marked **bring-up** exist only in a build with the SoC's `TX_ISP_<SOC>_BRINGUP_PARAMS=y` switch (not in firmware images; they are listed by name at the end of each SoC section). T10 is built from the T20 sources. Read-only counters and telemetry (`*_now`, `*_last_*`, `*_hits`, ...) are included. A 3.10 kernel refuses to load a module given an unknown parameter, so only pass names that this list shows for the SoC.
 
 
 ## T10 / T20 (one driver source tree)
@@ -447,10 +447,18 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 
 ## T32
 
-62 parameters in a default build, 0 more in a bring-up build.
+73 parameters in a default build, 0 more in a bring-up build.
 
 | Parameter | Type | Perm | Default | Description |
 |---|---|---|---|---|
+| `ae_flicker_detect` | int | 0644 | 0 | oimp_flicker_plus: 1 = run the T41 mains-flicker detector on the AE zone means (observer only), 0 = off (vendor) |
+| `ae_flicker_figure` | uint | 0444 | see source | oimp_flicker_plus: last detector figure, compared with ae_flicker_thr (read only) |
+| `ae_flicker_hist` | uint | 0644 | see source | oimp_flicker_plus: figure history length, 2..10 (T41 vendor 5) |
+| `ae_flicker_n` | uint | 0644 | see source | oimp_flicker_plus: largest differences averaged per zone row, 1..15 (T41 vendor 14) |
+| `ae_flicker_raised` | uint | 0444 | see source | oimp_flicker_plus: times the flag rose (read only) |
+| `ae_flicker_state` | uint | 0444 | see source | oimp_flicker_plus: 1 = mains flicker detected (read only) |
+| `ae_flicker_thr` | uint | 0644 | see source | oimp_flicker_plus: figure threshold (T41 vendor 20) |
+| `ae_flicker_tol` | uint | 0644 | see source | oimp_flicker_plus: history tolerance (T41 vendor 30) |
 | `ae_speed` | int | 0644 | 0 | oimp_ae_plus: T32: 0 = vendor (default), 1 = bin words + latency-compensated luma while the exposure rises (ae_speed_lat, #1351), 2 / 4 = as 1, 3 = custom words (ae_speed_dn/_dn... |
 | `ae_speed_boost` | uint | 0644 | see source | ae_speed=3: over-exposed share boost (T + 1644 / 1648), 0 = bin |
 | `ae_speed_dn` | uint | 0644 | see source | ae_speed=3: fall coefficient, Q10, 0 = bin |
@@ -460,6 +468,9 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 | `ae_speed_min` | uint | 0644 | see source | ae_speed=3: minimum step, Q10, 0 = bin |
 | `ae_speed_runs` | uint | 0444 | 0 | T32: AE runs in which ae_speed changed the AE input (read-only) |
 | `ae_speed_trips` | uint | 0444 | see source | T32: times the ae_speed hunting guard fell back to the vendor input (channel 0, read-only) |
+| `antiflicker_auto` | int | 0644 | 0 | oimp_flicker_plus: 1 = antiflicker AUTO: with antiflicker mode 1 (50/60 Hz) on, the integration time may go below one flicker period while no flicker is detected (runs the detec... |
+| `antiflicker_auto_blind` | uint | 0444 | 0 | oimp_flicker_plus: AE runs AUTO stayed on the flicker grid (frame rate divides 2 x mains: detector blind) |
+| `antiflicker_auto_hold` | uint | 0644 | 1500 | oimp_flicker_plus: AE runs AUTO stays on the flicker grid after a detection (1500) |
 | `atlas_open` | int | 0444 | see source | atlas open (accepted, unused) |
 | `awb_diag` | uint | 0644 | 0 | oimp_awb_plus: T32: AWB decision ring (awb_diag_ring): 0 = off (default), N = one record every N AWB frames |
 | `awb_diag_ring` | callback | 0444 | see source (callback) | oimp_awb_plus: T32: last AWB decisions (awb_diag > 0), oldest first: frame rc path valid0 d gR gB/wb_r wb_b cnt have calm ringeq/avg_r avg_b ct gain_r gain_b |
@@ -521,7 +532,7 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 | Parameter | Type | Perm | Default | Description |
 |---|---|---|---|---|
 | `aec_trace` | uint | 0644 | 0 | T33 AE: log the first N AE frames (debug), default 0 |
-| `awb_mxu` | uint | 0644 | 0 | 1: AWB ct detection candidate refinement and weighted sums with MXU2 like the vendor (after a bit-exact selftest per stream); 0 (default until the T33 device proof): scalar C |
+| `awb_mxu` | uint | 0644 | 1 | 1 (default): AWB ct detection candidate refinement and weighted sums with MXU2 like the vendor (after a bit-exact selftest per stream); 0: scalar C |
 | `tgain_keep` | uint | 0644 | 0 | T33: 1 = keep the last AE gain / EV gates across streams as the vendor (blocks can stay at the init gain, openimp #1454), default 0 |
 
 ## T40
