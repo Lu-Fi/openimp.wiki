@@ -1,6 +1,6 @@
 # Module parameters: complete list (generated)
 
-Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts of open-tx-isp `next` (2026-12-16, `driver/<soc>/`); the curated explanation of the parameters that matter is on [Module Parameters](Module-Parameters). **Default** is the initial value of the variable in the source (the declaration just above the `module_param`); a few parameters are overwritten at load time by SoC code, and callback parameters (`module_param_cb`) show "see source". **Perm** is the sysfs permission (`0` = not in sysfs, `0444` read-only, `0644` writable at run time under `/sys/module/<module>/parameters/`). Parameters marked **bring-up** exist only in a build with the SoC's `TX_ISP_<SOC>_BRINGUP_PARAMS=y` switch (not in firmware images; they are listed by name at the end of each SoC section). T10 is built from the T20 sources. Read-only counters and telemetry (`*_now`, `*_last_*`, `*_hits`, ...) are included. A 3.10 kernel refuses to load a module given an unknown parameter, so only pass names that this list shows for the SoC.
+Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts of open-tx-isp `next` (2026-12-17, `driver/<soc>/`); the curated explanation of the parameters that matter is on [Module Parameters](Module-Parameters). **Default** is the initial value of the variable in the source (the declaration just above the `module_param`); a few parameters are overwritten at load time by SoC code, and callback parameters (`module_param_cb`) show "see source". **Perm** is the sysfs permission (`0` = not in sysfs, `0444` read-only, `0644` writable at run time under `/sys/module/<module>/parameters/`). Parameters marked **bring-up** exist only in a build with the SoC's `TX_ISP_<SOC>_BRINGUP_PARAMS=y` switch (not in firmware images; they are listed by name at the end of each SoC section). T10 is built from the T20 sources. Read-only counters and telemetry (`*_now`, `*_last_*`, `*_hits`, ...) are included. A 3.10 kernel refuses to load a module given an unknown parameter, so only pass names that this list shows for the SoC.
 
 
 ## T10 / T20 (one driver source tree)
@@ -447,7 +447,7 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 
 ## T32
 
-73 parameters in a default build, 0 more in a bring-up build.
+74 parameters in a default build, 0 more in a bring-up build.
 
 | Parameter | Type | Perm | Default | Description |
 |---|---|---|---|---|
@@ -511,6 +511,7 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 | `ivdc_trace` | int | 0644 | 0 |  |
 | `lce_mxu` | uint | 0644 | 1 | 1 (default): LCE v4 tile groups with MXU2 like the vendor (after a bit-exact selftest per stream); 0: scalar C |
 | `ldc_irq` | int | 0444 | 8 + T32_IRQ_ISP_M1 | Linux IRQ of the LDC (isp-m1, INTC 38) |
+| `list_check` | bool | 0644 | 0 | compare the cached register lists with memory on every isp-m0 proc read (debug, slow) |
 | `listen_timeout_ms` | uint | 0644 | 2000 | LISTEN_BUF wait limit |
 | `lsc_ct` | uint | 0644 | 5000 | colour temperature for the LSC mesh at stream-on (vendor init: 5000) |
 | `lsc_sw_keep` | uint | 0644 | 0 | 1: a bin switch leaves the LSC tables unflipped as the vendor (openimp #1463; default 0) |
@@ -830,7 +831,7 @@ Bring-up build only: `activate_core_clk_mask`, `activate_core_direct`, `activate
 
 ## T41
 
-181 parameters in a default build, 81 more in a bring-up build.
+182 parameters in a default build, 81 more in a bring-up build.
 
 | Parameter | Type | Perm | Default | Description |
 |---|---|---|---|---|
@@ -848,6 +849,7 @@ Bring-up build only: `activate_core_clk_mask`, `activate_core_direct`, `activate
 | `awb_diag_bgain` | uint | 0444 | 0 |  |
 | `awb_diag_change` | uint | 0444 | 0 |  |
 | `awb_diag_ct_cal` | uint | 0444 | 0 |  |
+| `awb_diag_en` | uint | 0644 | 1 |  |
 | `awb_diag_frz` | uint | 0444 | 0 |  |
 | `awb_diag_frz_th` | uint | 0444 | 0 |  |
 | `awb_diag_mode` | uint | 0444 | 0 |  |
