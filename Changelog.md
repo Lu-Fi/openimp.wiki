@@ -46,6 +46,11 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 
 Status words such as "in branch, not yet in an aggregate" in the dated log are historic and describe the moment of writing. What RC1 contains is defined by the RC1 section below and its "Next" list.
 
+## 2026-12-17: after RC3 (OpenIMP and open-tx-isp `next`, not released)
+
+- **Driver de-lift:** readable-C matrix data refreshed (#539).
+- **Matrix:** 0 cells moved (docs round; the open-tx-isp driver changes of 2026-12-16 are on the [open-tx-isp wiki Changelog](https://github.com/Lu-Fi/open-tx-isp/wiki/Changelog)).
+
 ## 2026-12-16: after RC3 (OpenIMP and open-tx-isp `next`, not released)
 
 - **Driver de-lift:** readable-C matrix data refreshed (#539).
