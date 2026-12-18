@@ -8,6 +8,11 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 
 ## Contents
 
+- [2026-12-18: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-12-18-after-rc3-openimp-and-open-tx-isp-next-not-released)
+- [2026-12-17: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-12-17-after-rc3-openimp-and-open-tx-isp-next-not-released)
+- [2026-12-16: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-12-16-after-rc3-openimp-and-open-tx-isp-next-not-released)
+- [2026-12-15: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-12-15-after-rc3-openimp-and-open-tx-isp-next-not-released)
+- [2026-12-14: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-12-14-after-rc3-openimp-and-open-tx-isp-next-not-released)
 - [2026-12-13: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-12-13-after-rc3-openimp-and-open-tx-isp-next-not-released)
 - [2026-12-12: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-12-12-after-rc3-openimp-and-open-tx-isp-next-not-released)
 - [2026-12-10: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-12-10-after-rc3-openimp-and-open-tx-isp-next-not-released)
@@ -45,6 +50,13 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 - Dated log of the campaign, newest first (2026-10-10 back to 2026-09-30)
 
 Status words such as "in branch, not yet in an aggregate" in the dated log are historic and describe the moment of writing. What RC1 contains is defined by the RC1 section below and its "Next" list.
+
+## 2026-12-18: after RC3 (OpenIMP and open-tx-isp `next`, not released)
+
+- **Driver de-lift (#539):** readable-C matrix data refreshed against open-tx-isp `next`; T41 +13 and T21 +1 / T23 +1 functions proven readable since the 2026-12-17 refresh, the machine-lifted remainder did not grow on any SoC. The start page shows a footnote that splits the remainder into rename-only and really machine functions (heuristic, `tools/delift_machine_split.py`).
+- **Driver (open-tx-isp, see its [Changelog](https://github.com/Lu-Fi/open-tx-isp/wiki/Changelog)):** T33 review fixes #1512-#1514 and #1516, T40 #1518 and T23 #1519 de-lift corrections.
+- **Beyond the vendor:** new rows #1435 ADR knot-0 clamp, #1485 / #1490 DQBUF -ERESTARTSYS, #1489 skipped AWBG / DG runs, #1495 scaler level list refresh, #1502 T41 AE bounds, #1500 `gpio_is_valid`; see [Beyond the vendor](Beyond-the-Vendor).
+- **Matrix:** 0 cells moved (device evidence of 2026-12-16 confirmed cells that already carried their symbol; T33 gate items stay unpublished).
 
 ## 2026-12-17: after RC3 (OpenIMP and open-tx-isp `next`, not released)
 

@@ -193,6 +193,7 @@ Codename for the beyond-vendor 3A switches, see [OIMP Plus](OIMP-Plus): `oimp_ae
 
 ## Robustness
 
+- Driver (2026-12-18, #1435 #1485 #1489 #1495 #1500 #1502; details in the open-tx-isp [Beyond the vendor](https://github.com/Lu-Fi/open-tx-isp/wiki/Beyond-the-Vendor)): the ADR knot search clamps to knot 0 (T21 / T23), a T23 DQBUF wait returns -ERESTARTSYS on a pending signal instead of spinning, T33 skips AWBG / DG list runs for unchanged values and refreshes list 23 after a scaler-level change, T41 AE deflicker search and histogram copy stay inside their blocks, `private_gpio_free` ignores an invalid GPIO number.
 - Driver (2026-12-02): T31 `ae_speed` defaults to 1 (AE fall 1.04 s vs vendor 3.34 s in the light-box run; `ae_speed=2` without the rise flash), T40 `/proc/jz/isp/isp-fs` shows the open frame ring (display only). Details: open-tx-isp wiki, Beyond-the-Vendor.
 - T40 reload and restart (evening 2026-10-24): 10 reloads, 10 `kill -9` + reload and 10 streamer restarts in one boot, 0 oops, memory flat (the vendor T40 module oopses on rmmod); a streamer killed while streaming no longer leaves the video path busy; tuning calls that used to oops the open T40 module (`SetModuleControl`, `SetMask`, `SetScalerLv`, CCM/CSC) return a result.
 - T31 front crop: a window that would enlarge more than 2.0x per axis returns `-EINVAL` instead of hanging the multi-scaler (2.0x is accepted by default).
