@@ -8,6 +8,7 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 
 ## Contents
 
+- [2026-12-19: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-12-19-after-rc3-openimp-and-open-tx-isp-next-not-released)
 - [2026-12-18: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-12-18-after-rc3-openimp-and-open-tx-isp-next-not-released)
 - [2026-12-17: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-12-17-after-rc3-openimp-and-open-tx-isp-next-not-released)
 - [2026-12-16: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-12-16-after-rc3-openimp-and-open-tx-isp-next-not-released)
@@ -50,6 +51,13 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 - Dated log of the campaign, newest first (2026-10-10 back to 2026-09-30)
 
 Status words such as "in branch, not yet in an aggregate" in the dated log are historic and describe the moment of writing. What RC1 contains is defined by the RC1 section below and its "Next" list.
+
+## 2026-12-19: after RC3 (OpenIMP and open-tx-isp `next`, not released)
+
+- **Driver de-lift (#539):** readable-C matrix data refreshed against open-tx-isp `next` (docs/data only).
+- **Driver (open-tx-isp, see its [Changelog](https://github.com/Lu-Fi/open-tx-isp/wiki/Changelog)):** T30 `s_ctrl` EXPR_ATTR (#1537) and HILIGHT_DEPRESS (#1544) fixes, T20 / T10 `mem_write_u16` (#1536), T40 WDR fusion from the vendor (#1550, #1542, #1551), T41 vendor AE divide-by-zero (#1501) and AE oracle guard (#1548).
+- **Beyond the vendor:** new row for the T30 EXPR_ATTR `unit != 1` rule (#1446, #1537); see [Beyond the vendor](Beyond-the-Vendor).
+- **Matrix:** 0 cells moved.
 
 ## 2026-12-18: after RC3 (OpenIMP and open-tx-isp `next`, not released)
 
