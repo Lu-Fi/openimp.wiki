@@ -56,7 +56,7 @@ Status words such as "in branch, not yet in an aggregate" in the dated log are h
 
 - **Driver de-lift (#539):** readable-C matrix data refreshed against open-tx-isp `next` (docs/data only).
 - **Driver (open-tx-isp, see its [Changelog](https://github.com/Lu-Fi/open-tx-isp/wiki/Changelog)):** T30 `s_ctrl` EXPR_ATTR (#1537) and HILIGHT_DEPRESS (#1544) fixes, T20 / T10 `mem_write_u16` (#1536), T40 WDR fusion from the vendor (#1550, #1542, #1551), T41 vendor AE divide-by-zero (#1501) and AE oracle guard (#1548).
-- **Beyond the vendor:** new row for the T30 EXPR_ATTR `unit != 1` rule (#1446, #1537); see [Beyond the vendor](Beyond-the-Vendor).
+- **Beyond the vendor:** new row for the T30 EXPR_ATTR `unit != 1` rule (#1446, #1537); listed in the [open-tx-isp Beyond the vendor](https://github.com/Lu-Fi/open-tx-isp/wiki/Beyond-the-Vendor) page.
 - **Matrix:** 0 cells moved.
 
 ## 2026-12-18: after RC3 (OpenIMP and open-tx-isp `next`, not released)
