@@ -1,6 +1,6 @@
 # Module parameters: complete list (generated)
 
-Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts of open-tx-isp `next` (2026-12-18, `driver/<soc>/`); the curated explanation of the parameters that matter is on [Module Parameters](Module-Parameters). **Default** is the initial value of the variable in the source (the declaration just above the `module_param`); a few parameters are overwritten at load time by SoC code, and callback parameters (`module_param_cb`) show "see source". **Perm** is the sysfs permission (`0` = not in sysfs, `0444` read-only, `0644` writable at run time under `/sys/module/<module>/parameters/`). Parameters marked **bring-up** exist only in a build with the SoC's `TX_ISP_<SOC>_BRINGUP_PARAMS=y` switch (not in firmware images; they are listed by name at the end of each SoC section). T10 is built from the T20 sources. Read-only counters and telemetry (`*_now`, `*_last_*`, `*_hits`, ...) are included. A 3.10 kernel refuses to load a module given an unknown parameter, so only pass names that this list shows for the SoC.
+Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts of open-tx-isp `next` (2026-12-19, `driver/<soc>/`); the curated explanation of the parameters that matter is on [Module Parameters](Module-Parameters). **Default** is the initial value of the variable in the source (the declaration just above the `module_param`); a few parameters are overwritten at load time by SoC code, and callback parameters (`module_param_cb`) show "see source". **Perm** is the sysfs permission (`0` = not in sysfs, `0444` read-only, `0644` writable at run time under `/sys/module/<module>/parameters/`). Parameters marked **bring-up** exist only in a build with the SoC's `TX_ISP_<SOC>_BRINGUP_PARAMS=y` switch (not in firmware images; they are listed by name at the end of each SoC section). T10 is built from the T20 sources. Read-only counters and telemetry (`*_now`, `*_last_*`, `*_hits`, ...) are included. A 3.10 kernel refuses to load a module given an unknown parameter, so only pass names that this list shows for the SoC.
 
 
 ## T10 / T20 (one driver source tree)
@@ -381,8 +381,8 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 | `awb_t1x_blend_frames` | uint | 0444 | see source |  |
 | `awb_t1x_restore_skip` | uint | 0444 | see source |  |
 | `awb_t1x_satw_frames` | uint | 0444 | see source |  |
-| `csi_dump_enable` | int | 0444 | 0 | Enable CSI periodic dump to /opt/csi.txt (0=off, 1=on) |
-| `csi_dump_interval_ms` | int | 0444 | 1000 | CSI dump interval in milliseconds |
+| `csi_dump_enable` | int | 0444 | 0 | No effect (CSI dump removed) |
+| `csi_dump_interval_ms` | int | 0444 | 1000 | No effect (CSI dump removed) |
 | `dn_vis` | uint | 0644 | 0 | oimp_dn_plus: 1 = compute the IR-corrected visible-light figure from the AWB zones (default 0 = off, beyond vendor) |
 | `dn_vis_bg` | uint | 0444 | see source |  |
 | `dn_vis_empty` | uint | 0444 | see source | oimp_dn_plus: frames without a valid zone (figure kept from an earlier frame) |
