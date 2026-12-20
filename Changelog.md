@@ -8,6 +8,7 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 
 ## Contents
 
+- [2026-12-20: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-12-20-after-rc3-openimp-and-open-tx-isp-next-not-released)
 - [2026-12-19: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-12-19-after-rc3-openimp-and-open-tx-isp-next-not-released)
 - [2026-12-18: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-12-18-after-rc3-openimp-and-open-tx-isp-next-not-released)
 - [2026-12-17: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-12-17-after-rc3-openimp-and-open-tx-isp-next-not-released)
@@ -51,6 +52,13 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 - Dated log of the campaign, newest first (2026-10-10 back to 2026-09-30)
 
 Status words such as "in branch, not yet in an aggregate" in the dated log are historic and describe the moment of writing. What RC1 contains is defined by the RC1 section below and its "Next" list.
+
+## 2026-12-20: after RC3 (OpenIMP and open-tx-isp `next`, not released)
+
+- **Driver de-lift (#539):** readable-C matrix data refreshed against open-tx-isp `next` (docs/data only).
+- **Driver (open-tx-isp, see its [Changelog](https://github.com/Lu-Fi/open-tx-isp/wiki/Changelog)):** T40 GSM locks on the vendor objects, lock sizes checked at build time (#1562).
+- **Beyond the vendor:** new rows for the T40 lock size build check (#1562, build time only) and the T40 WDR log-to-line clamp (#1561) on the [open-tx-isp Beyond the vendor](https://github.com/Lu-Fi/open-tx-isp/wiki/Beyond-the-Vendor) page.
+- **Matrix:** 0 cells moved.
 
 ## 2026-12-19: after RC3 (OpenIMP and open-tx-isp `next`, not released)
 
