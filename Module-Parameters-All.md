@@ -1,6 +1,6 @@
 # Module parameters: complete list (generated)
 
-Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts of open-tx-isp `next` (2026-12-19, `driver/<soc>/`); the curated explanation of the parameters that matter is on [Module Parameters](Module-Parameters). **Default** is the initial value of the variable in the source (the declaration just above the `module_param`); a few parameters are overwritten at load time by SoC code, and callback parameters (`module_param_cb`) show "see source". **Perm** is the sysfs permission (`0` = not in sysfs, `0444` read-only, `0644` writable at run time under `/sys/module/<module>/parameters/`). Parameters marked **bring-up** exist only in a build with the SoC's `TX_ISP_<SOC>_BRINGUP_PARAMS=y` switch (not in firmware images; they are listed by name at the end of each SoC section). T10 is built from the T20 sources. Read-only counters and telemetry (`*_now`, `*_last_*`, `*_hits`, ...) are included. A 3.10 kernel refuses to load a module given an unknown parameter, so only pass names that this list shows for the SoC.
+Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts of open-tx-isp `next` (2026-12-20, `driver/<soc>/`); the curated explanation of the parameters that matter is on [Module Parameters](Module-Parameters). **Default** is the initial value of the variable in the source (the declaration just above the `module_param`); a few parameters are overwritten at load time by SoC code, and callback parameters (`module_param_cb`) show "see source". **Perm** is the sysfs permission (`0` = not in sysfs, `0444` read-only, `0644` writable at run time under `/sys/module/<module>/parameters/`). Parameters marked **bring-up** exist only in a build with the SoC's `TX_ISP_<SOC>_BRINGUP_PARAMS=y` switch (not in firmware images; they are listed by name at the end of each SoC section). T10 is built from the T20 sources. Read-only counters and telemetry (`*_now`, `*_last_*`, `*_hits`, ...) are included. A 3.10 kernel refuses to load a module given an unknown parameter, so only pass names that this list shows for the SoC.
 
 
 ## T10 / T20 (one driver source tree)
@@ -464,10 +464,10 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 | `ae_speed_dn` | uint | 0644 | see source | ae_speed=3: fall coefficient, Q10, 0 = bin |
 | `ae_speed_dnk` | uint | 0644 | see source | ae_speed=3: linear/quadratic knee, Q10, 0 = bin |
 | `ae_speed_hist` | uint | 0644 | see source | ae_speed=3: luma history length - no word here, ignored |
-| `ae_speed_lat` | uint | 0644 | 3 | T32 ae_speed 1/2/4: AE runs between an exposure write and the luma it gives (1..8, default 3) |
+| `ae_speed_lat` | uint | 0644 | 3 |  |
 | `ae_speed_min` | uint | 0644 | see source | ae_speed=3: minimum step, Q10, 0 = bin |
-| `ae_speed_runs` | uint | 0444 | 0 | T32: AE runs in which ae_speed changed the AE input (read-only) |
-| `ae_speed_trips` | uint | 0444 | see source | T32: times the ae_speed hunting guard fell back to the vendor input (channel 0, read-only) |
+| `ae_speed_runs` | uint | 0444 | 0 |  |
+| `ae_speed_trips` | uint | 0444 | see source |  |
 | `antiflicker_auto` | int | 0644 | 0 | oimp_flicker_plus: 1 = antiflicker AUTO: with antiflicker mode 1 (50/60 Hz) on, the integration time may go below one flicker period while no flicker is detected (runs the detec... |
 | `antiflicker_auto_blind` | uint | 0444 | 0 | oimp_flicker_plus: AE runs AUTO stayed on the flicker grid (frame rate divides 2 x mains: detector blind) |
 | `antiflicker_auto_hold` | uint | 0644 | 1500 | oimp_flicker_plus: AE runs AUTO stays on the flicker grid after a detection (1500) |
@@ -490,7 +490,7 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 | `direct_mode` | uint | 0444 | see source | isp direct mode (1: channel 0 over the IVDC to the encoder) |
 | `driver_soc` | charp | 0444 | T32_SOC_NAME | SoC name answered to DRIVER_VERSION |
 | `driver_version` | charp | 0444 | "20251107a" | ISP driver version answered to DRIVER_VERSION (must match libimp) |
-| `gamma_ev_fixed` | uint | 0644 | see source | oimp_gamma_plus: T32: 1 = a user gamma curve stopped the EV law (write 0 to resume) |
+| `gamma_ev_fixed` | uint | 0644 | see source |  |
 | `gamma_ev_now` | uint | 0444 | see source |  |
 | `gamma_ev_strength` | uint | 0444 | see source |  |
 | `gamma_ev_updates` | uint | 0444 | see source |  |
