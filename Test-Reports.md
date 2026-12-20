@@ -4,7 +4,7 @@ One page per camera model that served as an OpenIMP / open-tx-isp test camera. E
 
 | Camera (model) | SoC | Sensor | Wi-Fi / Ethernet | Kernel | Stacks tested | Last evidence | Headline result |
 |---|---|---|---|---|---|---|---|
-| [SecuPlug SP1](Test-Report-T10-SecuPlug-SP1) | T10 | jxh42 | MT7601U | 3.10 (7.4 pending) | open, vendor | 2026-12-20 | box pass 2026-11, soak 72 h clean; gate revoked by re-rating; 7.4 report pending |
+| [SecuPlug SP1](Test-Report-T10-SecuPlug-SP1) | T10 | jxh42 | MT7601U | 3.10 (7.4 pending) | open, vendor | 2026-12-20 | box pass 2026-11, soak 72 h clean; gate revoked by re-rating; 7.4 Wi-Fi run 2026-12-20 (4 combos) |
 | [Wyze Cam v2](Test-Report-T20-Wyze-Cam-v2) | T20X | jxf23 | RTL8189FTV | 3.10 | open, vendor | 2026-12-08 | box worse 0 (also re-rated), soak 72 h clean |
 | [Wyze Cam Pan v1](Test-Report-T20-Wyze-Cam-Pan-v1) | T20X | jxf22 | n/r | 3.10 | open | 2026-11-29 | sampler only, 0 reboots |
 | [Victure PC420](Test-Report-T21-Victure-PC420) | T21N | jxf23 | Ethernet + RTL8188FTV | 3.10 | open, vendor (2 devices) | 2026-12-09 | box worse 0 originally, re-rated worse 1; soak 72 h clean; #1083 open |
