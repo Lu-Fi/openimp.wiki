@@ -18,6 +18,7 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 - Light box gate run 2026-11-26/27: 5000 K better 8 (1 beyond vendor) / equal 146 / worse 0, 3000 K 7 / 1 / 144 / 0 ([5000 K report](https://lu-fi.github.io/openimp/lightbox/wyze-t20x-jxf23-kajplats-gate-1127-2026-11-27-5000.html), [3000 K report](https://lu-fi.github.io/openimp/lightbox/wyze-t20x-jxf23-kajplats-gate-1127-2026-11-27-3000.html)). Re-rated 2026-12-14 both still pass, worse 0 ([5000 K re-rated](https://lu-fi.github.io/openimp/lightbox/wyze-t20x-jxf23-kajplats-gate-1127-2026-11-27-5000-rerated-1214.html)). Gate counts are better / (of which beyond vendor) / equal / worse against the vendor stack in the same box. On 2026-12-14 the reports were re-rated under stricter rules ([#1465](https://github.com/Lu-Fi/openimp/issues/1465)); the re-rated pages are linked where they differ.
 - 72 h soak 2026-12-05..08: 0 unplanned reboots, 0 oops (`release.yaml`, `lightbox_soak`; first attempt 12-02 stopped for Wi-Fi/AP timeouts).
+- Since 2026-12-14 the camera also runs kernel 7.x development images; driver rebind and reload tests there produced oopses that were tracked and fixed ([#1602](https://github.com/Lu-Fi/openimp/issues/1602)). They are not part of the 3.10 soak above.
 - Earlier box runs 2026-11-08..10 and 2026-11-21 are in the report list of the repository (`docs/lightbox/`).
 
 ## Known issues

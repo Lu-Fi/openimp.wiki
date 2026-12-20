@@ -17,7 +17,7 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 ## Results
 
 - Light box gate run 2026-12-09..11, 3000 K: better 7 (2 beyond vendor) / equal 99 / worse 0, GATE PASS ([report](https://lu-fi.github.io/openimp/lightbox/t32-prj007-gc4653-box-1209-2026-12-11-3000.html); re-rated 2026-12-14: equal 107, still pass). Gate counts are better / (of which beyond vendor) / equal / worse against the vendor stack in the same box. On 2026-12-14 the reports were re-rated under stricter rules ([#1465](https://github.com/Lu-Fi/openimp/issues/1465)); the re-rated pages are linked where they differ. No IR LEDs, so night rows are `nohw`.
-- 72 h soak: started 2026-12-12, result not recorded in `release.yaml` at the time of writing.
+- 72 h soak: not done yet (planned after the OIMP Plus box runs).
 - First boot on silicon 2026-11-24, device API test 2026-11-24 ([#99](https://github.com/Lu-Fi/openimp/issues/99)).
 
 ## Known issues

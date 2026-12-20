@@ -14,8 +14,8 @@ One page per camera model that served as an OpenIMP / open-tx-isp test camera. E
 | [Jooan F2T](Test-Report-T30-Jooan-F2T) | T30X | sc4236 | Ethernet | 3.10 | open, vendor | 2026-11-14 | device runs vendor-equal or better; no box run yet |
 | [WUUK Y0510](Test-Report-T31-Wuuk-Y0510) | T31X | sc4336p | SSV6158 | 3.10 | open, vendor | 2026-12-09 | box worse 0, re-rated invalid rows; soak 72 h clean; #1464 open |
 | [Cinnado D1 T31L](Test-Report-T31-Cinnado-D1-T31L) | T31L | sc2336 | ATBM6031(X) | 3.10 | open (6 devices) | 2026-12-08 | sampler only, 0 reboots |
-| [PRJ007 module](Test-Report-T32-PRJ007) | T32NQ | gc4653 | Ethernet | 3.10 | open, vendor | 2026-12-11 | box worse 0, better 7 (2 beyond vendor); soak result not recorded |
-| [T33L module](Test-Report-T33-T33L-module) | T33L | cv2005 | Ethernet | 3.10 | open, vendor (also QEMU) | 2026-11-22 | device API test; no box run, no soak |
+| [PRJ007 module](Test-Report-T32-PRJ007) | T32NQ | gc4653 | Ethernet | 3.10 | open, vendor | 2026-12-11 | box worse 0, better 7 (2 beyond vendor); soak not done yet |
+| [T33L module](Test-Report-T33-T33L-module) | T33L | cv2005 | Ethernet | 3.10 | open, vendor (also QEMU) | 2026-12-20 | device API test; box gate in progress (full runs 0 failed), no soak |
 | [Eufy T40XP](Test-Report-T40-Eufy-T40XP) | T40XP | sc830ai | AIC8800D40 | 4.4 | open, vendor | 2026-11-28 | vendor-equal picture (#84); no gate run yet |
 | [Vanhua T55A](Test-Report-T41-Vanhua-T55A) | T41LQ | gc5603 | Ethernet | 4.4 (7.4 profile upstream) | open (vendor until 2026-11-07) | 2026-11-15 | open stack, no box run on this model |
 | [Cinnado D1 T41NQ](Test-Report-T41-Cinnado-D1-T41NQ) | T41NQ | sc5336 | ATBM6132BU | 4.4 | open, vendor | 2026-12-14 | box 5000 K pass (re-rated too), soak 72 h clean |

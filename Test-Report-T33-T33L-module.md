@@ -17,7 +17,8 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 ## Results
 
 - Device API test and matrix round on the module 2026-11-14..18 ([#99](https://github.com/Lu-Fi/openimp/issues/99); [Per-SoC Status](Per-SoC-Status)): H.264, H.265, sub-stream, JPEG, day/night, mirror/flip, privacy mask, gamma, colour controls, OSD all device-checked.
-- No light-box run: the 2026-11-17 bench run was removed because it was not a box run. No soak yet (`release.yaml`: T33 not entered).
+- Light box: the module is in the box since 2026-12-15. Gate chain 2026-12-20: smoke pass (0 invalid rows), full runs at 3000 K and 5000 K with 0 failed and 0 invalid rows on both stacks; the vendor-relative verdicts (better / equal / worse) and the OIMP Plus runs are *pending* ([#1557](https://github.com/Lu-Fi/openimp/issues/1557)). An earlier bench run (2026-11-17) was removed because it was not a box run.
+- No soak yet (`release.yaml`: T33 not entered).
 
 ## Known issues
 
@@ -33,6 +34,6 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 ## Not tested
 
-- Light box, soak, audio (no hardware), IPU OSD ({I(549)}: IPU does not take register writes).
+- Soak (after the box gate), audio (no hardware), IPU OSD (the IPU does not take register writes).
 
-**Date of the evidence:** 2026-11-14..2026-11-22
+**Date of the evidence:** 2026-11-14..2026-11-22 (device), 2026-12-20 (box, pending)
