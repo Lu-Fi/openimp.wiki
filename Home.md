@@ -62,6 +62,10 @@ This section is the state at RC1 and is kept for history; everything in it is su
 - [Release Gates](Release-Gates) - RC3 and Release 1 rules, current counts, matrix and board links
 - [Test Pattern](Test-Pattern) - synthetic test pictures, modes 1-6
 
+## Test reports
+
+- [Test Reports](Test-Reports): one page per tested camera model (hardware, firmware, results, adaptations).
+
 ## Reporting a problem
 
 Open an issue at https://github.com/Lu-Fi/openimp/issues (library, encoder, application integration) or https://github.com/Lu-Fi/open-tx-isp/issues (kernel driver, ISP, memory). If unsure, use openimp. What to include: [Troubleshooting](Troubleshooting#reporting-a-problem).
