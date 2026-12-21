@@ -18,7 +18,8 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 - Light box, open vs vendor, gate run 2026-11-24..26: 5000 K better 9 (1 beyond vendor) / equal 146 / worse 0, 3000 K better 10 / 1 / 141 / 0: [5000 K report](https://lu-fi.github.io/openimp/lightbox/secuplug-t10-jxh42-kajplats-gate-1125-2026-11-26-5000.html), [3000 K report](https://lu-fi.github.io/openimp/lightbox/secuplug-t10-jxh42-kajplats-gate-1125-2026-11-26-3000.html). Re-rated 2026-12-14: worse 2 (5000 K) / 1 (3000 K), mostly audio output gain / mute / volume rows, so the gate run is revoked ([#1465](https://github.com/Lu-Fi/openimp/issues/1465), `release.yaml`). Gate counts are better / (of which beyond vendor) / equal / worse against the vendor stack in the same box. On 2026-12-14 the reports were re-rated under stricter rules ([#1465](https://github.com/Lu-Fi/openimp/issues/1465)); the re-rated pages are linked where they differ.
 - 72 h soak 2026-12-02..05 on the 3.10 image: 0 unplanned reboots, 0 oops (`docs/status/release.yaml`, `lightbox_soak`).
-- Kernel 7.4 Wi-Fi run 2026-12-20 (one device, MT7601U in-tree driver, light wpa_supplicant, RSSI -33 dBm, 30 min main 1280x720 + sub 640x360 over RTSP/TCP, audio/OSD off):
+- *Superseded by the load comparison of 2026-12-21 below:* the frame rates in this first run were limited by the Wi-Fi uplink at that time (the same stacks reach 25 fps on both streams under more load on 2026-12-21); kept for the record.
+  Kernel 7.4 Wi-Fi run 2026-12-20 (one device, MT7601U in-tree driver, light wpa_supplicant, RSSI -33 dBm, 30 min main 1280x720 + sub 640x360 over RTSP/TCP, audio/OSD off):
 
 | | vendor + timps | vendor + raptor | open + timps | open + raptor |
 |---|---|---|---|---|
