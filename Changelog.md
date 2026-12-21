@@ -53,6 +53,13 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 
 Status words such as "in branch, not yet in an aggregate" in the dated log are historic and describe the moment of writing. What RC1 contains is defined by the RC1 section below and its "Next" list.
 
+## 2026-12-21: after RC3 (OpenIMP and open-tx-isp `next`, not released)
+
+- **OpenIMP:** T32 JPEG over IVDC no longer holds the encoder group (#1445, vendor-equal: libimp 2.2.0 `on_encoder_group_data_update` has the same hand-over as the T33 #1442 fix; host guard, device proof owed).
+- **Driver (open-tx-isp, see its [Changelog](https://github.com/Lu-Fi/open-tx-isp/wiki/Changelog)):** T40 AF statistics block set up from the tuning bank like stock (#1212), T40 BCSH re-init (#1462), T10 / T20 / T31 on Linux 7.x, T41 AWB diag off by default (#1483), de-lift dead-code removal (#539).
+- **Beyond the vendor:** nothing new.
+- **Matrix:** 0 cells moved.
+
 ## 2026-12-20: after RC3 (OpenIMP and open-tx-isp `next`, not released)
 
 - **Driver de-lift (#539):** readable-C matrix data refreshed against open-tx-isp `next` (docs/data only).
