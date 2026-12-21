@@ -33,16 +33,52 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
   Open reaches 100 % (3.10) and 99.6 % (7.4) of the vendor main-stream rate under load. The main-stream collapse of the 2026-12-20 run ([#1611](https://github.com/Lu-Fi/openimp/issues/1611)) did not reproduce in any of the four runs; the earlier low rates were limited by the Wi-Fi uplink at that time, not by the stack.
 - AP mode on 7.4 (2026-12-20/21, [#1609](https://github.com/Lu-Fi/openimp/issues/1609)): AP up in 1 s, held 155 s, beacon seen at -30 dBm by a second camera, station mode back about 11 s after the AP stops, 0 oops. Thingino branch rebased on upstream master: full OTA back alone, 5 plain reboots back alone (47-50 s), both streams 23.7 / 24.7 fps over 5 min.
 
-## Known issues
+## Issues (generated)
 
-- [#1610](https://github.com/Lu-Fi/openimp/issues/1610) vendor + raptor on 7.4: speaker crackles while AO is enabled and idle (open)
-- [#1609](https://github.com/Lu-Fi/openimp/issues/1609) 7.4: in-tree mt7601u had no AP mode; AP patch device-proven (*pending*)
-- [#1611](https://github.com/Lu-Fi/openimp/issues/1611) 7.4 Wi-Fi: timps dropped the main RTSP session on a slow link; not reproduced in the 2026-12-21 load comparison (open)
-- [#1622](https://github.com/Lu-Fi/openimp/issues/1622) 7.4: `rmmod tx_isp_t10` oopsed (device link kept after unload); fix device-proven (*pending*)
-- [#1633](https://github.com/Lu-Fi/openimp/issues/1633) full OTA from a 7.4 image back to a 3.10 image: once offline until a power cycle (open, intermittent)
-- [#1608](https://github.com/Lu-Fi/openimp/issues/1608) 7.4: after a warm reset the MT7601U came up without Wi-Fi (old firmware kept, driver skipped the MCU reset); kernel fix device-proven (*pending*)
-- [#1607](https://github.com/Lu-Fi/openimp/issues/1607) 7.4: `wlan.mac` from the user config not applied (fix on a pending branch)
-- [#1606](https://github.com/Lu-Fi/openimp/issues/1606) 7.4: QEMU boot of the Wi-Fi image shows missing init libs and timps errors (open)
+<!-- issues:begin -->
+**Open**
+
+| Issue | Title | Severity | State |
+|---|---|---|---|
+| [#1622](https://github.com/Lu-Fi/openimp/issues/1622) | [T10 7.4] rmmod tx_isp_t10 oopses in device_link_wq while the DT sensor client jxh42 is bound | medium | fix pending merge |
+| [#1617](https://github.com/Lu-Fi/openimp/issues/1617) | [T10/T20/T21/T32] open ch0 RTSP frame rate 6-17 % below the vendor under 3-client load (light-box stab rows, re-rated by #1615) | medium | open |
+| [#1611](https://github.com/Lu-Fi/openimp/issues/1611) | [T10 7.4] timps RTSP ch0 collapses over Wi-Fi: send-queue overflow -> forced IDR loop, client dropped after 150-170 s | medium | open |
+| [#1610](https://github.com/Lu-Fi/openimp/issues/1610) | [T10] vendor+raptor on 7.4: speaker crackles while AO is enabled and idle | medium | open |
+| [#1609](https://github.com/Lu-Fi/openimp/issues/1609) | [T10 7.4] mt7601u in-tree driver is STA-only: no setup portal / Wi-Fi AP on MT7601U boards | low | open |
+| [#1608](https://github.com/Lu-Fi/openimp/issues/1608) | [T10 7.4] cam did not come back after the full OTA reboot; a power cycle booted it fine | medium | open |
+| [#1607](https://github.com/Lu-Fi/openimp/issues/1607) | [T10 7.4] wlan.mac from thingino.user.json is not applied: mt7601u keeps the env MAC, DHCP gives another IP | medium | open |
+| [#1606](https://github.com/Lu-Fi/openimp/issues/1606) | [T10 7.4] QEMU boot of the .31 WLAN image: missing lib-log/log/play in init scripts, agent listener, timps daynight/EnableChn errors | low | open |
+
+**Solved** (last 20 closed as completed)
+
+| Issue | Title | Closed |
+|---|---|---|
+| [#1616](https://github.com/Lu-Fi/openimp/issues/1616) | [T10 7.x] T10 kernel-7 build only works on the old open-tx-isp pin 18601ae: next HEAD has T20 7.x native, T10 not, the t10-7.x/t20-7.x patches no longer apply | 2026-12-21 |
+| [#1603](https://github.com/Lu-Fi/openimp/issues/1603) | [T10/T20] tx_isp_t20_firmware.c: two -Wreturn-type errors hidden by -w (lines 14107, 14497) | 2026-12-20 |
+| [#1583](https://github.com/Lu-Fi/openimp/issues/1583) | [T10/T20] firmware prints T20FW mesh_reload/switch_wdr traces at KERN_INFO on every stream start | 2026-12-20 |
+| [#1578](https://github.com/Lu-Fi/openimp/issues/1578) | T20/T10 7.4 open bridge: analogue gain stuck at 1x (gain code passed to Q10 control) | 2026-12-19 |
+| [#1450](https://github.com/Lu-Fi/openimp/issues/1450) | [T10/T20] oracle-nightly re-runs all 115 binoracle blocks every night: no per-block cache | 2026-12-14 |
+| [#1353](https://github.com/Lu-Fi/openimp/issues/1353) | [OIMP Plus] flicker_plus detector compared frames ~1 s apart: blind to 100/120 Hz bands at integer fps | 2026-12-12 |
+| [#820](https://github.com/Lu-Fi/openimp/issues/820) | [T10] Light-box gate: AWB auto at 5000 K settles in 36 s vs vendor 17 s | 2026-12-05 |
+| [#819](https://github.com/Lu-Fi/openimp/issues/819) | [T10] Light-box gate: AE compensation settle slower than vendor (comp 40/160/200: 12-19 s vs 9-12 s) | 2026-12-05 |
+| [#1073](https://github.com/Lu-Fi/openimp/issues/1073) | [T10/T20] open-tx-isp next: external/ingenic-sdk submodule committed as an absolute-path symlink (844b702b2) | 2026-11-30 |
+| [#962](https://github.com/Lu-Fi/openimp/issues/962) | [T10/T20] encoder rate drop: vendor uses the sensor rate carried on the frame (frame-count mask), OpenIMP paces by wall clock (cross-SoC of #921) | 2026-11-28 |
+| [#956](https://github.com/Lu-Fi/openimp/issues/956) | [T10/T20] STREAMOFF does not end a pending LISTEN_BUF wait (EncoderExit/DisableChn wait 0.5 s + 1 s) | 2026-11-27 |
+| [#940](https://github.com/Lu-Fi/openimp/issues/940) | [T10] push model: gaps under a nice -20 burst are longer than the vendor's (lost frames per run 26 vs 19, gap count equal) | 2026-11-27 |
+| [#871](https://github.com/Lu-Fi/openimp/issues/871) | Light-box runner: T10 gate profile kept ENC_REF_QP=10 / 10 s - all H.264 quality rows invalid (guard) | 2026-11-27 |
+| [#870](https://github.com/Lu-Fi/openimp/issues/870) | Light-box report: single-run noisy rows rated worse (T10 gate 1124) - repeat-median rule | 2026-11-27 |
+| [#954](https://github.com/Lu-Fi/openimp/issues/954) | [T10/T20] JPEG picture runs as 12 VPU jobs with a CPU parse (86-98 ms), vendor runs one job (5 ms) | 2026-11-27 |
+| [#920](https://github.com/Lu-Fi/openimp/issues/920) | openimp: low findings of the 2026-11-26 code check (#896 push model) | 2026-11-27 |
+| [#939](https://github.com/Lu-Fi/openimp/issues/939) | [T10] episodes of about 3 s with every 5th main-channel frame lost (80 ms gaps 200 ms apart), encode-side hold normal | 2026-11-27 |
+| [#934](https://github.com/Lu-Fi/openimp/issues/934) | [T10] push model: high-burst gaps about 2x the vendor again (4 pairs outside the vendor rule, 2026-11-26 rerun) | 2026-11-26 |
+| [#922](https://github.com/Lu-Fi/openimp/issues/922) | [T10/T20] GetFrame next to an encoder shares the frames with it; the vendor gives both every frame (depth-list copy) | 2026-11-26 |
+| [#918](https://github.com/Lu-Fi/openimp/issues/918) | [T10/T20] push model: GetFrame next to the push encoder loses frames (20 ms ready-age path skipped) | 2026-11-26 |
+
+Plus 11 open cross-SoC / long-term issues that are not listed per page.
+Full list on GitHub: [T10](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT10).
+
+Generated 2026-12-21 from GitHub labels.
+<!-- issues:end -->
 
 ## Adaptations made
 

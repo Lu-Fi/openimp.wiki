@@ -20,11 +20,54 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 - 72 h soak: not done yet (planned after the OIMP Plus box runs).
 - First boot on silicon 2026-11-24, device API test 2026-11-24 ([#99](https://github.com/Lu-Fi/openimp/issues/99)).
 
-## Known issues
+## Issues (generated)
 
-- [#1219](https://github.com/Lu-Fi/openimp/issues/1219) IVDC direct mode: device proof on the module (QEMU only, open)
-- [#99](https://github.com/Lu-Fi/openimp/issues/99) full T32/T33 support umbrella (open)
-- Closed, found on this module: [#849](https://github.com/Lu-Fi/openimp/issues/849) eth link, [#850](https://github.com/Lu-Fi/openimp/issues/850) / [#852](https://github.com/Lu-Fi/openimp/issues/852) ISP core / LSC stream-on, [#853](https://github.com/Lu-Fi/openimp/issues/853) purple cast, [#858](https://github.com/Lu-Fi/openimp/issues/858) magenta night, [#863](https://github.com/Lu-Fi/openimp/issues/863) sensor register read, [#923](https://github.com/Lu-Fi/openimp/issues/923) gc4653 never stops streaming, [#924](https://github.com/Lu-Fi/openimp/issues/924) exposure limits, [#1071](https://github.com/Lu-Fi/openimp/issues/1071) link only after a cold start, [#1080](https://github.com/Lu-Fi/openimp/issues/1080) MSCA clock above 476 MHz, [#1314](https://github.com/Lu-Fi/openimp/issues/1314) box prep
+<!-- issues:begin -->
+**Open**
+
+| Issue | Title | Severity | State |
+|---|---|---|---|
+| [#1617](https://github.com/Lu-Fi/openimp/issues/1617) | [T10/T20/T21/T32] open ch0 RTSP frame rate 6-17 % below the vendor under 3-client load (light-box stab rows, re-rated by #1615) | medium | open |
+| [#1612](https://github.com/Lu-Fi/openimp/issues/1612) | [T23/T32/3.10/5.15] VPU (Helix/Radix) waits restart on -ERESTARTSYS: a killed streamer with a hung job spins in the kernel (T41 fixed in #1278) | - | open |
+| [#1453](https://github.com/Lu-Fi/openimp/issues/1453) | [T32/T33] binary oracle: 182/184 T33 and 699 T32 functions get no vendor counterpart (name alias rules do not map), so the per-function oracle proves nothing there | medium | open |
+| [#1359](https://github.com/Lu-Fi/openimp/issues/1359) | [T32/T33] SetFaceAwb only stores a copy, the AWB never gets the face zone (vendor tisp_awb_api_set_face) | low | open |
+| [#1358](https://github.com/Lu-Fi/openimp/issues/1358) | [T23/T32/T33] other AE / tuning attributes set before the AE attach may be lost (same gap class as anti-flicker #1357) | medium | open |
+| [#1342](https://github.com/Lu-Fi/openimp/issues/1342) | [T32/T33] AWB ct detection: MXU2 candidate refinement like the vendor + cheaper scalar axis lookups | medium | open |
+| [#1341](https://github.com/Lu-Fi/openimp/issues/1341) | T32/T33 oimp_awb_plus / oimp_gamma_plus / oimp_flicker_plus parity with T41 (module parameters, default = vendor) | low | open |
+| [#1335](https://github.com/Lu-Fi/openimp/issues/1335) | T32/T33 oimp_ae_plus ae_speed parity with T41 (module parameter, default = vendor) | low | open |
+| [#1322](https://github.com/Lu-Fi/openimp/issues/1322) | [T32/T33] ISP per-frame work costs 2-5x the vendor CPU (scalar C ports of the vendor MXU2 SIMD LCE/AWB/AE); Release-1 gate item | medium | open |
+| [#1228](https://github.com/Lu-Fi/openimp/issues/1228) | [T32] unplanned restart (PC __delay) during a tx_isp_t32 runtime reload ~90 s after boot | medium | open |
+| [#1219](https://github.com/Lu-Fi/openimp/issues/1219) | [T32] IVDC direct mode: device proof on the PRJ007 module (QEMU only so far) | low | open |
+
+**Solved** (last 20 closed as completed)
+
+| Issue | Title | Closed |
+|---|---|---|
+| [#1445](https://github.com/Lu-Fi/openimp/issues/1445) | [T32] check #1442 class: IVDC JPEG channel holding the encoder group (T33 fix is T33-only) | 2026-12-20 |
+| [#1516](https://github.com/Lu-Fi/openimp/issues/1516) | [T32/T33] review follow-ups: DQBUF ts/seq read after unlock, misc devices before hw init, MEMORY_MALLOC order WARN, T33 per-frame pf_kick | 2026-12-18 |
+| [#1514](https://github.com/Lu-Fi/openimp/issues/1514) | [T32/T33] /dev/isp-m0 has no open state machine (vendor: -1 when tuning not OPEN, second opener rejected) | 2026-12-18 |
+| [#1513](https://github.com/Lu-Fi/openimp/issues/1513) | [T32/T33] unbounded while(!t32_hw_msca_pop_done()) loop in the hard IRQ (WDT reset if the FIFO state bit hangs) | 2026-12-18 |
+| [#1512](https://github.com/Lu-Fi/openimp/issues/1512) | [T32/T33] stream-off / last close stop only AE/AWB works; AF and LCE works run until rmmod and read registers after the clock gate | 2026-12-18 |
+| [#1500](https://github.com/Lu-Fi/openimp/issues/1500) | [T32/T33] private_gpio_free has an extra gpio_is_valid check that is not in the vendor and not documented as beyond vendor | 2026-12-16 |
+| [#1470](https://github.com/Lu-Fi/openimp/issues/1470) | [T32] 72 h soak .136: unexpected reset at 71.1 h (2026-12-15 08:22 CET), no oops, metrics flat before | 2026-12-16 |
+| [#1492](https://github.com/Lu-Fi/openimp/issues/1492) | [T32/T33] register-list pages still written uncached; vendor keeps lists cached and syncs in cfg_trig (follow-up of #1474 item 3B) | 2026-12-15 |
+| [#1489](https://github.com/Lu-Fi/openimp/issues/1489) | [T32/T33] AWBG/DG register lists run every frame even without a change (15.5 vs vendor 12 ISP IRQ entries per frame) | 2026-12-15 |
+| [#1488](https://github.com/Lu-Fi/openimp/issues/1488) | [T32/T33] AWB run state allocated with vzalloc (vendor kmalloc 0x38e20): TLB cost per frame | 2026-12-15 |
+| [#1486](https://github.com/Lu-Fi/openimp/issues/1486) | [T32/T33] t33_gr_commit: 1024 uncached loads with IRQs off (~0.25 ms) plus udelay poll up to 2 ms | 2026-12-15 |
+| [#1477](https://github.com/Lu-Fi/openimp/issues/1477) | [T32/T33] defog work on system_wq holds t33_gr_lock ~0.9 ms against AE events (vendor: own event queue) | 2026-12-15 |
+| [#1476](https://github.com/Lu-Fi/openimp/issues/1476) | [T32/T33] AWB per-frame kmalloc(GFP_KERNEL) in the ordered event worker; failure not counted (vendor does not allocate) | 2026-12-15 |
+| [#1475](https://github.com/Lu-Fi/openimp/issues/1475) | [T32/T33] dpf/lcepf stop runs after iounmap(isp_base) and kfree(tisp_w) in t33_mod_free: possible oops on rmmod | 2026-12-15 |
+| [#1474](https://github.com/Lu-Fi/openimp/issues/1474) | [T32/T33] per-frame LCE/AE/register-list paths access curves and lists word by word through uncached KSEG1 (vendor: cached kmalloc + dma cache sync) | 2026-12-15 |
+| [#1490](https://github.com/Lu-Fi/openimp/issues/1490) | [T32/T33/T41] DQBUF retries on -ERESTARTSYS like the vendor: a killed consumer can wedge the ISP until reboot (same class as T23 #1485) | 2026-12-15 |
+| [#1356](https://github.com/Lu-Fi/openimp/issues/1356) | [runner] vendor T32 half INVALID after #1330 (module registers as tx_isp_PRJ007) + insmod path not checked in preflight | 2026-12-12 |
+| [#1326](https://github.com/Lu-Fi/openimp/issues/1326) | [T32] runner: 'time to stable AE after restart' 6-7 s on open was an exposure-readout gap after the streamer restart | 2026-12-12 |
+| [#1325](https://github.com/Lu-Fi/openimp/issues/1325) | [T32] gc4653 sensor port allows 75.8x analog gain, the module's vendor sensor ko caps at 32x (dark AE, lamp-off overshoot) | 2026-12-12 |
+
+Plus 10 open cross-SoC / long-term issues that are not listed per page.
+Full list on GitHub: [T32](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT32).
+
+Generated 2026-12-21 from GitHub labels.
+<!-- issues:end -->
 
 ## Adaptations made
 

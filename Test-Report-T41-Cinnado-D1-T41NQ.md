@@ -19,9 +19,56 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 - Light box gate run 2026-12-07, 5000 K: better 5 / beyond 31 / equal 111 / worse 0, 3000 K: 5 / 31 / 110 / 0 ([5000 K report](https://lu-fi.github.io/openimp/lightbox/cinnado-d1-t41nq-sc5336-kajplats-gate-1203-2026-12-07-5000.html), [3000 K report](https://lu-fi.github.io/openimp/lightbox/cinnado-d1-t41nq-sc5336-kajplats-gate-1203-2026-12-07-3000.html)). Re-rated 2026-12-14: 5000 K passes, 3000 K has 20 invalid rows (no encoder noise-ceiling proof), gate revoked ([#1465](https://github.com/Lu-Fi/openimp/issues/1465); [5000 K re-rated](https://lu-fi.github.io/openimp/lightbox/cinnado-d1-t41nq-sc5336-kajplats-gate-1203-2026-12-07-5000-rerated-1214.html)). Box run 2026-12-08: equal 39, worse 0 ([report](https://lu-fi.github.io/openimp/lightbox/cinnado-d1-t41nq-sc5336-box-1208-2026-12-08-3000.html)). Gate counts are better / (of which beyond vendor) / equal / worse against the vendor stack in the same box. On 2026-12-14 the reports were re-rated under stricter rules ([#1465](https://github.com/Lu-Fi/openimp/issues/1465)); the re-rated pages are linked where they differ.
 - 72 h soak 2026-12-11..14: 0 unplanned reboots, 0 oops (`release.yaml`).
 
-## Known issues
+## Issues (generated)
 
-- Closed: [#949](https://github.com/Lu-Fi/openimp/issues/949) 3 unplanned reboots in 14 h, [#951](https://github.com/Lu-Fi/openimp/issues/951) SDIO IRQ storm with no card, [#1234](https://github.com/Lu-Fi/openimp/issues/1234) k7 defconfig U-Boot selection, [#1195](https://github.com/Lu-Fi/openimp/issues/1195) encoder PSNR invalid with shifted picture, [#548](https://github.com/Lu-Fi/openimp/issues/548) k7 sc5336 driver
+<!-- issues:begin -->
+**Open**
+
+| Issue | Title | Severity | State |
+|---|---|---|---|
+| [#1568](https://github.com/Lu-Fi/openimp/issues/1568) | [T41] class b: 68 lifted vendor steps whose vendor caller is live in ours but no source calls them (PM resume hooks of 9 blocks, IRQ callbacks) | low | open |
+| [#1483](https://github.com/Lu-Fi/openimp/issues/1483) | [T41] native AWB copies 2x 67.6 KB per frame and walks the whole 32 KB bank in an unconditional diag loop; native ADR uses byte-wise accessors | medium | open |
+| [#1467](https://github.com/Lu-Fi/openimp/issues/1467) | [T23/T40/T41] vendor-live functions that are dead in our driver (possible missing features): tisp_core_switch_bin, JZ_Isp_Awb, tisp_ae_sec_*, tisp_awb_main_sel_en, tisp_adr_sec_init, tisp_gsm_sec_long_process_api, tisp_data_info_get | low | open |
+| [#1338](https://github.com/Lu-Fi/openimp/issues/1338) | [T41] Stream restart after a Helix IVDC timeout once stalled > 100 s in ISP stream-on (1 of 40) | low | open |
+| [#1320](https://github.com/Lu-Fi/openimp/issues/1320) | [T41] Kernel helix vpu_release sleeps (clk_disable_unprepare) under spinlocks | low | open |
+| [#1278](https://github.com/Lu-Fi/openimp/issues/1278) | [T41] Kernel Helix timeout path kills the SoC when a VPU1 (IVDC) JPEG job stalls (WDT, no oops) | high | open |
+| [#1271](https://github.com/Lu-Fi/openimp/issues/1271) | [T41] AWB in dim light: grey dE00 6.3 (open) / 6.5 (vendor) at 3000 K 15 %, both too warm | low | open |
+| [#1267](https://github.com/Lu-Fi/openimp/issues/1267) | [T41] fw_ota.sh stages on a read-only SD mount (busybox test -w is true for root) -> OTA scp fails | low | open |
+| [#1252](https://github.com/Lu-Fi/openimp/issues/1252) | [T41/T31] k7 V4L2 bridge: set_fps publishes a rounded integer fps (vendor keeps the requested fps); exposure fallback vts-1 below the old margin | low | open |
+| [#1245](https://github.com/Lu-Fi/openimp/issues/1245) | [T40/T41] sc5336 (T40) and sc5336p drivers: same unchecked 0x3040 read at stream on as #1195 | medium | open |
+| [#626](https://github.com/Lu-Fi/openimp/issues/626) | Kernel 7 T41: the non-ISP CGU dividers still have CE/busy swapped (SFC, MSC, DDR, MAC, ...) | medium | open |
+| [#458](https://github.com/Lu-Fi/openimp/issues/458) | Test pattern mode 5: colour at maximum gain (T41) and daylight checks (T40/T41) | - | open |
+
+**Solved** (last 20 closed as completed)
+
+| Issue | Title | Closed |
+|---|---|---|
+| [#1407](https://github.com/Lu-Fi/openimp/issues/1407) | [T40/T41] lifted div/mflo and seh left as asm comments: quotient never computed (157 T40 sites, live tx_isp_vic_start / Tiziano_adr_fpga) | 2026-12-20 |
+| [#1604](https://github.com/Lu-Fi/openimp/issues/1604) | [T41] V4L2 bridge: active sensor test-and-set without a lock (same pattern as T20 #1597) | 2026-12-20 |
+| [#1566](https://github.com/Lu-Fi/openimp/issues/1566) | [T41] tisp_slake_all lost its jr.hb tail call to tisp_wdr_process_deinit (allow list says dead, caller ispcore_slake_module is live) | 2026-12-19 |
+| [#1501](https://github.com/Lu-Fi/openimp/issues/1501) | [T41] vendor AE fix_point_div_32 divides by zero in darker scenes (guard note off=0x174e0, 8 per run on .34): caller unknown | 2026-12-19 |
+| [#1487](https://github.com/Lu-Fi/openimp/issues/1487) | [T41] host test t41_ae_algo_host does not compile (LINUX_VERSION_CODE in the extracted AE algo block) and is not in make check | 2026-12-18 |
+| [#1517](https://github.com/Lu-Fi/openimp/issues/1517) | [T41] ispcore_frame_channel_get_fmt: lift copies 116 bytes from NULL where the vendor returns 0 (3 of 4 paths) | 2026-12-18 |
+| [#1503](https://github.com/Lu-Fi/openimp/issues/1503) | T41 defog init writes its three PM callbacks 56..68 bytes behind dfg_tpm_cb (corrupts isp_ch0_frm_done / t41_wdr_buf_info) | 2026-12-16 |
+| [#1502](https://github.com/Lu-Fi/openimp/issues/1502) | [T41] vendor AE: deflicker period search reads entry 65535 with deflick_n 0; hist threshold copy 8 bytes too long (vendor-inherited) | 2026-12-16 |
+| [#1480](https://github.com/Lu-Fi/openimp/issues/1480) | [T41] vendor AE + defog (default on) run machine-translated with guarded noinline accessors: 2.1-3.1x vendor instructions per frame | 2026-12-15 |
+| [#1493](https://github.com/Lu-Fi/openimp/issues/1493) | [T41] defog per-frame path never runs on .34: ISP status bit 10 (defog statistics IRQ) never seen, defog_irqs=0, defog_frames=0 | 2026-12-15 |
+| [#1490](https://github.com/Lu-Fi/openimp/issues/1490) | [T32/T33/T41] DQBUF retries on -ERESTARTSYS like the vendor: a killed consumer can wedge the ISP until reboot (same class as T23 #1485) | 2026-12-15 |
+| [#1436](https://github.com/Lu-Fi/openimp/issues/1436) | [T41] tisp_ysp_sharpness_set passes gain 0 while info[2] > 16<<16 (before the first frame); the vendor passes info[2] directly | 2026-12-14 |
+| [#1370](https://github.com/Lu-Fi/openimp/issues/1370) | [T41] vendor paths not reachable in the open driver: per-block PM resume, IR frame channel, HLDC init, raw dump, LDC release | 2026-12-14 |
+| [#1380](https://github.com/Lu-Fi/openimp/issues/1380) | [T41] SetSharpness drives DMSC; the vendor tisp_set_sharpness scales the YSP block (oracle-proven t41_ysp_strength is unused) | 2026-12-14 |
+| [#1433](https://github.com/Lu-Fi/openimp/issues/1433) | [T41] tisp_wdr_interrupt_static never queues event 13 (deghost-enable gate the vendor does not have) | 2026-12-14 |
+| [#1432](https://github.com/Lu-Fi/openimp/issues/1432) | [T41] WDR event 13: tisp_tmo_timeratio_curve_adjust / tisp_tmo_ev_interp / tisp_wdr_params_hard_refresh not vendor-proven | 2026-12-14 |
+| [#1427](https://github.com/Lu-Fi/openimp/issues/1427) | [T41] Tiziano_wdr_deghost_fpga lift uses the channel number as a pointer (NULL+0x14 read on WDR with deghost) | 2026-12-14 |
+| [#1418](https://github.com/Lu-Fi/openimp/issues/1418) | [T40/T41] 16 live lifted functions lost a jr.hb tail call (falls through into the next block) | 2026-12-13 |
+| [#1416](https://github.com/Lu-Fi/openimp/issues/1416) | [T41] tisp_mdns_deinit returns -EINVAL for channel != 0; vendor 0x56870 indexes per channel and returns 0 | 2026-12-13 |
+| [#1415](https://github.com/Lu-Fi/openimp/issues/1415) | [T41] lifted ISPAWBInterpolation2 ignores stack args 4..6 and computes with NULL bases (live, caller recovered.c:33678) | 2026-12-13 |
+
+Plus 13 open cross-SoC / long-term issues that are not listed per page.
+Full list on GitHub: [T41](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT41).
+
+Generated 2026-12-21 from GitHub labels.
+<!-- issues:end -->
 
 ## Adaptations made
 

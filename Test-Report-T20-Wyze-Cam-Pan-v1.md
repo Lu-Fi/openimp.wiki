@@ -18,9 +18,50 @@ OpenIMP + open-tx-isp with timps (fleet image); no vendor comparison on this mod
 
 - Fleet sampler 2026-11-07..2026-11-29: 0 unplanned reboots, 0 oops (`docs/status/soak.json`; sampler data, not a gate soak).
 
-## Known issues
+## Issues (generated)
 
-- None specific to this model.
+<!-- issues:begin -->
+**Open**
+
+| Issue | Title | Severity | State |
+|---|---|---|---|
+| [#1617](https://github.com/Lu-Fi/openimp/issues/1617) | [T10/T20/T21/T32] open ch0 RTSP frame rate 6-17 % below the vendor under 3-client load (light-box stab rows, re-rated by #1615) | medium | open |
+| [#1599](https://github.com/Lu-Fi/openimp/issues/1599) | [T20 7.x] small port items: jz_proc on error paths, LISTEN_BUF wake, sensor unbind UAF/owner, -w hides API errors, SDK pin skew, n_gains | low | open |
+| [#1598](https://github.com/Lu-Fi/openimp/issues/1598) | [T20 7.x] SDK platform glue re-registers its static platform devices on re-probe; MEM resources end one byte past the block | medium | open |
+| [#1142](https://github.com/Lu-Fi/openimp/issues/1142) | [T20] Soak: unplanned kernel restart after 33.9 h (PC __delay, panic path, no lastpanic) on rl1b image | high | open |
+| [#955](https://github.com/Lu-Fi/openimp/issues/955) | [T20] light box: open pass runs on a reloaded tx-isp module, vendor after a reboot (ISP 0x204 0 vs 0x400) | low | open |
+| [#792](https://github.com/Lu-Fi/openimp/issues/792) | [T20] Vendor-vs-open AE A/B with the vendor AE graph default (split from #603) | medium | open |
+
+**Solved** (last 20 closed as completed)
+
+| Issue | Title | Closed |
+|---|---|---|
+| [#1603](https://github.com/Lu-Fi/openimp/issues/1603) | [T10/T20] tx_isp_t20_firmware.c: two -Wreturn-type errors hidden by -w (lines 14107, 14497) | 2026-12-20 |
+| [#1602](https://github.com/Lu-Fi/openimp/issues/1602) | [T20 7.x] stream start after a glue unbind/bind oopses in sensor_init: apical_sensor_early_init keeps the first (freed) core | 2026-12-20 |
+| [#1597](https://github.com/Lu-Fi/openimp/issues/1597) | [T20 7.x] V4L2 bridge: REGISTER_SENSOR race on the active bridge and alloc_again NULL dereference | 2026-12-20 |
+| [#1583](https://github.com/Lu-Fi/openimp/issues/1583) | [T10/T20] firmware prints T20FW mesh_reload/switch_wdr traces at KERN_INFO on every stream start | 2026-12-20 |
+| [#1580](https://github.com/Lu-Fi/openimp/issues/1580) | [T20] kernel 7.4 open port reworked into open-tx-isp per review of thingino#2655 | 2026-12-19 |
+| [#1578](https://github.com/Lu-Fi/openimp/issues/1578) | T20/T10 7.4 open bridge: analogue gain stuck at 1x (gain code passed to Q10 control) | 2026-12-19 |
+| [#1449](https://github.com/Lu-Fi/openimp/issues/1449) | [T20] tx-isp-t20 day/night calibration reload sleeps (kmalloc) with IRQs disabled (DEBUG_ATOMIC_SLEEP) | 2026-12-15 |
+| [#1450](https://github.com/Lu-Fi/openimp/issues/1450) | [T10/T20] oracle-nightly re-runs all 115 binoracle blocks every night: no per-block cache | 2026-12-14 |
+| [#1353](https://github.com/Lu-Fi/openimp/issues/1353) | [OIMP Plus] flicker_plus detector compared frames ~1 s apart: blind to 100/120 Hz bands at integer fps | 2026-12-12 |
+| [#1253](https://github.com/Lu-Fi/openimp/issues/1253) | [T20/T21/T23/T30] Helix LOCKSTAT RUN time wraps when the RUN crosses a second (unsigned nsec division); kick_us torn 64-bit read | 2026-12-09 |
+| [#1236](https://github.com/Lu-Fi/openimp/issues/1236) | [T20] ISP DPC register 0x204: vendor 0x400, open stack 0 | 2026-12-06 |
+| [#1001](https://github.com/Lu-Fi/openimp/issues/1001) | T10/T20/T21/T30: encoder rate = min(sensor, output) and GOP kept in seconds like the vendor (cross-SoC of #986) | 2026-12-02 |
+| [#1075](https://github.com/Lu-Fi/openimp/issues/1075) | [T20] Soak cam Wi-Fi unreachable most of the time after the 2026-11-30 restart (32 % wlan0 RX drops, stack OK) | 2026-11-30 |
+| [#1073](https://github.com/Lu-Fi/openimp/issues/1073) | [T10/T20] open-tx-isp next: external/ingenic-sdk submodule committed as an absolute-path symlink (844b702b2) | 2026-11-30 |
+| [#962](https://github.com/Lu-Fi/openimp/issues/962) | [T10/T20] encoder rate drop: vendor uses the sensor rate carried on the frame (frame-count mask), OpenIMP paces by wall clock (cross-SoC of #921) | 2026-11-28 |
+| [#956](https://github.com/Lu-Fi/openimp/issues/956) | [T10/T20] STREAMOFF does not end a pending LISTEN_BUF wait (EncoderExit/DisableChn wait 0.5 s + 1 s) | 2026-11-27 |
+| [#607](https://github.com/Lu-Fi/openimp/issues/607) | open-tx-isp: move kernel-7 fixes (thingino patches 0050-0053) into open-tx-isp next | 2026-11-27 |
+| [#606](https://github.com/Lu-Fi/openimp/issues/606) | T20 k7: no video after open-tx-isp 91fec5399 (vb2_v4l2_buffer overlays the #467 FIFO entry) | 2026-11-27 |
+| [#954](https://github.com/Lu-Fi/openimp/issues/954) | [T10/T20] JPEG picture runs as 12 VPU jobs with a CPU parse (86-98 ms), vendor runs one job (5 ms) | 2026-11-27 |
+| [#920](https://github.com/Lu-Fi/openimp/issues/920) | openimp: low findings of the 2026-11-26 code check (#896 push model) | 2026-11-27 |
+
+Plus 8 open cross-SoC / long-term issues that are not listed per page.
+Full list on GitHub: [T20](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT20).
+
+Generated 2026-12-21 from GitHub labels.
+<!-- issues:end -->
 
 ## Adaptations made
 

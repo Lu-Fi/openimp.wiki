@@ -21,3 +21,25 @@ One page per camera model that served as an OpenIMP / open-tx-isp test camera. E
 | [Cinnado D1 T41NQ](Test-Report-T41-Cinnado-D1-T41NQ) | T41NQ | sc5336 | ATBM6132BU | 4.4 | open, vendor | 2026-12-14 | box 5000 K pass (re-rated too), soak 72 h clean |
 
 n/r = not recorded here. Family devices of the same models are merged into the model rows without naming where they are.
+
+## Issues (generated)
+
+<!-- issues:begin -->
+| SoC | Open | Fix pending merge | Solved (completed) |
+|---|---|---|---|
+| [T10](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+is%3Aopen+label%3Asoc%3AT10) | 8 | 1 | 55 |
+| [T20](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+is%3Aopen+label%3Asoc%3AT20) | 6 | 0 | 62 |
+| [T21](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+is%3Aopen+label%3Asoc%3AT21) | 9 | 0 | 41 |
+| [T23](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+is%3Aopen+label%3Asoc%3AT23) | 5 | 0 | 92 |
+| [T30](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+is%3Aopen+label%3Asoc%3AT30) | 0 | 0 | 84 |
+| [T31](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+is%3Aopen+label%3Asoc%3AT31) | 7 | 0 | 54 |
+| [T32](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+is%3Aopen+label%3Asoc%3AT32) | 11 | 0 | 158 |
+| [T33](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+is%3Aopen+label%3Asoc%3AT33) | 12 | 0 | 162 |
+| [T40](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+is%3Aopen+label%3Asoc%3AT40) | 7 | 0 | 125 |
+| [T41](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+is%3Aopen+label%3Asoc%3AT41) | 12 | 0 | 128 |
+
+46 open cross-SoC / long-term issues are not counted per SoC.
+
+Generated 2026-12-21 from GitHub labels.
+<!-- issues:end -->
+

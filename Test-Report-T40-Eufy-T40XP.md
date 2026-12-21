@@ -19,10 +19,50 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 - Fair vendor-vs-open pass ([#84](https://github.com/Lu-Fi/openimp/issues/84), closed 2026-11-07) and further light-box runs 2026-11-12..18: [2026-11-15 5000 K](https://lu-fi.github.io/openimp/lightbox/eufy-t40xp-sc830ai-kajplats-2026-11-15-5000.html), [2026-11-15 3000 K](https://lu-fi.github.io/openimp/lightbox/eufy-t40xp-sc830ai-kajplats-2026-11-15-3000.html), [2026-11-18 5000 K](https://lu-fi.github.io/openimp/lightbox/eufy-t40xp-sc830ai-kajplats-2026-11-18-5000.html). These pre-date the gate counting (no gate verdict recorded). Vendor-equal picture, CPU 0.34 % vs 2.26 % ([Home](Home)).
 - Fleet sampler 2026-11-20..28: 0 unplanned reboots, 0 oops (sampler data, no gate soak). No gate light-box run yet (`release.yaml`: T40 `null`).
 
-## Known issues
+## Issues (generated)
 
-- [#1290](https://github.com/Lu-Fi/openimp/issues/1290) first boot after a full OTA joins a non-preferred AP and does not move back (open)
-- Closed: [#556](https://github.com/Lu-Fi/openimp/issues/556) H.265 quality below vendor, [#525](https://github.com/Lu-Fi/openimp/issues/525) speaker audible but mic flat, [#505](https://github.com/Lu-Fi/openimp/issues/505) / [#494](https://github.com/Lu-Fi/openimp/issues/494) ISP interrupt rate / antiflicker rungs, [#242](https://github.com/Lu-Fi/openimp/issues/242) boot dump_stack, [#1255](https://github.com/Lu-Fi/openimp/issues/1255) RMII MAC disable, [#1309](https://github.com/Lu-Fi/openimp/issues/1309) sensor rmmod clk warnings, [#1479](https://github.com/Lu-Fi/openimp/issues/1479) sensor release not observable, [#167](https://github.com/Lu-Fi/openimp/issues/167) gamma curve no effect
+<!-- issues:begin -->
+**Open**
+
+| Issue | Title | Severity | State |
+|---|---|---|---|
+| [#1618](https://github.com/Lu-Fi/openimp/issues/1618) | [T40] Eufy: 1 of 66 snapshots black (mean Y 0.7) during the #1565 proof, not reproduced in the next 45 | low | open |
+| [#1467](https://github.com/Lu-Fi/openimp/issues/1467) | [T23/T40/T41] vendor-live functions that are dead in our driver (possible missing features): tisp_core_switch_bin, JZ_Isp_Awb, tisp_ae_sec_*, tisp_awb_main_sel_en, tisp_adr_sec_init, tisp_gsm_sec_long_process_api, tisp_data_info_get | low | open |
+| [#1431](https://github.com/Lu-Fi/openimp/issues/1431) | [T40] IMP_ISP_Bypass_Bind has no effect: set_fmt never sends PIPO (0x3000009), so bypass channels get no VIC MDMA frames | low | open |
+| [#1310](https://github.com/Lu-Fi/openimp/issues/1310) | [T40] ingenic-sdk main t40/sc5336.c does not compile (video.max_fps / min_fps missing in the T40 header) | - | open |
+| [#1245](https://github.com/Lu-Fi/openimp/issues/1245) | [T40/T41] sc5336 (T40) and sc5336p drivers: same unchecked 0x3040 read at stream on as #1195 | medium | open |
+| [#458](https://github.com/Lu-Fi/openimp/issues/458) | Test pattern mode 5: colour at maximum gain (T41) and daylight checks (T40/T41) | - | open |
+
+**Solved** (last 20 closed as completed)
+
+| Issue | Title | Closed |
+|---|---|---|
+| [#1619](https://github.com/Lu-Fi/openimp/issues/1619) | [T40] lifted tisp_af_set_attr writes through a stray AF context pointer (SetStatisConfig with AF on) | 2026-12-21 |
+| [#1407](https://github.com/Lu-Fi/openimp/issues/1407) | [T40/T41] lifted div/mflo and seh left as asm comments: quotient never computed (157 T40 sites, live tx_isp_vic_start / Tiziano_adr_fpga) | 2026-12-20 |
+| [#1596](https://github.com/Lu-Fi/openimp/issues/1596) | [T40] tisp_wdr_main_process: auto oracle sees a $v1 return difference (vendor 10660, ours 0) once it no longer times out | 2026-12-20 |
+| [#1518](https://github.com/Lu-Fi/openimp/issues/1518) | [T40] isp_main_pre_frame_dequeue sleeps without a timeout: private_schedule_hrtimeout wrapper drops its arguments, ktime split wrong | 2026-12-18 |
+| [#1484](https://github.com/Lu-Fi/openimp/issues/1484) | [T40] regtrace flight recorder writes via KSEG1 on every IRQ/ioctl by default (panic_dump_enable=1) | 2026-12-15 |
+| [#1437](https://github.com/Lu-Fi/openimp/issues/1437) | [T40] IMP_ISP_DelSensor does not send RELEASE_SENSOR (0x80645406) like the vendor libimp | 2026-12-14 |
+| [#1430](https://github.com/Lu-Fi/openimp/issues/1430) | [T40] sensor i2c client lives for the whole module load: a different sensor after a sensor release reuses the old client (vendor unregisters it) | 2026-12-14 |
+| [#1419](https://github.com/Lu-Fi/openimp/issues/1419) | [T40] lifted tisp_bcsh_Tccm_RGBYUV overruns its stack (arrays as scalars), unsigned < 0 tests, missing 5th argument | 2026-12-13 |
+| [#1418](https://github.com/Lu-Fi/openimp/issues/1418) | [T40/T41] 16 live lifted functions lost a jr.hb tail call (falls through into the next block) | 2026-12-13 |
+| [#1409](https://github.com/Lu-Fi/openimp/issues/1409) | [T40] SetModule_Ratio DPC entry and SetFixedContraster are cached/no-op (tisp_s_dpc_ratio, tisp_bcsh_set_mjpeg_contrast not wired) | 2026-12-13 |
+| [#1408](https://github.com/Lu-Fi/openimp/issues/1408) | [T40] sensor flip modes 4..6 do not mirror the LSC mesh: tisp_lsc_hvflip lost its tail call, tisp_lsc_mirror_flip removed | 2026-12-13 |
+| [#1384](https://github.com/Lu-Fi/openimp/issues/1384) | [T40] feature catalogue: 70 lifted vendor steps whose vendor caller is live in ours but that no build of ours reaches (class b, possible gaps) | 2026-12-13 |
+| [#1368](https://github.com/Lu-Fi/openimp/issues/1368) | [T40] gamma strength transform: lift lost the negu step, reads the curve one entry ahead | 2026-12-13 |
+| [#1392](https://github.com/Lu-Fi/openimp/issues/1392) | [T40] tiziano_adr_ev_func differs from the vendor on one oracle input (oob_1375 oracle, small --n) | 2026-12-13 |
+| [#1390](https://github.com/Lu-Fi/openimp/issues/1390) | [T40] lifted tx_isp_core_ops_g_ctrl: AE statistics vmalloc without size, getter results ignored, CCM isra gets the user pointer | 2026-12-13 |
+| [#1388](https://github.com/Lu-Fi/openimp/issues/1388) | [T40] lifted tx_isp_core_ops_s_ctrl: byte controls store through an uninitialised pointer, 0x18000077 runs autozoom, hvflip/fps/error returns differ from the vendor | 2026-12-12 |
+| [#1387](https://github.com/Lu-Fi/openimp/issues/1387) | [T40] lifted BCSH TransitParam helpers not vendor-equal: RGB2YUV stack overwrite, RGBYUV sign/magnitude, StrenCal term lost (t40_csc_unsafe path) | 2026-12-12 |
+| [#604](https://github.com/Lu-Fi/openimp/issues/604) | [T40][T41][T31] CBR HWRC window, first-IDR QP word and EP3 targets: check AVC / other SoCs against their vendor libimp (#556 follow-up) | 2026-12-12 |
+| [#1383](https://github.com/Lu-Fi/openimp/issues/1383) | [T40] lifted tisp_bcsh_ev_update / tisp_bcsh_ev_set_parameter lost their tail calls (NULL read, endless register loop; t40_csc_unsafe path only) | 2026-12-12 |
+| [#1365](https://github.com/Lu-Fi/openimp/issues/1365) | [T40] lifted tisp_set_fps lost the fps division and stores zeros into tisp_par_info (unreached path) | 2026-12-12 |
+
+Plus 15 open cross-SoC / long-term issues that are not listed per page.
+Full list on GitHub: [T40](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT40).
+
+Generated 2026-12-21 from GitHub labels.
+<!-- issues:end -->
 
 ## Adaptations made
 
