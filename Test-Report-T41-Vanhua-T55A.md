@@ -75,14 +75,14 @@ Generated 2026-12-21 from GitHub labels.
 <!-- plus:begin -->
 | Feature | What it does | On this SoC | Default | Proof |
 |---|---|---|---|---|
-| oimp_ae_plus (`ae_speed`) | faster, overshoot-free auto exposure | yes, kernel | 1 | not yet measured in the box |
-| oimp_awb_plus (`awb_*`) | gray-world / hold-last fallback, EV blend, saturation weighting | yes, kernel | 0 (`awb_dim` 1) | box run 2026-12-07: equal to the vendor, no win ([report](https://lu-fi.github.io/openimp/lightbox/cinnado-d1-t41nq-sc5336-oimpplus-aa-1207-2026-12-07-3000.html)) |
-| oimp_gamma_plus (`gamma_ev_*`) | brightness-dependent gamma strength (EV knots) | no | - | - |
-| oimp_flicker_plus (`ae_flicker_detect`, `antiflicker_auto`) | mains-flicker detector, optional automatic anti-flicker | no | - | - |
-| oimp_dn_plus (`dn_vis`) | visible-light figure for the day/night decision (observer only) | yes, kernel | 0 | not yet measured in the box |
-| oimp_mix_plus (`awb_mix`) | blends several illuminants in a mixed-light scene | yes, kernel | 0 | box run 2026-12-07: equal, no win yet ([report](https://lu-fi.github.io/openimp/lightbox/cinnado-d1-t41nq-sc5336-mix-oimpplus-1207-2026-12-07-3000.html)) |
+| oimp_ae_plus | faster, overshoot-free auto exposure | kernel: `ae_speed` | 1 | not yet measured in the box |
+| oimp_awb_plus | gray-world / hold-last fallback, EV blend, saturation weighting, recover | kernel: `awb_sat_weight`, `awb_dim` | 0 (`awb_dim` 1) | box A/A run 2026-12-07: equal to the vendor; no Plus ON vs OFF box verdict ([report](https://lu-fi.github.io/openimp/lightbox/cinnado-d1-t41nq-sc5336-oimpplus-aa-1207-2026-12-07-3000.html)) |
+| oimp_gamma_plus | brightness-dependent gamma strength (EV knots) | no | - | - |
+| oimp_flicker_plus | mains-flicker detector, optional automatic anti-flicker | no | - | - |
+| oimp_dn_plus | visible-light figure for the day/night decision (observer only) | kernel: `dn_vis` | 0 | not yet measured in the box |
+| oimp_mix_plus | blends several illuminants in a mixed-light scene | kernel: `awb_mix` | 0 | box run 2026-12-07: equal to the vendor; no Plus ON vs OFF box verdict ([report](https://lu-fi.github.io/openimp/lightbox/cinnado-d1-t41nq-sc5336-mix-oimpplus-1207-2026-12-07-3000.html)) |
 
-Default 0 / off = vendor behaviour; every switch can be set back at runtime (sysfs). Host-proven features without a box phase are listed as not yet measured, not as wins. Source: open-tx-isp `docs/BEYOND_VENDOR.md`, OpenIMP light-box reports.
+Availability is read from the open-tx-isp driver code (`git grep` on `next`), so a switch is listed only when this SoC's driver has it. Default 0 / off = vendor behaviour unless shown; every switch can be set back at runtime (sysfs). Features without a Plus ON vs OFF box phase are not listed as wins. Source: open-tx-isp `docs/BEYOND_VENDOR.md`, OpenIMP light-box reports.
 
 Generated 2026-12-21 from the OIMP Plus feature table.
 <!-- plus:end -->
