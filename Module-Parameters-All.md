@@ -1,6 +1,6 @@
 # Module parameters: complete list (generated)
 
-Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts of open-tx-isp `next` (2026-12-20, `driver/<soc>/`); the curated explanation of the parameters that matter is on [Module Parameters](Module-Parameters). **Default** is the initial value of the variable in the source (the declaration just above the `module_param`); a few parameters are overwritten at load time by SoC code, and callback parameters (`module_param_cb`) show "see source". **Perm** is the sysfs permission (`0` = not in sysfs, `0444` read-only, `0644` writable at run time under `/sys/module/<module>/parameters/`). Parameters marked **bring-up** exist only in a build with the SoC's `TX_ISP_<SOC>_BRINGUP_PARAMS=y` switch (not in firmware images; they are listed by name at the end of each SoC section). T10 is built from the T20 sources. Read-only counters and telemetry (`*_now`, `*_last_*`, `*_hits`, ...) are included. A 3.10 kernel refuses to load a module given an unknown parameter, so only pass names that this list shows for the SoC.
+Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts of open-tx-isp `next` (2026-12-21, `driver/<soc>/`); the curated explanation of the parameters that matter is on [Module Parameters](Module-Parameters). **Default** is the initial value of the variable in the source (the declaration just above the `module_param`); a few parameters are overwritten at load time by SoC code, and callback parameters (`module_param_cb`) show "see source". **Perm** is the sysfs permission (`0` = not in sysfs, `0444` read-only, `0644` writable at run time under `/sys/module/<module>/parameters/`). Parameters marked **bring-up** exist only in a build with the SoC's `TX_ISP_<SOC>_BRINGUP_PARAMS=y` switch (not in firmware images; they are listed by name at the end of each SoC section). T10 is built from the T20 sources. Read-only counters and telemetry (`*_now`, `*_last_*`, `*_hits`, ...) are included. A 3.10 kernel refuses to load a module given an unknown parameter, so only pass names that this list shows for the SoC.
 
 
 ## T10 / T20 (one driver source tree)
@@ -538,7 +538,7 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 
 ## T40
 
-284 parameters in a default build, 376 more in a bring-up build.
+287 parameters in a default build, 376 more in a bring-up build.
 
 | Parameter | Type | Perm | Default | Description |
 |---|---|---|---|---|
@@ -733,6 +733,9 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 | `t40_ae_stats_src` | uint | 0644 | 0 |  |
 | `t40_ae_target_oem` | uint | 0644 | 1 |  |
 | `t40_ae_trade_sensor_gain` | bool | 0644 | 1 |  |
+| `t40_af_dn_calls` | uint | 0444 | 0 |  |
+| `t40_af_hw` | bool | 0644 | 1 | T40: AF window/filter registers from the tuning bank at init and day/night like stock (0 = old: never written) |
+| `t40_af_hw_writes` | uint | 0444 | see source |  |
 | `t40_allow_antiflick` | bool | 0644 | 1 |  |
 | `t40_antiflick_hz` | uint | 0644 | see source |  |
 | `t40_awb_ctd` | bool | 0644 | see source |  |
@@ -849,7 +852,7 @@ Bring-up build only: `activate_core_clk_mask`, `activate_core_direct`, `activate
 | `awb_diag_bgain` | uint | 0444 | 0 |  |
 | `awb_diag_change` | uint | 0444 | 0 |  |
 | `awb_diag_ct_cal` | uint | 0444 | 0 |  |
-| `awb_diag_en` | uint | 0644 | 1 |  |
+| `awb_diag_en` | uint | 0644 | 0 | T41 native AWB: 1 = fill the awb_diag* arrays every frame (debug, costs a bank walk + 20 MMIO reads); 0 = off (default, vendor has no diag block); tests that read awb_diag* must... |
 | `awb_diag_frz` | uint | 0444 | 0 |  |
 | `awb_diag_frz_th` | uint | 0444 | 0 |  |
 | `awb_diag_mode` | uint | 0444 | 0 |  |
