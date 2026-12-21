@@ -60,6 +60,7 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#1474](https://github.com/Lu-Fi/openimp/issues/1474) | [T32/T33] per-frame LCE/AE/register-list paths access curves and lists word by word through uncached KSEG1 (vendor: cached kmalloc + dma cache sync) | 2026-12-15 |
 | [#1490](https://github.com/Lu-Fi/openimp/issues/1490) | [T32/T33/T41] DQBUF retries on -ERESTARTSYS like the vendor: a killed consumer can wedge the ISP until reboot (same class as T23 #1485) | 2026-12-15 |
 | [#1356](https://github.com/Lu-Fi/openimp/issues/1356) | [runner] vendor T32 half INVALID after #1330 (module registers as tx_isp_PRJ007) + insmod path not checked in preflight | 2026-12-12 |
+| [#1330](https://github.com/Lu-Fi/openimp/issues/1330) | [runner] module identity guard uses the lsmod size, which varies between loads on T32: false 'flashed module runs' INVALID | 2026-12-12 |
 | [#1326](https://github.com/Lu-Fi/openimp/issues/1326) | [T32] runner: 'time to stable AE after restart' 6-7 s on open was an exposure-readout gap after the streamer restart | 2026-12-12 |
 | [#1325](https://github.com/Lu-Fi/openimp/issues/1325) | [T32] gc4653 sensor port allows 75.8x analog gain, the module's vendor sensor ko caps at 32x (dark AE, lamp-off overshoot) | 2026-12-12 |
 
@@ -68,6 +69,23 @@ Full list on GitHub: [T32](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+
 
 Generated 2026-12-21 from GitHub labels.
 <!-- issues:end -->
+
+## OIMP Plus (generated)
+
+<!-- plus:begin -->
+| Feature | What it does | On this SoC | Default | Proof |
+|---|---|---|---|---|
+| oimp_ae_plus (`ae_speed`) | faster, overshoot-free auto exposure | yes, kernel | 0 | not yet measured in the box |
+| oimp_awb_plus (`awb_*`) | gray-world / hold-last fallback, EV blend, saturation weighting | yes, kernel | 0 | box run 2026-12-11 (3000 K): vendor-relative, no win shown |
+| oimp_gamma_plus (`gamma_ev_*`) | brightness-dependent gamma strength (EV knots) | yes, kernel | off (identity) | not yet measured in the box |
+| oimp_flicker_plus (`ae_flicker_detect`, `antiflicker_auto`) | mains-flicker detector, optional automatic anti-flicker | no | - | - |
+| oimp_dn_plus (`dn_vis`) | visible-light figure for the day/night decision (observer only) | no | - | - |
+| oimp_mix_plus (`awb_mix`) | blends several illuminants in a mixed-light scene | no | - | - |
+
+Default 0 / off = vendor behaviour; every switch can be set back at runtime (sysfs). Host-proven features without a box phase are listed as not yet measured, not as wins. Source: open-tx-isp `docs/BEYOND_VENDOR.md`, OpenIMP light-box reports.
+
+Generated 2026-12-21 from the OIMP Plus feature table.
+<!-- plus:end -->
 
 ## Adaptations made
 

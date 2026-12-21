@@ -71,6 +71,23 @@ Full list on GitHub: [T33](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+
 Generated 2026-12-21 from GitHub labels.
 <!-- issues:end -->
 
+## OIMP Plus (generated)
+
+<!-- plus:begin -->
+| Feature | What it does | On this SoC | Default | Proof |
+|---|---|---|---|---|
+| oimp_ae_plus (`ae_speed`) | faster, overshoot-free auto exposure | yes, kernel | 0 | not yet measured in the box |
+| oimp_awb_plus (`awb_*`) | gray-world / hold-last fallback, EV blend, saturation weighting | yes, kernel | 0 | not yet measured in the box |
+| oimp_gamma_plus (`gamma_ev_*`) | brightness-dependent gamma strength (EV knots) | yes, kernel | off (identity) | not yet measured in the box |
+| oimp_flicker_plus (`ae_flicker_detect`, `antiflicker_auto`) | mains-flicker detector, optional automatic anti-flicker | no | - | - |
+| oimp_dn_plus (`dn_vis`) | visible-light figure for the day/night decision (observer only) | no | - | - |
+| oimp_mix_plus (`awb_mix`) | blends several illuminants in a mixed-light scene | no | - | - |
+
+Default 0 / off = vendor behaviour; every switch can be set back at runtime (sysfs). Host-proven features without a box phase are listed as not yet measured, not as wins. Source: open-tx-isp `docs/BEYOND_VENDOR.md`, OpenIMP light-box reports.
+
+Generated 2026-12-21 from the OIMP Plus feature table.
+<!-- plus:end -->
+
 ## Adaptations made
 
 - Profile, 3.10 tree, U-Boot 2026.07 fixes: [`6b92f6cb8`](https://github.com/Lu-Fi/thingino-firmware/commit/6b92f6cb8). Why: bring up the module on thingino layout.

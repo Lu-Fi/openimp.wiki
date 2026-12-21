@@ -27,7 +27,7 @@ n/r = not recorded here. Family devices of the same models are merged into the m
 <!-- issues:begin -->
 | SoC | Open | Fix pending merge | Solved (completed) |
 |---|---|---|---|
-| [T10](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+is%3Aopen+label%3Asoc%3AT10) | 8 | 1 | 55 |
+| [T10](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+is%3Aopen+label%3Asoc%3AT10) | 8 | 0 | 55 |
 | [T20](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+is%3Aopen+label%3Asoc%3AT20) | 6 | 0 | 62 |
 | [T21](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+is%3Aopen+label%3Asoc%3AT21) | 9 | 0 | 41 |
 | [T23](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+is%3Aopen+label%3Asoc%3AT23) | 5 | 0 | 92 |

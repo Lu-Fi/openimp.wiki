@@ -40,7 +40,7 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
-| [#1622](https://github.com/Lu-Fi/openimp/issues/1622) | [T10 7.4] rmmod tx_isp_t10 oopses in device_link_wq while the DT sensor client jxh42 is bound | medium | fix pending merge |
+| [#1622](https://github.com/Lu-Fi/openimp/issues/1622) | [T10 7.4] rmmod tx_isp_t10 oopses in device_link_wq while the DT sensor client jxh42 is bound | medium | open |
 | [#1617](https://github.com/Lu-Fi/openimp/issues/1617) | [T10/T20/T21/T32] open ch0 RTSP frame rate 6-17 % below the vendor under 3-client load (light-box stab rows, re-rated by #1615) | medium | open |
 | [#1611](https://github.com/Lu-Fi/openimp/issues/1611) | [T10 7.4] timps RTSP ch0 collapses over Wi-Fi: send-queue overflow -> forced IDR loop, client dropped after 150-170 s | medium | open |
 | [#1610](https://github.com/Lu-Fi/openimp/issues/1610) | [T10] vendor+raptor on 7.4: speaker crackles while AO is enabled and idle | medium | open |
@@ -79,6 +79,23 @@ Full list on GitHub: [T10](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+
 
 Generated 2026-12-21 from GitHub labels.
 <!-- issues:end -->
+
+## OIMP Plus (generated)
+
+<!-- plus:begin -->
+| Feature | What it does | On this SoC | Default | Proof |
+|---|---|---|---|---|
+| oimp_ae_plus (`ae_speed`) | faster, overshoot-free auto exposure | yes, kernel | 0 | not yet measured in the box |
+| oimp_awb_plus (`awb_*`) | gray-world / hold-last fallback, EV blend, saturation weighting | yes, kernel | 0 | not yet measured in the box |
+| oimp_gamma_plus (`gamma_ev_*`) | brightness-dependent gamma strength (EV knots) | yes, kernel | off (identity) | not yet measured in the box |
+| oimp_flicker_plus (`ae_flicker_detect`, `antiflicker_auto`) | mains-flicker detector, optional automatic anti-flicker | userspace later | - | not yet measured in the box |
+| oimp_dn_plus (`dn_vis`) | visible-light figure for the day/night decision (observer only) | no | - | - |
+| oimp_mix_plus (`awb_mix`) | blends several illuminants in a mixed-light scene | no | - | - |
+
+Default 0 / off = vendor behaviour; every switch can be set back at runtime (sysfs). Host-proven features without a box phase are listed as not yet measured, not as wins. Source: open-tx-isp `docs/BEYOND_VENDOR.md`, OpenIMP light-box reports.
+
+Generated 2026-12-21 from the OIMP Plus feature table.
+<!-- plus:end -->
 
 ## Adaptations made
 

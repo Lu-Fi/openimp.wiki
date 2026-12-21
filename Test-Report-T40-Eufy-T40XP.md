@@ -30,6 +30,7 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#1467](https://github.com/Lu-Fi/openimp/issues/1467) | [T23/T40/T41] vendor-live functions that are dead in our driver (possible missing features): tisp_core_switch_bin, JZ_Isp_Awb, tisp_ae_sec_*, tisp_awb_main_sel_en, tisp_adr_sec_init, tisp_gsm_sec_long_process_api, tisp_data_info_get | low | open |
 | [#1431](https://github.com/Lu-Fi/openimp/issues/1431) | [T40] IMP_ISP_Bypass_Bind has no effect: set_fmt never sends PIPO (0x3000009), so bypass channels get no VIC MDMA frames | low | open |
 | [#1310](https://github.com/Lu-Fi/openimp/issues/1310) | [T40] ingenic-sdk main t40/sc5336.c does not compile (video.max_fps / min_fps missing in the T40 header) | - | open |
+| [#1290](https://github.com/Lu-Fi/openimp/issues/1290) | [T40] Eufy: first boot after a full OTA joins the fallback network (first scan misses the priority network) and never moves back | low | open |
 | [#1245](https://github.com/Lu-Fi/openimp/issues/1245) | [T40/T41] sc5336 (T40) and sc5336p drivers: same unchecked 0x3040 read at stream on as #1195 | medium | open |
 | [#458](https://github.com/Lu-Fi/openimp/issues/458) | Test pattern mode 5: colour at maximum gain (T41) and daylight checks (T40/T41) | - | open |
 
@@ -63,6 +64,23 @@ Full list on GitHub: [T40](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+
 
 Generated 2026-12-21 from GitHub labels.
 <!-- issues:end -->
+
+## OIMP Plus (generated)
+
+<!-- plus:begin -->
+| Feature | What it does | On this SoC | Default | Proof |
+|---|---|---|---|---|
+| oimp_ae_plus (`ae_speed`) | faster, overshoot-free auto exposure | yes, kernel | 0 | not yet measured in the box |
+| oimp_awb_plus (`awb_*`) | gray-world / hold-last fallback, EV blend, saturation weighting | no | - | - |
+| oimp_gamma_plus (`gamma_ev_*`) | brightness-dependent gamma strength (EV knots) | no | - | - |
+| oimp_flicker_plus (`ae_flicker_detect`, `antiflicker_auto`) | mains-flicker detector, optional automatic anti-flicker | no | - | - |
+| oimp_dn_plus (`dn_vis`) | visible-light figure for the day/night decision (observer only) | no | - | - |
+| oimp_mix_plus (`awb_mix`) | blends several illuminants in a mixed-light scene | no | - | - |
+
+Default 0 / off = vendor behaviour; every switch can be set back at runtime (sysfs). Host-proven features without a box phase are listed as not yet measured, not as wins. Source: open-tx-isp `docs/BEYOND_VENDOR.md`, OpenIMP light-box reports.
+
+Generated 2026-12-21 from the OIMP Plus feature table.
+<!-- plus:end -->
 
 ## Adaptations made
 
