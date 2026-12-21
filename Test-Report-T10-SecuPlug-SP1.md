@@ -18,19 +18,7 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 - Light box, open vs vendor, gate run 2026-11-24..26: 5000 K better 9 (1 beyond vendor) / equal 146 / worse 0, 3000 K better 10 / 1 / 141 / 0: [5000 K report](https://lu-fi.github.io/openimp/lightbox/secuplug-t10-jxh42-kajplats-gate-1125-2026-11-26-5000.html), [3000 K report](https://lu-fi.github.io/openimp/lightbox/secuplug-t10-jxh42-kajplats-gate-1125-2026-11-26-3000.html). Re-rated 2026-12-14: worse 2 (5000 K) / 1 (3000 K), mostly audio output gain / mute / volume rows, so the gate run is revoked ([#1465](https://github.com/Lu-Fi/openimp/issues/1465), `release.yaml`). Gate counts are better / (of which beyond vendor) / equal / worse against the vendor stack in the same box. On 2026-12-14 the reports were re-rated under stricter rules ([#1465](https://github.com/Lu-Fi/openimp/issues/1465)); the re-rated pages are linked where they differ.
 - 72 h soak 2026-12-02..05 on the 3.10 image: 0 unplanned reboots, 0 oops (`docs/status/release.yaml`, `lightbox_soak`).
-- *Superseded by the load comparison of 2026-12-21 below:* the frame rates in this first run were limited by the Wi-Fi uplink at that time (the same stacks reach 25 fps on both streams under more load on 2026-12-21); kept for the record.
-  Kernel 7.4 Wi-Fi run 2026-12-20 (one device, MT7601U in-tree driver, light wpa_supplicant, RSSI -33 dBm, 30 min main 1280x720 + sub 640x360 over RTSP/TCP, audio/OSD off):
-
-| | vendor + timps | vendor + raptor | open + timps | open + raptor |
-|---|---|---|---|---|
-| back after full OTA | yes | yes | yes | yes |
-| main fps (avg) / Mbit/s | 11.6 / 1.51 | 21.1 / 2.65 | 0.1 / 0.02, dropped at 150 s ([#1611](https://github.com/Lu-Fi/openimp/issues/1611)) | 12.0 / 1.56 |
-| sub stream | dropped after 1036 s | dropped after 316 s | full 30 min, 10.7 fps | full 30 min, 19.4 fps |
-| CPU idle / MemAvailable | 80 % / 14.4 MB | 65 % / 14.0 MB | 81 % / 17.2 MB | 60 % / 13.5 MB |
-| oops | 0 (1 warning) | 0 | 0 | 0 |
-
-  Day/night and settings after reboot OK on all four. With the warm-reset kernel fix ([#1608](https://github.com/Lu-Fi/openimp/issues/1608)) 4 full OTAs and 7 plain reboots came back by themselves (45-74 s). On this link open + raptor was the only combination with both streams for 30 min; open + timps has the lowest CPU load and most free memory once #1611 is fixed. Earlier runs on a weaker access point are superseded.
-
+- Kernel 7.4 Wi-Fi, one device (MT7601U in-tree driver, light wpa_supplicant): with the warm-reset kernel fix ([#1608](https://github.com/Lu-Fi/openimp/issues/1608)) 4 full OTAs and 7 plain reboots came back by themselves (45-74 s); day/night and settings after reboot OK with all four stack/streamer combinations.
 - Load comparison 2026-12-21 (newest open stack vs vendor, timps v1.15.0, 30 min per run on Wi-Fi: 2 RTSP clients on the main stream + 1 on the sub stream, a snapshot every 6 s, plus a second camera pulling both streams; audio/OSD off). Kernel 7.4 runs use the native 7.x port of the T10 driver ([#1616](https://github.com/Lu-Fi/openimp/issues/1616)):
 
 | | 3.10 open | 3.10 vendor | 7.4 open | 7.4 vendor |
