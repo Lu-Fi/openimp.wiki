@@ -24,7 +24,9 @@ OpenIMP + open-tx-isp, and the vendor stack on the same board as reference.
 <!-- issues:begin -->
 **Open**
 
-No open issues with this SoC label.
+| Issue | Title | Severity | State |
+|---|---|---|---|
+| [#1682](https://github.com/Lu-Fi/openimp/issues/1682) | [T41/T40/T30] lifted common exit returns 0 instead of the delay-slot v0 (-EINVAL) for NULL / ERR_PTR args (7 functions, like #1472) | medium | open |
 
 **Solved** (last 20 closed as completed)
 
@@ -51,10 +53,10 @@ No open issues with this SoC label.
 | [#620](https://github.com/Lu-Fi/openimp/issues/620) | [T30] simple_3a=0 has no vendor AWB path (vendor 3A flow not complete on T30) | 2026-11-23 |
 | [#757](https://github.com/Lu-Fi/openimp/issues/757) | [T30] tx_isp_t30 module init takes ~2.7 s (ABUS PIR wake: biggest block of the 8-9 s motion-to-picture time) | 2026-11-21 |
 
-Plus 12 open cross-SoC / long-term issues that are not listed per page.
+Plus 14 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T30](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT30).
 
-Generated 2026-12-21 from GitHub labels.
+Generated 2026-12-22 from GitHub labels.
 <!-- issues:end -->
 
 ## OIMP Plus (generated)

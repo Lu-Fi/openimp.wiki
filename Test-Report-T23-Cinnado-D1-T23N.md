@@ -25,6 +25,8 @@ OpenIMP + open-tx-isp with timps; no vendor comparison on this model.
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
+| [#1680](https://github.com/Lu-Fi/openimp/issues/1680) | [T41/T23/T32] remaining VPU waits that never end: T41 Radix + channel wait on -ERESTARTSYS, T23 helix BSFULL timeout retry loop (#1612 follow-up) | - | open |
+| [#1678](https://github.com/Lu-Fi/openimp/issues/1678) | [T23] lifted RELEASE_SENSOR (subdev_sensor_ops_ioctl 0x2000001): endless list walk, mutex kept on error, wrong return and fall-through | medium | open |
 | [#1612](https://github.com/Lu-Fi/openimp/issues/1612) | [T23/T32/3.10/5.15] VPU (Helix/Radix) waits restart on -ERESTARTSYS: a killed streamer with a hung job spins in the kernel (T41 fixed in #1278) | - | open |
 | [#1508](https://github.com/Lu-Fi/openimp/issues/1508) | [T23] lifted ADR calls registers through LD_dispatch at 416 sites (same per-frame cost pattern as T21 #1482) | low | open |
 | [#1491](https://github.com/Lu-Fi/openimp/issues/1491) | [T21/T23] ADR deep oracles: trap zeroes v1, every prep stops (oracle compared nothing) | low | open |
@@ -35,6 +37,7 @@ OpenIMP + open-tx-isp with timps; no vendor comparison on this model.
 
 | Issue | Title | Closed |
 |---|---|---|
+| [#1648](https://github.com/Lu-Fi/openimp/issues/1648) | [T23] t23_vsio_1424_oracle + t23_bl_1426_oracle: specs name callees missing in our core object (tx_isp_vic_start, tisp_s_autozoom_control); hidden because oracle_env has no T23_CORE_O | 2026-12-21 |
 | [#1531](https://github.com/Lu-Fi/openimp/issues/1531) | T23: lifted tisp_ccm_sort_ct_list indexes ct_list[4*j] and loops to an address (possible memory writes on the day/night CCM refresh) | 2026-12-19 |
 | [#1519](https://github.com/Lu-Fi/openimp/issues/1519) | [T23] mbus_to_bayer_write: broken jump-table lift (calls a word of a format string), no caller - remove | 2026-12-18 |
 | [#1481](https://github.com/Lu-Fi/openimp/issues/1481) | [T23] lifted AE costs 1.62x vendor instructions per frame (lift_xlate on every global address) | 2026-12-15 |
@@ -54,12 +57,11 @@ OpenIMP + open-tx-isp with timps; no vendor comparison on this model.
 | [#1241](https://github.com/Lu-Fi/openimp/issues/1241) | [T23] IVDC start skip fails PollingStream (-1) instead of waiting for the next frame (cross-SoC of #1239) | 2026-12-06 |
 | [#1213](https://github.com/Lu-Fi/openimp/issues/1213) | [T41/T23] linked lifted functions still load/store relative to $zero (lost base): WDR fusion, suspend_all, s_ctrl, hv_flip ... | 2026-12-06 |
 | [#1136](https://github.com/Lu-Fi/openimp/issues/1136) | [T23] open AWB runtime has no CT-prior step (vendor JZ_Isp_Awb EV-blended _awb_ct_th_inter / _awb_ct_wgt_inter): check vendor-equality | 2026-12-03 |
-| [#1157](https://github.com/Lu-Fi/openimp/issues/1157) | [T21/T23/T40/T41] ae_speed=2: #1126 set-2 protection (fall-only boost, fall floor 0.5) wired on T31 only | 2026-12-03 |
 
-Plus 16 open cross-SoC / long-term issues that are not listed per page.
+Plus 12 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T23](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT23).
 
-Generated 2026-12-21 from GitHub labels.
+Generated 2026-12-22 from GitHub labels.
 <!-- issues:end -->
 
 ## OIMP Plus (generated)

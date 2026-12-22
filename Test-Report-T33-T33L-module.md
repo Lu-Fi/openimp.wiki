@@ -27,8 +27,10 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
-| [#1614](https://github.com/Lu-Fi/openimp/issues/1614) | [runner] lb_run.sh ignores LB_STATUS_OWNER: own planned STATUS line passes lb_chain but stops the run | low | open |
-| [#1557](https://github.com/Lu-Fi/openimp/issues/1557) | [T33] light box 5000 K: H.264 encoder PSNR worse than the vendor (FixQP 25, CBR 1000/2000, enc picture drift) in gate cycle 7 | high | open |
+| [#1653](https://github.com/Lu-Fi/openimp/issues/1653) | [lightbox runner] oimpplus "switch acted" rows wrong on T33 (dn_vis dead but "acted", ae_speed=1 "never acted" but faster); dn_vis separation uses a stale figure | medium | open |
+| [#1651](https://github.com/Lu-Fi/openimp/issues/1651) | [T33][OIMP Plus] gamma_ev_str: box EV range 400 .. 13000 keeps the strength at 255 .. 224 and the grey dE row has no direction | low | open |
+| [#1650](https://github.com/Lu-Fi/openimp/issues/1650) | [T33][OIMP Plus] awb_recover has no case on T33L cv2005 (still gate off in the bin, fired 0 with N = 1): cannot win in the box | low | open |
+| [#1649](https://github.com/Lu-Fi/openimp/issues/1649) | [T33][OIMP Plus] awb_sat_weight 3 / 4 never reach the live AWB frame; no box row in which the switch can act | medium | open |
 | [#1511](https://github.com/Lu-Fi/openimp/issues/1511) | [T33] light-box runner: health ping misses (ICMP redirect on the host route) void enc rows as camera-unhealthy on both stacks | low | open |
 | [#1510](https://github.com/Lu-Fi/openimp/issues/1510) | Runner: CPU busy rows are tick-sampled and alias with the frame rate (2..38 % for one load); add fixed-work load row | medium | open |
 | [#1506](https://github.com/Lu-Fi/openimp/issues/1506) | [T33] light-box runner: host suspend voided gate run r1215a (no sleep inhibitor in lb_chain/lb_run) | low | open |
@@ -37,13 +39,17 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#1358](https://github.com/Lu-Fi/openimp/issues/1358) | [T23/T32/T33] other AE / tuning attributes set before the AE attach may be lost (same gap class as anti-flicker #1357) | medium | open |
 | [#1342](https://github.com/Lu-Fi/openimp/issues/1342) | [T32/T33] AWB ct detection: MXU2 candidate refinement like the vendor + cheaper scalar axis lookups | medium | open |
 | [#1341](https://github.com/Lu-Fi/openimp/issues/1341) | T32/T33 oimp_awb_plus / oimp_gamma_plus / oimp_flicker_plus parity with T41 (module parameters, default = vendor) | low | open |
-| [#1335](https://github.com/Lu-Fi/openimp/issues/1335) | T32/T33 oimp_ae_plus ae_speed parity with T41 (module parameter, default = vendor) | low | open |
 | [#524](https://github.com/Lu-Fi/openimp/issues/524) | T33: AOV (RISC-V VIC hand-over) not ported - deferred by user decision | low | open |
 
 **Solved** (last 20 closed as completed)
 
 | Issue | Title | Closed |
 |---|---|---|
+| [#1652](https://github.com/Lu-Fi/openimp/issues/1652) | [T33][tests] t3x_alias_1453_check red on next: T33 name map not regenerated after the TMO / de-lift commits | 2026-12-21 |
+| [#1335](https://github.com/Lu-Fi/openimp/issues/1335) | T32/T33 oimp_ae_plus ae_speed parity with T41 (module parameter, default = vendor) | 2026-12-21 |
+| [#1640](https://github.com/Lu-Fi/openimp/issues/1640) | [T33 box] profile t33-cam122-box-1219 is stale after the fleet-1221 flash: vendor-pass timpsd v1.15.0 vs image timps 48b603c, open half blocked by stack-config guard | 2026-12-21 |
+| [#1614](https://github.com/Lu-Fi/openimp/issues/1614) | [runner] lb_run.sh ignores LB_STATUS_OWNER: own planned STATUS line passes lb_chain but stops the run | 2026-12-21 |
+| [#1557](https://github.com/Lu-Fi/openimp/issues/1557) | [T33] light box 5000 K: H.264 encoder PSNR worse than the vendor (FixQP 25, CBR 1000/2000, enc picture drift) in gate cycle 7 | 2026-12-21 |
 | [#1516](https://github.com/Lu-Fi/openimp/issues/1516) | [T32/T33] review follow-ups: DQBUF ts/seq read after unlock, misc devices before hw init, MEMORY_MALLOC order WARN, T33 per-frame pf_kick | 2026-12-18 |
 | [#1514](https://github.com/Lu-Fi/openimp/issues/1514) | [T32/T33] /dev/isp-m0 has no open state machine (vendor: -1 when tuning not OPEN, second opener rejected) | 2026-12-18 |
 | [#1513](https://github.com/Lu-Fi/openimp/issues/1513) | [T32/T33] unbounded while(!t32_hw_msca_pop_done()) loop in the hard IRQ (WDT reset if the FIFO state bit hangs) | 2026-12-18 |
@@ -59,16 +65,11 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#1488](https://github.com/Lu-Fi/openimp/issues/1488) | [T32/T33] AWB run state allocated with vzalloc (vendor kmalloc 0x38e20): TLB cost per frame | 2026-12-15 |
 | [#1486](https://github.com/Lu-Fi/openimp/issues/1486) | [T32/T33] t33_gr_commit: 1024 uncached loads with IRQs off (~0.25 ms) plus udelay poll up to 2 ms | 2026-12-15 |
 | [#1477](https://github.com/Lu-Fi/openimp/issues/1477) | [T32/T33] defog work on system_wq holds t33_gr_lock ~0.9 ms against AE events (vendor: own event queue) | 2026-12-15 |
-| [#1476](https://github.com/Lu-Fi/openimp/issues/1476) | [T32/T33] AWB per-frame kmalloc(GFP_KERNEL) in the ordered event worker; failure not counted (vendor does not allocate) | 2026-12-15 |
-| [#1475](https://github.com/Lu-Fi/openimp/issues/1475) | [T32/T33] dpf/lcepf stop runs after iounmap(isp_base) and kfree(tisp_w) in t33_mod_free: possible oops on rmmod | 2026-12-15 |
-| [#1474](https://github.com/Lu-Fi/openimp/issues/1474) | [T32/T33] per-frame LCE/AE/register-list paths access curves and lists word by word through uncached KSEG1 (vendor: cached kmalloc + dma cache sync) | 2026-12-15 |
-| [#1469](https://github.com/Lu-Fi/openimp/issues/1469) | [T33] AWB gray R/G +0.027 vs vendor at 5000 K in the light box (B/G equal) | 2026-12-15 |
-| [#1490](https://github.com/Lu-Fi/openimp/issues/1490) | [T32/T33/T41] DQBUF retries on -ERESTARTSYS like the vendor: a killed consumer can wedge the ISP until reboot (same class as T23 #1485) | 2026-12-15 |
 
 Plus 12 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T33](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT33).
 
-Generated 2026-12-21 from GitHub labels.
+Generated 2026-12-22 from GitHub labels.
 <!-- issues:end -->
 
 ## OIMP Plus (generated)

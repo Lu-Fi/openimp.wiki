@@ -26,6 +26,15 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
+| [#1685](https://github.com/Lu-Fi/openimp/issues/1685) | [T41] tisp_ct_update returns the CCM bypass bit (512) instead of stock 0 on the early exit | low | open |
+| [#1684](https://github.com/Lu-Fi/openimp/issues/1684) | [T41] tisp_ct_update returns the CCM bypass bit (512) instead of stock 0 on the early exit | medium | open |
+| [#1683](https://github.com/Lu-Fi/openimp/issues/1683) | [T41] ispcore_frame_channel1_debug_qbuf passes a 1-word record to the debug op (stock 3 words: Y, UV, channel+24) | medium | open |
+| [#1682](https://github.com/Lu-Fi/openimp/issues/1682) | [T41/T40/T30] lifted common exit returns 0 instead of the delay-slot v0 (-EINVAL) for NULL / ERR_PTR args (7 functions, like #1472) | medium | open |
+| [#1680](https://github.com/Lu-Fi/openimp/issues/1680) | [T41/T23/T32] remaining VPU waits that never end: T41 Radix + channel wait on -ERESTARTSYS, T23 helix BSFULL timeout retry loop (#1612 follow-up) | - | open |
+| [#1675](https://github.com/Lu-Fi/openimp/issues/1675) | [T41] tisp_day_or_night_event CSC-CR fixed branch writes 0xf23b0/0xf0040 instead of stock 0xf08ec/0xf0010 (pointer-scaled lift) | medium | open |
+| [#1671](https://github.com/Lu-Fi/openimp/issues/1671) | [T41] ispcore_resume_module / ispcore_suspend_module compare the state isp+296 unsigned, vendor signed (slti) | low | open |
+| [#1668](https://github.com/Lu-Fi/openimp/issues/1668) | [T41] isp_mbus_to_bayer accepts mbus 0x520c..0x5213 that the vendor ko rejects (own quartet table) | low | open |
+| [#1660](https://github.com/Lu-Fi/openimp/issues/1660) | [T41] vin suspend/resume print a wrong __func__ string (lifted register base lost, #1139 residue) | low | open |
 | [#1568](https://github.com/Lu-Fi/openimp/issues/1568) | [T41] class b: 68 lifted vendor steps whose vendor caller is live in ours but no source calls them (PM resume hooks of 9 blocks, IRQ callbacks) | low | open |
 | [#1483](https://github.com/Lu-Fi/openimp/issues/1483) | [T41] native AWB copies 2x 67.6 KB per frame and walks the whole 32 KB bank in an unconditional diag loop; native ADR uses byte-wise accessors | medium | open |
 | [#1467](https://github.com/Lu-Fi/openimp/issues/1467) | [T23/T40/T41] vendor-live functions that are dead in our driver (possible missing features): tisp_core_switch_bin, JZ_Isp_Awb, tisp_ae_sec_*, tisp_awb_main_sel_en, tisp_adr_sec_init, tisp_gsm_sec_long_process_api, tisp_data_info_get | low | open |
@@ -64,10 +73,10 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#1416](https://github.com/Lu-Fi/openimp/issues/1416) | [T41] tisp_mdns_deinit returns -EINVAL for channel != 0; vendor 0x56870 indexes per channel and returns 0 | 2026-12-13 |
 | [#1415](https://github.com/Lu-Fi/openimp/issues/1415) | [T41] lifted ISPAWBInterpolation2 ignores stack args 4..6 and computes with NULL bases (live, caller recovered.c:33678) | 2026-12-13 |
 
-Plus 13 open cross-SoC / long-term issues that are not listed per page.
+Plus 18 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T41](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT41).
 
-Generated 2026-12-21 from GitHub labels.
+Generated 2026-12-22 from GitHub labels.
 <!-- issues:end -->
 
 ## OIMP Plus (generated)

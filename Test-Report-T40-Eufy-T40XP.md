@@ -26,6 +26,10 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
+| [#1682](https://github.com/Lu-Fi/openimp/issues/1682) | [T41/T40/T30] lifted common exit returns 0 instead of the delay-slot v0 (-EINVAL) for NULL / ERR_PTR args (7 functions, like #1472) | medium | open |
+| [#1672](https://github.com/Lu-Fi/openimp/issues/1672) | [T40] host test framesource_wait_test 'stalled WaitFrame(20)' timing assert flaky under host load | low | open |
+| [#1666](https://github.com/Lu-Fi/openimp/issues/1666) | [T40] fs_core_ops_ioctl unwind on misc_register failure: channel 0 kept, wrong range, walks below the array (vendor behaviour, kept) | low | open |
+| [#1656](https://github.com/Lu-Fi/openimp/issues/1656) | [T40] lifted tisp_csc_set_attr: wrong CSC 0xd010/0xd030 values, attribute copied over isp_memopt (t40_csc_unsafe path) | low | open |
 | [#1618](https://github.com/Lu-Fi/openimp/issues/1618) | [T40] Eufy: 1 of 66 snapshots black (mean Y 0.7) during the #1565 proof, not reproduced in the next 45 | low | open |
 | [#1467](https://github.com/Lu-Fi/openimp/issues/1467) | [T23/T40/T41] vendor-live functions that are dead in our driver (possible missing features): tisp_core_switch_bin, JZ_Isp_Awb, tisp_ae_sec_*, tisp_awb_main_sel_en, tisp_adr_sec_init, tisp_gsm_sec_long_process_api, tisp_data_info_get | low | open |
 | [#1431](https://github.com/Lu-Fi/openimp/issues/1431) | [T40] IMP_ISP_Bypass_Bind has no effect: set_fmt never sends PIPO (0x3000009), so bypass channels get no VIC MDMA frames | low | open |
@@ -38,6 +42,7 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Closed |
 |---|---|---|
+| [#1667](https://github.com/Lu-Fi/openimp/issues/1667) | [T40] frame timeStamp is the userspace dequeue time, vendor uses the DQBUF capture stamp (cross-SoC #1655) | 2026-12-22 |
 | [#1619](https://github.com/Lu-Fi/openimp/issues/1619) | [T40] lifted tisp_af_set_attr writes through a stray AF context pointer (SetStatisConfig with AF on) | 2026-12-21 |
 | [#1407](https://github.com/Lu-Fi/openimp/issues/1407) | [T40/T41] lifted div/mflo and seh left as asm comments: quotient never computed (157 T40 sites, live tx_isp_vic_start / Tiziano_adr_fpga) | 2026-12-20 |
 | [#1596](https://github.com/Lu-Fi/openimp/issues/1596) | [T40] tisp_wdr_main_process: auto oracle sees a $v1 return difference (vendor 10660, ours 0) once it no longer times out | 2026-12-20 |
@@ -57,12 +62,11 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#1387](https://github.com/Lu-Fi/openimp/issues/1387) | [T40] lifted BCSH TransitParam helpers not vendor-equal: RGB2YUV stack overwrite, RGBYUV sign/magnitude, StrenCal term lost (t40_csc_unsafe path) | 2026-12-12 |
 | [#604](https://github.com/Lu-Fi/openimp/issues/604) | [T40][T41][T31] CBR HWRC window, first-IDR QP word and EP3 targets: check AVC / other SoCs against their vendor libimp (#556 follow-up) | 2026-12-12 |
 | [#1383](https://github.com/Lu-Fi/openimp/issues/1383) | [T40] lifted tisp_bcsh_ev_update / tisp_bcsh_ev_set_parameter lost their tail calls (NULL read, endless register loop; t40_csc_unsafe path only) | 2026-12-12 |
-| [#1365](https://github.com/Lu-Fi/openimp/issues/1365) | [T40] lifted tisp_set_fps lost the fps division and stores zeros into tisp_par_info (unreached path) | 2026-12-12 |
 
-Plus 15 open cross-SoC / long-term issues that are not listed per page.
+Plus 18 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T40](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT40).
 
-Generated 2026-12-21 from GitHub labels.
+Generated 2026-12-22 from GitHub labels.
 <!-- issues:end -->
 
 ## OIMP Plus (generated)

@@ -36,6 +36,7 @@ OpenIMP + open-tx-isp with timps (fleet image); no vendor comparison on this mod
 
 | Issue | Title | Closed |
 |---|---|---|
+| [#1662](https://github.com/Lu-Fi/openimp/issues/1662) | [T20][tests] t10_binoracle run_gen.sh gen20 hangs: 30 min timeout at 3.5 min CPU once T20_OEM_KO is set | 2026-12-22 |
 | [#1603](https://github.com/Lu-Fi/openimp/issues/1603) | [T10/T20] tx_isp_t20_firmware.c: two -Wreturn-type errors hidden by -w (lines 14107, 14497) | 2026-12-20 |
 | [#1602](https://github.com/Lu-Fi/openimp/issues/1602) | [T20 7.x] stream start after a glue unbind/bind oopses in sensor_init: apical_sensor_early_init keeps the first (freed) core | 2026-12-20 |
 | [#1597](https://github.com/Lu-Fi/openimp/issues/1597) | [T20 7.x] V4L2 bridge: REGISTER_SENSOR race on the active bridge and alloc_again NULL dereference | 2026-12-20 |
@@ -55,12 +56,11 @@ OpenIMP + open-tx-isp with timps (fleet image); no vendor comparison on this mod
 | [#607](https://github.com/Lu-Fi/openimp/issues/607) | open-tx-isp: move kernel-7 fixes (thingino patches 0050-0053) into open-tx-isp next | 2026-11-27 |
 | [#606](https://github.com/Lu-Fi/openimp/issues/606) | T20 k7: no video after open-tx-isp 91fec5399 (vb2_v4l2_buffer overlays the #467 FIFO entry) | 2026-11-27 |
 | [#954](https://github.com/Lu-Fi/openimp/issues/954) | [T10/T20] JPEG picture runs as 12 VPU jobs with a CPU parse (86-98 ms), vendor runs one job (5 ms) | 2026-11-27 |
-| [#920](https://github.com/Lu-Fi/openimp/issues/920) | openimp: low findings of the 2026-11-26 code check (#896 push model) | 2026-11-27 |
 
 Plus 8 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T20](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT20).
 
-Generated 2026-12-21 from GitHub labels.
+Generated 2026-12-22 from GitHub labels.
 <!-- issues:end -->
 
 ## OIMP Plus (generated)
