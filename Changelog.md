@@ -53,6 +53,13 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 
 Status words such as "in branch, not yet in an aggregate" in the dated log are historic and describe the moment of writing. What RC1 contains is defined by the RC1 section below and its "Next" list.
 
+## 2026-12-22: after RC3 (OpenIMP and open-tx-isp `next`, not released)
+
+- **OpenIMP:** T32 (#1655) and T40 (#1667) frame time stamp now comes from the DQBUF capture time like the vendor (vendor T32 libimp 2.2.0 / T40 1.3.1 `get_frame`; wake-up jitter no longer reaches the frame and encoder pack stamps; host unit test + source check, device proof owed). `make check` prints `check summary: N passed, M failed` and runs every step (#1630).
+- **Driver (open-tx-isp):** T33 `t3x_alias` name map regenerated (host test only, #1652).
+- **Beyond the vendor:** nothing new.
+- **Matrix:** 0 cells moved.
+
 ## 2026-12-21: after RC3 (OpenIMP and open-tx-isp `next`, not released)
 
 - **OpenIMP:** T32 JPEG over IVDC no longer holds the encoder group (#1445, vendor-equal: libimp 2.2.0 `on_encoder_group_data_update` has the same hand-over as the T33 #1442 fix; host guard, device proof owed).
