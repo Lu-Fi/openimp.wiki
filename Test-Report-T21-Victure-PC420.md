@@ -27,12 +27,10 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | Issue | Title | Severity | State |
 |---|---|---|---|
 | [#1677](https://github.com/Lu-Fi/openimp/issues/1677) | [T21] OEM layer: 16 lifted isp_printf error-path calls dropped entirely (vendor warnings lost, cross #1373) | low | open |
-| [#1617](https://github.com/Lu-Fi/openimp/issues/1617) | [T10/T20/T21/T32] open ch0 RTSP frame rate 6-17 % below the vendor under 3-client load (light-box stab rows, re-rated by #1615) | medium | open |
 | [#1491](https://github.com/Lu-Fi/openimp/issues/1491) | [T21/T23] ADR deep oracles: trap zeroes v1, every prep stops (oracle compared nothing) | low | open |
 | [#1251](https://github.com/Lu-Fi/openimp/issues/1251) | [T21] PC420 WLAN: first join to the preferred AP rejected after reboot -f, falls back to second network | low | open |
 | [#1249](https://github.com/Lu-Fi/openimp/issues/1249) | [T21] PC420 WLAN (8188fu): after a disconnect the station re-associates without authenticating, AP rejects it forever | medium | open |
 | [#1248](https://github.com/Lu-Fi/openimp/issues/1248) | [T21] tisp_event_push: event free empty error (1895x in 4 h soak) before the .24 went silent | medium | open |
-| [#1246](https://github.com/Lu-Fi/openimp/issues/1246) | [T21] diagsample slab_top field prints garbage (no /proc/slabinfo on T21) | low | open |
 | [#1083](https://github.com/Lu-Fi/openimp/issues/1083) | [T21] Soak: silent WDT resets, CPU spinning in __delay (2 in 10 h on rl1b image) | high | open |
 | [#874](https://github.com/Lu-Fi/openimp/issues/874) | timps: three RequestIDR in the first frames of a stream start give three IDR pictures (vendor-equal in libimp) | low | open |
 | [#815](https://github.com/Lu-Fi/openimp/issues/815) | Light-box runner: ISP trace has no samples on the T21 vendor stack (aeresp) | - | open |
@@ -41,6 +39,8 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Closed |
 |---|---|---|
+| [#1617](https://github.com/Lu-Fi/openimp/issues/1617) | [T10/T20/T21/T32] open ch0 RTSP frame rate 6-17 % below the vendor under 3-client load (light-box stab rows, re-rated by #1615) | 2026-12-22 |
+| [#1246](https://github.com/Lu-Fi/openimp/issues/1246) | [T21] diagsample slab_top field prints garbage (no /proc/slabinfo on T21) | 2026-12-22 |
 | [#1482](https://github.com/Lu-Fi/openimp/issues/1482) | [T21] lifted ADR uses lift_xlate at 150 sites (same per-frame cost pattern as T23 AE) | 2026-12-16 |
 | [#1386](https://github.com/Lu-Fi/openimp/issues/1386) | [T21] AE exposure caches: effect delay _exp_parameter[10] >= 9 indexes past ev/ad/ag/dg_cache (vendor-inherited) | 2026-12-12 |
 | [#1374](https://github.com/Lu-Fi/openimp/issues/1374) | [T21] tisp_af_param_array_set/get: wrong objects and sizes, copies to raw stock addresses 0xa7408/0x289b8 | 2026-12-12 |
@@ -59,8 +59,6 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#1117](https://github.com/Lu-Fi/openimp/issues/1117) | [T21] ispcore_pad_event_handle 0x3000009: lifted crop/scaler attr array in the wrong order (unreachable today) | 2026-12-01 |
 | [#1088](https://github.com/Lu-Fi/openimp/issues/1088) | [T21] /proc/jz/isp/isp-fs gives no capture counters on the open tx-isp-t21 ko (vendor prints queue/lost buffers) | 2026-12-01 |
 | [#1000](https://github.com/Lu-Fi/openimp/issues/1000) | T21: H.264 macroblock rate control off by default (vendor 1.0.33 always runs h264_get_mb_qp) | 2026-12-01 |
-| [#1063](https://github.com/Lu-Fi/openimp/issues/1063) | [T21] RTSP timestamps step backwards: ~400x more non-monotonic dts than T10/T20 in the 72 h soak | 2026-11-30 |
-| [#983](https://github.com/Lu-Fi/openimp/issues/983) | [T21/T23] first picture after StartRecvPic codes pre-start frames (vendor skips them) | 2026-11-28 |
 
 Plus 9 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T21](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT21).

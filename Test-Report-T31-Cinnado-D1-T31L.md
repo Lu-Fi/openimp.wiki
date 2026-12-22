@@ -58,7 +58,7 @@ OpenIMP + open-tx-isp with timps. Vendor comparisons for T31 use the box camera 
 | [#1020](https://github.com/Lu-Fi/openimp/issues/1020) | [T31] Pre-box: CBR overshoot ~11 % and larger P frames, FixQP 25 PSNR -1.2 dB vs vendor | 2026-11-30 |
 | [#1021](https://github.com/Lu-Fi/openimp/issues/1021) | [T31] Pre-box: snapshot latency max 364 ms vs vendor 195 ms | 2026-11-29 |
 
-Plus 15 open cross-SoC / long-term issues that are not listed per page.
+Plus 14 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T31](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT31).
 
 Generated 2026-12-22 from GitHub labels.

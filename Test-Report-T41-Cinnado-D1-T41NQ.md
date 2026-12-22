@@ -26,7 +26,6 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
-| [#1685](https://github.com/Lu-Fi/openimp/issues/1685) | [T41] tisp_ct_update returns the CCM bypass bit (512) instead of stock 0 on the early exit | low | open |
 | [#1684](https://github.com/Lu-Fi/openimp/issues/1684) | [T41] tisp_ct_update returns the CCM bypass bit (512) instead of stock 0 on the early exit | medium | open |
 | [#1683](https://github.com/Lu-Fi/openimp/issues/1683) | [T41] ispcore_frame_channel1_debug_qbuf passes a 1-word record to the debug op (stock 3 words: Y, UV, channel+24) | medium | open |
 | [#1682](https://github.com/Lu-Fi/openimp/issues/1682) | [T41/T40/T30] lifted common exit returns 0 instead of the delay-slot v0 (-EINVAL) for NULL / ERR_PTR args (7 functions, like #1472) | medium | open |
@@ -36,13 +35,10 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#1668](https://github.com/Lu-Fi/openimp/issues/1668) | [T41] isp_mbus_to_bayer accepts mbus 0x520c..0x5213 that the vendor ko rejects (own quartet table) | low | open |
 | [#1660](https://github.com/Lu-Fi/openimp/issues/1660) | [T41] vin suspend/resume print a wrong __func__ string (lifted register base lost, #1139 residue) | low | open |
 | [#1568](https://github.com/Lu-Fi/openimp/issues/1568) | [T41] class b: 68 lifted vendor steps whose vendor caller is live in ours but no source calls them (PM resume hooks of 9 blocks, IRQ callbacks) | low | open |
-| [#1483](https://github.com/Lu-Fi/openimp/issues/1483) | [T41] native AWB copies 2x 67.6 KB per frame and walks the whole 32 KB bank in an unconditional diag loop; native ADR uses byte-wise accessors | medium | open |
 | [#1467](https://github.com/Lu-Fi/openimp/issues/1467) | [T23/T40/T41] vendor-live functions that are dead in our driver (possible missing features): tisp_core_switch_bin, JZ_Isp_Awb, tisp_ae_sec_*, tisp_awb_main_sel_en, tisp_adr_sec_init, tisp_gsm_sec_long_process_api, tisp_data_info_get | low | open |
 | [#1338](https://github.com/Lu-Fi/openimp/issues/1338) | [T41] Stream restart after a Helix IVDC timeout once stalled > 100 s in ISP stream-on (1 of 40) | low | open |
 | [#1320](https://github.com/Lu-Fi/openimp/issues/1320) | [T41] Kernel helix vpu_release sleeps (clk_disable_unprepare) under spinlocks | low | open |
 | [#1278](https://github.com/Lu-Fi/openimp/issues/1278) | [T41] Kernel Helix timeout path kills the SoC when a VPU1 (IVDC) JPEG job stalls (WDT, no oops) | high | open |
-| [#1271](https://github.com/Lu-Fi/openimp/issues/1271) | [T41] AWB in dim light: grey dE00 6.3 (open) / 6.5 (vendor) at 3000 K 15 %, both too warm | low | open |
-| [#1267](https://github.com/Lu-Fi/openimp/issues/1267) | [T41] fw_ota.sh stages on a read-only SD mount (busybox test -w is true for root) -> OTA scp fails | low | open |
 | [#1252](https://github.com/Lu-Fi/openimp/issues/1252) | [T41/T31] k7 V4L2 bridge: set_fps publishes a rounded integer fps (vendor keeps the requested fps); exposure fallback vts-1 below the old margin | low | open |
 | [#1245](https://github.com/Lu-Fi/openimp/issues/1245) | [T40/T41] sc5336 (T40) and sc5336p drivers: same unchecked 0x3040 read at stream on as #1195 | medium | open |
 | [#626](https://github.com/Lu-Fi/openimp/issues/626) | Kernel 7 T41: the non-ISP CGU dividers still have CE/busy swapped (SFC, MSC, DDR, MAC, ...) | medium | open |
@@ -52,6 +48,9 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Closed |
 |---|---|---|
+| [#1483](https://github.com/Lu-Fi/openimp/issues/1483) | [T41] native AWB copies 2x 67.6 KB per frame and walks the whole 32 KB bank in an unconditional diag loop; native ADR uses byte-wise accessors | 2026-12-22 |
+| [#1271](https://github.com/Lu-Fi/openimp/issues/1271) | [T41] AWB in dim light: grey dE00 6.3 (open) / 6.5 (vendor) at 3000 K 15 %, both too warm | 2026-12-22 |
+| [#1267](https://github.com/Lu-Fi/openimp/issues/1267) | [T41] fw_ota.sh stages on a read-only SD mount (busybox test -w is true for root) -> OTA scp fails | 2026-12-22 |
 | [#1407](https://github.com/Lu-Fi/openimp/issues/1407) | [T40/T41] lifted div/mflo and seh left as asm comments: quotient never computed (157 T40 sites, live tx_isp_vic_start / Tiziano_adr_fpga) | 2026-12-20 |
 | [#1604](https://github.com/Lu-Fi/openimp/issues/1604) | [T41] V4L2 bridge: active sensor test-and-set without a lock (same pattern as T20 #1597) | 2026-12-20 |
 | [#1566](https://github.com/Lu-Fi/openimp/issues/1566) | [T41] tisp_slake_all lost its jr.hb tail call to tisp_wdr_process_deinit (allow list says dead, caller ispcore_slake_module is live) | 2026-12-19 |
@@ -69,9 +68,6 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#1433](https://github.com/Lu-Fi/openimp/issues/1433) | [T41] tisp_wdr_interrupt_static never queues event 13 (deghost-enable gate the vendor does not have) | 2026-12-14 |
 | [#1432](https://github.com/Lu-Fi/openimp/issues/1432) | [T41] WDR event 13: tisp_tmo_timeratio_curve_adjust / tisp_tmo_ev_interp / tisp_wdr_params_hard_refresh not vendor-proven | 2026-12-14 |
 | [#1427](https://github.com/Lu-Fi/openimp/issues/1427) | [T41] Tiziano_wdr_deghost_fpga lift uses the channel number as a pointer (NULL+0x14 read on WDR with deghost) | 2026-12-14 |
-| [#1418](https://github.com/Lu-Fi/openimp/issues/1418) | [T40/T41] 16 live lifted functions lost a jr.hb tail call (falls through into the next block) | 2026-12-13 |
-| [#1416](https://github.com/Lu-Fi/openimp/issues/1416) | [T41] tisp_mdns_deinit returns -EINVAL for channel != 0; vendor 0x56870 indexes per channel and returns 0 | 2026-12-13 |
-| [#1415](https://github.com/Lu-Fi/openimp/issues/1415) | [T41] lifted ISPAWBInterpolation2 ignores stack args 4..6 and computes with NULL bases (live, caller recovered.c:33678) | 2026-12-13 |
 
 Plus 18 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T41](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT41).

@@ -40,8 +40,6 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
-| [#1617](https://github.com/Lu-Fi/openimp/issues/1617) | [T10/T20/T21/T32] open ch0 RTSP frame rate 6-17 % below the vendor under 3-client load (light-box stab rows, re-rated by #1615) | medium | open |
-| [#1611](https://github.com/Lu-Fi/openimp/issues/1611) | [T10 7.4] timps RTSP ch0 collapses over Wi-Fi: send-queue overflow -> forced IDR loop, client dropped after 150-170 s | medium | open |
 | [#1610](https://github.com/Lu-Fi/openimp/issues/1610) | [T10] vendor+raptor on 7.4: speaker crackles while AO is enabled and idle | medium | open |
 | [#1609](https://github.com/Lu-Fi/openimp/issues/1609) | [T10 7.4] mt7601u in-tree driver is STA-only: no setup portal / Wi-Fi AP on MT7601U boards | low | open |
 | [#1608](https://github.com/Lu-Fi/openimp/issues/1608) | [T10 7.4] cam did not come back after the full OTA reboot; a power cycle booted it fine | medium | open |
@@ -52,6 +50,8 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Closed |
 |---|---|---|
+| [#1617](https://github.com/Lu-Fi/openimp/issues/1617) | [T10/T20/T21/T32] open ch0 RTSP frame rate 6-17 % below the vendor under 3-client load (light-box stab rows, re-rated by #1615) | 2026-12-22 |
+| [#1611](https://github.com/Lu-Fi/openimp/issues/1611) | [T10 7.4] timps RTSP ch0 collapses over Wi-Fi: send-queue overflow -> forced IDR loop, client dropped after 150-170 s | 2026-12-22 |
 | [#1622](https://github.com/Lu-Fi/openimp/issues/1622) | [T10 7.4] rmmod tx_isp_t10 oopses in device_link_wq while the DT sensor client jxh42 is bound | 2026-12-21 |
 | [#1616](https://github.com/Lu-Fi/openimp/issues/1616) | [T10 7.x] T10 kernel-7 build only works on the old open-tx-isp pin 18601ae: next HEAD has T20 7.x native, T10 not, the t10-7.x/t20-7.x patches no longer apply | 2026-12-21 |
 | [#1603](https://github.com/Lu-Fi/openimp/issues/1603) | [T10/T20] tx_isp_t20_firmware.c: two -Wreturn-type errors hidden by -w (lines 14107, 14497) | 2026-12-20 |
@@ -70,8 +70,6 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#954](https://github.com/Lu-Fi/openimp/issues/954) | [T10/T20] JPEG picture runs as 12 VPU jobs with a CPU parse (86-98 ms), vendor runs one job (5 ms) | 2026-11-27 |
 | [#920](https://github.com/Lu-Fi/openimp/issues/920) | openimp: low findings of the 2026-11-26 code check (#896 push model) | 2026-11-27 |
 | [#939](https://github.com/Lu-Fi/openimp/issues/939) | [T10] episodes of about 3 s with every 5th main-channel frame lost (80 ms gaps 200 ms apart), encode-side hold normal | 2026-11-27 |
-| [#934](https://github.com/Lu-Fi/openimp/issues/934) | [T10] push model: high-burst gaps about 2x the vendor again (4 pairs outside the vendor rule, 2026-11-26 rerun) | 2026-11-26 |
-| [#922](https://github.com/Lu-Fi/openimp/issues/922) | [T10/T20] GetFrame next to an encoder shares the frames with it; the vendor gives both every frame (depth-list copy) | 2026-11-26 |
 
 Plus 11 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T10](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT10).

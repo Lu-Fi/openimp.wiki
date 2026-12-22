@@ -28,8 +28,6 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | Issue | Title | Severity | State |
 |---|---|---|---|
 | [#1653](https://github.com/Lu-Fi/openimp/issues/1653) | [lightbox runner] oimpplus "switch acted" rows wrong on T33 (dn_vis dead but "acted", ae_speed=1 "never acted" but faster); dn_vis separation uses a stale figure | medium | open |
-| [#1651](https://github.com/Lu-Fi/openimp/issues/1651) | [T33][OIMP Plus] gamma_ev_str: box EV range 400 .. 13000 keeps the strength at 255 .. 224 and the grey dE row has no direction | low | open |
-| [#1650](https://github.com/Lu-Fi/openimp/issues/1650) | [T33][OIMP Plus] awb_recover has no case on T33L cv2005 (still gate off in the bin, fired 0 with N = 1): cannot win in the box | low | open |
 | [#1649](https://github.com/Lu-Fi/openimp/issues/1649) | [T33][OIMP Plus] awb_sat_weight 3 / 4 never reach the live AWB frame; no box row in which the switch can act | medium | open |
 | [#1511](https://github.com/Lu-Fi/openimp/issues/1511) | [T33] light-box runner: health ping misses (ICMP redirect on the host route) void enc rows as camera-unhealthy on both stacks | low | open |
 | [#1510](https://github.com/Lu-Fi/openimp/issues/1510) | Runner: CPU busy rows are tick-sampled and alias with the frame rate (2..38 % for one load); add fixed-work load row | medium | open |
@@ -45,6 +43,8 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Closed |
 |---|---|---|
+| [#1651](https://github.com/Lu-Fi/openimp/issues/1651) | [T33][OIMP Plus] gamma_ev_str: box EV range 400 .. 13000 keeps the strength at 255 .. 224 and the grey dE row has no direction | 2026-12-22 |
+| [#1650](https://github.com/Lu-Fi/openimp/issues/1650) | [T33][OIMP Plus] awb_recover has no case on T33L cv2005 (still gate off in the bin, fired 0 with N = 1): cannot win in the box | 2026-12-22 |
 | [#1652](https://github.com/Lu-Fi/openimp/issues/1652) | [T33][tests] t3x_alias_1453_check red on next: T33 name map not regenerated after the TMO / de-lift commits | 2026-12-21 |
 | [#1335](https://github.com/Lu-Fi/openimp/issues/1335) | T32/T33 oimp_ae_plus ae_speed parity with T41 (module parameter, default = vendor) | 2026-12-21 |
 | [#1640](https://github.com/Lu-Fi/openimp/issues/1640) | [T33 box] profile t33-cam122-box-1219 is stale after the fleet-1221 flash: vendor-pass timpsd v1.15.0 vs image timps 48b603c, open half blocked by stack-config guard | 2026-12-21 |
@@ -63,8 +63,6 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#1498](https://github.com/Lu-Fi/openimp/issues/1498) | [T33] tisp_tmo_s0s1_overflow_process (ISP overflow error path of lib_tisp_intp_handler) not ported | 2026-12-15 |
 | [#1494](https://github.com/Lu-Fi/openimp/issues/1494) | [T33] per-frame TMO (tisp_tmo_interrupt_static / tmo_soft_process) not ported: mid/high greys 2-3 % darker than the vendor at 5000 K | 2026-12-15 |
 | [#1488](https://github.com/Lu-Fi/openimp/issues/1488) | [T32/T33] AWB run state allocated with vzalloc (vendor kmalloc 0x38e20): TLB cost per frame | 2026-12-15 |
-| [#1486](https://github.com/Lu-Fi/openimp/issues/1486) | [T32/T33] t33_gr_commit: 1024 uncached loads with IRQs off (~0.25 ms) plus udelay poll up to 2 ms | 2026-12-15 |
-| [#1477](https://github.com/Lu-Fi/openimp/issues/1477) | [T32/T33] defog work on system_wq holds t33_gr_lock ~0.9 ms against AE events (vendor: own event queue) | 2026-12-15 |
 
 Plus 12 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T33](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT33).
