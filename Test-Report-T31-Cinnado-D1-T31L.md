@@ -29,11 +29,11 @@ OpenIMP + open-tx-isp with timps. Vendor comparisons for T31 use the box camera 
 | [#1812](https://github.com/Lu-Fi/openimp/issues/1812) | [T41/T31/T23] ISP IRQ requested with the line enabled before the subdev registers are mapped (cross-SoC of #1800) | medium | open |
 | [#1796](https://github.com/Lu-Fi/openimp/issues/1796) | [T31] WDR tuning set id 0x431 overwrites the area word and every id re-inits WDR (tisp_wdr_param_array_set) | medium | fix pending merge |
 | [#1795](https://github.com/Lu-Fi/openimp/issues/1795) | [T31] AE tuning parameter ids 0x9/0x18 and set tail differ from stock (tisp_ae_param_array_get/set) | medium | fix pending merge |
-| [#1791](https://github.com/Lu-Fi/openimp/issues/1791) | [T31] tisp_awb_set_cluster_awb_params: cluster attribute stored in the wrong word order (lift bug) | - | open |
+| [#1791](https://github.com/Lu-Fi/openimp/issues/1791) | [T31] tisp_awb_set_cluster_awb_params: cluster attribute stored in the wrong word order (lift bug) | - | fix pending merge |
 | [#1789](https://github.com/Lu-Fi/openimp/issues/1789) | [T31] tisp_mdns_param_array_get maps 22 of 471 ids, set ids 0x252..0x25b write the wrong FIIR lists | medium | open |
 | [#1784](https://github.com/Lu-Fi/openimp/issues/1784) | T31: tisp_sdns_set_par_cfg / sdns_param_array_set cover IDs 0x105..0x120 only (stock 0x105..0x17f) | medium | open |
 | [#1783](https://github.com/Lu-Fi/openimp/issues/1783) | [T31] tx_isp_unlocked_ioctl WDR enable/disable (0x800456d8/0x800456d9) are stubs: no core+0x17c, no tisp_s_wdr_en (vendor does both) | medium | open |
-| [#1781](https://github.com/Lu-Fi/openimp/issues/1781) | T31: tisp_s_Gamma / s_aezone_weight / s_aeroi_weight skip the active tuning bank (stock writes tparams+0x111c0) | low | open |
+| [#1781](https://github.com/Lu-Fi/openimp/issues/1781) | T31: tisp_s_Gamma / s_aezone_weight / s_aeroi_weight skip the active tuning bank (stock writes tparams+0x111c0) | low | fix pending merge |
 | [#1770](https://github.com/Lu-Fi/openimp/issues/1770) | T31: six gain interpolators use a logical shift of the gain (stock: sra), twin of #1767 | low | open |
 | [#1765](https://github.com/Lu-Fi/openimp/issues/1765) | [T31] tisp_g_dpc_strength returns the strength, stock returns 0 | - | open |
 | [#1763](https://github.com/Lu-Fi/openimp/issues/1763) | [T31] core subdev ops have no ioctl: stock ispcore_core_ops_ioctl (0x6690c) not wired, lifted stub unused | medium | open |

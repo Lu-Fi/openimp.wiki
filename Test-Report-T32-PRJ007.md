@@ -28,8 +28,8 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | Issue | Title | Severity | State |
 |---|---|---|---|
 | [#1808](https://github.com/Lu-Fi/openimp/issues/1808) | [T32] SetISPCSCAttr is stored only: no CSC / BCSH / CLM refresh, user CSC mode 6 limits (register 0x10054) never computed | low | open |
-| [#1805](https://github.com/Lu-Fi/openimp/issues/1805) | [T32] tests: t32_bcsh_oracle / t32_bcshf_oracle red on next in reference mode (mismatches since the #1321 CSC API change) | low | fix pending merge |
-| [#1804](https://github.com/Lu-Fi/openimp/issues/1804) | [T32] tests: t32_oracle sed mutations stale again on next (104 lines in 27 confs; suite SKIPs without the reference C) | low | fix pending merge |
+| [#1805](https://github.com/Lu-Fi/openimp/issues/1805) | [T32] tests: t32_bcsh_oracle / t32_bcshf_oracle red on next in reference mode (mismatches since the #1321 CSC API change) | low | open |
+| [#1804](https://github.com/Lu-Fi/openimp/issues/1804) | [T32] tests: t32_oracle sed mutations stale again on next (104 lines in 27 confs; suite SKIPs without the reference C) | low | open |
 | [#1680](https://github.com/Lu-Fi/openimp/issues/1680) | [T41/T23/T32] remaining VPU waits that never end: T41 Radix + channel wait on -ERESTARTSYS, T23 helix BSFULL timeout retry loop (#1612 follow-up) | - | open |
 | [#1612](https://github.com/Lu-Fi/openimp/issues/1612) | [T23/T32/3.10/5.15] VPU (Helix/Radix) waits restart on -ERESTARTSYS: a killed streamer with a hung job spins in the kernel (T41 fixed in #1278) | - | open |
 | [#1453](https://github.com/Lu-Fi/openimp/issues/1453) | [T32/T33] binary oracle: 182/184 T33 and 699 T32 functions get no vendor counterpart (name alias rules do not map), so the per-function oracle proves nothing there | medium | open |

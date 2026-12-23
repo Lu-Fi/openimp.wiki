@@ -28,8 +28,8 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | Issue | Title | Severity | State |
 |---|---|---|---|
 | [#1816](https://github.com/Lu-Fi/openimp/issues/1816) | [T33] LSC init: cell size with too many mesh columns left the block off (vendor falls back to 80 x 80 cells), t33_lsc_init | low | open |
-| [#1809](https://github.com/Lu-Fi/openimp/issues/1809) | [T33] CCM EV interpolation: knot distances divided unsigned (vendor: sign-extended 64-bit), tisp_ccm_interp_by_ev | low | fix pending merge |
-| [#1806](https://github.com/Lu-Fi/openimp/issues/1806) | [T33] CLM user CSC mode: limits of register 0x10054 divided unsigned (vendor: signed), division by zero at coefficient 1.0 | low | open |
+| [#1809](https://github.com/Lu-Fi/openimp/issues/1809) | [T33] CCM EV interpolation: knot distances divided unsigned (vendor: sign-extended 64-bit), tisp_ccm_interp_by_ev | low | open |
+| [#1806](https://github.com/Lu-Fi/openimp/issues/1806) | [T33] CLM user CSC mode: limits of register 0x10054 divided unsigned (vendor: signed), division by zero at coefficient 1.0 | low | fix pending merge |
 | [#1802](https://github.com/Lu-Fi/openimp/issues/1802) | delift_inventory counts the C types s8 / s16 casts and names like v0, s1 as MIPS registers (false machine class) | low | open |
 | [#1653](https://github.com/Lu-Fi/openimp/issues/1653) | [lightbox runner] oimpplus "switch acted" rows wrong on T33 (dn_vis dead but "acted", ae_speed=1 "never acted" but faster); dn_vis separation uses a stale figure | medium | open |
 | [#1649](https://github.com/Lu-Fi/openimp/issues/1649) | [T33][OIMP Plus] awb_sat_weight 3 / 4 never reach the live AWB frame; no box row in which the switch can act | medium | open |

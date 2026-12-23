@@ -28,12 +28,12 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 |---|---|---|---|
 | [#1814](https://github.com/Lu-Fi/openimp/issues/1814) | [T40] QEMU 0.7.43: no ISP IRQs / frames after a runtime reload (T40 core IRQ reset model fix of #1134 missing) | medium | open |
 | [#1800](https://github.com/Lu-Fi/openimp/issues/1800) | [T40] QEMU: kernel oops in IRQ context while insmod of tx_isp_t40 after rmmod (BadVA 0x40028, intermittent) | critical | open |
-| [#1787](https://github.com/Lu-Fi/openimp/issues/1787) | [T40] isp_core_tunning_open: stock refuses a second / early open with -1, ours returns 0 (kept, beyond vendor) | low | open |
-| [#1785](https://github.com/Lu-Fi/openimp/issues/1785) | [T40] lifted tisp_s_statis_config_attr builds the AF block at 4x offsets: kernel stack overwrite on SetStatisConfig with AF on | high | open |
-| [#1782](https://github.com/Lu-Fi/openimp/issues/1782) | [T40] Tzn_Msca_Shd_osd returns with the MSCA spinlock held when the shadow DMA is busy (stock bug, beyond-vendor fix) | medium | open |
-| [#1780](https://github.com/Lu-Fi/openimp/issues/1780) | [T40] lifted tisp_bcsh_ct_interpolation: endless loop on CT level 2, blend rows at 4x index, signed blend (t40_csc_unsafe path) | medium | open |
+| [#1787](https://github.com/Lu-Fi/openimp/issues/1787) | [T40] isp_core_tunning_open: stock refuses a second / early open with -1, ours returns 0 (kept, beyond vendor) | low | fix pending merge |
+| [#1785](https://github.com/Lu-Fi/openimp/issues/1785) | [T40] lifted tisp_s_statis_config_attr builds the AF block at 4x offsets: kernel stack overwrite on SetStatisConfig with AF on | high | fix pending merge |
+| [#1782](https://github.com/Lu-Fi/openimp/issues/1782) | [T40] Tzn_Msca_Shd_osd returns with the MSCA spinlock held when the shadow DMA is busy (stock bug, beyond-vendor fix) | medium | fix pending merge |
+| [#1780](https://github.com/Lu-Fi/openimp/issues/1780) | [T40] lifted tisp_bcsh_ct_interpolation: endless loop on CT level 2, blend rows at 4x index, signed blend (t40_csc_unsafe path) | medium | fix pending merge |
 | [#1771](https://github.com/Lu-Fi/openimp/issues/1771) | [T40] tisp_data_info_get: AF statistics copy reads the kernel stack (stock bug kept by the lift), 5.4 KB stack frame, wrong return value | medium | open |
-| [#1768](https://github.com/Lu-Fi/openimp/issues/1768) | [T40] tisp_mdns_start / tisp_mdns_reg_trig are empty stubs: MDNS start and trigger writes lost (readable module control #1728 exposes it) | medium | open |
+| [#1768](https://github.com/Lu-Fi/openimp/issues/1768) | [T40] tisp_mdns_start / tisp_mdns_reg_trig are empty stubs: MDNS start and trigger writes lost (readable module control #1728 exposes it) | medium | fix pending merge |
 | [#1760](https://github.com/Lu-Fi/openimp/issues/1760) | [T40] lifted subdev_sensor_ops_set_input: select with an active sensor skips the stock early return / release, NULL arguments return 0 | medium | open |
 | [#1758](https://github.com/Lu-Fi/openimp/issues/1758) | [T40/T41] x4 pointer slips at lifted sites: vb2 queue cancel on chan+176, reg_map_set, dn event regs (class #1752/#1753) | medium | open |
 | [#1752](https://github.com/Lu-Fi/openimp/issues/1752) | T40: tx_isp_vin_probe initialises the VIN mutex and sensor list head outside the 352-byte VIN allocation (lift x4 pointer offsets: +1184 / +1104), real mutex left zeroed | high | open |
