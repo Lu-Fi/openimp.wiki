@@ -71,10 +71,10 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#920](https://github.com/Lu-Fi/openimp/issues/920) | openimp: low findings of the 2026-11-26 code check (#896 push model) | 2026-11-27 |
 | [#939](https://github.com/Lu-Fi/openimp/issues/939) | [T10] episodes of about 3 s with every 5th main-channel frame lost (80 ms gaps 200 ms apart), encode-side hold normal | 2026-11-27 |
 
-Plus 11 open cross-SoC / long-term issues that are not listed per page.
+Plus 12 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T10](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT10).
 
-Generated 2026-12-22 from GitHub labels.
+Generated 2026-12-23 from GitHub labels.
 <!-- issues:end -->
 
 ## OIMP Plus (generated)

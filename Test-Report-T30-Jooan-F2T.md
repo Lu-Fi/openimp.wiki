@@ -26,6 +26,8 @@ OpenIMP + open-tx-isp, and the vendor stack on the same board as reference.
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
+| [#1807](https://github.com/Lu-Fi/openimp/issues/1807) | [T30] QEMU 0.7.43: qemu_t30x image streams no ISP frames (isp IRQs 0, encoder no frames) with open-tx-isp integ-1222o | medium | open |
+| [#1743](https://github.com/Lu-Fi/openimp/issues/1743) | [T21/T30] tx_isp_video_s_stream: T21 returns -515 after the walk, unwind after a failed subdev differs from stock (slots i..1); T21 core ioctl error print | low | open |
 | [#1682](https://github.com/Lu-Fi/openimp/issues/1682) | [T41/T40/T30] lifted common exit returns 0 instead of the delay-slot v0 (-EINVAL) for NULL / ERR_PTR args (7 functions, like #1472) | medium | open |
 
 **Solved** (last 20 closed as completed)
@@ -56,7 +58,7 @@ OpenIMP + open-tx-isp, and the vendor stack on the same board as reference.
 Plus 14 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T30](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT30).
 
-Generated 2026-12-22 from GitHub labels.
+Generated 2026-12-23 from GitHub labels.
 <!-- issues:end -->
 
 ## OIMP Plus (generated)

@@ -26,10 +26,24 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
+| [#1814](https://github.com/Lu-Fi/openimp/issues/1814) | [T40] QEMU 0.7.43: no ISP IRQs / frames after a runtime reload (T40 core IRQ reset model fix of #1134 missing) | medium | open |
+| [#1800](https://github.com/Lu-Fi/openimp/issues/1800) | [T40] QEMU: kernel oops in IRQ context while insmod of tx_isp_t40 after rmmod (BadVA 0x40028, intermittent) | critical | open |
+| [#1787](https://github.com/Lu-Fi/openimp/issues/1787) | [T40] isp_core_tunning_open: stock refuses a second / early open with -1, ours returns 0 (kept, beyond vendor) | low | open |
+| [#1785](https://github.com/Lu-Fi/openimp/issues/1785) | [T40] lifted tisp_s_statis_config_attr builds the AF block at 4x offsets: kernel stack overwrite on SetStatisConfig with AF on | high | open |
+| [#1782](https://github.com/Lu-Fi/openimp/issues/1782) | [T40] Tzn_Msca_Shd_osd returns with the MSCA spinlock held when the shadow DMA is busy (stock bug, beyond-vendor fix) | medium | open |
+| [#1780](https://github.com/Lu-Fi/openimp/issues/1780) | [T40] lifted tisp_bcsh_ct_interpolation: endless loop on CT level 2, blend rows at 4x index, signed blend (t40_csc_unsafe path) | medium | open |
+| [#1771](https://github.com/Lu-Fi/openimp/issues/1771) | [T40] tisp_data_info_get: AF statistics copy reads the kernel stack (stock bug kept by the lift), 5.4 KB stack frame, wrong return value | medium | open |
+| [#1768](https://github.com/Lu-Fi/openimp/issues/1768) | [T40] tisp_mdns_start / tisp_mdns_reg_trig are empty stubs: MDNS start and trigger writes lost (readable module control #1728 exposes it) | medium | open |
+| [#1760](https://github.com/Lu-Fi/openimp/issues/1760) | [T40] lifted subdev_sensor_ops_set_input: select with an active sensor skips the stock early return / release, NULL arguments return 0 | medium | open |
+| [#1758](https://github.com/Lu-Fi/openimp/issues/1758) | [T40/T41] x4 pointer slips at lifted sites: vb2 queue cancel on chan+176, reg_map_set, dn event regs (class #1752/#1753) | medium | open |
+| [#1752](https://github.com/Lu-Fi/openimp/issues/1752) | T40: tx_isp_vin_probe initialises the VIN mutex and sensor list head outside the 352-byte VIN allocation (lift x4 pointer offsets: +1184 / +1104), real mutex left zeroed | high | open |
+| [#1750](https://github.com/Lu-Fi/openimp/issues/1750) | T40: tisp_ae_sensor_inform calls isp_printf with one argument (format 'Long max isp dg %d' and value lost; stray format pointer when print_level = 0) | low | open |
+| [#1747](https://github.com/Lu-Fi/openimp/issues/1747) | T40: tisp_ae_main_init logs 'AEEVLIST ... (not a kernel ptr)' for valid pointers on every ISP start (dangling else) plus AECHK bring-up lines | low | open |
+| [#1741](https://github.com/Lu-Fi/openimp/issues/1741) | [T40] custom AE callback reaches the sensor but the ISP AE state (proc AeIntegrationTime/AeAGain) keeps the old values | - | open |
+| [#1698](https://github.com/Lu-Fi/openimp/issues/1698) | [T40] tisp_ae_par_calc stores a kernel pointer in aeShowPar+532 instead of the EV-list index (lost delay slot in the lift) | low | open |
 | [#1682](https://github.com/Lu-Fi/openimp/issues/1682) | [T41/T40/T30] lifted common exit returns 0 instead of the delay-slot v0 (-EINVAL) for NULL / ERR_PTR args (7 functions, like #1472) | medium | open |
-| [#1672](https://github.com/Lu-Fi/openimp/issues/1672) | [T40] host test framesource_wait_test 'stalled WaitFrame(20)' timing assert flaky under host load | low | fix pending merge |
 | [#1666](https://github.com/Lu-Fi/openimp/issues/1666) | [T40] fs_core_ops_ioctl unwind on misc_register failure: channel 0 kept, wrong range, walks below the array (vendor behaviour, kept) | low | open |
-| [#1656](https://github.com/Lu-Fi/openimp/issues/1656) | [T40] lifted tisp_csc_set_attr: wrong CSC 0xd010/0xd030 values, attribute copied over isp_memopt (t40_csc_unsafe path) | low | open |
+| [#1656](https://github.com/Lu-Fi/openimp/issues/1656) | [T40] lifted tisp_csc_set_attr: wrong CSC 0xd010/0xd030 values, attribute copied over isp_memopt (t40_csc_unsafe path) | low | fix pending merge |
 | [#1618](https://github.com/Lu-Fi/openimp/issues/1618) | [T40] Eufy: 1 of 66 snapshots black (mean Y 0.7) during the #1565 proof, not reproduced in the next 45 | low | open |
 | [#1467](https://github.com/Lu-Fi/openimp/issues/1467) | [T23/T40/T41] vendor-live functions that are dead in our driver (possible missing features): tisp_core_switch_bin, JZ_Isp_Awb, tisp_ae_sec_*, tisp_awb_main_sel_en, tisp_adr_sec_init, tisp_gsm_sec_long_process_api, tisp_data_info_get | low | open |
 | [#1310](https://github.com/Lu-Fi/openimp/issues/1310) | [T40] ingenic-sdk main t40/sc5336.c does not compile (video.max_fps / min_fps missing in the T40 header) | - | open |
@@ -41,6 +55,7 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Closed |
 |---|---|---|
+| [#1672](https://github.com/Lu-Fi/openimp/issues/1672) | [T40] host test framesource_wait_test 'stalled WaitFrame(20)' timing assert flaky under host load | 2026-12-22 |
 | [#1431](https://github.com/Lu-Fi/openimp/issues/1431) | [T40] IMP_ISP_Bypass_Bind has no effect: set_fmt never sends PIPO (0x3000009), so bypass channels get no VIC MDMA frames | 2026-12-22 |
 | [#1667](https://github.com/Lu-Fi/openimp/issues/1667) | [T40] frame timeStamp is the userspace dequeue time, vendor uses the DQBUF capture stamp (cross-SoC #1655) | 2026-12-22 |
 | [#1619](https://github.com/Lu-Fi/openimp/issues/1619) | [T40] lifted tisp_af_set_attr writes through a stray AF context pointer (SetStatisConfig with AF on) | 2026-12-21 |
@@ -60,12 +75,11 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#1390](https://github.com/Lu-Fi/openimp/issues/1390) | [T40] lifted tx_isp_core_ops_g_ctrl: AE statistics vmalloc without size, getter results ignored, CCM isra gets the user pointer | 2026-12-13 |
 | [#1388](https://github.com/Lu-Fi/openimp/issues/1388) | [T40] lifted tx_isp_core_ops_s_ctrl: byte controls store through an uninitialised pointer, 0x18000077 runs autozoom, hvflip/fps/error returns differ from the vendor | 2026-12-12 |
 | [#1387](https://github.com/Lu-Fi/openimp/issues/1387) | [T40] lifted BCSH TransitParam helpers not vendor-equal: RGB2YUV stack overwrite, RGBYUV sign/magnitude, StrenCal term lost (t40_csc_unsafe path) | 2026-12-12 |
-| [#604](https://github.com/Lu-Fi/openimp/issues/604) | [T40][T41][T31] CBR HWRC window, first-IDR QP word and EP3 targets: check AVC / other SoCs against their vendor libimp (#556 follow-up) | 2026-12-12 |
 
-Plus 15 open cross-SoC / long-term issues that are not listed per page.
+Plus 36 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T40](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT40).
 
-Generated 2026-12-22 from GitHub labels.
+Generated 2026-12-23 from GitHub labels.
 <!-- issues:end -->
 
 ## OIMP Plus (generated)

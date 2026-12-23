@@ -26,6 +26,17 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
+| [#1792](https://github.com/Lu-Fi/openimp/issues/1792) | [T21] lifted gib/defog/dpc param_array_set: gib copies from the id as address, sizes shifted by one id (overflows) | high | open |
+| [#1778](https://github.com/Lu-Fi/openimp/issues/1778) | T21: isp_vic_frd_show error-log loop bound unsigned (stock: signed i < err_all) | low | open |
+| [#1773](https://github.com/Lu-Fi/openimp/issues/1773) | T21: __fill_v4l2_buffer returned 0 for buffer states other than QUEUED/ACTIVE/DONE/ERROR (stock returns the state) | low | open |
+| [#1769](https://github.com/Lu-Fi/openimp/issues/1769) | [T21] three tparams directory pointers point at unrelated variables (adr_light_end, adr_gam_y, coc_kneepoint_pow) instead of the tables inside tparams | low | open |
+| [#1767](https://github.com/Lu-Fi/openimp/issues/1767) | T21: tisp_sharpen_intp first curve used a logical shift of the gain (stock: sra for all seven) | low | open |
+| [#1766](https://github.com/Lu-Fi/openimp/issues/1766) | T21: tiziano_awb_init tests awb_first instead of awb_frz before the AWB hardware setup | low | open |
+| [#1743](https://github.com/Lu-Fi/openimp/issues/1743) | [T21/T30] tx_isp_video_s_stream: T21 returns -515 after the walk, unwind after a failed subdev differs from stock (slots i..1); T21 core ioctl error print | low | open |
+| [#1702](https://github.com/Lu-Fi/openimp/issues/1702) | [T21] subdev view and link pad enum name input/output pads opposite to the vendor ko (names only) | low | fix pending merge |
+| [#1697](https://github.com/Lu-Fi/openimp/issues/1697) | [T21] tisp_param_operate_process: get-array reply length wraps differently from the vendor ((uint16_t)len + 24 instead of (uint16_t)(len + 24)) | low | open |
+| [#1696](https://github.com/Lu-Fi/openimp/issues/1696) | T21/T23: sensor_get_normal_fps not vendor-equal (T21 wrong formula, T23 stub returns 0) | low | fix pending merge |
+| [#1692](https://github.com/Lu-Fi/openimp/issues/1692) | [T21] set AF attribute (control 0x8000042) is a no-op: lifted s_ctrl passes NULL to tisp_s_af_attr | low | open |
 | [#1677](https://github.com/Lu-Fi/openimp/issues/1677) | [T21] OEM layer: 16 lifted isp_printf error-path calls dropped entirely (vendor warnings lost, cross #1373) | low | open |
 | [#1491](https://github.com/Lu-Fi/openimp/issues/1491) | [T21/T23] ADR deep oracles: trap zeroes v1, every prep stops (oracle compared nothing) | low | open |
 | [#1251](https://github.com/Lu-Fi/openimp/issues/1251) | [T21] PC420 WLAN: first join to the preferred AP rejected after reboot -f, falls back to second network | low | open |
@@ -60,10 +71,10 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#1088](https://github.com/Lu-Fi/openimp/issues/1088) | [T21] /proc/jz/isp/isp-fs gives no capture counters on the open tx-isp-t21 ko (vendor prints queue/lost buffers) | 2026-12-01 |
 | [#1000](https://github.com/Lu-Fi/openimp/issues/1000) | T21: H.264 macroblock rate control off by default (vendor 1.0.33 always runs h264_get_mb_qp) | 2026-12-01 |
 
-Plus 9 open cross-SoC / long-term issues that are not listed per page.
+Plus 13 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T21](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT21).
 
-Generated 2026-12-22 from GitHub labels.
+Generated 2026-12-23 from GitHub labels.
 <!-- issues:end -->
 
 ## OIMP Plus (generated)

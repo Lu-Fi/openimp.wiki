@@ -56,10 +56,10 @@ OpenIMP + open-tx-isp with timps (fleet image); no vendor comparison on this mod
 | [#607](https://github.com/Lu-Fi/openimp/issues/607) | open-tx-isp: move kernel-7 fixes (thingino patches 0050-0053) into open-tx-isp next | 2026-11-27 |
 | [#606](https://github.com/Lu-Fi/openimp/issues/606) | T20 k7: no video after open-tx-isp 91fec5399 (vb2_v4l2_buffer overlays the #467 FIFO entry) | 2026-11-27 |
 
-Plus 8 open cross-SoC / long-term issues that are not listed per page.
+Plus 9 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T20](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT20).
 
-Generated 2026-12-22 from GitHub labels.
+Generated 2026-12-23 from GitHub labels.
 <!-- issues:end -->
 
 ## OIMP Plus (generated)

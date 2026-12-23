@@ -25,8 +25,14 @@ OpenIMP + open-tx-isp with timps; no vendor comparison on this model.
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
+| [#1812](https://github.com/Lu-Fi/openimp/issues/1812) | [T41/T31/T23] ISP IRQ requested with the line enabled before the subdev registers are mapped (cross-SoC of #1800) | medium | open |
+| [#1775](https://github.com/Lu-Fi/openimp/issues/1775) | [T23] lifted tisp_s_mdns_ratio: wrong source offset (tparams + 0x1830) and an endless loop (pointer-typed counter) | medium | open |
+| [#1772](https://github.com/Lu-Fi/openimp/issues/1772) | [T23] lifted sensor REGISTER (VIN ioctl 0x2000000): list_add_tail with the new prev and a signed IS_ERR test | medium | open |
+| [#1755](https://github.com/Lu-Fi/openimp/issues/1755) | T23: dead tisp_awb_get_ct_trend lift loops endlessly (stock copies 6 words) | low | open |
+| [#1742](https://github.com/Lu-Fi/openimp/issues/1742) | [T23] lifted ispcore_video_s_stream / tx_isp_video_s_stream differ from stock: state never 4, no channel stream-off, ops table called as code, internal ops instead of video ops | low | open |
+| [#1696](https://github.com/Lu-Fi/openimp/issues/1696) | T21/T23: sensor_get_normal_fps not vendor-equal (T21 wrong formula, T23 stub returns 0) | low | fix pending merge |
 | [#1680](https://github.com/Lu-Fi/openimp/issues/1680) | [T41/T23/T32] remaining VPU waits that never end: T41 Radix + channel wait on -ERESTARTSYS, T23 helix BSFULL timeout retry loop (#1612 follow-up) | - | open |
-| [#1678](https://github.com/Lu-Fi/openimp/issues/1678) | [T23] lifted RELEASE_SENSOR (subdev_sensor_ops_ioctl 0x2000001): endless list walk, mutex kept on error, wrong return and fall-through | medium | fix pending merge |
+| [#1678](https://github.com/Lu-Fi/openimp/issues/1678) | [T23] lifted RELEASE_SENSOR (subdev_sensor_ops_ioctl 0x2000001): endless list walk, mutex kept on error, wrong return and fall-through | medium | open |
 | [#1612](https://github.com/Lu-Fi/openimp/issues/1612) | [T23/T32/3.10/5.15] VPU (Helix/Radix) waits restart on -ERESTARTSYS: a killed streamer with a hung job spins in the kernel (T41 fixed in #1278) | - | open |
 | [#1508](https://github.com/Lu-Fi/openimp/issues/1508) | [T23] lifted ADR calls registers through LD_dispatch at 416 sites (same per-frame cost pattern as T21 #1482) | low | open |
 | [#1491](https://github.com/Lu-Fi/openimp/issues/1491) | [T21/T23] ADR deep oracles: trap zeroes v1, every prep stops (oracle compared nothing) | low | open |
@@ -58,10 +64,10 @@ OpenIMP + open-tx-isp with timps; no vendor comparison on this model.
 | [#1213](https://github.com/Lu-Fi/openimp/issues/1213) | [T41/T23] linked lifted functions still load/store relative to $zero (lost base): WDR fusion, suspend_all, s_ctrl, hv_flip ... | 2026-12-06 |
 | [#1136](https://github.com/Lu-Fi/openimp/issues/1136) | [T23] open AWB runtime has no CT-prior step (vendor JZ_Isp_Awb EV-blended _awb_ct_th_inter / _awb_ct_wgt_inter): check vendor-equality | 2026-12-03 |
 
-Plus 12 open cross-SoC / long-term issues that are not listed per page.
+Plus 14 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T23](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT23).
 
-Generated 2026-12-22 from GitHub labels.
+Generated 2026-12-23 from GitHub labels.
 <!-- issues:end -->
 
 ## OIMP Plus (generated)

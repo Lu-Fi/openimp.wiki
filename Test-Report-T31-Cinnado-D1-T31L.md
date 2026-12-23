@@ -25,6 +25,20 @@ OpenIMP + open-tx-isp with timps. Vendor comparisons for T31 use the box camera 
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
+| [#1813](https://github.com/Lu-Fi/openimp/issues/1813) | [T31] tisp_init gets sensor wdr_cache instead of the WDR ioctl state (core+0x17c); streamoff does not clear it like stock | medium | open |
+| [#1812](https://github.com/Lu-Fi/openimp/issues/1812) | [T41/T31/T23] ISP IRQ requested with the line enabled before the subdev registers are mapped (cross-SoC of #1800) | medium | open |
+| [#1796](https://github.com/Lu-Fi/openimp/issues/1796) | [T31] WDR tuning set id 0x431 overwrites the area word and every id re-inits WDR (tisp_wdr_param_array_set) | medium | fix pending merge |
+| [#1795](https://github.com/Lu-Fi/openimp/issues/1795) | [T31] AE tuning parameter ids 0x9/0x18 and set tail differ from stock (tisp_ae_param_array_get/set) | medium | fix pending merge |
+| [#1791](https://github.com/Lu-Fi/openimp/issues/1791) | [T31] tisp_awb_set_cluster_awb_params: cluster attribute stored in the wrong word order (lift bug) | - | open |
+| [#1789](https://github.com/Lu-Fi/openimp/issues/1789) | [T31] tisp_mdns_param_array_get maps 22 of 471 ids, set ids 0x252..0x25b write the wrong FIIR lists | medium | open |
+| [#1784](https://github.com/Lu-Fi/openimp/issues/1784) | T31: tisp_sdns_set_par_cfg / sdns_param_array_set cover IDs 0x105..0x120 only (stock 0x105..0x17f) | medium | open |
+| [#1783](https://github.com/Lu-Fi/openimp/issues/1783) | [T31] tx_isp_unlocked_ioctl WDR enable/disable (0x800456d8/0x800456d9) are stubs: no core+0x17c, no tisp_s_wdr_en (vendor does both) | medium | open |
+| [#1781](https://github.com/Lu-Fi/openimp/issues/1781) | T31: tisp_s_Gamma / s_aezone_weight / s_aeroi_weight skip the active tuning bank (stock writes tparams+0x111c0) | low | open |
+| [#1770](https://github.com/Lu-Fi/openimp/issues/1770) | T31: six gain interpolators use a logical shift of the gain (stock: sra), twin of #1767 | low | open |
+| [#1765](https://github.com/Lu-Fi/openimp/issues/1765) | [T31] tisp_g_dpc_strength returns the strength, stock returns 0 | - | open |
+| [#1763](https://github.com/Lu-Fi/openimp/issues/1763) | [T31] core subdev ops have no ioctl: stock ispcore_core_ops_ioctl (0x6690c) not wired, lifted stub unused | medium | open |
+| [#1762](https://github.com/Lu-Fi/openimp/issues/1762) | [T31] WDR state kept in lifted shadow data_b2e74 instead of sensor_info+0x5c (tisp_g/s_wdr_en, day/night, cust mode) | medium | open |
+| [#1759](https://github.com/Lu-Fi/openimp/issues/1759) | [T31] AWB cluster set/get maps the user block wrong (ToleranceEn/hold lost, thresholds shifted) | - | open |
 | [#1589](https://github.com/Lu-Fi/openimp/issues/1589) | [T31] thingino 7.x pin: the two T31 patches for 18601ae4 are not in open-tx-isp next (0002 does not apply) | - | open |
 | [#1464](https://github.com/Lu-Fi/openimp/issues/1464) | [T31] Light box 5000 K: H.264 CBR 1000 / FixQP 35 PSNR 6.9 / 3.3 dB below the vendor (open picture drifts 1.8-2.1 Y from its reference), hidden as n/a in the gate page | medium | open |
 | [#1316](https://github.com/Lu-Fi/openimp/issues/1316) | k7: sensor probe waits 10 s for fw_devlink (regulator-fixed supplies without CONFIG_REGULATOR) | low | open |
@@ -37,6 +51,7 @@ OpenIMP + open-tx-isp with timps. Vendor comparisons for T31 use the box camera 
 
 | Issue | Title | Closed |
 |---|---|---|
+| [#1761](https://github.com/Lu-Fi/openimp/issues/1761) | [T31] tiziano_s_awb_start also writes the night parameter bank (stock: day bank only) | 2026-12-22 |
 | [#1600](https://github.com/Lu-Fi/openimp/issues/1600) | [T31] tx-isp-t31.ko on next exports 10 sensor API symbols it no longer defines (private_clk_set_rate, private_i2c_*): insmod fails | 2026-12-20 |
 | [#604](https://github.com/Lu-Fi/openimp/issues/604) | [T40][T41][T31] CBR HWRC window, first-IDR QP word and EP3 targets: check AVC / other SoCs against their vendor libimp (#556 follow-up) | 2026-12-12 |
 | [#1313](https://github.com/Lu-Fi/openimp/issues/1313) | T31 k7 (.21): sc4336p probe at boot fails with EIO (reg 0x3107), timps AddSensor fails until a manual driver rebind | 2026-12-11 |
@@ -56,12 +71,11 @@ OpenIMP + open-tx-isp with timps. Vendor comparisons for T31 use the box camera 
 | [#1027](https://github.com/Lu-Fi/openimp/issues/1027) | [T31] AE compensation change ignored once the AE holds in the stable band (check vs vendor in the box) | 2026-12-02 |
 | [#1028](https://github.com/Lu-Fi/openimp/issues/1028) | [T31] Camera reset during runtime swap vendor tx-isp-t31.ko -> open ko (.21, 2026-11-29) | 2026-12-01 |
 | [#1020](https://github.com/Lu-Fi/openimp/issues/1020) | [T31] Pre-box: CBR overshoot ~11 % and larger P frames, FixQP 25 PSNR -1.2 dB vs vendor | 2026-11-30 |
-| [#1021](https://github.com/Lu-Fi/openimp/issues/1021) | [T31] Pre-box: snapshot latency max 364 ms vs vendor 195 ms | 2026-11-29 |
 
 Plus 14 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T31](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT31).
 
-Generated 2026-12-22 from GitHub labels.
+Generated 2026-12-23 from GitHub labels.
 <!-- issues:end -->
 
 ## OIMP Plus (generated)
