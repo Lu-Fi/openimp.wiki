@@ -26,29 +26,18 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
-| [#1817](https://github.com/Lu-Fi/openimp/issues/1817) | [T41] tests: msca/irsca 1214 oracle stops at strstr (t41_note) as soon as the T41 .o is built - 200/200 false mismatches, mergeq only sees SKIP | - | open |
-| [#1815](https://github.com/Lu-Fi/openimp/issues/1815) | [T41] ae_limits / ae_scene / msca_init oracles red on the queued #1568 chain (rb1222m2-t41pm 41a7aae88) | medium | open |
-| [#1812](https://github.com/Lu-Fi/openimp/issues/1812) | [T41/T31/T23] ISP IRQ requested with the line enabled before the subdev registers are mapped (cross-SoC of #1800) | medium | open |
-| [#1793](https://github.com/Lu-Fi/openimp/issues/1793) | [T41] tx-isp platform driver has no dev_pm_ops: system suspend/resume never reaches tx_isp_suspend/resume (vendor driver.pm = tx_isp_pm_ops) | medium | fix pending merge |
+| [#1865](https://github.com/Lu-Fi/openimp/issues/1865) | [T41] dead-lift removal drops chx_shd_flags and the stock stores of tisp_msca_init; pinned compare is blind to vanished write-only statics | low | open |
+| [#1861](https://github.com/Lu-Fi/openimp/issues/1861) | [T41][tests] oracle_t41_ae_c.py --chain / oracle_t41_vae_direct_1480.py --base FAIL on clean next: data_diff compares untouched objects of the 12-15 BASE_O (proof-gap review) | - | open |
+| [#1860](https://github.com/Lu-Fi/openimp/issues/1860) | [T41] t41ae_fix_div_32_at: zero divisor still gives 0.5, stock divu on XBurst2 gives an all-ones fraction; #1501 fix d036e3e43 is not reached (proof-gap review) | - | open |
+| [#1844](https://github.com/Lu-Fi/openimp/issues/1844) | [T41] binary oracle cannot book the shared math: specgen mutate finds no GNU-style definition (NODEF), forwarding entry points have no mutation site | medium | open |
+| [#1841](https://github.com/Lu-Fi/openimp/issues/1841) | [T41] oracle nightly skips the whole tx_isp_t41_recovered unit: keep-table retry does not match gcc's UTF-8 quotes (VAE_ST) | medium | open |
 | [#1777](https://github.com/Lu-Fi/openimp/issues/1777) | T41: tisp_simple_intp unsigned lerp and gain>16.0 refusal in dnr/ysp/dmsc interpolators (twin of #1767/#1770) | low | open |
 | [#1758](https://github.com/Lu-Fi/openimp/issues/1758) | [T40/T41] x4 pointer slips at lifted sites: vb2 queue cancel on chan+176, reg_map_set, dn event regs (class #1752/#1753) | medium | open |
 | [#1736](https://github.com/Lu-Fi/openimp/issues/1736) | [T41] ispcore_frame_channel_ir_qbuf locks channel +0x2a0 instead of +0xa8 (typed-pointer offset x4), unlocks +0xa8 | low | open |
-| [#1732](https://github.com/Lu-Fi/openimp/issues/1732) | T41 isp-w02 'dir' write of 5 bytes does not clear the snapraw directory (stock isp_vic_cmd_set 0x40f4) | low | fix pending merge |
 | [#1731](https://github.com/Lu-Fi/openimp/issues/1731) | [T41] isp_subdev_init_clks also releases the clock whose rate was refused (stock 0x132f8 keeps it): beyond vendor, not documented | low | open |
-| [#1727](https://github.com/Lu-Fi/openimp/issues/1727) | [T41] ispcore_core_ops_init never writes the two bus words 0x13012028 = 0x8840400f / 0x1301206c = 0 (stock writes them on every ISP init) | medium | fix pending merge |
-| [#1726](https://github.com/Lu-Fi/openimp/issues/1726) | [T41] frame_chan_event: error paths differ from stock (isp_err3 on an empty queue, lastaddr never stored, state errors counted once, NULL event -EINVAL) | low | fix pending merge |
-| [#1725](https://github.com/Lu-Fi/openimp/issues/1725) | [T41] ispcore_video_s_stream: -EINVAL instead of -1, unsigned state compare, no ISP start/stop after a child error (stock 0x72cd8) | low | open |
-| [#1719](https://github.com/Lu-Fi/openimp/issues/1719) | [T41] ispcore_core_ops_ioctl keeps the frame-done event result: error print and no child fan-out when the frame channel answers an error (stock drops it) | low | fix pending merge |
-| [#1709](https://github.com/Lu-Fi/openimp/issues/1709) | [T41] tisp_ae_init sets up exposure limits and list with stale copies that differ from the stock module (channel 1 limits, short-exposure limits without WDR) | low | fix pending merge |
-| [#1684](https://github.com/Lu-Fi/openimp/issues/1684) | [T41] tisp_ct_update returns the CCM bypass bit (512) instead of stock 0 on the early exit | medium | fix pending merge |
-| [#1683](https://github.com/Lu-Fi/openimp/issues/1683) | [T41] ispcore_frame_channel1_debug_qbuf passes a 1-word record to the debug op (stock 3 words: Y, UV, channel+24) | medium | fix pending merge |
 | [#1682](https://github.com/Lu-Fi/openimp/issues/1682) | [T41/T40/T30] lifted common exit returns 0 instead of the delay-slot v0 (-EINVAL) for NULL / ERR_PTR args (7 functions, like #1472) | medium | open |
 | [#1680](https://github.com/Lu-Fi/openimp/issues/1680) | [T41/T23/T32] remaining VPU waits that never end: T41 Radix + channel wait on -ERESTARTSYS, T23 helix BSFULL timeout retry loop (#1612 follow-up) | - | open |
-| [#1675](https://github.com/Lu-Fi/openimp/issues/1675) | [T41] tisp_day_or_night_event CSC-CR fixed branch writes 0xf23b0/0xf0040 instead of stock 0xf08ec/0xf0010 (pointer-scaled lift) | medium | fix pending merge |
-| [#1671](https://github.com/Lu-Fi/openimp/issues/1671) | [T41] ispcore_resume_module / ispcore_suspend_module compare the state isp+296 unsigned, vendor signed (slti) | low | fix pending merge |
 | [#1668](https://github.com/Lu-Fi/openimp/issues/1668) | [T41] isp_mbus_to_bayer accepts mbus 0x520c..0x5213 that the vendor ko rejects (own quartet table) | low | open |
-| [#1660](https://github.com/Lu-Fi/openimp/issues/1660) | [T41] vin suspend/resume print a wrong __func__ string (lifted register base lost, #1139 residue) | low | fix pending merge |
-| [#1568](https://github.com/Lu-Fi/openimp/issues/1568) | [T41] class b: 68 lifted vendor steps whose vendor caller is live in ours but no source calls them (PM resume hooks of 9 blocks, IRQ callbacks) | low | open |
 | [#1467](https://github.com/Lu-Fi/openimp/issues/1467) | [T23/T40/T41] vendor-live functions that are dead in our driver (possible missing features): tisp_core_switch_bin, JZ_Isp_Awb, tisp_ae_sec_*, tisp_awb_main_sel_en, tisp_adr_sec_init, tisp_gsm_sec_long_process_api, tisp_data_info_get | low | open |
 | [#1338](https://github.com/Lu-Fi/openimp/issues/1338) | [T41] Stream restart after a Helix IVDC timeout once stalled > 100 s in ISP stream-on (1 of 40) | low | open |
 | [#1320](https://github.com/Lu-Fi/openimp/issues/1320) | [T41] Kernel helix vpu_release sleeps (clk_disable_unprepare) under spinlocks | low | open |
@@ -62,31 +51,31 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Closed |
 |---|---|---|
+| [#1815](https://github.com/Lu-Fi/openimp/issues/1815) | [T41] ae_limits / ae_scene / msca_init oracles red on the queued #1568 chain (rb1222m2-t41pm 41a7aae88) | 2026-12-23 |
+| [#1793](https://github.com/Lu-Fi/openimp/issues/1793) | [T41] tx-isp platform driver has no dev_pm_ops: system suspend/resume never reaches tx_isp_suspend/resume (vendor driver.pm = tx_isp_pm_ops) | 2026-12-23 |
+| [#1568](https://github.com/Lu-Fi/openimp/issues/1568) | [T41] class b: 68 lifted vendor steps whose vendor caller is live in ours but no source calls them (PM resume hooks of 9 blocks, IRQ callbacks) | 2026-12-23 |
+| [#1812](https://github.com/Lu-Fi/openimp/issues/1812) | [T41/T31/T23] ISP IRQ requested with the line enabled before the subdev registers are mapped (cross-SoC of #1800) | 2026-12-23 |
+| [#1726](https://github.com/Lu-Fi/openimp/issues/1726) | [T41] frame_chan_event: error paths differ from stock (isp_err3 on an empty queue, lastaddr never stored, state errors counted once, NULL event -EINVAL) | 2026-12-23 |
+| [#1727](https://github.com/Lu-Fi/openimp/issues/1727) | [T41] ispcore_core_ops_init never writes the two bus words 0x13012028 = 0x8840400f / 0x1301206c = 0 (stock writes them on every ISP init) | 2026-12-23 |
+| [#1660](https://github.com/Lu-Fi/openimp/issues/1660) | [T41] vin suspend/resume print a wrong __func__ string (lifted register base lost, #1139 residue) | 2026-12-23 |
+| [#1684](https://github.com/Lu-Fi/openimp/issues/1684) | [T41] tisp_ct_update returns the CCM bypass bit (512) instead of stock 0 on the early exit | 2026-12-23 |
+| [#1683](https://github.com/Lu-Fi/openimp/issues/1683) | [T41] ispcore_frame_channel1_debug_qbuf passes a 1-word record to the debug op (stock 3 words: Y, UV, channel+24) | 2026-12-23 |
+| [#1675](https://github.com/Lu-Fi/openimp/issues/1675) | [T41] tisp_day_or_night_event CSC-CR fixed branch writes 0xf23b0/0xf0040 instead of stock 0xf08ec/0xf0010 (pointer-scaled lift) | 2026-12-23 |
+| [#1671](https://github.com/Lu-Fi/openimp/issues/1671) | [T41] ispcore_resume_module / ispcore_suspend_module compare the state isp+296 unsigned, vendor signed (slti) | 2026-12-23 |
+| [#1719](https://github.com/Lu-Fi/openimp/issues/1719) | [T41] ispcore_core_ops_ioctl keeps the frame-done event result: error print and no child fan-out when the frame channel answers an error (stock drops it) | 2026-12-23 |
+| [#1709](https://github.com/Lu-Fi/openimp/issues/1709) | [T41] tisp_ae_init sets up exposure limits and list with stale copies that differ from the stock module (channel 1 limits, short-exposure limits without WDR) | 2026-12-23 |
+| [#1732](https://github.com/Lu-Fi/openimp/issues/1732) | T41 isp-w02 'dir' write of 5 bytes does not clear the snapraw directory (stock isp_vic_cmd_set 0x40f4) | 2026-12-23 |
+| [#1817](https://github.com/Lu-Fi/openimp/issues/1817) | [T41] tests: msca/irsca 1214 oracle stops at strstr (t41_note) as soon as the T41 .o is built - 200/200 false mismatches, mergeq only sees SKIP | 2026-12-23 |
+| [#1725](https://github.com/Lu-Fi/openimp/issues/1725) | [T41] ispcore_video_s_stream: -EINVAL instead of -1, unsigned state compare, no ISP start/stop after a child error (stock 0x72cd8) | 2026-12-23 |
 | [#1483](https://github.com/Lu-Fi/openimp/issues/1483) | [T41] native AWB copies 2x 67.6 KB per frame and walks the whole 32 KB bank in an unconditional diag loop; native ADR uses byte-wise accessors | 2026-12-22 |
 | [#1271](https://github.com/Lu-Fi/openimp/issues/1271) | [T41] AWB in dim light: grey dE00 6.3 (open) / 6.5 (vendor) at 3000 K 15 %, both too warm | 2026-12-22 |
 | [#1267](https://github.com/Lu-Fi/openimp/issues/1267) | [T41] fw_ota.sh stages on a read-only SD mount (busybox test -w is true for root) -> OTA scp fails | 2026-12-22 |
 | [#1407](https://github.com/Lu-Fi/openimp/issues/1407) | [T40/T41] lifted div/mflo and seh left as asm comments: quotient never computed (157 T40 sites, live tx_isp_vic_start / Tiziano_adr_fpga) | 2026-12-20 |
-| [#1604](https://github.com/Lu-Fi/openimp/issues/1604) | [T41] V4L2 bridge: active sensor test-and-set without a lock (same pattern as T20 #1597) | 2026-12-20 |
-| [#1566](https://github.com/Lu-Fi/openimp/issues/1566) | [T41] tisp_slake_all lost its jr.hb tail call to tisp_wdr_process_deinit (allow list says dead, caller ispcore_slake_module is live) | 2026-12-19 |
-| [#1501](https://github.com/Lu-Fi/openimp/issues/1501) | [T41] vendor AE fix_point_div_32 divides by zero in darker scenes (guard note off=0x174e0, 8 per run on .34): caller unknown | 2026-12-19 |
-| [#1487](https://github.com/Lu-Fi/openimp/issues/1487) | [T41] host test t41_ae_algo_host does not compile (LINUX_VERSION_CODE in the extracted AE algo block) and is not in make check | 2026-12-18 |
-| [#1517](https://github.com/Lu-Fi/openimp/issues/1517) | [T41] ispcore_frame_channel_get_fmt: lift copies 116 bytes from NULL where the vendor returns 0 (3 of 4 paths) | 2026-12-18 |
-| [#1503](https://github.com/Lu-Fi/openimp/issues/1503) | T41 defog init writes its three PM callbacks 56..68 bytes behind dfg_tpm_cb (corrupts isp_ch0_frm_done / t41_wdr_buf_info) | 2026-12-16 |
-| [#1502](https://github.com/Lu-Fi/openimp/issues/1502) | [T41] vendor AE: deflicker period search reads entry 65535 with deflick_n 0; hist threshold copy 8 bytes too long (vendor-inherited) | 2026-12-16 |
-| [#1480](https://github.com/Lu-Fi/openimp/issues/1480) | [T41] vendor AE + defog (default on) run machine-translated with guarded noinline accessors: 2.1-3.1x vendor instructions per frame | 2026-12-15 |
-| [#1493](https://github.com/Lu-Fi/openimp/issues/1493) | [T41] defog per-frame path never runs on .34: ISP status bit 10 (defog statistics IRQ) never seen, defog_irqs=0, defog_frames=0 | 2026-12-15 |
-| [#1490](https://github.com/Lu-Fi/openimp/issues/1490) | [T32/T33/T41] DQBUF retries on -ERESTARTSYS like the vendor: a killed consumer can wedge the ISP until reboot (same class as T23 #1485) | 2026-12-15 |
-| [#1436](https://github.com/Lu-Fi/openimp/issues/1436) | [T41] tisp_ysp_sharpness_set passes gain 0 while info[2] > 16<<16 (before the first frame); the vendor passes info[2] directly | 2026-12-14 |
-| [#1370](https://github.com/Lu-Fi/openimp/issues/1370) | [T41] vendor paths not reachable in the open driver: per-block PM resume, IR frame channel, HLDC init, raw dump, LDC release | 2026-12-14 |
-| [#1380](https://github.com/Lu-Fi/openimp/issues/1380) | [T41] SetSharpness drives DMSC; the vendor tisp_set_sharpness scales the YSP block (oracle-proven t41_ysp_strength is unused) | 2026-12-14 |
-| [#1433](https://github.com/Lu-Fi/openimp/issues/1433) | [T41] tisp_wdr_interrupt_static never queues event 13 (deghost-enable gate the vendor does not have) | 2026-12-14 |
-| [#1432](https://github.com/Lu-Fi/openimp/issues/1432) | [T41] WDR event 13: tisp_tmo_timeratio_curve_adjust / tisp_tmo_ev_interp / tisp_wdr_params_hard_refresh not vendor-proven | 2026-12-14 |
-| [#1427](https://github.com/Lu-Fi/openimp/issues/1427) | [T41] Tiziano_wdr_deghost_fpga lift uses the channel number as a pointer (NULL+0x14 read on WDR with deghost) | 2026-12-14 |
 
-Plus 27 open cross-SoC / long-term issues that are not listed per page.
+Plus 23 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T41](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT41).
 
-Generated 2026-12-23 from GitHub labels.
+Generated 2026-12-24 from GitHub labels.
 <!-- issues:end -->
 
 ## OIMP Plus (generated)

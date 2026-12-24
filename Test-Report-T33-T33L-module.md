@@ -27,9 +27,9 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
+| [#1880](https://github.com/Lu-Fi/openimp/issues/1880) | T32 AWB section comments: lg_cnt_a / lg_p3312 contradict each other on 'settled' (de-lift names) | low | open |
 | [#1816](https://github.com/Lu-Fi/openimp/issues/1816) | [T33] LSC init: cell size with too many mesh columns left the block off (vendor falls back to 80 x 80 cells), t33_lsc_init | low | open |
 | [#1809](https://github.com/Lu-Fi/openimp/issues/1809) | [T33] CCM EV interpolation: knot distances divided unsigned (vendor: sign-extended 64-bit), tisp_ccm_interp_by_ev | low | open |
-| [#1806](https://github.com/Lu-Fi/openimp/issues/1806) | [T33] CLM user CSC mode: limits of register 0x10054 divided unsigned (vendor: signed), division by zero at coefficient 1.0 | low | fix pending merge |
 | [#1802](https://github.com/Lu-Fi/openimp/issues/1802) | delift_inventory counts the C types s8 / s16 casts and names like v0, s1 as MIPS registers (false machine class) | low | open |
 | [#1653](https://github.com/Lu-Fi/openimp/issues/1653) | [lightbox runner] oimpplus "switch acted" rows wrong on T33 (dn_vis dead but "acted", ae_speed=1 "never acted" but faster); dn_vis separation uses a stale figure | medium | open |
 | [#1649](https://github.com/Lu-Fi/openimp/issues/1649) | [T33][OIMP Plus] awb_sat_weight 3 / 4 never reach the live AWB frame; no box row in which the switch can act | medium | open |
@@ -47,7 +47,8 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Closed |
 |---|---|---|
-| [#1790](https://github.com/Lu-Fi/openimp/issues/1790) | [T33] t33_binoracle run.sh: mutation lines with a / in the C text are split at the wrong place (12 lines apply another edit) | 2026-12-23 |
+| [#1806](https://github.com/Lu-Fi/openimp/issues/1806) | [T33] CLM user CSC mode: limits of register 0x10054 divided unsigned (vendor: signed), division by zero at coefficient 1.0 | 2026-12-24 |
+| [#1790](https://github.com/Lu-Fi/openimp/issues/1790) | [T33] t33_binoracle run.sh: mutation lines with a / in the C text are split at the wrong place (12 lines apply another edit) | 2026-12-24 |
 | [#1651](https://github.com/Lu-Fi/openimp/issues/1651) | [T33][OIMP Plus] gamma_ev_str: box EV range 400 .. 13000 keeps the strength at 255 .. 224 and the grey dE row has no direction | 2026-12-22 |
 | [#1650](https://github.com/Lu-Fi/openimp/issues/1650) | [T33][OIMP Plus] awb_recover has no case on T33L cv2005 (still gate off in the bin, fired 0 with N = 1): cannot win in the box | 2026-12-22 |
 | [#1652](https://github.com/Lu-Fi/openimp/issues/1652) | [T33][tests] t3x_alias_1453_check red on next: T33 name map not regenerated after the TMO / de-lift commits | 2026-12-21 |
@@ -66,12 +67,11 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#1489](https://github.com/Lu-Fi/openimp/issues/1489) | [T32/T33] AWBG/DG register lists run every frame even without a change (15.5 vs vendor 12 ISP IRQ entries per frame) | 2026-12-15 |
 | [#1499](https://github.com/Lu-Fi/openimp/issues/1499) | [T33] proc AWB Info: AWBGlobal R/G B/G differ from the vendor print (vendor shows the weighted gains) | 2026-12-15 |
 | [#1498](https://github.com/Lu-Fi/openimp/issues/1498) | [T33] tisp_tmo_s0s1_overflow_process (ISP overflow error path of lib_tisp_intp_handler) not ported | 2026-12-15 |
-| [#1494](https://github.com/Lu-Fi/openimp/issues/1494) | [T33] per-frame TMO (tisp_tmo_interrupt_static / tmo_soft_process) not ported: mid/high greys 2-3 % darker than the vendor at 5000 K | 2026-12-15 |
 
-Plus 12 open cross-SoC / long-term issues that are not listed per page.
+Plus 11 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T33](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT33).
 
-Generated 2026-12-23 from GitHub labels.
+Generated 2026-12-24 from GitHub labels.
 <!-- issues:end -->
 
 ## OIMP Plus (generated)

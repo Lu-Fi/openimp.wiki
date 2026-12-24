@@ -27,12 +27,9 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
-| [#1812](https://github.com/Lu-Fi/openimp/issues/1812) | [T41/T31/T23] ISP IRQ requested with the line enabled before the subdev registers are mapped (cross-SoC of #1800) | medium | open |
 | [#1775](https://github.com/Lu-Fi/openimp/issues/1775) | [T23] lifted tisp_s_mdns_ratio: wrong source offset (tparams + 0x1830) and an endless loop (pointer-typed counter) | medium | open |
 | [#1772](https://github.com/Lu-Fi/openimp/issues/1772) | [T23] lifted sensor REGISTER (VIN ioctl 0x2000000): list_add_tail with the new prev and a signed IS_ERR test | medium | open |
 | [#1755](https://github.com/Lu-Fi/openimp/issues/1755) | T23: dead tisp_awb_get_ct_trend lift loops endlessly (stock copies 6 words) | low | open |
-| [#1742](https://github.com/Lu-Fi/openimp/issues/1742) | [T23] lifted ispcore_video_s_stream / tx_isp_video_s_stream differ from stock: state never 4, no channel stream-off, ops table called as code, internal ops instead of video ops | low | open |
-| [#1696](https://github.com/Lu-Fi/openimp/issues/1696) | T21/T23: sensor_get_normal_fps not vendor-equal (T21 wrong formula, T23 stub returns 0) | low | fix pending merge |
 | [#1680](https://github.com/Lu-Fi/openimp/issues/1680) | [T41/T23/T32] remaining VPU waits that never end: T41 Radix + channel wait on -ERESTARTSYS, T23 helix BSFULL timeout retry loop (#1612 follow-up) | - | open |
 | [#1678](https://github.com/Lu-Fi/openimp/issues/1678) | [T23] lifted RELEASE_SENSOR (subdev_sensor_ops_ioctl 0x2000001): endless list walk, mutex kept on error, wrong return and fall-through | medium | open |
 | [#1612](https://github.com/Lu-Fi/openimp/issues/1612) | [T23/T32/3.10/5.15] VPU (Helix/Radix) waits restart on -ERESTARTSYS: a killed streamer with a hung job spins in the kernel (T41 fixed in #1278) | - | open |
@@ -45,6 +42,9 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Closed |
 |---|---|---|
+| [#1812](https://github.com/Lu-Fi/openimp/issues/1812) | [T41/T31/T23] ISP IRQ requested with the line enabled before the subdev registers are mapped (cross-SoC of #1800) | 2026-12-23 |
+| [#1696](https://github.com/Lu-Fi/openimp/issues/1696) | T21/T23: sensor_get_normal_fps not vendor-equal (T21 wrong formula, T23 stub returns 0) | 2026-12-23 |
+| [#1742](https://github.com/Lu-Fi/openimp/issues/1742) | [T23] lifted ispcore_video_s_stream / tx_isp_video_s_stream differ from stock: state never 4, no channel stream-off, ops table called as code, internal ops instead of video ops | 2026-12-23 |
 | [#1648](https://github.com/Lu-Fi/openimp/issues/1648) | [T23] t23_vsio_1424_oracle + t23_bl_1426_oracle: specs name callees missing in our core object (tx_isp_vic_start, tisp_s_autozoom_control); hidden because oracle_env has no T23_CORE_O | 2026-12-21 |
 | [#1531](https://github.com/Lu-Fi/openimp/issues/1531) | T23: lifted tisp_ccm_sort_ct_list indexes ct_list[4*j] and loops to an address (possible memory writes on the day/night CCM refresh) | 2026-12-19 |
 | [#1519](https://github.com/Lu-Fi/openimp/issues/1519) | [T23] mbus_to_bayer_write: broken jump-table lift (calls a word of a format string), no caller - remove | 2026-12-18 |
@@ -62,14 +62,11 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#1253](https://github.com/Lu-Fi/openimp/issues/1253) | [T20/T21/T23/T30] Helix LOCKSTAT RUN time wraps when the RUN crosses a second (unsigned nsec division); kick_us torn 64-bit read | 2026-12-09 |
 | [#1296](https://github.com/Lu-Fi/openimp/issues/1296) | [T23] #1129 printf guard misses '{' on the signature line: 2 short isp_printf sites in live isp_subdev_init_clks | 2026-12-09 |
 | [#1287](https://github.com/Lu-Fi/openimp/issues/1287) | [T23] QC3 profile in Lu-Fi aperto lacks the device-checked fixes (sensor_mount_flip=3 #846, client_queue_kb) and has a cameras-exp duplicate | 2026-12-08 |
-| [#1241](https://github.com/Lu-Fi/openimp/issues/1241) | [T23] IVDC start skip fails PollingStream (-1) instead of waiting for the next frame (cross-SoC of #1239) | 2026-12-06 |
-| [#1213](https://github.com/Lu-Fi/openimp/issues/1213) | [T41/T23] linked lifted functions still load/store relative to $zero (lost base): WDR fusion, suspend_all, s_ctrl, hv_flip ... | 2026-12-06 |
-| [#1136](https://github.com/Lu-Fi/openimp/issues/1136) | [T23] open AWB runtime has no CT-prior step (vendor JZ_Isp_Awb EV-blended _awb_ct_th_inter / _awb_ct_wgt_inter): check vendor-equality | 2026-12-03 |
 
-Plus 14 open cross-SoC / long-term issues that are not listed per page.
+Plus 13 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T23](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT23).
 
-Generated 2026-12-23 from GitHub labels.
+Generated 2026-12-24 from GitHub labels.
 <!-- issues:end -->
 
 ## OIMP Plus (generated)

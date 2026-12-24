@@ -1,6 +1,6 @@
 # Module parameters: complete list (generated)
 
-Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts of open-tx-isp `next` (2026-12-23, `driver/<soc>/`); the curated explanation of the parameters that matter is on [Module Parameters](Module-Parameters). **Default** is the initial value of the variable in the source (the declaration just above the `module_param`); a few parameters are overwritten at load time by SoC code, and callback parameters (`module_param_cb`) show "see source". **Perm** is the sysfs permission (`0` = not in sysfs, `0444` read-only, `0644` writable at run time under `/sys/module/<module>/parameters/`). Parameters marked **bring-up** exist only in a build with the SoC's `TX_ISP_<SOC>_BRINGUP_PARAMS=y` switch (not in firmware images; they are listed by name at the end of each SoC section). T10 is built from the T20 sources. Read-only counters and telemetry (`*_now`, `*_last_*`, `*_hits`, ...) are included. A 3.10 kernel refuses to load a module given an unknown parameter, so only pass names that this list shows for the SoC.
+Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts of open-tx-isp `next` (2026-12-24, `driver/<soc>/`); the curated explanation of the parameters that matter is on [Module Parameters](Module-Parameters). **Default** is the initial value of the variable in the source (the declaration just above the `module_param`); a few parameters are overwritten at load time by SoC code, and callback parameters (`module_param_cb`) show "see source". **Perm** is the sysfs permission (`0` = not in sysfs, `0444` read-only, `0644` writable at run time under `/sys/module/<module>/parameters/`). Parameters marked **bring-up** exist only in a build with the SoC's `TX_ISP_<SOC>_BRINGUP_PARAMS=y` switch (not in firmware images; they are listed by name at the end of each SoC section). T10 is built from the T20 sources. Read-only counters and telemetry (`*_now`, `*_last_*`, `*_hits`, ...) are included. A 3.10 kernel refuses to load a module given an unknown parameter, so only pass names that this list shows for the SoC.
 
 
 ## T10 / T20 (one driver source tree)
@@ -834,7 +834,7 @@ Bring-up build only: `activate_core_clk_mask`, `activate_core_direct`, `activate
 
 ## T41
 
-182 parameters in a default build, 81 more in a bring-up build.
+183 parameters in a default build, 81 more in a bring-up build.
 
 | Parameter | Type | Perm | Default | Description |
 |---|---|---|---|---|
@@ -849,6 +849,7 @@ Bring-up build only: `activate_core_clk_mask`, `activate_core_direct`, `activate
 | `af_irqs` | uint | 0444 | 0 |  |
 | `af_live` | int | 0444 | 0 |  |
 | `af_runs` | uint | 0444 | 0 |  |
+| `awb_band_freeze` | uint | 0644 | 0 | oimp_awb_plus (openimp #1273): 1 = freeze the AWB history only when the averaged answer is inside the dead band (no gains stuck short of the answer after a small scene step); 0 ... |
 | `awb_diag_bgain` | uint | 0444 | 0 |  |
 | `awb_diag_change` | uint | 0444 | 0 |  |
 | `awb_diag_ct_cal` | uint | 0444 | 0 |  |
