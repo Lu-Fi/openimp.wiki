@@ -26,7 +26,6 @@ OpenIMP + open-tx-isp, and the vendor stack on the same board as reference.
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
-| [#1825](https://github.com/Lu-Fi/openimp/issues/1825) | [T30] t30_optdiff red on next: new UNINIT hit in cb_set_80000a1 (8edc206ab), never reviewed | medium | open |
 | [#1807](https://github.com/Lu-Fi/openimp/issues/1807) | [T30] QEMU 0.7.43: qemu_t30x image streams no ISP frames (isp IRQs 0, encoder no frames) with open-tx-isp integ-1222o | medium | open |
 | [#1743](https://github.com/Lu-Fi/openimp/issues/1743) | [T21/T30] tx_isp_video_s_stream: T21 returns -515 after the walk, unwind after a failed subdev differs from stock (slots i..1); T21 core ioctl error print | low | open |
 | [#1682](https://github.com/Lu-Fi/openimp/issues/1682) | [T41/T40/T30] lifted common exit returns 0 instead of the delay-slot v0 (-EINVAL) for NULL / ERR_PTR args (7 functions, like #1472) | medium | open |
@@ -35,6 +34,7 @@ OpenIMP + open-tx-isp, and the vendor stack on the same board as reference.
 
 | Issue | Title | Closed |
 |---|---|---|
+| [#1825](https://github.com/Lu-Fi/openimp/issues/1825) | [T30] t30_optdiff red on next: new UNINIT hit in cb_set_80000a1 (8edc206ab), never reviewed | 2026-12-24 |
 | [#1837](https://github.com/Lu-Fi/openimp/issues/1837) | [T30] readable mscaler_frame_channel_streamoff.isra.0 returns int 0, OEM v0 is residue: auto oracle DEVIATION in integ-1223m-t30 | 2026-12-23 |
 | [#1601](https://github.com/Lu-Fi/openimp/issues/1601) | [T30] tx-isp-t30.ko on next calls APICAL_READ_16 but nothing defines it: unresolved symbol, insmod fails | 2026-12-20 |
 | [#1537](https://github.com/Lu-Fi/openimp/issues/1537) | T30: s_ctrl 0x8000025 copies 12 user bytes into a 4-byte stack local (stack overwrite), flag inverted, wrong divisor width | 2026-12-18 |
@@ -54,7 +54,6 @@ OpenIMP + open-tx-isp, and the vendor stack on the same board as reference.
 | [#948](https://github.com/Lu-Fi/openimp/issues/948) | [T21][T30] ISP flips lack the vendor Temper guard + 120 ms wait (cross-SoC from #944) | 2026-11-27 |
 | [#908](https://github.com/Lu-Fi/openimp/issues/908) | T21/T30/T31: FrameSource keeps parked ready buffers 1 s after the reader stops (VBM_PULL_IDLE_MS), same as #905 on T23 | 2026-11-25 |
 | [#840](https://github.com/Lu-Fi/openimp/issues/840) | [T30] default compact AWB (simple_3a=1) holds the calibration seed: strong yellow cast under warm room light vs vendor | 2026-11-23 |
-| [#620](https://github.com/Lu-Fi/openimp/issues/620) | [T30] simple_3a=0 has no vendor AWB path (vendor 3A flow not complete on T30) | 2026-11-23 |
 
 Plus 14 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T30](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT30).

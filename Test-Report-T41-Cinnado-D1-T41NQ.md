@@ -26,11 +26,12 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
+| [#1900](https://github.com/Lu-Fi/openimp/issues/1900) | [T41] tests: IRQ_NOAUTOEN guard is an exact-line pin; tx_isp PM dev-16 without BUILD_BUG_ON | low | open |
+| [#1896](https://github.com/Lu-Fi/openimp/issues/1896) | [T41] PM: tx_isp_suspend returns on the first failed subdev suspend without rollback (stock-equal, undocumented) | medium | open |
+| [#1895](https://github.com/Lu-Fi/openimp/issues/1895) | [T41] PM: ispcore_suspend_module waits for the 0x204 frame-stop ack without a bound (stock-equal, live since #1793) | medium | open |
+| [#1894](https://github.com/Lu-Fi/openimp/issues/1894) | [T41] PM: ispcore_resume_module enables the ISP clocks on every resume, suspend never disables them (stock-equal) | medium | open |
 | [#1865](https://github.com/Lu-Fi/openimp/issues/1865) | [T41] dead-lift removal drops chx_shd_flags and the stock stores of tisp_msca_init; pinned compare is blind to vanished write-only statics | low | open |
-| [#1861](https://github.com/Lu-Fi/openimp/issues/1861) | [T41][tests] oracle_t41_ae_c.py --chain / oracle_t41_vae_direct_1480.py --base FAIL on clean next: data_diff compares untouched objects of the 12-15 BASE_O (proof-gap review) | - | open |
 | [#1860](https://github.com/Lu-Fi/openimp/issues/1860) | [T41] t41ae_fix_div_32_at: zero divisor still gives 0.5, stock divu on XBurst2 gives an all-ones fraction; #1501 fix d036e3e43 is not reached (proof-gap review) | - | open |
-| [#1844](https://github.com/Lu-Fi/openimp/issues/1844) | [T41] binary oracle cannot book the shared math: specgen mutate finds no GNU-style definition (NODEF), forwarding entry points have no mutation site | medium | open |
-| [#1841](https://github.com/Lu-Fi/openimp/issues/1841) | [T41] oracle nightly skips the whole tx_isp_t41_recovered unit: keep-table retry does not match gcc's UTF-8 quotes (VAE_ST) | medium | open |
 | [#1777](https://github.com/Lu-Fi/openimp/issues/1777) | T41: tisp_simple_intp unsigned lerp and gain>16.0 refusal in dnr/ysp/dmsc interpolators (twin of #1767/#1770) | low | open |
 | [#1758](https://github.com/Lu-Fi/openimp/issues/1758) | [T40/T41] x4 pointer slips at lifted sites: vb2 queue cancel on chan+176, reg_map_set, dn event regs (class #1752/#1753) | medium | open |
 | [#1736](https://github.com/Lu-Fi/openimp/issues/1736) | [T41] ispcore_frame_channel_ir_qbuf locks channel +0x2a0 instead of +0xa8 (typed-pointer offset x4), unlocks +0xa8 | low | open |
@@ -51,6 +52,9 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Closed |
 |---|---|---|
+| [#1841](https://github.com/Lu-Fi/openimp/issues/1841) | [T41] oracle nightly skips the whole tx_isp_t41_recovered unit: keep-table retry does not match gcc's UTF-8 quotes (VAE_ST) | 2026-12-24 |
+| [#1861](https://github.com/Lu-Fi/openimp/issues/1861) | [T41][tests] oracle_t41_ae_c.py --chain / oracle_t41_vae_direct_1480.py --base FAIL on clean next: data_diff compares untouched objects of the 12-15 BASE_O (proof-gap review) | 2026-12-24 |
+| [#1844](https://github.com/Lu-Fi/openimp/issues/1844) | [T41] binary oracle cannot book the shared math: specgen mutate finds no GNU-style definition (NODEF), forwarding entry points have no mutation site | 2026-12-24 |
 | [#1815](https://github.com/Lu-Fi/openimp/issues/1815) | [T41] ae_limits / ae_scene / msca_init oracles red on the queued #1568 chain (rb1222m2-t41pm 41a7aae88) | 2026-12-23 |
 | [#1793](https://github.com/Lu-Fi/openimp/issues/1793) | [T41] tx-isp platform driver has no dev_pm_ops: system suspend/resume never reaches tx_isp_suspend/resume (vendor driver.pm = tx_isp_pm_ops) | 2026-12-23 |
 | [#1568](https://github.com/Lu-Fi/openimp/issues/1568) | [T41] class b: 68 lifted vendor steps whose vendor caller is live in ours but no source calls them (PM resume hooks of 9 blocks, IRQ callbacks) | 2026-12-23 |
@@ -68,9 +72,6 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#1817](https://github.com/Lu-Fi/openimp/issues/1817) | [T41] tests: msca/irsca 1214 oracle stops at strstr (t41_note) as soon as the T41 .o is built - 200/200 false mismatches, mergeq only sees SKIP | 2026-12-23 |
 | [#1725](https://github.com/Lu-Fi/openimp/issues/1725) | [T41] ispcore_video_s_stream: -EINVAL instead of -1, unsigned state compare, no ISP start/stop after a child error (stock 0x72cd8) | 2026-12-23 |
 | [#1483](https://github.com/Lu-Fi/openimp/issues/1483) | [T41] native AWB copies 2x 67.6 KB per frame and walks the whole 32 KB bank in an unconditional diag loop; native ADR uses byte-wise accessors | 2026-12-22 |
-| [#1271](https://github.com/Lu-Fi/openimp/issues/1271) | [T41] AWB in dim light: grey dE00 6.3 (open) / 6.5 (vendor) at 3000 K 15 %, both too warm | 2026-12-22 |
-| [#1267](https://github.com/Lu-Fi/openimp/issues/1267) | [T41] fw_ota.sh stages on a read-only SD mount (busybox test -w is true for root) -> OTA scp fails | 2026-12-22 |
-| [#1407](https://github.com/Lu-Fi/openimp/issues/1407) | [T40/T41] lifted div/mflo and seh left as asm comments: quotient never computed (157 T40 sites, live tx_isp_vic_start / Tiziano_adr_fpga) | 2026-12-20 |
 
 Plus 23 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T41](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT41).

@@ -25,6 +25,7 @@ OpenIMP + open-tx-isp with timps. Vendor comparisons for T31 use the box camera 
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
+| [#1902](https://github.com/Lu-Fi/openimp/issues/1902) | [T31] tx_isp_free_irq forgets the shared-line IRQ gate of the remaining holder (next enable is a no-op) | low | open |
 | [#1829](https://github.com/Lu-Fi/openimp/issues/1829) | [T31] default AWB CT detection (t31_awb_impl >= 1) multiplies in 64 bit: differs from stock fix_point_mult2_32 for AwbPointPos 0 or >= 17 (cross-SoC of #1721) | low | open |
 | [#1813](https://github.com/Lu-Fi/openimp/issues/1813) | [T31] tisp_init gets sensor wdr_cache instead of the WDR ioctl state (core+0x17c); streamoff does not clear it like stock | medium | open |
 | [#1783](https://github.com/Lu-Fi/openimp/issues/1783) | [T31] tx_isp_unlocked_ioctl WDR enable/disable (0x800456d8/0x800456d9) are stubs: no core+0x17c, no tisp_s_wdr_en (vendor does both) | medium | open |

@@ -26,6 +26,9 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
+| [#1901](https://github.com/Lu-Fi/openimp/issues/1901) | [T40] comments name wrong stock addresses (vic_start, core ISR); isr_spin_budget=0 undocumented | low | open |
+| [#1899](https://github.com/Lu-Fi/openimp/issues/1899) | [T40] core ISR loads the st+628 channel table on every IRQ (stock only inside the status legs) | low | open |
+| [#1897](https://github.com/Lu-Fi/openimp/issues/1897) | [T40] tests: VIC start/ISR oracles SKIP outside an oracle_env tree root (not fail-closed); core ISR has no vendor oracle | medium | open |
 | [#1868](https://github.com/Lu-Fi/openimp/issues/1868) | [T40] QEMU: second runtime reload gives no picture (snap 503) although ISP IRQs flow; sensor_init returns a pointer, send_event -515 | medium | open |
 | [#1867](https://github.com/Lu-Fi/openimp/issues/1867) | [T40] tx_isp_fs_probe: channel index gets the whole pad word (index/type/link/state), vendor the index byte | medium | open |
 | [#1842](https://github.com/Lu-Fi/openimp/issues/1842) | tests: oracle_auto --headers drops no undeclared name under a UTF-8 locale, T40 unit never builds (VAWB_ST / VAWB_LD) | medium | open |
