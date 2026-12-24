@@ -30,15 +30,15 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#1885](https://github.com/Lu-Fi/openimp/issues/1885) | [T32] tests: proof_audit rates T32 binoracle blocks against the T33 vendor module (stub / ok verdict depends on which module is set) | low | open |
 | [#1880](https://github.com/Lu-Fi/openimp/issues/1880) | T32 AWB section comments: lg_cnt_a / lg_p3312 contradict each other on 'settled' (de-lift names) | low | open |
 | [#1874](https://github.com/Lu-Fi/openimp/issues/1874) | [T32] CCM start refuses a section with exposure switch +0x35f = 0; the vendor tisp_ccm_init starts it (unit EV gains, all CCM registers written) | low | open |
-| [#1872](https://github.com/Lu-Fi/openimp/issues/1872) | [T32] tests: t32-lcetcs binoracle mutations 4-9 stale after the #539 named-field commit; check_t32_mutstale skips file/from/to confs | low | open |
+| [#1872](https://github.com/Lu-Fi/openimp/issues/1872) | [T32] tests: t32-lcetcs binoracle mutations 4-9 stale after the #539 named-field commit; check_t32_mutstale skips file/from/to confs | low | fix pending merge |
 | [#1871](https://github.com/Lu-Fi/openimp/issues/1871) | [T32] AF DMA setup and GSM init have no cfgMode != 0 form (vendor writes register indices 1984..1988 / 6231 through tisp_reg_write) | low | open |
 | [#1869](https://github.com/Lu-Fi/openimp/issues/1869) | [T32] oracle reference module 3de22982 differs from the shipped tx-isp-t32.ko 71bfc866 (tisp_csc_api_get and more) | low | open |
 | [#1847](https://github.com/Lu-Fi/openimp/issues/1847) | [T32] GSM histogram RAM is read before the read port is armed: t32_gsm_read_ram defers the 0x201 writes (vendor tisp_gsm_read_ram writes first) | medium | open |
 | [#1839](https://github.com/Lu-Fi/openimp/issues/1839) | [T32] t32_event_push dereferences NULL on a never-initialised channel, vendor tisp_event_push returns 0 | low | open |
 | [#1823](https://github.com/Lu-Fi/openimp/issues/1823) | [T32] ch0 frame-gap trains during JPEG over-limit re-encode bursts (vendor none, same scene event) | medium | open |
 | [#1808](https://github.com/Lu-Fi/openimp/issues/1808) | [T32] SetISPCSCAttr is stored only: no CSC / BCSH / CLM refresh, user CSC mode 6 limits (register 0x10054) never computed | low | open |
-| [#1805](https://github.com/Lu-Fi/openimp/issues/1805) | [T32] tests: t32_bcsh_oracle / t32_bcshf_oracle red on next in reference mode (mismatches since the #1321 CSC API change) | low | open |
-| [#1804](https://github.com/Lu-Fi/openimp/issues/1804) | [T32] tests: t32_oracle sed mutations stale again on next (104 lines in 27 confs; suite SKIPs without the reference C) | low | open |
+| [#1805](https://github.com/Lu-Fi/openimp/issues/1805) | [T32] tests: t32_bcsh_oracle / t32_bcshf_oracle red on next in reference mode (mismatches since the #1321 CSC API change) | low | fix pending merge |
+| [#1804](https://github.com/Lu-Fi/openimp/issues/1804) | [T32] tests: t32_oracle sed mutations stale again on next (104 lines in 27 confs; suite SKIPs without the reference C) | low | fix pending merge |
 | [#1680](https://github.com/Lu-Fi/openimp/issues/1680) | [T41/T23/T32] remaining VPU waits that never end: T41 Radix + channel wait on -ERESTARTSYS, T23 helix BSFULL timeout retry loop (#1612 follow-up) | - | open |
 | [#1612](https://github.com/Lu-Fi/openimp/issues/1612) | [T23/T32/3.10/5.15] VPU (Helix/Radix) waits restart on -ERESTARTSYS: a killed streamer with a hung job spins in the kernel (T41 fixed in #1278) | - | open |
 | [#1453](https://github.com/Lu-Fi/openimp/issues/1453) | [T32/T33] binary oracle: 182/184 T33 and 699 T32 functions get no vendor counterpart (name alias rules do not map), so the per-function oracle proves nothing there | medium | open |

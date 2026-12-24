@@ -33,8 +33,8 @@ n/r = not recorded here. Family devices of the same models are merged into the m
 | [T23](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+is%3Aopen+label%3Asoc%3AT23) | 10 | 0 | 96 |
 | [T30](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+is%3Aopen+label%3Asoc%3AT30) | 4 | 0 | 85 |
 | [T31](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+is%3Aopen+label%3Asoc%3AT31) | 13 | 0 | 64 |
-| [T32](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+is%3Aopen+label%3Asoc%3AT32) | 22 | 0 | 160 |
-| [T33](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+is%3Aopen+label%3Asoc%3AT33) | 15 | 0 | 171 |
+| [T32](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+is%3Aopen+label%3Asoc%3AT32) | 22 | 3 | 160 |
+| [T33](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+is%3Aopen+label%3Asoc%3AT33) | 13 | 0 | 173 |
 | [T40](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+is%3Aopen+label%3Asoc%3AT40) | 18 | 0 | 138 |
 | [T41](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+is%3Aopen+label%3Asoc%3AT41) | 20 | 0 | 147 |
 
