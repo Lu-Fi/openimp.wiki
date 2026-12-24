@@ -53,6 +53,10 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 
 Status words such as "in branch, not yet in an aggregate" in the dated log are historic and describe the moment of writing. What RC1 contains is defined by the RC1 section below and its "Next" list.
 
+## 2026-12-24: after RC3 (OpenIMP and open-tx-isp `next`, not released)
+
+- Status data: the readable-C (driver de-lift) matrix data was refreshed for T10 to T41 against open-tx-isp `next` (#539); no matrix symbol moved. Driver side: T32 alias table regenerated after the MDNS / YSP / DMSC / DPC rewrite (#1890), T41 `tisp_simple_intp` signed with no gain upper limit like the vendor (#1777, host tests only).
+
 ## 2026-12-23: after RC3 (OpenIMP and open-tx-isp `next`, not released)
 
 - **OpenIMP:** T40 custom AWB registration protocol guarded (#1739, vendor-equal, no code change): `src/t40/openimp_p1_algo.c` already follows vendor T40 1.3.1 `IMP_ISP_SetAwbAlgoFunc_internal` (ioctl 0xc0045425 request with cookie, num and init attr; worker get 0xc0045423 / set 0xc0045424; close 0xc0045426); device apitest `customalgo_t40` AWB open 1, handle 145, close 1, effect PASS; host guard `tests/t40/algo1739_test.c` (7/7 mutants killed). T40 host test `framesource_wait_test` tolerates scheduler latency (#1672, test only).
