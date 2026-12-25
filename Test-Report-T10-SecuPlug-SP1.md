@@ -40,6 +40,21 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
+| [#2142](https://github.com/Lu-Fi/openimp/issues/2142) | [T10] kernel 3.10.14 soc-t10 cgu_set_parent ORs the inverted parent selector (cgu /= ~(i << 30)) and never updates clk->parent | medium | open |
+| [#1965](https://github.com/Lu-Fi/openimp/issues/1965) | [T10/T20] kernel 3.10.14 config: ~410 KiB RAM (log ring, JFFS2 window), debug options only in diag builds, T10 bit-banged sensor I2C | low | open |
+| [#1964](https://github.com/Lu-Fi/openimp/issues/1964) | [T10/T20] stability: bound the two endless register polls and replace BUG() / divide traps in frame paths (vendor-equal hazards) | low | open |
+| [#1963](https://github.com/Lu-Fi/openimp/issues/1963) | [T10/T20] performance: measure and cut per-frame / IRQ cost (whole-frame cache sync per QBUF, DIS grid copy with DIS off, day/night switch with IRQs off) | low | open |
+| [#1962](https://github.com/Lu-Fi/openimp/issues/1962) | [T10/T20] tests: per-function branch coverage of the vdiff replay (scenario proof = called once; review found 5 deviations in untaken branches) | low | open |
+| [#1961](https://github.com/Lu-Fi/openimp/issues/1961) | [T10/T20] kernel 3.10.14: remaining soc_vpu / jz_nvpu / jz_ipu error-path defects (FLUSH_CACHE unchecked, CLOSE power-down race, lost free-list token, interruptible IPU waits); no lastpanic hook on T10 | low | open |
+| [#1960](https://github.com/Lu-Fi/openimp/issues/1960) | [T10/T20] videobuf: MMAP pool never reuses holes (comment says it does); 3.10 dma-buf export without module owner (fd may outlive rmmod) | low | open |
+| [#1959](https://github.com/Lu-Fi/openimp/issues/1959) | [T10/T20] hardening batch 2: S_CROP overflow, pipeline rollback reads subdevs[4], CSI copy without the #1098 fixes, kernel pointer in fmt.pix.priv, ext-memory / i2c write bounds | low | open |
+| [#1958](https://github.com/Lu-Fi/openimp/issues/1958) | [T10/T20] bring-up switches writable in the ISR / FSM path, 57 dead lifted functions, 940 lines under #if 0, stale comments, Kbuild per-file flags without effect on 7.x | low | open |
+| [#1957](https://github.com/Lu-Fi/openimp/issues/1957) | [T10/T20] firmware unit: 9 small deviations from the stock ko in branches the vdiff replay never takes (misaligned register write, masked sequence >= 5 bytes, iridix 32-bit LUT, NR rows, sensor FSM event 11 / flag) | low | open |
+| [#1956](https://github.com/Lu-Fi/openimp/issues/1956) | [T10/T20] IQ bin validator: night table header unchecked, 32-bit size product wraps on the target (host test is 64 bit); contrast curve and AE_BALANCED read past their tables | low | open |
+| [#1953](https://github.com/Lu-Fi/openimp/issues/1953) | [T10/T20] sensor fps path: 32-bit VTS overflow for fractional rates (30000/1001), 7.x bridge rounds the fps word, probe error paths unbalanced | low | open |
+| [#1951](https://github.com/Lu-Fi/openimp/issues/1951) | [T10/T20] rmmod after a failed stream-off leaves the firmware kthread running on freed state; stale static ispcore after re-probe (3.10); semaphore leak per reload | medium | open |
+| [#1950](https://github.com/Lu-Fi/openimp/issues/1950) | [T10/T20] video-in: G_INPUT without an active sensor oopses (NULL vi->active), list walks read past the list head, S_INPUT error labels swapped | medium | open |
+| [#1947](https://github.com/Lu-Fi/openimp/issues/1947) | [T20 7.x] soc-vpu-t20 on kernel 7.x is the unpatched vendor driver: signal spin in vpu_wait_complete, double free-list add, user kernel pointers, raw register window (3.10 fixes 0097-0104 missing) | high | open |
 | [#1610](https://github.com/Lu-Fi/openimp/issues/1610) | [T10] vendor+raptor on 7.4: speaker crackles while AO is enabled and idle | medium | open |
 | [#1609](https://github.com/Lu-Fi/openimp/issues/1609) | [T10 7.4] mt7601u in-tree driver is STA-only: no setup portal / Wi-Fi AP on MT7601U boards | low | open |
 | [#1608](https://github.com/Lu-Fi/openimp/issues/1608) | [T10 7.4] cam did not come back after the full OTA reboot; a power cycle booted it fine | medium | open |
@@ -50,6 +65,11 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Closed |
 |---|---|---|
+| [#1955](https://github.com/Lu-Fi/openimp/issues/1955) | [T10/T20] undocumented deviations from the stock driver: compact AWB default, tuning ioctl changes (WaitFrameDone ms, errno), capture path (sizeimage, dmabuf, qbuf_guard, MMAP pool): BEYOND_VENDOR rows missing | 2026-12-25 |
+| [#1954](https://github.com/Lu-Fi/openimp/issues/1954) | [T10/T20] compact AWB colour-temperature lookup t20_awb_ct_update does not clamp to the mesh axes (vendor AWB_mesh 0x2ba04.. clamps): garbage CT outside the axes | 2026-12-25 |
+| [#1952](https://github.com/Lu-Fi/openimp/issues/1952) | [T10/T20] SetSensorFPS with a zero low word (e.g. den 0x10000) divides by zero in the sensor driver: kernel oops, no check in apical_isp_fps_s_control | 2026-12-25 |
+| [#1949](https://github.com/Lu-Fi/openimp/issues/1949) | [T10/T20] isp_core_frame_channel_streamoff is check-then-act: two stoppers decrement chan_state twice (sleeping wait widened the vendor window) | 2026-12-25 |
+| [#1948](https://github.com/Lu-Fi/openimp/issues/1948) | [T10/T20] AE/AWB ROI rejected when the left edge is >= 128/255: ae_roi.part.1 / awb_roi.part.2 shift signed (vendor srl 0x187c4 / 0x18a54) | 2026-12-25 |
 | [#1617](https://github.com/Lu-Fi/openimp/issues/1617) | [T10/T20/T21/T32] open ch0 RTSP frame rate 6-17 % below the vendor under 3-client load (light-box stab rows, re-rated by #1615) | 2026-12-22 |
 | [#1611](https://github.com/Lu-Fi/openimp/issues/1611) | [T10 7.4] timps RTSP ch0 collapses over Wi-Fi: send-queue overflow -> forced IDR loop, client dropped after 150-170 s | 2026-12-22 |
 | [#1622](https://github.com/Lu-Fi/openimp/issues/1622) | [T10 7.4] rmmod tx_isp_t10 oopses in device_link_wq while the DT sensor client jxh42 is bound | 2026-12-21 |
@@ -65,16 +85,11 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#962](https://github.com/Lu-Fi/openimp/issues/962) | [T10/T20] encoder rate drop: vendor uses the sensor rate carried on the frame (frame-count mask), OpenIMP paces by wall clock (cross-SoC of #921) | 2026-11-28 |
 | [#956](https://github.com/Lu-Fi/openimp/issues/956) | [T10/T20] STREAMOFF does not end a pending LISTEN_BUF wait (EncoderExit/DisableChn wait 0.5 s + 1 s) | 2026-11-27 |
 | [#940](https://github.com/Lu-Fi/openimp/issues/940) | [T10] push model: gaps under a nice -20 burst are longer than the vendor's (lost frames per run 26 vs 19, gap count equal) | 2026-11-27 |
-| [#871](https://github.com/Lu-Fi/openimp/issues/871) | Light-box runner: T10 gate profile kept ENC_REF_QP=10 / 10 s - all H.264 quality rows invalid (guard) | 2026-11-27 |
-| [#870](https://github.com/Lu-Fi/openimp/issues/870) | Light-box report: single-run noisy rows rated worse (T10 gate 1124) - repeat-median rule | 2026-11-27 |
-| [#954](https://github.com/Lu-Fi/openimp/issues/954) | [T10/T20] JPEG picture runs as 12 VPU jobs with a CPU parse (86-98 ms), vendor runs one job (5 ms) | 2026-11-27 |
-| [#920](https://github.com/Lu-Fi/openimp/issues/920) | openimp: low findings of the 2026-11-26 code check (#896 push model) | 2026-11-27 |
-| [#939](https://github.com/Lu-Fi/openimp/issues/939) | [T10] episodes of about 3 s with every 5th main-channel frame lost (80 ms gaps 200 ms apart), encode-side hold normal | 2026-11-27 |
 
-Plus 12 open cross-SoC / long-term issues that are not listed per page.
+Plus 13 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T10](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT10).
 
-Generated 2026-12-23 from GitHub labels.
+Generated 2026-12-25 from GitHub labels.
 <!-- issues:end -->
 
 ## OIMP Plus (generated)

@@ -27,18 +27,34 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
+| [#2202](https://github.com/Lu-Fi/openimp/issues/2202) | [T32] oracle gate runs t33_binoracle/t32-clmcsc71 against the oracle module 3de22982 instead of the shipped 71bfc866 (block red on old and new) | high | open |
+| [#2189](https://github.com/Lu-Fi/openimp/issues/2189) | [T32/T33] OUTSIDE-OPEN-STACK tracking: vendor 3.10 clock / reset code, gc4653 sensor source, network patches, profiles (2026-12-24 review, no fix agents) | low | open |
+| [#2188](https://github.com/Lu-Fi/openimp/issues/2188) | [T32/T33] proposal: memory / power (one IQ bin copy instead of two, t33_gr_tmp once, D-PHY down after stream-off, VPU clocks not fixed at 500 MHz) | low | open |
+| [#2187](https://github.com/Lu-Fi/openimp/issues/2187) | [T32/T33] proposal: shorter hard-IRQ / IRQ-off windows (GSM 512 reads, 18 KB memset, 39 KB copy per frame), MXU2 selftest once per load, per-frame CPU trims | low | open |
+| [#2186](https://github.com/Lu-Fi/openimp/issues/2186) | [T32/T33] undocumented beyond-vendor rows (fail-closed IQ checks, LCE t41 thr & 31, T33 LCE identity curve) and wrong comments (v4/t41 selector, tunctl wired controls) | low | open |
+| [#2185](https://github.com/Lu-Fi/openimp/issues/2185) | [T32/T33] 3A / IQ lows (defog NULL buffer after failed vmalloc, LSC off instead of 80x80 fallback, LSC hvflip ntab unclamped, AF / TMO init unwind, T33 CCM init EV 0, gamma_plus fixed after SetGamma(0)) | low | open |
+| [#2184](https://github.com/Lu-Fi/openimp/issues/2184) | [T32/T33] core / VIC / IVDC / LDC / ioctl lows (state after last close, unchecked IPC / LDC sizes, MSCA selector 3 past the array, offline_ldc openers, error ISR silent) | low | open |
+| [#2183](https://github.com/Lu-Fi/openimp/issues/2183) | [T32/T33] dead and leftover lifted code: 173 unbuilt headers, ~430 uncalled functions with latent defects, biased pointers / ints through pointers in live code | low | open |
+| [#2182](https://github.com/Lu-Fi/openimp/issues/2182) | [T32/T33] tests: proof gaps (T32 REFS oracles SKIP on next, four oracles do not link, T33 AE / CCM without T33-ko proof, awbL / lcet41 domains miss real bin values) | medium | open |
+| [#2179](https://github.com/Lu-Fi/openimp/issues/2179) | [T32/T33] tuning: frame-done wait control 0x8000091 sleeps with t32_tc_lock held (blocks every tuning control); wait unit ms vs vendor jiffies | medium | open |
+| [#2176](https://github.com/Lu-Fi/openimp/issues/2176) | [T32/T33] CSI D-PHY reset / shutdown not per stream like the vendor; T32 init / exit touch ISP registers while the block is gated; clock enable failure ignored | medium | open |
+| [#2175](https://github.com/Lu-Fi/openimp/issues/2175) | [T32/T33] sensor object lifetime: sensor rmmod while streaming does not stop the stream, proc show / sensor getters read it without core.lock, last-close race | medium | open |
+| [#2174](https://github.com/Lu-Fi/openimp/issues/2174) | [T32/T33] /dev/tx-isp STREAMON has no state gate (second STREAMON re-inits a live stream, STREAMON before S_INPUT); STREAMOFF leaves the frame channels marked streaming | medium | open |
+| [#2173](https://github.com/Lu-Fi/openimp/issues/2173) | [T32/T33] frame channel GET_FORMAT returns an all-zero format and overwrites the stored channel format; SET_FORMAT computes no bytesperline / sizeimage | medium | open |
+| [#2172](https://github.com/Lu-Fi/openimp/issues/2172) | [T32/T33] kernel 3.10 vendor trees: VPU / rmem / IPU error paths lack the generic 3.10 hardening (late IRQ answers the next job, close list race, unchecked cache-flush ioctls, T33 IVDC timeout never completes) | medium | open |
+| [#2083](https://github.com/Lu-Fi/openimp/issues/2083) | [common] sinfo proc lows: T32/T33 min_fps/max_fps missing, zero width/height/fps print 0 (vendor: empty), proc removal under the show lock, BEYOND_VENDOR rows | low | open |
+| [#2082](https://github.com/Lu-Fi/openimp/issues/2082) | [T23/T32/T33] sinfo i2c_adapter reads a wrong word: T23 uses the 4.4 offset 0x190 on 3.10 (nr at 0xe0), T32/T33 apply a sensor-relative offset to client->adapter | medium | open |
+| [#1937](https://github.com/Lu-Fi/openimp/issues/1937) | [T32] tests: t32_tmoblk_oracle strict exit without IQ bins prints no SKIP marker, sweeps count it as FAIL | low | open |
+| [#1910](https://github.com/Lu-Fi/openimp/issues/1910) | [T32] tests: five t32_oracle reference oracles red on next in reference mode (aeu / aev3 mismatches, awbu / awbe mutants do not build, gibx mutant survives) | medium | open |
 | [#1885](https://github.com/Lu-Fi/openimp/issues/1885) | [T32] tests: proof_audit rates T32 binoracle blocks against the T33 vendor module (stub / ok verdict depends on which module is set) | low | open |
 | [#1880](https://github.com/Lu-Fi/openimp/issues/1880) | T32 AWB section comments: lg_cnt_a / lg_p3312 contradict each other on 'settled' (de-lift names) | low | open |
 | [#1874](https://github.com/Lu-Fi/openimp/issues/1874) | [T32] CCM start refuses a section with exposure switch +0x35f = 0; the vendor tisp_ccm_init starts it (unit EV gains, all CCM registers written) | low | open |
-| [#1872](https://github.com/Lu-Fi/openimp/issues/1872) | [T32] tests: t32-lcetcs binoracle mutations 4-9 stale after the #539 named-field commit; check_t32_mutstale skips file/from/to confs | low | fix pending merge |
 | [#1871](https://github.com/Lu-Fi/openimp/issues/1871) | [T32] AF DMA setup and GSM init have no cfgMode != 0 form (vendor writes register indices 1984..1988 / 6231 through tisp_reg_write) | low | open |
 | [#1869](https://github.com/Lu-Fi/openimp/issues/1869) | [T32] oracle reference module 3de22982 differs from the shipped tx-isp-t32.ko 71bfc866 (tisp_csc_api_get and more) | low | open |
-| [#1847](https://github.com/Lu-Fi/openimp/issues/1847) | [T32] GSM histogram RAM is read before the read port is armed: t32_gsm_read_ram defers the 0x201 writes (vendor tisp_gsm_read_ram writes first) | medium | open |
-| [#1839](https://github.com/Lu-Fi/openimp/issues/1839) | [T32] t32_event_push dereferences NULL on a never-initialised channel, vendor tisp_event_push returns 0 | low | open |
+| [#1847](https://github.com/Lu-Fi/openimp/issues/1847) | [T32] GSM histogram RAM is read before the read port is armed: t32_gsm_read_ram defers the 0x201 writes (vendor tisp_gsm_read_ram writes first) | medium | fix pending merge |
+| [#1839](https://github.com/Lu-Fi/openimp/issues/1839) | [T32] t32_event_push dereferences NULL on a never-initialised channel, vendor tisp_event_push returns 0 | low | fix pending merge |
 | [#1823](https://github.com/Lu-Fi/openimp/issues/1823) | [T32] ch0 frame-gap trains during JPEG over-limit re-encode bursts (vendor none, same scene event) | medium | open |
-| [#1808](https://github.com/Lu-Fi/openimp/issues/1808) | [T32] SetISPCSCAttr is stored only: no CSC / BCSH / CLM refresh, user CSC mode 6 limits (register 0x10054) never computed | low | open |
-| [#1805](https://github.com/Lu-Fi/openimp/issues/1805) | [T32] tests: t32_bcsh_oracle / t32_bcshf_oracle red on next in reference mode (mismatches since the #1321 CSC API change) | low | fix pending merge |
-| [#1804](https://github.com/Lu-Fi/openimp/issues/1804) | [T32] tests: t32_oracle sed mutations stale again on next (104 lines in 27 confs; suite SKIPs without the reference C) | low | fix pending merge |
+| [#1808](https://github.com/Lu-Fi/openimp/issues/1808) | [T32] SetISPCSCAttr is stored only: no CSC / BCSH / CLM refresh, user CSC mode 6 limits (register 0x10054) never computed | low | fix pending merge |
 | [#1680](https://github.com/Lu-Fi/openimp/issues/1680) | [T41/T23/T32] remaining VPU waits that never end: T41 Radix + channel wait on -ERESTARTSYS, T23 helix BSFULL timeout retry loop (#1612 follow-up) | - | open |
 | [#1612](https://github.com/Lu-Fi/openimp/issues/1612) | [T23/T32/3.10/5.15] VPU (Helix/Radix) waits restart on -ERESTARTSYS: a killed streamer with a hung job spins in the kernel (T41 fixed in #1278) | - | open |
 | [#1453](https://github.com/Lu-Fi/openimp/issues/1453) | [T32/T33] binary oracle: 182/184 T33 and 699 T32 functions get no vendor counterpart (name alias rules do not map), so the per-function oracle proves nothing there | medium | open |
@@ -54,6 +70,10 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Closed |
 |---|---|---|
+| [#2210](https://github.com/Lu-Fi/openimp/issues/2210) | [T32/T33] encoder lock order inversion enc_lock <-> e1_lock: frame sink (EncPadOn) vs every E1 API call -> full encoder hang | 2026-12-25 |
+| [#1872](https://github.com/Lu-Fi/openimp/issues/1872) | [T32] tests: t32-lcetcs binoracle mutations 4-9 stale after the #539 named-field commit; check_t32_mutstale skips file/from/to confs | 2026-12-24 |
+| [#1805](https://github.com/Lu-Fi/openimp/issues/1805) | [T32] tests: t32_bcsh_oracle / t32_bcshf_oracle red on next in reference mode (mismatches since the #1321 CSC API change) | 2026-12-24 |
+| [#1804](https://github.com/Lu-Fi/openimp/issues/1804) | [T32] tests: t32_oracle sed mutations stale again on next (104 lines in 27 confs; suite SKIPs without the reference C) | 2026-12-24 |
 | [#1617](https://github.com/Lu-Fi/openimp/issues/1617) | [T10/T20/T21/T32] open ch0 RTSP frame rate 6-17 % below the vendor under 3-client load (light-box stab rows, re-rated by #1615) | 2026-12-22 |
 | [#1335](https://github.com/Lu-Fi/openimp/issues/1335) | T32/T33 oimp_ae_plus ae_speed parity with T41 (module parameter, default = vendor) | 2026-12-21 |
 | [#1445](https://github.com/Lu-Fi/openimp/issues/1445) | [T32] check #1442 class: IVDC JPEG channel holding the encoder group (T33 fix is T33-only) | 2026-12-20 |
@@ -70,15 +90,11 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#1477](https://github.com/Lu-Fi/openimp/issues/1477) | [T32/T33] defog work on system_wq holds t33_gr_lock ~0.9 ms against AE events (vendor: own event queue) | 2026-12-15 |
 | [#1476](https://github.com/Lu-Fi/openimp/issues/1476) | [T32/T33] AWB per-frame kmalloc(GFP_KERNEL) in the ordered event worker; failure not counted (vendor does not allocate) | 2026-12-15 |
 | [#1475](https://github.com/Lu-Fi/openimp/issues/1475) | [T32/T33] dpf/lcepf stop runs after iounmap(isp_base) and kfree(tisp_w) in t33_mod_free: possible oops on rmmod | 2026-12-15 |
-| [#1474](https://github.com/Lu-Fi/openimp/issues/1474) | [T32/T33] per-frame LCE/AE/register-list paths access curves and lists word by word through uncached KSEG1 (vendor: cached kmalloc + dma cache sync) | 2026-12-15 |
-| [#1490](https://github.com/Lu-Fi/openimp/issues/1490) | [T32/T33/T41] DQBUF retries on -ERESTARTSYS like the vendor: a killed consumer can wedge the ISP until reboot (same class as T23 #1485) | 2026-12-15 |
-| [#1356](https://github.com/Lu-Fi/openimp/issues/1356) | [runner] vendor T32 half INVALID after #1330 (module registers as tx_isp_PRJ007) + insmod path not checked in preflight | 2026-12-12 |
-| [#1330](https://github.com/Lu-Fi/openimp/issues/1330) | [runner] module identity guard uses the lsmod size, which varies between loads on T32: false 'flashed module runs' INVALID | 2026-12-12 |
 
-Plus 10 open cross-SoC / long-term issues that are not listed per page.
+Plus 11 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T32](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT32).
 
-Generated 2026-12-24 from GitHub labels.
+Generated 2026-12-25 from GitHub labels.
 <!-- issues:end -->
 
 ## OIMP Plus (generated)
