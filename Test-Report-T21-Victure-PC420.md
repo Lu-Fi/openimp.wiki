@@ -26,7 +26,6 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
-| [#2211](https://github.com/Lu-Fi/openimp/issues/2211) | [T21/T23/T30/T31] IMP_AO_Enable without IMP_AO_SetPubAttr divides by zero (fragment 0) -> SIGFPE | medium | open |
 | [#2204](https://github.com/Lu-Fi/openimp/issues/2204) | T21 ho1224_t21_check fails on the T21 review tip: configs became a static const struct (oracle needs the symbol) | medium | open |
 | [#2087](https://github.com/Lu-Fi/openimp/issues/2087) | [common] Plus feature state (flicker 12.9 KiB, AWB t1x / gwfb, dn_vis apical) is static BSS while off: allocate on first enable | low | open |
 | [#1999](https://github.com/Lu-Fi/openimp/issues/1999) | [T21] proposal: one const table {id, pointer, size, refresh} + generic get/set instead of 20 hand-written *_param_array_get/set switch functions (~2300 lines, home of every table slip found) | low | open |
@@ -84,6 +83,7 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Closed |
 |---|---|---|
+| [#2211](https://github.com/Lu-Fi/openimp/issues/2211) | [T21/T23/T30/T31] IMP_AO_Enable without IMP_AO_SetPubAttr divides by zero (fragment 0) -> SIGFPE | 2026-12-25 |
 | [#1743](https://github.com/Lu-Fi/openimp/issues/1743) | [T21/T30] tx_isp_video_s_stream: T21 returns -515 after the walk, unwind after a failed subdev differs from stock (slots i..1); T21 core ioctl error print | 2026-12-24 |
 | [#1766](https://github.com/Lu-Fi/openimp/issues/1766) | T21: tiziano_awb_init tests awb_first instead of awb_frz before the AWB hardware setup | 2026-12-24 |
 | [#1767](https://github.com/Lu-Fi/openimp/issues/1767) | T21: tisp_sharpen_intp first curve used a logical shift of the gain (stock: sra for all seven) | 2026-12-24 |
@@ -103,9 +103,8 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#1247](https://github.com/Lu-Fi/openimp/issues/1247) | [T21] check that the static ADR work buffers (adr_oem.inc:9435, :19318) are never used from two contexts at once | 2026-12-09 |
 | [#1250](https://github.com/Lu-Fi/openimp/issues/1250) | [T21] PC420: rare boot with WLAN joined (4-way handshake done) but no DHCP lease for 200 s | 2026-12-07 |
 | [#1147](https://github.com/Lu-Fi/openimp/issues/1147) | [T21] ch0 loses 2-3 frames after some IDR pictures (3x+ gaps) under soak load | 2026-12-06 |
-| [#1157](https://github.com/Lu-Fi/openimp/issues/1157) | [T21/T23/T40/T41] ae_speed=2: #1126 set-2 protection (fall-only boost, fall floor 0.5) wired on T31 only | 2026-12-03 |
 
-Plus 13 open cross-SoC / long-term issues that are not listed per page.
+Plus 14 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T21](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT21).
 
 Generated 2026-12-25 from GitHub labels.

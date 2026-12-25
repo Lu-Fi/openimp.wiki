@@ -26,7 +26,7 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
-| [#2213](https://github.com/Lu-Fi/openimp/issues/2213) | [T40] H.265 GetStream reports every IDR as P / TRAIL_R: is_idr uses the H.264 NAL rule (E1b-01) | high | open |
+| [#2216](https://github.com/Lu-Fi/openimp/issues/2216) | [T40] AVPU IRQ waiter owned by the first channel: destroying it leaves the other channel without IRQs (<10 fps); IRQ owner read without lock (E1a-01, E1a-13) | high | open |
 | [#2212](https://github.com/Lu-Fi/openimp/issues/2212) | [T31/T40/T41] H.264 Baseline/Main requests: T31 Baseline command carries High/CABAC words (undecodable), T40/T41 code every channel as High, T31 Main promoted to High | high | open |
 | [#2207](https://github.com/Lu-Fi/openimp/issues/2207) | T40 fix1224 oracle: Tzn_Msca_Shd_mask 2 of 6 mutants hung (>25 % rule) once stacked with the ho1224 mutant time limit | medium | open |
 | [#2197](https://github.com/Lu-Fi/openimp/issues/2197) | [T40] tisp_awb_gain_reg prints a bring-up TRACE line every 64th AWB update (ours only), function not provable (UNGEN vprintk) | low | open |
@@ -93,6 +93,7 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Closed |
 |---|---|---|
+| [#2213](https://github.com/Lu-Fi/openimp/issues/2213) | [T40] H.265 GetStream reports every IDR as P / TRAIL_R: is_idr uses the H.264 NAL rule (E1b-01) | 2026-12-25 |
 | [#1944](https://github.com/Lu-Fi/openimp/issues/1944) | [T40] IMPAudioIChnParam is 8 bytes, vendor T40 1.3.1 header has aecChn (12 bytes) | 2026-12-24 |
 | [#1930](https://github.com/Lu-Fi/openimp/issues/1930) | [T40] AEC on has no effect in the light box: ERLE 0 dB vs vendor 80 / 42 dB (modulated noise / speech-like), 1223b both CTs | 2026-12-24 |
 | [#1842](https://github.com/Lu-Fi/openimp/issues/1842) | tests: oracle_auto --headers drops no undeclared name under a UTF-8 locale, T40 unit never builds (VAWB_ST / VAWB_LD) | 2026-12-24 |
@@ -112,9 +113,8 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#1619](https://github.com/Lu-Fi/openimp/issues/1619) | [T40] lifted tisp_af_set_attr writes through a stray AF context pointer (SetStatisConfig with AF on) | 2026-12-21 |
 | [#1407](https://github.com/Lu-Fi/openimp/issues/1407) | [T40/T41] lifted div/mflo and seh left as asm comments: quotient never computed (157 T40 sites, live tx_isp_vic_start / Tiziano_adr_fpga) | 2026-12-20 |
 | [#1596](https://github.com/Lu-Fi/openimp/issues/1596) | [T40] tisp_wdr_main_process: auto oracle sees a $v1 return difference (vendor 10660, ours 0) once it no longer times out | 2026-12-20 |
-| [#1518](https://github.com/Lu-Fi/openimp/issues/1518) | [T40] isp_main_pre_frame_dequeue sleeps without a timeout: private_schedule_hrtimeout wrapper drops its arguments, ktime split wrong | 2026-12-18 |
 
-Plus 29 open cross-SoC / long-term issues that are not listed per page.
+Plus 30 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T40](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT40).
 
 Generated 2026-12-25 from GitHub labels.

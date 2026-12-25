@@ -27,7 +27,6 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
-| [#2211](https://github.com/Lu-Fi/openimp/issues/2211) | [T21/T23/T30/T31] IMP_AO_Enable without IMP_AO_SetPubAttr divides by zero (fragment 0) -> SIGFPE | medium | open |
 | [#2200](https://github.com/Lu-Fi/openimp/issues/2200) | [T23] tx_isp_csi_activate_subdev locks a mutex at csi_dev + 0x4c0, 884 bytes behind the 332-byte CSI device (vendor: + 0x130) | high | open |
 | [#2199](https://github.com/Lu-Fi/openimp/issues/2199) | [T23] tx_isp_vin_activate_subdev takes no mutex (private_mutex_lock(NULL)); vendor locks vin + 232 (0x3bd8) | low | open |
 | [#2198](https://github.com/Lu-Fi/openimp/issues/2198) | [T23] tx_isp_csi_activate_subdev enables only ceil(clk_num/4) clocks: byte offset compared with the clock count (vendor 0x57e0) | medium | open |
@@ -71,6 +70,7 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Closed |
 |---|---|---|
+| [#2211](https://github.com/Lu-Fi/openimp/issues/2211) | [T21/T23/T30/T31] IMP_AO_Enable without IMP_AO_SetPubAttr divides by zero (fragment 0) -> SIGFPE | 2026-12-25 |
 | [#1775](https://github.com/Lu-Fi/openimp/issues/1775) | [T23] lifted tisp_s_mdns_ratio: wrong source offset (tparams + 0x1830) and an endless loop (pointer-typed counter) | 2026-12-24 |
 | [#1772](https://github.com/Lu-Fi/openimp/issues/1772) | [T23] lifted sensor REGISTER (VIN ioctl 0x2000000): list_add_tail with the new prev and a signed IS_ERR test | 2026-12-24 |
 | [#1678](https://github.com/Lu-Fi/openimp/issues/1678) | [T23] lifted RELEASE_SENSOR (subdev_sensor_ops_ioctl 0x2000001): endless list walk, mutex kept on error, wrong return and fall-through | 2026-12-24 |
@@ -90,9 +90,8 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#1391](https://github.com/Lu-Fi/openimp/issues/1391) | [T23] ADR subsection: unchecked bin index reads outside the 512 bins for a negative section point (vendor-inherited) | 2026-12-13 |
 | [#1389](https://github.com/Lu-Fi/openimp/issues/1389) | [T23] AE deflicker: _nodes_num 0 makes ae0_tune2 read _deflick_lut[-1] (vendor-inherited) | 2026-12-13 |
 | [#1411](https://github.com/Lu-Fi/openimp/issues/1411) | T23 tx_isp_core_remove: t23_core_device misses the 0xd8..0xe7 gap (state read at 0xd8, vendor 0xe8) | 2026-12-13 |
-| [#1377](https://github.com/Lu-Fi/openimp/issues/1377) | [T23] Tiziano_awb_fpga/JZ_Isp_Awb still store through &ivdc_threshold_line + stock .bss offsets (wrong-object writes per AWB run) | 2026-12-12 |
 
-Plus 14 open cross-SoC / long-term issues that are not listed per page.
+Plus 15 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T23](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT23).
 
 Generated 2026-12-25 from GitHub labels.

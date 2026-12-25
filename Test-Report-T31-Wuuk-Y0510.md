@@ -26,8 +26,8 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
+| [#2217](https://github.com/Lu-Fi/openimp/issues/2217) | [T31] Custom AE/AWB library worker ends for good after a 2 s frame gap or EINTR (open driver answers -ETIMEDOUT, stock waits forever) (I-11) | medium | open |
 | [#2212](https://github.com/Lu-Fi/openimp/issues/2212) | [T31/T40/T41] H.264 Baseline/Main requests: T31 Baseline command carries High/CABAC words (undecodable), T40/T41 code every channel as High, T31 Main promoted to High | high | open |
-| [#2211](https://github.com/Lu-Fi/openimp/issues/2211) | [T21/T23/T30/T31] IMP_AO_Enable without IMP_AO_SetPubAttr divides by zero (fragment 0) -> SIGFPE | medium | open |
 | [#2203](https://github.com/Lu-Fi/openimp/issues/2203) | [T31] Tiziano_adr_fpga block weights in the overflow domain (sigma 0..3): logical instead of arithmetic >> 16, invented fallback when no weight bracket matches | low | open |
 | [#2194](https://github.com/Lu-Fi/openimp/issues/2194) | [T31] Tiziano_adr_fpga mode 3: the three blends divide unsigned, the vendor signed (weights above 256 give another ADR curve) | medium | open |
 | [#2191](https://github.com/Lu-Fi/openimp/issues/2191) | [T31] tx_isp_vin_slake_subdev: last slake does not deselect the active sensor nor release the sensor list (vendor 0x3fb0..0x3fec) | medium | open |
@@ -85,7 +85,7 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#1928](https://github.com/Lu-Fi/openimp/issues/1928) | [T31] ae0_tune2 luma: first frame with a stable bin state takes the sample instead of the FIFO mean (stock 0x50e64); self oracles ae0tune / aesp1126 / flk1161 compare a pre-#1473 reference | high | open |
 | [#1926](https://github.com/Lu-Fi/openimp/issues/1926) | mergeq: cherry-picked "#line N" directives go stale when the file moved on next (T31 chain, 4 wrong values) | - | open |
 | [#1907](https://github.com/Lu-Fi/openimp/issues/1907) | [T20/T31 7.x] thingino master pins OpenIMP b14b292c (2026-11-23) for kernel 7: #1572 and #1574 were measured on a stack 738 commits behind next | - | open |
-| [#1829](https://github.com/Lu-Fi/openimp/issues/1829) | [T31] default AWB CT detection (t31_awb_impl >= 1) multiplies in 64 bit: differs from stock fix_point_mult2_32 for AwbPointPos 0 or >= 17 (cross-SoC of #1721) | low | fix pending merge |
+| [#1829](https://github.com/Lu-Fi/openimp/issues/1829) | [T31] default AWB CT detection (t31_awb_impl >= 1) multiplies in 64 bit: differs from stock fix_point_mult2_32 for AwbPointPos 0 or >= 17 (cross-SoC of #1721) | low | open |
 | [#1813](https://github.com/Lu-Fi/openimp/issues/1813) | [T31] tisp_init gets sensor wdr_cache instead of the WDR ioctl state (core+0x17c); streamoff does not clear it like stock | medium | open |
 | [#1783](https://github.com/Lu-Fi/openimp/issues/1783) | [T31] tx_isp_unlocked_ioctl WDR enable/disable (0x800456d8/0x800456d9) are stubs: no core+0x17c, no tisp_s_wdr_en (vendor does both) | medium | open |
 | [#1761](https://github.com/Lu-Fi/openimp/issues/1761) | [T31] tiziano_s_awb_start also writes the night parameter bank (stock: day bank only) | - | open |
@@ -101,6 +101,7 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Closed |
 |---|---|---|
+| [#2211](https://github.com/Lu-Fi/openimp/issues/2211) | [T21/T23/T30/T31] IMP_AO_Enable without IMP_AO_SetPubAttr divides by zero (fragment 0) -> SIGFPE | 2026-12-25 |
 | [#1902](https://github.com/Lu-Fi/openimp/issues/1902) | [T31] tx_isp_free_irq forgets the shared-line IRQ gate of the remaining holder (next enable is a no-op) | 2026-12-24 |
 | [#1762](https://github.com/Lu-Fi/openimp/issues/1762) | [T31] WDR state kept in lifted shadow data_b2e74 instead of sensor_info+0x5c (tisp_g/s_wdr_en, day/night, cust mode) | 2026-12-24 |
 | [#1765](https://github.com/Lu-Fi/openimp/issues/1765) | [T31] tisp_g_dpc_strength returns the strength, stock returns 0 | 2026-12-24 |
@@ -120,9 +121,8 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#888](https://github.com/Lu-Fi/openimp/issues/888) | T31 ko on kernel >= 4.20 (k7): frame stamps use CLOCK_MONOTONIC, vendor and OpenIMP use CLOCK_MONOTONIC_RAW | 2026-12-09 |
 | [#1308](https://github.com/Lu-Fi/openimp/issues/1308) | [T41/T21/T31] isp-w02 snapraw timeout frees the buffer with the VIC MDMA armed (cross-SoC of #1254) | 2026-12-09 |
 | [#1154](https://github.com/Lu-Fi/openimp/issues/1154) | [T31] isp_memopt default 1 in the open module vs 0 in the stock tx-isp-t31.ko: gate runs compared different MDNS layouts | 2026-12-03 |
-| [#1166](https://github.com/Lu-Fi/openimp/issues/1166) | [T31] tx-isp-t31.ko on next 6afe6d9d7 imports __udivdi3 (ae_speed 4 predict u64 /): insmod fails | 2026-12-03 |
 
-Plus 22 open cross-SoC / long-term issues that are not listed per page.
+Plus 23 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T31](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT31).
 
 Generated 2026-12-25 from GitHub labels.

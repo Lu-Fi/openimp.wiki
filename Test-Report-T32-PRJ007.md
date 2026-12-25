@@ -27,7 +27,6 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
-| [#2202](https://github.com/Lu-Fi/openimp/issues/2202) | [T32] oracle gate runs t33_binoracle/t32-clmcsc71 against the oracle module 3de22982 instead of the shipped 71bfc866 (block red on old and new) | high | open |
 | [#2189](https://github.com/Lu-Fi/openimp/issues/2189) | [T32/T33] OUTSIDE-OPEN-STACK tracking: vendor 3.10 clock / reset code, gc4653 sensor source, network patches, profiles (2026-12-24 review, no fix agents) | low | open |
 | [#2188](https://github.com/Lu-Fi/openimp/issues/2188) | [T32/T33] proposal: memory / power (one IQ bin copy instead of two, t33_gr_tmp once, D-PHY down after stream-off, VPU clocks not fixed at 500 MHz) | low | open |
 | [#2187](https://github.com/Lu-Fi/openimp/issues/2187) | [T32/T33] proposal: shorter hard-IRQ / IRQ-off windows (GSM 512 reads, 18 KB memset, 39 KB copy per frame), MXU2 selftest once per load, per-frame CPU trims | low | open |
@@ -70,6 +69,7 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Closed |
 |---|---|---|
+| [#2202](https://github.com/Lu-Fi/openimp/issues/2202) | [T32] oracle gate runs t33_binoracle/t32-clmcsc71 against the oracle module 3de22982 instead of the shipped 71bfc866 (block red on old and new) | 2026-12-25 |
 | [#2210](https://github.com/Lu-Fi/openimp/issues/2210) | [T32/T33] encoder lock order inversion enc_lock <-> e1_lock: frame sink (EncPadOn) vs every E1 API call -> full encoder hang | 2026-12-25 |
 | [#1872](https://github.com/Lu-Fi/openimp/issues/1872) | [T32] tests: t32-lcetcs binoracle mutations 4-9 stale after the #539 named-field commit; check_t32_mutstale skips file/from/to confs | 2026-12-24 |
 | [#1805](https://github.com/Lu-Fi/openimp/issues/1805) | [T32] tests: t32_bcsh_oracle / t32_bcshf_oracle red on next in reference mode (mismatches since the #1321 CSC API change) | 2026-12-24 |
@@ -89,7 +89,6 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#1486](https://github.com/Lu-Fi/openimp/issues/1486) | [T32/T33] t33_gr_commit: 1024 uncached loads with IRQs off (~0.25 ms) plus udelay poll up to 2 ms | 2026-12-15 |
 | [#1477](https://github.com/Lu-Fi/openimp/issues/1477) | [T32/T33] defog work on system_wq holds t33_gr_lock ~0.9 ms against AE events (vendor: own event queue) | 2026-12-15 |
 | [#1476](https://github.com/Lu-Fi/openimp/issues/1476) | [T32/T33] AWB per-frame kmalloc(GFP_KERNEL) in the ordered event worker; failure not counted (vendor does not allocate) | 2026-12-15 |
-| [#1475](https://github.com/Lu-Fi/openimp/issues/1475) | [T32/T33] dpf/lcepf stop runs after iounmap(isp_base) and kfree(tisp_w) in t33_mod_free: possible oops on rmmod | 2026-12-15 |
 
 Plus 11 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T32](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT32).

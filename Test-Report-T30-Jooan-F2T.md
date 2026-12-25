@@ -26,8 +26,6 @@ OpenIMP + open-tx-isp, and the vendor stack on the same board as reference.
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
-| [#2211](https://github.com/Lu-Fi/openimp/issues/2211) | [T21/T23/T30/T31] IMP_AO_Enable without IMP_AO_SetPubAttr divides by zero (fragment 0) -> SIGFPE | medium | open |
-| [#2171](https://github.com/Lu-Fi/openimp/issues/2171) | [T30] read_data (Apical command port) swaps the byte sources of bits 15:8 and 7:0 and uses arithmetic shifts (vendor 0x1ec70; T20 twin already fixed) | low | open |
 | [#2085](https://github.com/Lu-Fi/openimp/issues/2085) | [common] shared header lows: equidistant modulation u16 keeps an unmasked step (len 2 differs from T20/T30 vendor), pad type names swapped, dead shims, QBUF guard fail-open | low | open |
 | [#2080](https://github.com/Lu-Fi/openimp/issues/2080) | [T30] proposal: SmartSens sensor drivers resend the whole denoise register group (8-12 i2c writes) at every analogue gain update; common checked fps / GPIO helpers for the sensor template | low | open |
 | [#2079](https://github.com/Lu-Fi/openimp/issues/2079) | [T30] proposal: one shared Apical firmware unit for T10 / T20 / T30 (about 15k duplicated lines; five T30-only lift errors found where the T20 twin is right) and a table for the 52 system_* wrappers | low | open |
@@ -50,16 +48,10 @@ OpenIMP + open-tx-isp, and the vendor stack on the same board as reference.
 | [#2062](https://github.com/Lu-Fi/openimp/issues/2062) | [T30] sensor registration: failed g_chip_ident unregisters the i2c client before tx_isp_subdev_deinit (write into freed sensor object); cbus_type 2 dereferences a NULL subdev (vendor-equal) | medium | open |
 | [#2061](https://github.com/Lu-Fi/openimp/issues/2061) | [T30] frame channel queue has no lock across DQBUF / STREAMOFF / REQBUFS / STREAMON: DQBUF tests done_list outside done_lock (list_del on the head possible), error paths leak or re-queue buffers | medium | open |
 | [#2060](https://github.com/Lu-Fi/openimp/issues/2060) | [T30] direct (non-LFB) NV12 writer path is an own implementation: no Y/UV bank comparison, no pause/resume, no NULL BUFFER_DONE as in the vendor ISR; no BEYOND_VENDOR row | medium | open |
-| [#2059](https://github.com/Lu-Fi/openimp/issues/2059) | [T30] selftest_sensor_id calls the ADDRESS of the get_id slot as code (vendor 0x1f724 loads the callback): oops on the selftest command | medium | open |
-| [#2058](https://github.com/Lu-Fi/openimp/issues/2058) | [T30] DIS block: dis_analyze_stats lets dis_analyze write 2 words through pointers to single ints (kernel stack overwrite), validate_motion_vectors steps 6 instead of 24 bytes, iir_filter_v2 and dis_update_settings differ from the vendor | medium | open |
-| [#2057](https://github.com/Lu-Fi/openimp/issues/2057) | [T30] apical_cmd_process: condition after apical_api_read_buffer is inverted (vendor 0x1f1a8 beqz skips the clear): API buffer size is never cleared | medium | open |
 | [#2056](https://github.com/Lu-Fi/openimp/issues/2056) | [T30] calibration loader: cached parameter manager is reused on every later core init (vendor re-reads the file and restores the live tables); a missing bin fails the ISP open; short customer block is read out of bounds | medium | open |
 | [#2055](https://github.com/Lu-Fi/openimp/issues/2055) | [T30] tx_isp_t30_restore_linear_irq_pipeline rewrites TOP registers 0x40/0x44/0x80..0x9c/0x10/0x14/0x18/0x110/0x118/0x124 as whole words at every stream-on (own register copy, not a vendor function) | medium | open |
-| [#2054](https://github.com/Lu-Fi/openimp/issues/2054) | [T30] channel stream-on writes register 0x104 with mask 0xf800ffff (clears bits 16..26, keeps bit 27); vendor clears bit 27 only (0xf7ffffff) | medium | open |
-| [#2053](https://github.com/Lu-Fi/openimp/issues/2053) | [T30] ldc_core_ops_init reads /etc/sensor/ldc_<sensor>.bin with vfs_read but without set_fs(KERNEL_DS): the LDC parameter file is never loaded (vendor sets addr_limit) | medium | open |
 | [#2052](https://github.com/Lu-Fi/openimp/issues/2052) | [T30] default AE is the own compact controller (simple_3a=1), not the vendor AE flow; SetAeStrategy and sensor digital gain have no effect; no BEYOND_VENDOR row | medium | open |
 | [#2051](https://github.com/Lu-Fi/openimp/issues/2051) | [T30] sc1235 sensor: max_again 256410 is not a gain-table entry (0xf0 = 256041, 0xf1 = 256435): at the AE gain cap the sensor gets analogue gain code 0 | high | open |
-| [#2050](https://github.com/Lu-Fi/openimp/issues/2050) | [T30] sensor_fsm_process_state: arms of state 4 and state 6 are swapped (vendor jump table .rodata 0x19b0): sensor_sw_init never runs after sensor_hw_init | high | open |
 | [#1981](https://github.com/Lu-Fi/openimp/issues/1981) | [T21] kernel 3.10.14 low findings: IPU GET_PBUFF memset(NULL) after a failed kmalloc, soc_vpu TLB ioctl slips, helix /proc param over-read, wdt_control/wdt_time proc writers use the seq_file as wdt state | low | open |
 | [#1980](https://github.com/Lu-Fi/openimp/issues/1980) | [T21] helix __vpu_reset and the ISP reset do unlocked read-modify-write on CPM_SRBC and write back a stale snapshot: an ISP stop request can be erased (vendor-equal) | low | open |
 | [#1979](https://github.com/Lu-Fi/openimp/issues/1979) | [T21] SetSensorFPS with a zero low word (e.g. den 0x10000) divides by zero in the T21 sensor drivers (kernel oops); 32-bit overflow for fractional rates; no check on the ISP forward path | medium | fix pending merge |
@@ -73,6 +65,14 @@ OpenIMP + open-tx-isp, and the vendor stack on the same board as reference.
 
 | Issue | Title | Closed |
 |---|---|---|
+| [#2211](https://github.com/Lu-Fi/openimp/issues/2211) | [T21/T23/T30/T31] IMP_AO_Enable without IMP_AO_SetPubAttr divides by zero (fragment 0) -> SIGFPE | 2026-12-25 |
+| [#2058](https://github.com/Lu-Fi/openimp/issues/2058) | [T30] DIS block: dis_analyze_stats lets dis_analyze write 2 words through pointers to single ints (kernel stack overwrite), validate_motion_vectors steps 6 instead of 24 bytes, iir_filter_v2 and dis_update_settings differ from the vendor | 2026-12-25 |
+| [#2053](https://github.com/Lu-Fi/openimp/issues/2053) | [T30] ldc_core_ops_init reads /etc/sensor/ldc_<sensor>.bin with vfs_read but without set_fs(KERNEL_DS): the LDC parameter file is never loaded (vendor sets addr_limit) | 2026-12-25 |
+| [#2054](https://github.com/Lu-Fi/openimp/issues/2054) | [T30] channel stream-on writes register 0x104 with mask 0xf800ffff (clears bits 16..26, keeps bit 27); vendor clears bit 27 only (0xf7ffffff) | 2026-12-25 |
+| [#2059](https://github.com/Lu-Fi/openimp/issues/2059) | [T30] selftest_sensor_id calls the ADDRESS of the get_id slot as code (vendor 0x1f724 loads the callback): oops on the selftest command | 2026-12-25 |
+| [#2057](https://github.com/Lu-Fi/openimp/issues/2057) | [T30] apical_cmd_process: condition after apical_api_read_buffer is inverted (vendor 0x1f1a8 beqz skips the clear): API buffer size is never cleared | 2026-12-25 |
+| [#2171](https://github.com/Lu-Fi/openimp/issues/2171) | [T30] read_data (Apical command port) swaps the byte sources of bits 15:8 and 7:0 and uses arithmetic shifts (vendor 0x1ec70; T20 twin already fixed) | 2026-12-25 |
+| [#2050](https://github.com/Lu-Fi/openimp/issues/2050) | [T30] sensor_fsm_process_state: arms of state 4 and state 6 are swapped (vendor jump table .rodata 0x19b0): sensor_sw_init never runs after sensor_hw_init | 2026-12-25 |
 | [#1743](https://github.com/Lu-Fi/openimp/issues/1743) | [T21/T30] tx_isp_video_s_stream: T21 returns -515 after the walk, unwind after a failed subdev differs from stock (slots i..1); T21 core ioctl error print | 2026-12-24 |
 | [#1825](https://github.com/Lu-Fi/openimp/issues/1825) | [T30] t30_optdiff red on next: new UNINIT hit in cb_set_80000a1 (8edc206ab), never reviewed | 2026-12-24 |
 | [#1837](https://github.com/Lu-Fi/openimp/issues/1837) | [T30] readable mscaler_frame_channel_streamoff.isra.0 returns int 0, OEM v0 is residue: auto oracle DEVIATION in integ-1223m-t30 | 2026-12-23 |
@@ -85,14 +85,6 @@ OpenIMP + open-tx-isp, and the vendor stack on the same board as reference.
 | [#1253](https://github.com/Lu-Fi/openimp/issues/1253) | [T20/T21/T23/T30] Helix LOCKSTAT RUN time wraps when the RUN crosses a second (unsigned nsec division); kick_us torn 64-bit read | 2026-12-09 |
 | [#1265](https://github.com/Lu-Fi/openimp/issues/1265) | [T30] #1215 CreateChn encoder buffer zeroing costs ~130 ms on the first JPEG after a cold start | 2026-12-07 |
 | [#1215](https://github.com/Lu-Fi/openimp/issues/1215) | [T30] late chn0 start fails: rmem fragmented, t30-helix-ref (HSkip 3rd ref, 3060 KB) not allocatable, encoder restart loop | 2026-12-05 |
-| [#1001](https://github.com/Lu-Fi/openimp/issues/1001) | T10/T20/T21/T30: encoder rate = min(sensor, output) and GOP kept in seconds like the vendor (cross-SoC of #986) | 2026-12-02 |
-| [#891](https://github.com/Lu-Fi/openimp/issues/891) | T30: device check of the AHB1 gate hold during an IPU op (kernel patch 0011, follow-up of #875) | 2026-12-01 |
-| [#1069](https://github.com/Lu-Fi/openimp/issues/1069) | [T30] first picture after StartRecvPic is one frame older than with the vendor libimp (-148 vs -90 ms) | 2026-11-30 |
-| [#965](https://github.com/Lu-Fi/openimp/issues/965) | [T30] encoder rate drop: vendor keep mask from the frame's sensor rate (encoder_get_fps_mask 0xb6524), OpenIMP paces by wall clock (cross-SoC of #921) | 2026-11-29 |
-| [#958](https://github.com/Lu-Fi/openimp/issues/958) | [T21/T30] Helix 0x4010c channel field: cross-check the T23 rule (soc_vpu channel_id in bits 24..27) on the vendor T21/T30 libs | 2026-11-27 |
-| [#932](https://github.com/Lu-Fi/openimp/issues/932) | [T21/T23/T30/T31] GetFrame next to a bound encoder shares the frames (cross-SoC of #922, vendor depth-list copy) | 2026-11-27 |
-| [#948](https://github.com/Lu-Fi/openimp/issues/948) | [T21][T30] ISP flips lack the vendor Temper guard + 120 ms wait (cross-SoC from #944) | 2026-11-27 |
-| [#908](https://github.com/Lu-Fi/openimp/issues/908) | T21/T30/T31: FrameSource keeps parked ready buffers 1 s after the reader stops (VBM_PULL_IDLE_MS), same as #905 on T23 | 2026-11-25 |
 
 Plus 15 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T30](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT30).

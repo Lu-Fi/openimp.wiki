@@ -98,7 +98,7 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#1671](https://github.com/Lu-Fi/openimp/issues/1671) | [T41] ispcore_resume_module / ispcore_suspend_module compare the state isp+296 unsigned, vendor signed (slti) | 2026-12-23 |
 | [#1719](https://github.com/Lu-Fi/openimp/issues/1719) | [T41] ispcore_core_ops_ioctl keeps the frame-done event result: error print and no child fan-out when the frame channel answers an error (stock drops it) | 2026-12-23 |
 
-Plus 23 open cross-SoC / long-term issues that are not listed per page.
+Plus 24 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T41](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT41).
 
 Generated 2026-12-25 from GitHub labels.

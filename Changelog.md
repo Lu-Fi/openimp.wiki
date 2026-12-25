@@ -53,6 +53,10 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 
 Status words such as "in branch, not yet in an aggregate" in the dated log are historic and describe the moment of writing. What RC1 contains is defined by the RC1 section below and its "Next" list.
 
+## 2026-12-25: after RC3 (OpenIMP and open-tx-isp `next`, not released)
+
+- T32 / T33 encoder: one lock order `e1_lock` -> `enc_lock`, so an E1 API call while a channel receives pictures can no longer deadlock the frame sink (#2210; host test, no device run). T40 / T41 `IMP_AI_EnableAec` runs the libaudioProcess AEC on the reference like the vendor and T40 `IMPAudioIChnParam` carries `aecChn` (#1930; vendor-equal, light-box proof owed, matrix symbols unchanged). Tooling: status data knows all tracker labels. Driver side: tests only (specgen suffix literals #1922, MODEL-PROVEN class, T32 oracle mutations #1804 / #1805); no matrix symbol moved.
+
 ## 2026-12-24: after RC3 (OpenIMP and open-tx-isp `next`, not released)
 
 - Status data: the readable-C (driver de-lift) matrix data was refreshed for T10 to T41 against open-tx-isp `next` (#539); no matrix symbol moved. Driver side: T32 alias table regenerated after the MDNS / YSP / DMSC / DPC rewrite (#1890), T41 `tisp_simple_intp` signed with no gain upper limit like the vendor (#1777, host tests only).
