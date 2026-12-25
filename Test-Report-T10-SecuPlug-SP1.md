@@ -40,6 +40,13 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
+| [#2254](https://github.com/Lu-Fi/openimp/issues/2254) | T10/T20/T30 H.264: vendor SPS has max_num_ref_frames 0 for a GOP of 1 | low | open |
+| [#2253](https://github.com/Lu-Fi/openimp/issues/2253) | T10/T20/T30 H.264: SPS gaps_in_frame_num_value_allowed_flag must be 1 in every SPS (vendor) | low | open |
+| [#2252](https://github.com/Lu-Fi/openimp/issues/2252) | T10/T20/T30 H.264: SPS max_num_ref_frames drops to 1 on every SPS rebuild (vendor: from maxHSkipType) | medium | open |
+| [#2241](https://github.com/Lu-Fi/openimp/issues/2241) | [T10/T20/T30] ISP tuning caches (DRC, Temper, WDR) survive Disable/EnableTuning: a Set with the old value is dropped (I-19) | medium | open |
+| [#2231](https://github.com/Lu-Fi/openimp/issues/2231) | [T10/T20] 3.10 dma-buf release: module_put as the last call leaves a return in unloaded text (document) | low | fix pending merge |
+| [#2230](https://github.com/Lu-Fi/openimp/issues/2230) | [T10/T20] channel stream-on not under core->stop_lock: races the core stream-off of the same channel (vendor-equal) | low | fix pending merge |
+| [#2229](https://github.com/Lu-Fi/openimp/issues/2229) | [T10/T20] 7.x frame queue flags TIMESTAMP_MONOTONIC while the stamps are CLOCK_MONOTONIC_RAW (stock-equal, document) | low | fix pending merge |
 | [#2142](https://github.com/Lu-Fi/openimp/issues/2142) | [T10] kernel 3.10.14 soc-t10 cgu_set_parent ORs the inverted parent selector (cgu /= ~(i << 30)) and never updates clk->parent | medium | open |
 | [#1965](https://github.com/Lu-Fi/openimp/issues/1965) | [T10/T20] kernel 3.10.14 config: ~410 KiB RAM (log ring, JFFS2 window), debug options only in diag builds, T10 bit-banged sensor I2C | low | open |
 | [#1964](https://github.com/Lu-Fi/openimp/issues/1964) | [T10/T20] stability: bound the two endless register polls and replace BUG() / divide traps in frame paths (vendor-equal hazards) | low | open |
@@ -86,7 +93,7 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#956](https://github.com/Lu-Fi/openimp/issues/956) | [T10/T20] STREAMOFF does not end a pending LISTEN_BUF wait (EncoderExit/DisableChn wait 0.5 s + 1 s) | 2026-11-27 |
 | [#940](https://github.com/Lu-Fi/openimp/issues/940) | [T10] push model: gaps under a nice -20 burst are longer than the vendor's (lost frames per run 26 vs 19, gap count equal) | 2026-11-27 |
 
-Plus 13 open cross-SoC / long-term issues that are not listed per page.
+Plus 15 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T10](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT10).
 
 Generated 2026-12-25 from GitHub labels.

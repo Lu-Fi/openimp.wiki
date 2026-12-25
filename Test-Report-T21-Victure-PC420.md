@@ -26,6 +26,7 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
+| [#2242](https://github.com/Lu-Fi/openimp/issues/2242) | [T31/T20/T21/T30] GetSensorAttr never fails (vendor -1 without tuning, passes the ioctl error); GetBcshHue/GetAE_IT_MAX overwrite the value on error (I-32, I-31) | medium | open |
 | [#2204](https://github.com/Lu-Fi/openimp/issues/2204) | T21 ho1224_t21_check fails on the T21 review tip: configs became a static const struct (oracle needs the symbol) | medium | open |
 | [#2087](https://github.com/Lu-Fi/openimp/issues/2087) | [common] Plus feature state (flicker 12.9 KiB, AWB t1x / gwfb, dn_vis apical) is static BSS while off: allocate on first enable | low | open |
 | [#1999](https://github.com/Lu-Fi/openimp/issues/1999) | [T21] proposal: one const table {id, pointer, size, refresh} + generic get/set instead of 20 hand-written *_param_array_get/set switch functions (~2300 lines, home of every table slip found) | low | open |
@@ -36,11 +37,11 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#1994](https://github.com/Lu-Fi/openimp/issues/1994) | [T21] proposal: ADR statistics IRQ matches slots in 0x1000 steps although four 2 KiB slots are programmed 0x800 apart: only slots 0 and 2 are ever unpacked (vendor-equal) | low | open |
 | [#1993](https://github.com/Lu-Fi/openimp/issues/1993) | [T21] oracle tooling gaps: param table specs draw the id as random u32 (switch bodies never run), nightly marks the whole T21 unit UNGEN since 12-23, stale DEVIATION rows never triaged, exp2 spec draws out-of-domain inputs | low | open |
 | [#1992](https://github.com/Lu-Fi/openimp/issues/1992) | [T21] lift leftovers for the de-lift queue: 914 unused locals in tx_isp_unlocked_ioctl, raw offsets next to view structs, dead branches, kernel pointers in int32_t, IRQ name read as first word of pdev | low | open |
-| [#1991](https://github.com/Lu-Fi/openimp/issues/1991) | [T21] undocumented deviations from the stock ko: BEYOND_VENDOR rows missing for framechan poll / O_NONBLOCK / DQBUF on signal / qbuf_guard / errno changes, GetExpr, total gain, netlink length checks, fps den 0, defog divisor 0 | low | fix pending merge |
+| [#1991](https://github.com/Lu-Fi/openimp/issues/1991) | [T21] undocumented deviations from the stock ko: BEYOND_VENDOR rows missing for framechan poll / O_NONBLOCK / DQBUF on signal / qbuf_guard / errno changes, GetExpr, total gain, netlink length checks, fps den 0, defog divisor 0 | low | open |
 | [#1990](https://github.com/Lu-Fi/openimp/issues/1990) | [T21] small 3A / tuning lows: netlink socket released with sock_release, refused anti-flicker value still stored, max-again clamp races the AE event thread, two locks for tisp_ae_hist_last | low | open |
-| [#1989](https://github.com/Lu-Fi/openimp/issues/1989) | [T21] error prints with wrong arguments: function name passed as format (3 sites), printk called with level 2 as format (mdns get/set), line and id swapped (5 sites) | low | fix pending merge |
+| [#1989](https://github.com/Lu-Fi/openimp/issues/1989) | [T21] error prints with wrong arguments: function name passed as format (3 sites), printk called with level 2 as format (mdns get/set), line and id swapped (5 sites) | low | open |
 | [#1988](https://github.com/Lu-Fi/openimp/issues/1988) | [T21] netlink tuning (protocol 23): setters copy fixed block sizes without checking the payload length, no capability check, register offset unbounded; tuning-bin counts used as loop bounds unchecked (vendor-equal) | low | open |
-| [#1987](https://github.com/Lu-Fi/openimp/issues/1987) | [T21] two callers hand tisp_event_push an 8-word array although it reads words 4..11 (16 bytes read past the array) | low | fix pending merge |
+| [#1987](https://github.com/Lu-Fi/openimp/issues/1987) | [T21] two callers hand tisp_event_push an 8-word array although it reads words 4..11 (16 bytes read past the array) | low | open |
 | [#1986](https://github.com/Lu-Fi/openimp/issues/1986) | [T21] lifecycle lows: clock-enable leak after a failed activate, globe_ispdev left dangling after a failed probe, tuning node usable after the core was slaked, CSC guard open after the first session | low | open |
 | [#1985](https://github.com/Lu-Fi/openimp/issues/1985) | [T21] ISR error counters (isp_err*, isp_overflow, isp_breakfrm) and the 'debug :' line of /proc/jz/isp/isp-m0 are missing; isp_fifostatus[] is a shadow array nobody writes | low | open |
 | [#1984](https://github.com/Lu-Fi/openimp/issues/1984) | [T21] eight small deviations from the vendor ko in core paths: link-pad name compare matches prefixes, errno values, STREAMON bit order, S_FMT strictness, gain width, proc parser over-read | low | open |
@@ -48,29 +49,29 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#1982](https://github.com/Lu-Fi/openimp/issues/1982) | [T21] profile checks (UNSURE): sc2235 probe reprograms VPLL and never puts the handle; wansview_q6 defconfig has an unquoted BR2_SENSOR_1_NAME | low | open |
 | [#1981](https://github.com/Lu-Fi/openimp/issues/1981) | [T21] kernel 3.10.14 low findings: IPU GET_PBUFF memset(NULL) after a failed kmalloc, soc_vpu TLB ioctl slips, helix /proc param over-read, wdt_control/wdt_time proc writers use the seq_file as wdt state | low | open |
 | [#1980](https://github.com/Lu-Fi/openimp/issues/1980) | [T21] helix __vpu_reset and the ISP reset do unlocked read-modify-write on CPM_SRBC and write back a stale snapshot: an ISP stop request can be erased (vendor-equal) | low | open |
-| [#1979](https://github.com/Lu-Fi/openimp/issues/1979) | [T21] SetSensorFPS with a zero low word (e.g. den 0x10000) divides by zero in the T21 sensor drivers (kernel oops); 32-bit overflow for fractional rates; no check on the ISP forward path | medium | fix pending merge |
+| [#1979](https://github.com/Lu-Fi/openimp/issues/1979) | [T21] SetSensorFPS with a zero low word (e.g. den 0x10000) divides by zero in the T21 sensor drivers (kernel oops); 32-bit overflow for fractional rates; no check on the ISP forward path | medium | open |
 | [#1978](https://github.com/Lu-Fi/openimp/issues/1978) | [T21] seven shipped T21 sensor drivers request reset/pwdn GPIOs on every registration and free them unconditionally in remove (fixed only for jxf23 by SDK patch 0005) | medium | open |
 | [#1977](https://github.com/Lu-Fi/openimp/issues/1977) | [T21] kernel 3.10.14: Ingenic clk refcount is unlocked; since patch 0011 the IPU (preemptible) and helix share the AHB1 gate: gate can end closed with count 1 (encoder/IPU stall) | medium | open |
-| [#1976](https://github.com/Lu-Fi/openimp/issues/1976) | [T21] kernel oops on cleanup after a FAILED first sensor bring-up: core init(0) at state 2 runs tisp_deinit -> tisp_event_push on a never initialised event queue (vendor-equal) | medium | fix pending merge |
-| [#1975](https://github.com/Lu-Fi/openimp/issues/1975) | [T21] tisp_clm_param_array_get id 0x153 copies from the VALUE of tiziano_clm_lut_shift (missing &): kernel oops on a netlink tuning get | medium | fix pending merge |
-| [#1974](https://github.com/Lu-Fi/openimp/issues/1974) | [T21] tisp_sdns_param_array_set id 0xce refreshes SDNS with four bytes of the AE ROI weight table as gain key (vendor: sdns gain_old) | medium | fix pending merge |
-| [#1973](https://github.com/Lu-Fi/openimp/issues/1973) | [T21] netlink tuning path uses second, older copies of tiziano_ae_set_hardware_param / tiziano_deflicker_expt / tisp_ae_param_array_set that differ from the vendor | medium | fix pending merge |
+| [#1976](https://github.com/Lu-Fi/openimp/issues/1976) | [T21] kernel oops on cleanup after a FAILED first sensor bring-up: core init(0) at state 2 runs tisp_deinit -> tisp_event_push on a never initialised event queue (vendor-equal) | medium | open |
+| [#1975](https://github.com/Lu-Fi/openimp/issues/1975) | [T21] tisp_clm_param_array_get id 0x153 copies from the VALUE of tiziano_clm_lut_shift (missing &): kernel oops on a netlink tuning get | medium | open |
+| [#1974](https://github.com/Lu-Fi/openimp/issues/1974) | [T21] tisp_sdns_param_array_set id 0xce refreshes SDNS with four bytes of the AE ROI weight table as gain key (vendor: sdns gain_old) | medium | open |
+| [#1973](https://github.com/Lu-Fi/openimp/issues/1973) | [T21] netlink tuning path uses second, older copies of tiziano_ae_set_hardware_param / tiziano_deflicker_expt / tisp_ae_param_array_set that differ from the vendor | medium | open |
 | [#1972](https://github.com/Lu-Fi/openimp/issues/1972) | [T21] AF statistics path is absent (vendor: af_interrupt_static on IRQ slot 19 -> Tiziano_af_fpga): GetAFMetrices / AF attr metric are constants | medium | open |
-| [#1971](https://github.com/Lu-Fi/openimp/issues/1971) | [T21] tuning ioctl answers the AE zone getter (CID 0x8000030) with 0 without calling it: IMP_ISP_Tuning_GetAeZone returns an untouched buffer | medium | fix pending merge |
-| [#1970](https://github.com/Lu-Fi/openimp/issues/1970) | [T21] V4L2 bridge: DQBUF blocks under video->lock and ignores O_NONBLOCK (QBUF / STREAMOFF / close of another thread hang until a frame arrives) | medium | fix pending merge |
-| [#1969](https://github.com/Lu-Fi/openimp/issues/1969) | [T21] core IRQ line has no enabled flag: a doubled stream-off leaves disable depth 2 and the next stream gets no ISP interrupt (vendor-equal); disable_irq() called under a spinlock | medium | fix pending merge |
-| [#1968](https://github.com/Lu-Fi/openimp/issues/1968) | [T21] frame channel lacks three vendor ioctls: G_FMT 0x404c56c4, 0x800456c5, live crop/scaler 0xc04c56d6 (pad handlers exist but are unreachable) | medium | fix pending merge |
-| [#1967](https://github.com/Lu-Fi/openimp/issues/1967) | [T21] core ISR applies mirror/flip, day-night switch, CSC word and first_into on every interrupt (vendor: only on a ch0 frame-done with FIFO data) | medium | fix pending merge |
+| [#1971](https://github.com/Lu-Fi/openimp/issues/1971) | [T21] tuning ioctl answers the AE zone getter (CID 0x8000030) with 0 without calling it: IMP_ISP_Tuning_GetAeZone returns an untouched buffer | medium | open |
+| [#1970](https://github.com/Lu-Fi/openimp/issues/1970) | [T21] V4L2 bridge: DQBUF blocks under video->lock and ignores O_NONBLOCK (QBUF / STREAMOFF / close of another thread hang until a frame arrives) | medium | open |
+| [#1969](https://github.com/Lu-Fi/openimp/issues/1969) | [T21] core IRQ line has no enabled flag: a doubled stream-off leaves disable depth 2 and the next stream gets no ISP interrupt (vendor-equal); disable_irq() called under a spinlock | medium | open |
+| [#1968](https://github.com/Lu-Fi/openimp/issues/1968) | [T21] frame channel lacks three vendor ioctls: G_FMT 0x404c56c4, 0x800456c5, live crop/scaler 0xc04c56d6 (pad handlers exist but are unreachable) | medium | open |
+| [#1967](https://github.com/Lu-Fi/openimp/issues/1967) | [T21] core ISR applies mirror/flip, day-night switch, CSC word and first_into on every interrupt (vendor: only on a ch0 frame-done with FIFO data) | medium | open |
 | [#1966](https://github.com/Lu-Fi/openimp/issues/1966) | check_changed: t21 scope skips cross-SoC guards the gate runs (t23_param_own_check, T21 r2 gate red) | - | open |
 | [#1921](https://github.com/Lu-Fi/openimp/issues/1921) | [tests] re-validation lists a function named __attribute__ (T21): four L_* functions of tx_isp_t21_adr_oem.inc share one row and have no verdict | low | open |
-| [#1881](https://github.com/Lu-Fi/openimp/issues/1881) | [T21] subdev_sensor_ops_ioctl: S/G_REGISTER "no active sensor" print has the wrong line number; first vendor oracle lists the own deviations | low | fix pending merge |
-| [#1866](https://github.com/Lu-Fi/openimp/issues/1866) | [T21] CHANGELOG on next lists four de-lift entries whose code never landed (adr_fpga, Awb_Ct_Detect, defog, AE leaf) | low | fix pending merge |
-| [#1778](https://github.com/Lu-Fi/openimp/issues/1778) | T21: isp_vic_frd_show error-log loop bound unsigned (stock: signed i < err_all) | low | fix pending merge |
-| [#1773](https://github.com/Lu-Fi/openimp/issues/1773) | T21: __fill_v4l2_buffer returned 0 for buffer states other than QUEUED/ACTIVE/DONE/ERROR (stock returns the state) | low | fix pending merge |
-| [#1769](https://github.com/Lu-Fi/openimp/issues/1769) | [T21] three tparams directory pointers point at unrelated variables (adr_light_end, adr_gam_y, coc_kneepoint_pow) instead of the tables inside tparams | low | fix pending merge |
-| [#1697](https://github.com/Lu-Fi/openimp/issues/1697) | [T21] tisp_param_operate_process: get-array reply length wraps differently from the vendor ((uint16_t)len + 24 instead of (uint16_t)(len + 24)) | low | fix pending merge |
-| [#1692](https://github.com/Lu-Fi/openimp/issues/1692) | [T21] set AF attribute (control 0x8000042) is a no-op: lifted s_ctrl passes NULL to tisp_s_af_attr | low | fix pending merge |
-| [#1677](https://github.com/Lu-Fi/openimp/issues/1677) | [T21] OEM layer: 16 lifted isp_printf error-path calls dropped entirely (vendor warnings lost, cross #1373) | low | fix pending merge |
+| [#1881](https://github.com/Lu-Fi/openimp/issues/1881) | [T21] subdev_sensor_ops_ioctl: S/G_REGISTER "no active sensor" print has the wrong line number; first vendor oracle lists the own deviations | low | open |
+| [#1866](https://github.com/Lu-Fi/openimp/issues/1866) | [T21] CHANGELOG on next lists four de-lift entries whose code never landed (adr_fpga, Awb_Ct_Detect, defog, AE leaf) | low | open |
+| [#1778](https://github.com/Lu-Fi/openimp/issues/1778) | T21: isp_vic_frd_show error-log loop bound unsigned (stock: signed i < err_all) | low | open |
+| [#1773](https://github.com/Lu-Fi/openimp/issues/1773) | T21: __fill_v4l2_buffer returned 0 for buffer states other than QUEUED/ACTIVE/DONE/ERROR (stock returns the state) | low | open |
+| [#1769](https://github.com/Lu-Fi/openimp/issues/1769) | [T21] three tparams directory pointers point at unrelated variables (adr_light_end, adr_gam_y, coc_kneepoint_pow) instead of the tables inside tparams | low | open |
+| [#1697](https://github.com/Lu-Fi/openimp/issues/1697) | [T21] tisp_param_operate_process: get-array reply length wraps differently from the vendor ((uint16_t)len + 24 instead of (uint16_t)(len + 24)) | low | open |
+| [#1692](https://github.com/Lu-Fi/openimp/issues/1692) | [T21] set AF attribute (control 0x8000042) is a no-op: lifted s_ctrl passes NULL to tisp_s_af_attr | low | open |
+| [#1677](https://github.com/Lu-Fi/openimp/issues/1677) | [T21] OEM layer: 16 lifted isp_printf error-path calls dropped entirely (vendor warnings lost, cross #1373) | low | open |
 | [#1491](https://github.com/Lu-Fi/openimp/issues/1491) | [T21/T23] ADR deep oracles: trap zeroes v1, every prep stops (oracle compared nothing) | low | open |
 | [#1251](https://github.com/Lu-Fi/openimp/issues/1251) | [T21] PC420 WLAN: first join to the preferred AP rejected after reboot -f, falls back to second network | low | open |
 | [#1249](https://github.com/Lu-Fi/openimp/issues/1249) | [T21] PC420 WLAN (8188fu): after a disconnect the station re-associates without authenticating, AP rejects it forever | medium | open |
@@ -104,7 +105,7 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#1250](https://github.com/Lu-Fi/openimp/issues/1250) | [T21] PC420: rare boot with WLAN joined (4-way handshake done) but no DHCP lease for 200 s | 2026-12-07 |
 | [#1147](https://github.com/Lu-Fi/openimp/issues/1147) | [T21] ch0 loses 2-3 frames after some IDR pictures (3x+ gaps) under soak load | 2026-12-06 |
 
-Plus 14 open cross-SoC / long-term issues that are not listed per page.
+Plus 18 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T21](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT21).
 
 Generated 2026-12-25 from GitHub labels.

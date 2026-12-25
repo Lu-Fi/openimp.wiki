@@ -26,7 +26,14 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
-| [#2216](https://github.com/Lu-Fi/openimp/issues/2216) | [T40] AVPU IRQ waiter owned by the first channel: destroying it leaves the other channel without IRQs (<10 fps); IRQ owner read without lock (E1a-01, E1a-13) | high | open |
+| [#2273](https://github.com/Lu-Fi/openimp/issues/2273) | [T40/T41] IMP_AI_PollingFrame ignores the timeout and returns 0 at once without a queued frame (A-18) | medium | open |
+| [#2272](https://github.com/Lu-Fi/openimp/issues/2272) | [T40/T41] IMP_AO_EnableAgc/DisableAgc/EnableHpf/DisableHpf/SetHpfCoFrequency switch the AI (microphone) effects; playback never processed (A-16) | high | open |
+| [#2248](https://github.com/Lu-Fi/openimp/issues/2248) | [T31/T40/T41] AVPU CAVLC: non-aligned slice-header tail is not spliced into Enc2 (Baseline/CAVLC streams undecodable) | medium | open |
+| [#2238](https://github.com/Lu-Fi/openimp/issues/2238) | [T40] tisp_awb_main_interrupt_static pushes a 40-byte event record (tisp_event_push reads 48; vendor 0x31ad0) | low | open |
+| [#2234](https://github.com/Lu-Fi/openimp/issues/2234) | [T40/T31/T41] AVPU IRQ waiter: failed join leaves a T40 channel without completions, a waiter that exits on a WAIT_IRQ error is never restarted (T4-04, E1a-17) | low | open |
+| [#2224](https://github.com/Lu-Fi/openimp/issues/2224) | [T40/T41] AEC small items: ring failure without AMIC_DISABLE_AEC, SetChnParam aecChn/depth checks, unlocked ref_on/aec_on | low | open |
+| [#2223](https://github.com/Lu-Fi/openimp/issues/2223) | [T40/T41/T32/T33] AEC use-after-free: GetFrame runs aec_process while DisableAec frees the handle | medium | open |
+| [#2216](https://github.com/Lu-Fi/openimp/issues/2216) | [T40] AVPU IRQ waiter owned by the first channel: destroying it leaves the other channel without IRQs (<10 fps); IRQ owner read without lock (E1a-01, E1a-13) | high | fix pending merge |
 | [#2212](https://github.com/Lu-Fi/openimp/issues/2212) | [T31/T40/T41] H.264 Baseline/Main requests: T31 Baseline command carries High/CABAC words (undecodable), T40/T41 code every channel as High, T31 Main promoted to High | high | open |
 | [#2207](https://github.com/Lu-Fi/openimp/issues/2207) | T40 fix1224 oracle: Tzn_Msca_Shd_mask 2 of 6 mutants hung (>25 % rule) once stacked with the ho1224 mutant time limit | medium | open |
 | [#2197](https://github.com/Lu-Fi/openimp/issues/2197) | [T40] tisp_awb_gain_reg prints a bring-up TRACE line every 64th AWB update (ours only), function not provable (UNGEN vprintk) | low | open |
@@ -68,12 +75,9 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#1916](https://github.com/Lu-Fi/openimp/issues/1916) | [T40] Tzn_Msca_Shd_Sta always returns 0: the stock busy test (status & 0x100) is gone, Tzn_Msca_Shd_mask writes while the shadow DMA is busy | medium | open |
 | [#1915](https://github.com/Lu-Fi/openimp/issues/1915) | [T40] csi_video_s_stream tests the wrong word for the channel bus type (stock reads it through the attribute pointer at sd+0x148+ch*0x60) | high | open |
 | [#1914](https://github.com/Lu-Fi/openimp/issues/1914) | [T40] __vb2_queue_free never frees the buffer structs (stock: private_kfree per slot) and subtracts 4 x release_count from num_buffers | high | open |
-| [#1901](https://github.com/Lu-Fi/openimp/issues/1901) | [T40] comments name wrong stock addresses (vic_start, core ISR); isr_spin_budget=0 undocumented | low | fix pending merge |
-| [#1899](https://github.com/Lu-Fi/openimp/issues/1899) | [T40] core ISR loads the st+628 channel table on every IRQ (stock only inside the status legs) | low | fix pending merge |
 | [#1897](https://github.com/Lu-Fi/openimp/issues/1897) | [T40] tests: VIC start/ISR oracles SKIP outside an oracle_env tree root (not fail-closed); core ISR has no vendor oracle | medium | open |
 | [#1868](https://github.com/Lu-Fi/openimp/issues/1868) | [T40] QEMU: second runtime reload gives no picture (snap 503) although ISP IRQs flow; sensor_init returns a pointer, send_event -515 | medium | open |
 | [#1867](https://github.com/Lu-Fi/openimp/issues/1867) | [T40] tx_isp_fs_probe: channel index gets the whole pad word (index/type/link/state), vendor the index byte | medium | open |
-| [#1800](https://github.com/Lu-Fi/openimp/issues/1800) | [T40] QEMU: kernel oops in IRQ context while insmod of tx_isp_t40 after rmmod (BadVA 0x40028, intermittent) | critical | open |
 | [#1760](https://github.com/Lu-Fi/openimp/issues/1760) | [T40] lifted subdev_sensor_ops_set_input: select with an active sensor skips the stock early return / release, NULL arguments return 0 | medium | open |
 | [#1758](https://github.com/Lu-Fi/openimp/issues/1758) | [T40/T41] x4 pointer slips at lifted sites: vb2 queue cancel on chan+176, reg_map_set, dn event regs (class #1752/#1753) | medium | open |
 | [#1750](https://github.com/Lu-Fi/openimp/issues/1750) | T40: tisp_ae_sensor_inform calls isp_printf with one argument (format 'Long max isp dg %d' and value lost; stray format pointer when print_level = 0) | low | open |
@@ -93,6 +97,10 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Closed |
 |---|---|---|
+| [#1800](https://github.com/Lu-Fi/openimp/issues/1800) | [T40] QEMU: kernel oops in IRQ context while insmod of tx_isp_t40 after rmmod (BadVA 0x40028, intermittent) | 2026-12-25 |
+| [#2232](https://github.com/Lu-Fi/openimp/issues/2232) | [T23/T32/T40/T41] OSD: one failed /dev/ipu open or 10 IPU errors switch covers and pictures off until restart; /dev/ipu never closed (O-10) | 2026-12-25 |
+| [#1901](https://github.com/Lu-Fi/openimp/issues/1901) | [T40] comments name wrong stock addresses (vic_start, core ISR); isr_spin_budget=0 undocumented | 2026-12-25 |
+| [#1899](https://github.com/Lu-Fi/openimp/issues/1899) | [T40] core ISR loads the st+628 channel table on every IRQ (stock only inside the status legs) | 2026-12-25 |
 | [#2213](https://github.com/Lu-Fi/openimp/issues/2213) | [T40] H.265 GetStream reports every IDR as P / TRAIL_R: is_idr uses the H.264 NAL rule (E1b-01) | 2026-12-25 |
 | [#1944](https://github.com/Lu-Fi/openimp/issues/1944) | [T40] IMPAudioIChnParam is 8 bytes, vendor T40 1.3.1 header has aecChn (12 bytes) | 2026-12-24 |
 | [#1930](https://github.com/Lu-Fi/openimp/issues/1930) | [T40] AEC on has no effect in the light box: ERLE 0 dB vs vendor 80 / 42 dB (modulated noise / speech-like), 1223b both CTs | 2026-12-24 |
@@ -109,12 +117,8 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#1656](https://github.com/Lu-Fi/openimp/issues/1656) | [T40] lifted tisp_csc_set_attr: wrong CSC 0xd010/0xd030 values, attribute copied over isp_memopt (t40_csc_unsafe path) | 2026-12-23 |
 | [#1672](https://github.com/Lu-Fi/openimp/issues/1672) | [T40] host test framesource_wait_test 'stalled WaitFrame(20)' timing assert flaky under host load | 2026-12-22 |
 | [#1431](https://github.com/Lu-Fi/openimp/issues/1431) | [T40] IMP_ISP_Bypass_Bind has no effect: set_fmt never sends PIPO (0x3000009), so bypass channels get no VIC MDMA frames | 2026-12-22 |
-| [#1667](https://github.com/Lu-Fi/openimp/issues/1667) | [T40] frame timeStamp is the userspace dequeue time, vendor uses the DQBUF capture stamp (cross-SoC #1655) | 2026-12-22 |
-| [#1619](https://github.com/Lu-Fi/openimp/issues/1619) | [T40] lifted tisp_af_set_attr writes through a stray AF context pointer (SetStatisConfig with AF on) | 2026-12-21 |
-| [#1407](https://github.com/Lu-Fi/openimp/issues/1407) | [T40/T41] lifted div/mflo and seh left as asm comments: quotient never computed (157 T40 sites, live tx_isp_vic_start / Tiziano_adr_fpga) | 2026-12-20 |
-| [#1596](https://github.com/Lu-Fi/openimp/issues/1596) | [T40] tisp_wdr_main_process: auto oracle sees a $v1 return difference (vendor 10660, ours 0) once it no longer times out | 2026-12-20 |
 
-Plus 30 open cross-SoC / long-term issues that are not listed per page.
+Plus 31 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T40](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT40).
 
 Generated 2026-12-25 from GitHub labels.

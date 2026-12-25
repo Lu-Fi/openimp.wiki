@@ -1056,8 +1056,8 @@ Used by: prudynt, raptor, timps.
 ### IMP_Encoder_Get/SetGDRCfg
 
 ```c
-int IMP_Encoder_GetGDRCfg(int encChn, IMPEncoderGDRCfg *cfg);
-int IMP_Encoder_SetGDRCfg(int encChn, const IMPEncoderGDRCfg *cfg);
+int IMP_Encoder_GetGDRCfg(int encChn, IMPEncoderGDRCfg *pstGDRCfg);
+int IMP_Encoder_SetGDRCfg(int encChn, const IMPEncoderGDRCfg *pstGDRCfg);
 ```
 
 Sets or reads gradual decoder refresh, which refreshes the picture in slices over several frames instead of one large key frame.
@@ -1137,8 +1137,8 @@ Tested (tool, date, camera, what was checked):
 ### IMP_Encoder_Get/SetChnHSkip
 
 ```c
-int IMP_Encoder_GetChnHSkip(int encChn, IMPEncoderAttrHSkip *attr);
-int IMP_Encoder_SetChnHSkip(int encChn, const IMPEncoderAttrHSkip *attr);
+int IMP_Encoder_GetChnHSkip(int encChn, IMPEncoderAttrHSkip *phSkipAttr);
+int IMP_Encoder_SetChnHSkip(int encChn, const IMPEncoderAttrHSkip *phSkipAttr);
 ```
 
 Reads or sets the hierarchical skip attribute (skip type, same-scene count and related words) of a channel.
@@ -1190,8 +1190,8 @@ Tested (tool, date, camera, what was checked):
 ### IMP_Encoder_Get/SetChnFrmUsedMode
 
 ```c
-int IMP_Encoder_GetChnFrmUsedMode(int encChn, IMPEncoderAttrFrmUsed *attr);
-int IMP_Encoder_SetChnFrmUsedMode(int encChn, const IMPEncoderAttrFrmUsed *attr);
+int IMP_Encoder_GetChnFrmUsedMode(int encChn, IMPEncoderAttrFrmUsed *pfrmUsedAttr);
+int IMP_Encoder_SetChnFrmUsedMode(int encChn, const IMPEncoderAttrFrmUsed *pfrmUsedAttr);
 ```
 
 Stores or reads the frame use mode (enable, mode, times). The vendor encoder uses it to reuse or skip input frames when the source is slower than the encoder.
@@ -1359,8 +1359,8 @@ Used by: raptor.
 ### IMP_Encoder_Get/SetChnROI
 
 ```c
-int IMP_Encoder_GetChnROI(int encChn, IMPEncoderROICfg *config);
-int IMP_Encoder_SetChnROI(int encChn, const IMPEncoderROICfg *config);
+int IMP_Encoder_GetChnROI(int encChn, IMPEncoderROIAttr *pstVencRoiAttr);
+int IMP_Encoder_SetChnROI(int encChn, const IMPEncoderROIAttr *pstVencRoiAttr);
 ```
 
 Defines up to eight regions of interest (index 0 to 7) in which the picture is coded with a different quantiser.
@@ -1421,7 +1421,7 @@ See [Beyond the Vendor](Beyond-the-Vendor): [New in RC1 (since the 2026-10-06 st
 ### IMP_Encoder_SetChnMapRoi
 
 ```c
-int IMP_Encoder_SetChnMapRoi(int encChn, IMPEncoderMapRoiAttr *pstMapRoi);
+int IMP_Encoder_SetChnMapRoi(int encChn, IMPEncoderMapRoiCfg *pstVencMapRoiCfg, IMPEncoderMappingList *list);
 ```
 
 Sets a region of interest from a map with one entry per macroblock; H.264 channels only.
@@ -1579,8 +1579,8 @@ Tested (tool, date, camera, what was checked):
 ### IMP_Encoder_Get/SetChnCrop
 
 ```c
-int IMP_Encoder_GetChnCrop(int encChn, IMPEncoderCropCfg *cfg);
-int IMP_Encoder_SetChnCrop(int encChn, const IMPEncoderCropCfg *cfg);
+int IMP_Encoder_GetChnCrop(int encChn, IMPEncoderCropCfg *pstCropCfg);
+int IMP_Encoder_SetChnCrop(int encChn, const IMPEncoderCropCfg *pstCropCfg);
 ```
 
 Sets or reads the crop window (x, y, w, h and an enable flag) at the encoder input of an H.264 channel.
@@ -1647,7 +1647,7 @@ Remaps a QP map through a table of up to 16 entries (used by `SetChnMapRoi`).
 ### IMP_Encoder_SetChnQpgAIEnable
 
 ```c
-/* IMP_Encoder_SetChnQpgAIEnable: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+int IMP_Encoder_SetChnQpgAIEnable(int encChn, int enable);
 ```
 
 Enables the AI-driven QP grouping of a channel; must be called before the channel is created.
@@ -1665,7 +1665,7 @@ T32 / T33: stored; the HERA encoder does not use it yet (cell cache).
 ### IMP_Encoder_SetMotionQualityEnable
 
 ```c
-/* IMP_Encoder_SetMotionQualityEnable: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+int IMP_Encoder_SetMotionQualityEnable(int encChn, int enable);
 ```
 
 Enables the motion-quality mode of a channel; must be called before the channel is created.
@@ -1857,7 +1857,7 @@ Tested (tool, date, camera, what was checked):
 ### IMP_Encoder_GetH264Vui
 
 ```c
-/* IMP_Encoder_GetH264Vui: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+int IMP_Encoder_GetH264Vui(int encChn, IMPEncoderH264Vui *pstH264Vui);
 ```
 
 Reads the VUI fields of an H.264 channel's sequence parameter set (aspect ratio, timing, video signal type, bitstream restriction).
@@ -1875,7 +1875,7 @@ After SetH264Vui the getter shows the new values only from the next IDR picture 
 ### IMP_Encoder_SetAutoVui
 
 ```c
-/* IMP_Encoder_SetAutoVui: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+int IMP_Encoder_SetAutoVui(int encChn, int bEnable);
 ```
 
 Switches the automatic VUI video signal on or off: while on, the encode loop follows the ISP colour gamut of the frames and updates the VUI of the channel when it changes.
@@ -1895,7 +1895,7 @@ See also: [`IMP_Encoder_SetH264Vui`](#imp_encoder_seth264vui), [`IMP_Encoder_Set
 ### IMP_Encoder_SetH264Vui
 
 ```c
-/* IMP_Encoder_SetH264Vui: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+int IMP_Encoder_SetH264Vui(int encChn, const IMPEncoderH264Vui *pstH264Vui);
 ```
 
 Sets the VUI of an H.264 channel; it goes into the SPS of the next IDR picture.
@@ -1913,7 +1913,7 @@ As vendor libimp 2.0.2.1 (QEMU stream comparison, #480): the aspect ratio comes 
 ### IMP_Encoder_GetH265Vui
 
 ```c
-/* IMP_Encoder_GetH265Vui: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+int IMP_Encoder_GetH265Vui(int encChn, IMPEncoderH265Vui *pstH265Vui);
 ```
 
 Reads the VUI fields of an H.265 channel's sequence parameter set.
@@ -1929,7 +1929,7 @@ Reads the VUI fields of an H.265 channel's sequence parameter set.
 ### IMP_Encoder_SetH265Vui
 
 ```c
-/* IMP_Encoder_SetH265Vui: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+int IMP_Encoder_SetH265Vui(int encChn, const IMPEncoderH265Vui *pstH265Vui);
 ```
 
 Sets the VUI of an H.265 channel; it goes into the SPS of the next IDR picture (aspect ratio flag and idc as given, video signal type, bitstream restriction; no colour description), as vendor libimp 2.0.2.1.
@@ -1945,7 +1945,7 @@ Sets the VUI of an H.265 channel; it goes into the SPS of the next IDR picture (
 ### IMP_Encoder_GetSrdCfg
 
 ```c
-/* IMP_Encoder_GetSrdCfg: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+int IMP_Encoder_GetSrdCfg(int encChn, IMPEncoderSrdCfg *pstSrdCfg);
 ```
 
 Reads the static-scene bitrate reduction (SRD) setting of an H.265 channel.
@@ -1963,7 +1963,7 @@ OpenIMP stores the setting (the getter shows it from the next IDR on, as the ven
 ### IMP_Encoder_SetSrdCfg
 
 ```c
-/* IMP_Encoder_SetSrdCfg: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+int IMP_Encoder_SetSrdCfg(int encChn, const IMPEncoderSrdCfg *pstSrdCfg);
 ```
 
 Sets the static-scene bitrate reduction (SRD) of an H.265 channel (enable, level 0 to 3).
@@ -1979,7 +1979,7 @@ Sets the static-scene bitrate reduction (SRD) of an H.265 channel (enable, level
 ### IMP_Encoder_GetMotionQuality
 
 ```c
-/* IMP_Encoder_GetMotionQuality: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+int IMP_Encoder_GetMotionQuality(int encChn, IMPEncoderMotionQuality *pstMotionQuality);
 ```
 
 Reads the motion-quality optimisation setting (enable, level 0 to 3).
@@ -1995,7 +1995,7 @@ Reads the motion-quality optimisation setting (enable, level 0 to 3).
 ### IMP_Encoder_SetMotionQuality
 
 ```c
-/* IMP_Encoder_SetMotionQuality: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+int IMP_Encoder_SetMotionQuality(int encChn, const IMPEncoderMotionQuality *pstMotionQuality);
 ```
 
 Sets the motion-quality optimisation; stored only (not applied to the encoder yet).
@@ -2011,7 +2011,7 @@ Sets the motion-quality optimisation; stored only (not applied to the encoder ye
 ### IMP_Encoder_SetChnQpgAI
 
 ```c
-/* IMP_Encoder_SetChnQpgAI: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+int IMP_Encoder_SetChnQpgAI(int encChn, IMPEncoderQpgAICfg *pstVencQpgAICfg);
 ```
 
 Hands an AI foreground/background map to the channel's QP generation; stored only (not applied to the encoder yet).
@@ -2027,7 +2027,7 @@ Hands an AI foreground/background map to the channel's QP generation; stored onl
 ### IMP_Encoder_GetPskipCfg
 
 ```c
-/* IMP_Encoder_GetPskipCfg: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+int IMP_Encoder_GetPskipCfg(int encChn, IMPEncoderPskipCfg *pstPskipCfg);
 ```
 
 Reads the adaptive P-skip setting (enable, maximum skip frames, bitrate threshold in percent).
@@ -2043,7 +2043,7 @@ Reads the adaptive P-skip setting (enable, maximum skip frames, bitrate threshol
 ### IMP_Encoder_SetPskipCfg
 
 ```c
-/* IMP_Encoder_SetPskipCfg: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+int IMP_Encoder_SetPskipCfg(int encChn, const IMPEncoderPskipCfg *pstPskipCfg);
 ```
 
 Sets the adaptive P-skip mode. T32 / T33: applied to the H.264 encoder like the vendor (threshold from the bit rate, enable, request, maximum frames); H.265 skipped pictures are not coded yet.
@@ -2059,7 +2059,7 @@ Sets the adaptive P-skip mode. T32 / T33: applied to the H.264 encoder like the 
 ### IMP_Encoder_RequestPskip
 
 ```c
-/* IMP_Encoder_RequestPskip: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+int IMP_Encoder_RequestPskip(int encChn);
 ```
 
 Asks for a P-skip picture; on T32 / T33 the request is taken and cleared by the next H.264 picture (H.265 not yet).
@@ -2595,7 +2595,7 @@ Tested (tool, date, camera, what was checked):
 ### IMP_Encoder_MultiProcessInit
 
 ```c
-/* IMP_Encoder_MultiProcessInit: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+int IMP_Encoder_MultiProcessInit(void);
 ```
 
 Starts the multi-process encoder server in this process (T32, T33): reserved-memory allocation for client processes (`VbmAlloc_Ex`), release of the buffers of ended clients, and the YUV / JPEG request queues.
@@ -2615,7 +2615,7 @@ See also: [`IMP_Encoder_MultiProcessExit`](#imp_encoder_multiprocessexit)
 ### IMP_Encoder_MultiProcessExit
 
 ```c
-/* IMP_Encoder_MultiProcessExit: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+void IMP_Encoder_MultiProcessExit(void);
 ```
 
 Stops the server threads of `MultiProcessInit`.
@@ -2816,7 +2816,7 @@ Tested (tool, date, camera, what was checked):
 ### IMP_Encoder_SetRdBufShare
 
 ```c
-int IMP_Encoder_SetRdBufShare(int encChn, int enable);
+int IMP_Encoder_SetRdBufShare(int encChn, int bEnable);
 ```
 
 Stores the flag for sharing the reference/reconstruction buffer ring of a channel (set before creating the channel).
@@ -2923,7 +2923,7 @@ Tested (tool, date, camera, what was checked):
 ### IMP_Encoder_SetJpegMultiSectionMode
 
 ```c
-/* IMP_Encoder_SetJpegMultiSectionMode: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+int IMP_Encoder_SetJpegMultiSectionMode(int mode, int size, int cnt);
 ```
 
 Lets the JPEG encoder write its bitstream in sections (mode < 4, section size); only before `IMP_System_Init`.
@@ -2943,7 +2943,7 @@ T32 / T33: applied like the vendor: mode on = the JPEG engine stops at section b
 ### IMP_Encoder_KernEnc_Stop
 
 ```c
-/* IMP_Encoder_KernEnc_Stop: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+int IMP_Encoder_KernEnc_Stop(void);
 ```
 
 Kernel encoder (T32, T33): stops it through `/dev/kern_enc`. No kernel module of the T32/T33 cameras creates that node.
@@ -2959,7 +2959,7 @@ Kernel encoder (T32, T33): stops it through `/dev/kern_enc`. No kernel module of
 ### IMP_Encoder_KernEnc_GetStatus
 
 ```c
-/* IMP_Encoder_KernEnc_GetStatus: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+int IMP_Encoder_KernEnc_GetStatus(int encChn, int *enable);
 ```
 
 Kernel encoder: whether the channel is enabled (`*enable`).
@@ -2975,7 +2975,7 @@ Kernel encoder: whether the channel is enabled (`*enable`).
 ### IMP_Encoder_KernEnc_Release
 
 ```c
-/* IMP_Encoder_KernEnc_Release: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+int IMP_Encoder_KernEnc_Release(int encChn);
 ```
 
 Kernel encoder: releases the streams of a channel.
@@ -2991,7 +2991,7 @@ Kernel encoder: releases the streams of a channel.
 ### IMP_Encoder_KernEnc_GetStream
 
 ```c
-/* IMP_Encoder_KernEnc_GetStream: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+int IMP_Encoder_KernEnc_GetStream(int encChn, IMPEncoderKernEncOut *encOut);
 ```
 
 Kernel encoder: the next stream of a channel.

@@ -26,6 +26,16 @@ OpenIMP + open-tx-isp, and the vendor stack on the same board as reference.
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
+| [#2254](https://github.com/Lu-Fi/openimp/issues/2254) | T10/T20/T30 H.264: vendor SPS has max_num_ref_frames 0 for a GOP of 1 | low | open |
+| [#2253](https://github.com/Lu-Fi/openimp/issues/2253) | T10/T20/T30 H.264: SPS gaps_in_frame_num_value_allowed_flag must be 1 in every SPS (vendor) | low | open |
+| [#2252](https://github.com/Lu-Fi/openimp/issues/2252) | T10/T20/T30 H.264: SPS max_num_ref_frames drops to 1 on every SPS rebuild (vendor: from maxHSkipType) | medium | open |
+| [#2245](https://github.com/Lu-Fi/openimp/issues/2245) | [T30/T31] DMIC disable paths can wait forever on a stalled oss2 DMIC read (A-08) | low | open |
+| [#2242](https://github.com/Lu-Fi/openimp/issues/2242) | [T31/T20/T21/T30] GetSensorAttr never fails (vendor -1 without tuning, passes the ioctl error); GetBcshHue/GetAE_IT_MAX overwrite the value on error (I-32, I-31) | medium | open |
+| [#2241](https://github.com/Lu-Fi/openimp/issues/2241) | [T10/T20/T30] ISP tuning caches (DRC, Temper, WDR) survive Disable/EnableTuning: a Set with the old value is dropped (I-19) | medium | open |
+| [#2240](https://github.com/Lu-Fi/openimp/issues/2240) | [T30] tx_isp_csi_activate_subdev dereferences an ERR_PTR clock array (vendor 0x2eb4 skips it) | low | open |
+| [#2228](https://github.com/Lu-Fi/openimp/issues/2228) | [T30] ldc_core_ops_init alloc-failure exit leaks the LDC bin file (no filp_close, vendor-equal) | low | open |
+| [#2227](https://github.com/Lu-Fi/openimp/issues/2227) | [T30] frame channel owner lost after fs_slake_module: a second open after slake + activate frees the queue of the open fd | medium | fix pending merge |
+| [#2226](https://github.com/Lu-Fi/openimp/issues/2226) | [T30] DIS validate_motion_vectors writes up to 961 24-byte records into the 256-record motion buffer (grid from reg 0x908, vendor-equal, no bound) | medium | fix pending merge |
 | [#2085](https://github.com/Lu-Fi/openimp/issues/2085) | [common] shared header lows: equidistant modulation u16 keeps an unmasked step (len 2 differs from T20/T30 vendor), pad type names swapped, dead shims, QBUF guard fail-open | low | open |
 | [#2080](https://github.com/Lu-Fi/openimp/issues/2080) | [T30] proposal: SmartSens sensor drivers resend the whole denoise register group (8-12 i2c writes) at every analogue gain update; common checked fps / GPIO helpers for the sensor template | low | open |
 | [#2079](https://github.com/Lu-Fi/openimp/issues/2079) | [T30] proposal: one shared Apical firmware unit for T10 / T20 / T30 (about 15k duplicated lines; five T30-only lift errors found where the T20 twin is right) and a table for the 52 system_* wrappers | low | open |
@@ -54,7 +64,7 @@ OpenIMP + open-tx-isp, and the vendor stack on the same board as reference.
 | [#2051](https://github.com/Lu-Fi/openimp/issues/2051) | [T30] sc1235 sensor: max_again 256410 is not a gain-table entry (0xf0 = 256041, 0xf1 = 256435): at the AE gain cap the sensor gets analogue gain code 0 | high | open |
 | [#1981](https://github.com/Lu-Fi/openimp/issues/1981) | [T21] kernel 3.10.14 low findings: IPU GET_PBUFF memset(NULL) after a failed kmalloc, soc_vpu TLB ioctl slips, helix /proc param over-read, wdt_control/wdt_time proc writers use the seq_file as wdt state | low | open |
 | [#1980](https://github.com/Lu-Fi/openimp/issues/1980) | [T21] helix __vpu_reset and the ISP reset do unlocked read-modify-write on CPM_SRBC and write back a stale snapshot: an ISP stop request can be erased (vendor-equal) | low | open |
-| [#1979](https://github.com/Lu-Fi/openimp/issues/1979) | [T21] SetSensorFPS with a zero low word (e.g. den 0x10000) divides by zero in the T21 sensor drivers (kernel oops); 32-bit overflow for fractional rates; no check on the ISP forward path | medium | fix pending merge |
+| [#1979](https://github.com/Lu-Fi/openimp/issues/1979) | [T21] SetSensorFPS with a zero low word (e.g. den 0x10000) divides by zero in the T21 sensor drivers (kernel oops); 32-bit overflow for fractional rates; no check on the ISP forward path | medium | open |
 | [#1978](https://github.com/Lu-Fi/openimp/issues/1978) | [T21] seven shipped T21 sensor drivers request reset/pwdn GPIOs on every registration and free them unconditionally in remove (fixed only for jxf23 by SDK patch 0005) | medium | open |
 | [#1977](https://github.com/Lu-Fi/openimp/issues/1977) | [T21] kernel 3.10.14: Ingenic clk refcount is unlocked; since patch 0011 the IPU (preemptible) and helix share the AHB1 gate: gate can end closed with count 1 (encoder/IPU stall) | medium | open |
 | [#1961](https://github.com/Lu-Fi/openimp/issues/1961) | [T10/T20] kernel 3.10.14: remaining soc_vpu / jz_nvpu / jz_ipu error-path defects (FLUSH_CACHE unchecked, CLOSE power-down race, lost free-list token, interruptible IPU waits); no lastpanic hook on T10 | low | open |
@@ -86,7 +96,7 @@ OpenIMP + open-tx-isp, and the vendor stack on the same board as reference.
 | [#1265](https://github.com/Lu-Fi/openimp/issues/1265) | [T30] #1215 CreateChn encoder buffer zeroing costs ~130 ms on the first JPEG after a cold start | 2026-12-07 |
 | [#1215](https://github.com/Lu-Fi/openimp/issues/1215) | [T30] late chn0 start fails: rmem fragmented, t30-helix-ref (HSkip 3rd ref, 3060 KB) not allocatable, encoder restart loop | 2026-12-05 |
 
-Plus 15 open cross-SoC / long-term issues that are not listed per page.
+Plus 19 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T30](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT30).
 
 Generated 2026-12-25 from GitHub labels.

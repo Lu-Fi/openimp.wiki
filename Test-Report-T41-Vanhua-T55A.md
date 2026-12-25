@@ -26,6 +26,13 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
+| [#2273](https://github.com/Lu-Fi/openimp/issues/2273) | [T40/T41] IMP_AI_PollingFrame ignores the timeout and returns 0 at once without a queued frame (A-18) | medium | open |
+| [#2272](https://github.com/Lu-Fi/openimp/issues/2272) | [T40/T41] IMP_AO_EnableAgc/DisableAgc/EnableHpf/DisableHpf/SetHpfCoFrequency switch the AI (microphone) effects; playback never processed (A-16) | high | open |
+| [#2248](https://github.com/Lu-Fi/openimp/issues/2248) | [T31/T40/T41] AVPU CAVLC: non-aligned slice-header tail is not spliced into Enc2 (Baseline/CAVLC streams undecodable) | medium | open |
+| [#2243](https://github.com/Lu-Fi/openimp/issues/2243) | [T41/T32/T33] IMP_DMIC_Disable never sends DMIC_AI_DISABLE_STREAM: route keeps running, refcount grows (A-06) | medium | open |
+| [#2234](https://github.com/Lu-Fi/openimp/issues/2234) | [T40/T31/T41] AVPU IRQ waiter: failed join leaves a T40 channel without completions, a waiter that exits on a WAIT_IRQ error is never restarted (T4-04, E1a-17) | low | open |
+| [#2224](https://github.com/Lu-Fi/openimp/issues/2224) | [T40/T41] AEC small items: ring failure without AMIC_DISABLE_AEC, SetChnParam aecChn/depth checks, unlocked ref_on/aec_on | low | open |
+| [#2223](https://github.com/Lu-Fi/openimp/issues/2223) | [T40/T41/T32/T33] AEC use-after-free: GetFrame runs aec_process while DisableAec frees the handle | medium | open |
 | [#2212](https://github.com/Lu-Fi/openimp/issues/2212) | [T31/T40/T41] H.264 Baseline/Main requests: T31 Baseline command carries High/CABAC words (undecodable), T40/T41 code every channel as High, T31 Main promoted to High | high | open |
 | [#2193](https://github.com/Lu-Fi/openimp/issues/2193) | [T41] tisp_gsm_interrupt_hist pushes a one-word zero record instead of event 16: GSM process never runs, 44 bytes of stack read (vendor 0x66b40) | high | open |
 | [#2169](https://github.com/Lu-Fi/openimp/issues/2169) | [T41] proposal: memory: 238 dead functions (~60-80 KB text est.), debug tools always linked (rawinject / heapwatch / procwatch ~1100 lines), order-5 AWB DMA kmalloc at every tisp_init, TMO work buffers kept until rmmod | low | open |
@@ -77,6 +84,8 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Closed |
 |---|---|---|
+| [#2251](https://github.com/Lu-Fi/openimp/issues/2251) | [T41] IMP_Encoder_* entry points return -1 where vendor 1.2.6 returns 0x8004xxxx codes; SetDefaultParam codes; wrong parity claim in BEYOND_VENDOR (E1b-28/30/31) | 2026-12-25 |
+| [#2232](https://github.com/Lu-Fi/openimp/issues/2232) | [T23/T32/T40/T41] OSD: one failed /dev/ipu open or 10 IPU errors switch covers and pictures off until restart; /dev/ipu never closed (O-10) | 2026-12-25 |
 | [#1900](https://github.com/Lu-Fi/openimp/issues/1900) | [T41] tests: IRQ_NOAUTOEN guard is an exact-line pin; tx_isp PM dev-16 without BUILD_BUG_ON | 2026-12-24 |
 | [#1895](https://github.com/Lu-Fi/openimp/issues/1895) | [T41] PM: ispcore_suspend_module waits for the 0x204 frame-stop ack without a bound (stock-equal, live since #1793) | 2026-12-24 |
 | [#626](https://github.com/Lu-Fi/openimp/issues/626) | Kernel 7 T41: the non-ISP CGU dividers still have CE/busy swapped (SFC, MSC, DDR, MAC, ...) | 2026-12-24 |
@@ -95,8 +104,6 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#1684](https://github.com/Lu-Fi/openimp/issues/1684) | [T41] tisp_ct_update returns the CCM bypass bit (512) instead of stock 0 on the early exit | 2026-12-23 |
 | [#1683](https://github.com/Lu-Fi/openimp/issues/1683) | [T41] ispcore_frame_channel1_debug_qbuf passes a 1-word record to the debug op (stock 3 words: Y, UV, channel+24) | 2026-12-23 |
 | [#1675](https://github.com/Lu-Fi/openimp/issues/1675) | [T41] tisp_day_or_night_event CSC-CR fixed branch writes 0xf23b0/0xf0040 instead of stock 0xf08ec/0xf0010 (pointer-scaled lift) | 2026-12-23 |
-| [#1671](https://github.com/Lu-Fi/openimp/issues/1671) | [T41] ispcore_resume_module / ispcore_suspend_module compare the state isp+296 unsigned, vendor signed (slti) | 2026-12-23 |
-| [#1719](https://github.com/Lu-Fi/openimp/issues/1719) | [T41] ispcore_core_ops_ioctl keeps the frame-done event result: error print and no child fan-out when the frame channel answers an error (stock drops it) | 2026-12-23 |
 
 Plus 24 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T41](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT41).

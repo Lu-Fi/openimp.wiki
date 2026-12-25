@@ -26,9 +26,13 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
-| [#2200](https://github.com/Lu-Fi/openimp/issues/2200) | [T23] tx_isp_csi_activate_subdev locks a mutex at csi_dev + 0x4c0, 884 bytes behind the 332-byte CSI device (vendor: + 0x130) | high | open |
+| [#2261](https://github.com/Lu-Fi/openimp/issues/2261) | [T23] refused Helix SetParam drops the previously accepted value from the replay cache (review E2-20) | low | open |
+| [#2260](https://github.com/Lu-Fi/openimp/issues/2260) | [T23] native backend accepts SetGDRCfg/RequestGDR/SetChnInitQP/SetChangeRef/SetChnCrop with 0 but never codes them (review E2-19) | medium | open |
+| [#2259](https://github.com/Lu-Fi/openimp/issues/2259) | [T23] Helix worker restart budget (8) never refills: 8 sporadic errors over a channel's life stop recovery (review E2-17) | medium | open |
+| [#2239](https://github.com/Lu-Fi/openimp/issues/2239) | [T23] tx_isp_csi_slake_subdev: clock disable loop never ends, state 4 calls tx_isp_video_s_stream (vendor 0x5894: signed countdown, csi_video_s_stream) | high | fix pending merge |
+| [#2200](https://github.com/Lu-Fi/openimp/issues/2200) | [T23] tx_isp_csi_activate_subdev locks a mutex at csi_dev + 0x4c0, 884 bytes behind the 332-byte CSI device (vendor: + 0x130) | high | fix pending merge |
 | [#2199](https://github.com/Lu-Fi/openimp/issues/2199) | [T23] tx_isp_vin_activate_subdev takes no mutex (private_mutex_lock(NULL)); vendor locks vin + 232 (0x3bd8) | low | open |
-| [#2198](https://github.com/Lu-Fi/openimp/issues/2198) | [T23] tx_isp_csi_activate_subdev enables only ceil(clk_num/4) clocks: byte offset compared with the clock count (vendor 0x57e0) | medium | open |
+| [#2198](https://github.com/Lu-Fi/openimp/issues/2198) | [T23] tx_isp_csi_activate_subdev enables only ceil(clk_num/4) clocks: byte offset compared with the clock count (vendor 0x57e0) | medium | fix pending merge |
 | [#2114](https://github.com/Lu-Fi/openimp/issues/2114) | [T23] proposal: live AWB work does ~2300-4600 div64_u64 per run; fill the cluster weights only when ClusterEn, compute the per-zone weight once, div_u64 for 32-bit divisors | low | open |
 | [#2113](https://github.com/Lu-Fi/openimp/issues/2113) | [T23] proposal: shorten IRQ-off windows: LSC LUT built under spin_lock_irqsave, MSCA curve generation + 3 KERN_WARNING under the MSCA lock, AWB stats IRQ double zone pass, isp-fs proc show under the done lock | low | open |
 | [#2112](https://github.com/Lu-Fi/openimp/issues/2112) | [T23] proposal: delete the remaining dead lifted code (VIC/VIN/CSI lift ~1900 lines, unlinked stock AWB / CCM / AF / IQ fragments ~4500 lines) after the 539 chain lands | low | open |
@@ -69,6 +73,7 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Closed |
 |---|---|---|
+| [#2232](https://github.com/Lu-Fi/openimp/issues/2232) | [T23/T32/T40/T41] OSD: one failed /dev/ipu open or 10 IPU errors switch covers and pictures off until restart; /dev/ipu never closed (O-10) | 2026-12-25 |
 | [#2211](https://github.com/Lu-Fi/openimp/issues/2211) | [T21/T23/T30/T31] IMP_AO_Enable without IMP_AO_SetPubAttr divides by zero (fragment 0) -> SIGFPE | 2026-12-25 |
 | [#1775](https://github.com/Lu-Fi/openimp/issues/1775) | [T23] lifted tisp_s_mdns_ratio: wrong source offset (tparams + 0x1830) and an endless loop (pointer-typed counter) | 2026-12-24 |
 | [#1772](https://github.com/Lu-Fi/openimp/issues/1772) | [T23] lifted sensor REGISTER (VIN ioctl 0x2000000): list_add_tail with the new prev and a signed IS_ERR test | 2026-12-24 |
@@ -88,9 +93,8 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#1420](https://github.com/Lu-Fi/openimp/issues/1420) | [T23] 51 lifted div/madd/mflo steps left as asm comments in tx_isp_t23_core.c (AE0 weight mean, AWB, ivdc pad event) | 2026-12-13 |
 | [#1391](https://github.com/Lu-Fi/openimp/issues/1391) | [T23] ADR subsection: unchecked bin index reads outside the 512 bins for a negative section point (vendor-inherited) | 2026-12-13 |
 | [#1389](https://github.com/Lu-Fi/openimp/issues/1389) | [T23] AE deflicker: _nodes_num 0 makes ae0_tune2 read _deflick_lut[-1] (vendor-inherited) | 2026-12-13 |
-| [#1411](https://github.com/Lu-Fi/openimp/issues/1411) | T23 tx_isp_core_remove: t23_core_device misses the 0xd8..0xe7 gap (state read at 0xd8, vendor 0xe8) | 2026-12-13 |
 
-Plus 15 open cross-SoC / long-term issues that are not listed per page.
+Plus 19 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T23](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT23).
 
 Generated 2026-12-25 from GitHub labels.
