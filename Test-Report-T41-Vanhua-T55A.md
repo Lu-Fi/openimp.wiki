@@ -26,6 +26,16 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
+| [#2503](https://github.com/Lu-Fi/openimp/issues/2503) | [T40/T41] Encoder Query: leftStreamBytes is not the vendor value | low | open |
+| [#2502](https://github.com/Lu-Fi/openimp/issues/2502) | [T41] ISP masks of an ended process stay in the picture of the next one | medium | open |
+| [#2500](https://github.com/Lu-Fi/openimp/issues/2500) | [T41] driver: the MSCA skips a buffer in the first frames after a channel start (2 buffers in one frame-done interrupt) | low | open |
+| [#2499](https://github.com/Lu-Fi/openimp/issues/2499) | [T40/T41] StopRecvPic can drop an unread IDR: after the next StartRecvPic up to a whole GOP does not decode | medium | open |
+| [#2497](https://github.com/Lu-Fi/openimp/issues/2497) | [T41] driver: the ISP core does not run after DisableSensor + EnableSensor (VIC counts frames, isp-m0 interrupts stand still) | medium | open |
+| [#2495](https://github.com/Lu-Fi/openimp/issues/2495) | [T40/T41] GetStream returns one pack per access unit, the vendor one pack per stream section (SPS, PPS, SEI, slice) | low | open |
+| [#2477](https://github.com/Lu-Fi/openimp/issues/2477) | [T40/T41] IMP_Free hands rmem back without write-back and invalidate (arena and pools) | low | open |
+| [#2470](https://github.com/Lu-Fi/openimp/issues/2470) | [T41] first frame after a channel restart is an empty (green) buffer in 9 of 12 restarts | medium | fix pending merge |
+| [#2469](https://github.com/Lu-Fi/openimp/issues/2469) | [T41] no picture after IMP_ISP_DisableSensor + EnableSensor (sensor does not answer on I2C), only DelSensor + AddSensor helps | medium | open |
+| [#2462](https://github.com/Lu-Fi/openimp/issues/2462) | [T41] ISR pops one MSCA done entry per interrupt: after a stall main + sub stay at 15-25 of 30 fps (stock drains channel 1 until 0xf027c says empty) | medium | open |
 | [#2459](https://github.com/Lu-Fi/openimp/issues/2459) | [T41] Main + sub stream ran at 16.5 to 19.9 instead of 20 fps on .34 at night | medium | open |
 | [#2458](https://github.com/Lu-Fi/openimp/issues/2458) | [T40/T41] rmem allocator lock waits in 1 ms sleeps and is held across the cache flush ioctl | low | open |
 | [#2451](https://github.com/Lu-Fi/openimp/issues/2451) | [T41 kernel] ingenic_ipu_v13: a region touching the right / bottom edge loses its last column / row (privacy mask), size 0 becomes 100x100 | medium | open |
@@ -53,30 +63,30 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#2162](https://github.com/Lu-Fi/openimp/issues/2162) | [T41] lift leftovers for the de-lift queue: dead functions with real lift defects (238 dead functions ~6.2k lines), asm anchors, cast calls, dead getters, dead wait helper | low | open |
 | [#2161](https://github.com/Lu-Fi/openimp/issues/2161) | [T41] 3A / IQ / tuning lows (day/night either-or, module control order, statis AF part, locks, raw dtype, gsm stub IRQ, wdr_en busy wait, event wait 20 ms vs 20 jiffies, ...) | low | open |
 | [#2160](https://github.com/Lu-Fi/openimp/issues/2160) | [T41] core / VIC / IVDC / debug-node lows (vendor-equal hangs and leaks in debug paths, unbounded parsers, rawinject, heap census) | low | open |
-| [#2159](https://github.com/Lu-Fi/openimp/issues/2159) | [T41] custom-AE set ioctl after AE deinit dereferences the freed ae_info (vae_ta_custom_en not cleared, channel index u[1] unchecked), ae_ready flag vs kfree without lock | medium | fix pending merge |
+| [#2159](https://github.com/Lu-Fi/openimp/issues/2159) | [T41] custom-AE set ioctl after AE deinit dereferences the freed ae_info (vae_ta_custom_en not cleared, channel index u[1] unchecked), ae_ready flag vs kfree without lock | medium | open |
 | [#2158](https://github.com/Lu-Fi/openimp/issues/2158) | [T41] tuning-bin loader: second load reuses the first payload buffer with a new size (dual sensor), bank minimum not checked on first load, tisp_init clears live scaler state before its own -EBUSY test | medium | open |
-| [#2157](https://github.com/Lu-Fi/openimp/issues/2157) | [T41] DPC / DRC ratio scale from a cached base that is never invalidated: stale after day/night or bin switch (stock scales from the pristine bank of the current mode) | medium | fix pending merge |
+| [#2157](https://github.com/Lu-Fi/openimp/issues/2157) | [T41] DPC / DRC ratio scale from a cached base that is never invalidated: stale after day/night or bin switch (stock scales from the pristine bank of the current mode) | medium | open |
 | [#2156](https://github.com/Lu-Fi/openimp/issues/2156) | [T41] gain / EV fan-out: BLC/GIB by-gain update never runs by default (fan-out mask 0x80000032), WDR gets no EV / gain events (6/8/10 dropped), fan-out reads the newest allocation instead of the delay line | medium | open |
 | [#2155](https://github.com/Lu-Fi/openimp/issues/2155) | [T41] tests: the 24 native-IQ header oracles (AE leafs, AWB, ADR, LCE, LSC, CCM, BCSH, gamma, ...) are not in make check and need a stock object nobody can find; mixed vendor builds; self-oracles | medium | open |
 | [#2154](https://github.com/Lu-Fi/openimp/issues/2154) | [T41] tisp_bcsh_BCS_adjust is an endless loop (for(;;)) although stock is 1.4 KB of code: tisp_ct_update -> tisp_bcsh_ct_update -> aitp_to_hard hangs the event thread (latent) | medium | open |
-| [#2153](https://github.com/Lu-Fi/openimp/issues/2153) | [T41] SetISPCSCAttr does not refresh CLM (stock tisp_set_csc_attr: csc_api_set, ccm / bcsh / clm refresh_by_csc); SetCCMAttr bypass branches differ | medium | fix pending merge |
+| [#2153](https://github.com/Lu-Fi/openimp/issues/2153) | [T41] SetISPCSCAttr does not refresh CLM (stock tisp_set_csc_attr: csc_api_set, ccm / bcsh / clm refresh_by_csc); SetCCMAttr bypass branches differ | medium | open |
 | [#2152](https://github.com/Lu-Fi/openimp/issues/2152) | [T41] AE getters synthesise answers: GetAeScence luma words always 0, GetAeExprInfo DGain fixed 1024 instead of the ported api_ae_get_exprinfo_attr, exp list from the bank instead of ae_cache | medium | open |
 | [#2151](https://github.com/Lu-Fi/openimp/issues/2151) | [T41] optional V4L2 build (CONFIG_TX_ISP_T41_V4L2): gain code 0 / integration 0 never written, bridge lookup without refcount, wrong vb2 state on start failure, 4.4 vs 7.x API mix | medium | open |
 | [#2150](https://github.com/Lu-Fi/openimp/issues/2150) | [T41] SetSensorFPS (s_ctrl 0x8000070) misses the stock tisp_set_fps part: sensor hook, tisp_par_info fps words and deflicker recompute | medium | open |
-| [#2149](https://github.com/Lu-Fi/openimp/issues/2149) | [T41] tuning ioctl has no tuning-state gate (stock refuses every control unless state == 3) and ignores tx_isp_core_ioctl_mask | medium | fix pending merge |
+| [#2149](https://github.com/Lu-Fi/openimp/issues/2149) | [T41] tuning ioctl has no tuning-state gate (stock refuses every control unless state == 3) and ignores tx_isp_core_ioctl_mask | medium | open |
 | [#2148](https://github.com/Lu-Fi/openimp/issues/2148) | [T41] sensor slot bookkeeping: active[3] overlaps the VIN mutex word, sensor index limits 2 vs 3 differ between allocator hooks, VIN, VIC, CSI and core; GetSensorInput does not ask the VIN | medium | open |
 | [#2147](https://github.com/Lu-Fi/openimp/issues/2147) | [T41] frame channel done list: appended under chan+0x2e0 in frame_chan_event, unlinked under chan+0x230 in DQBUF (two locks for one list); queue lows | medium | open |
 | [#2146](https://github.com/Lu-Fi/openimp/issues/2146) | [T41] probe / remove lifecycle: platform unregister walk bound by a count stored only after the register loop, work items and ispcore_sd outlive the core, remove skips tisp_deinit | medium | open |
-| [#2145](https://github.com/Lu-Fi/openimp/issues/2145) | [T41] sensor_get_normal_fps adds the core pointer and never divides (stock returns the Q8 of num/den) | medium | fix pending merge |
-| [#2144](https://github.com/Lu-Fi/openimp/issues/2144) | [T41] VIN core ops ioctl slot points at the VIC handler: stock uses the second static vic_core_ops_ioctl of the VIN unit | medium | fix pending merge |
-| [#2143](https://github.com/Lu-Fi/openimp/issues/2143) | [T41] frame channel REQBUFS keeps the pre-free buffer count as index base: a second REQBUFS(n) without REQBUFS(0) writes past buffers[64] into the channel struct | high | fix pending merge |
+| [#2145](https://github.com/Lu-Fi/openimp/issues/2145) | [T41] sensor_get_normal_fps adds the core pointer and never divides (stock returns the Q8 of num/den) | medium | open |
+| [#2144](https://github.com/Lu-Fi/openimp/issues/2144) | [T41] VIN core ops ioctl slot points at the VIC handler: stock uses the second static vic_core_ops_ioctl of the VIN unit | medium | open |
+| [#2143](https://github.com/Lu-Fi/openimp/issues/2143) | [T41] frame channel REQBUFS keeps the pre-free buffer count as index base: a second REQBUFS(n) without REQBUFS(0) writes past buffers[64] into the channel struct | high | open |
 | [#2086](https://github.com/Lu-Fi/openimp/issues/2086) | [tools] tx_isp_trace.ko: kthread_stop on a self-exited thread after 4 s (t31_front_only), raw function/data addresses kept without a module reference | low | open |
 | [#1896](https://github.com/Lu-Fi/openimp/issues/1896) | [T41] PM: tx_isp_suspend returns on the first failed subdev suspend without rollback (stock-equal, undocumented) | medium | open |
 | [#1894](https://github.com/Lu-Fi/openimp/issues/1894) | [T41] PM: ispcore_resume_module enables the ISP clocks on every resume, suspend never disables them (stock-equal) | medium | open |
-| [#1865](https://github.com/Lu-Fi/openimp/issues/1865) | [T41] dead-lift removal drops chx_shd_flags and the stock stores of tisp_msca_init; pinned compare is blind to vanished write-only statics | low | fix pending merge |
-| [#1860](https://github.com/Lu-Fi/openimp/issues/1860) | [T41] t41ae_fix_div_32_at: zero divisor still gives 0.5, stock divu on XBurst2 gives an all-ones fraction; #1501 fix d036e3e43 is not reached (proof-gap review) | - | fix pending merge |
+| [#1865](https://github.com/Lu-Fi/openimp/issues/1865) | [T41] dead-lift removal drops chx_shd_flags and the stock stores of tisp_msca_init; pinned compare is blind to vanished write-only statics | low | open |
+| [#1860](https://github.com/Lu-Fi/openimp/issues/1860) | [T41] t41ae_fix_div_32_at: zero divisor still gives 0.5, stock divu on XBurst2 gives an all-ones fraction; #1501 fix d036e3e43 is not reached (proof-gap review) | - | open |
 | [#1758](https://github.com/Lu-Fi/openimp/issues/1758) | [T40/T41] x4 pointer slips at lifted sites: vb2 queue cancel on chan+176, reg_map_set, dn event regs (class #1752/#1753) | medium | open |
-| [#1736](https://github.com/Lu-Fi/openimp/issues/1736) | [T41] ispcore_frame_channel_ir_qbuf locks channel +0x2a0 instead of +0xa8 (typed-pointer offset x4), unlocks +0xa8 | low | fix pending merge |
+| [#1736](https://github.com/Lu-Fi/openimp/issues/1736) | [T41] ispcore_frame_channel_ir_qbuf locks channel +0x2a0 instead of +0xa8 (typed-pointer offset x4), unlocks +0xa8 | low | open |
 | [#1682](https://github.com/Lu-Fi/openimp/issues/1682) | [T41/T40/T30] lifted common exit returns 0 instead of the delay-slot v0 (-EINVAL) for NULL / ERR_PTR args (7 functions, like #1472) | medium | open |
 | [#1680](https://github.com/Lu-Fi/openimp/issues/1680) | [T41/T23/T32] remaining VPU waits that never end: T41 Radix + channel wait on -ERESTARTSYS, T23 helix BSFULL timeout retry loop (#1612 follow-up) | - | open |
 | [#1668](https://github.com/Lu-Fi/openimp/issues/1668) | [T41] isp_mbus_to_bayer accepts mbus 0x520c..0x5213 that the vendor ko rejects (own quartet table) | low | open |
@@ -92,6 +102,11 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Closed |
 |---|---|---|
+| [#2475](https://github.com/Lu-Fi/openimp/issues/2475) | [T40/T41] ISP masks are cut to the crop size although the crop covers the scaler output | 2026-12-26 |
+| [#2472](https://github.com/Lu-Fi/openimp/issues/2472) | [T32/T33/T40/T41] lock order inversion isp_mask_lock <-> ISP lock: IMP_ISP_Open against SetMask / SetMaskBlock can hang | 2026-12-26 |
+| [#2465](https://github.com/Lu-Fi/openimp/issues/2465) | [T40] ISP privacy masks missing in the first 2 frames of a stream and in 1 frame after each flip change | 2026-12-26 |
+| [#2481](https://github.com/Lu-Fi/openimp/issues/2481) | [T23/T40/T41] OSD: a picture as wide as a 1080 or 360 wide (rotated) frame is not drawn: x position wraps to 0xfffffff8 | 2026-12-26 |
+| [#2479](https://github.com/Lu-Fi/openimp/issues/2479) | [tests] vendor-header tests that pass with SKIPPED: isp-mask-clip / wire, SnapRaw, T40 / T41 p3-controls, T41 isp-osd / rawvic / rawrow | 2026-12-26 |
 | [#2454](https://github.com/Lu-Fi/openimp/issues/2454) | [T40/T41] Encoder SetPool returns 0 but the encoder buffers never come from the pool | 2026-12-26 |
 | [#2436](https://github.com/Lu-Fi/openimp/issues/2436) | [T31/T40/T41] rate control: the bit budget of a long GOP wraps, a still scene that gets busy is coded at the minimum QP for a whole GOP | 2026-12-26 |
 | [#2432](https://github.com/Lu-Fi/openimp/issues/2432) | [T31/T40/T41] VBR: the elapsed-time share of the rate controller wraps after minutes to hours, the bit rate then leaves the target | 2026-12-26 |
@@ -107,13 +122,8 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#2193](https://github.com/Lu-Fi/openimp/issues/2193) | [T41] tisp_gsm_interrupt_hist pushes a one-word zero record instead of event 16: GSM process never runs, 44 bytes of stack read (vendor 0x66b40) | 2026-12-25 |
 | [#2383](https://github.com/Lu-Fi/openimp/issues/2383) | [T40/T41 (T31 UNSURE)] uGopCtrlMode / uNumB / bEnableLT / uFreqLT are stored but never used; vendor rejects modes other than 2/4/16 and runs pyramidal / B / long-term GOPs; OpenIMP always IPPP and returns success | 2026-12-25 |
 | [#2405](https://github.com/Lu-Fi/openimp/issues/2405) | [T41] Runtime SetChnBitRate on VBR / capped channels does not update uMaxBitRate (vendor does) | 2026-12-25 |
-| [#2380](https://github.com/Lu-Fi/openimp/issues/2380) | [T41] SetChnMaxPictureSize on a channel created with uMaxPictureSize 0: vendor refuses, OpenIMP applies | 2026-12-25 |
-| [#2382](https://github.com/Lu-Fi/openimp/issues/2382) | [T40/T41] HW RC with uMaxPictureSize 0: vendor PreprocessHwRateCtrl writes 13 more EP3 words per picture class (record words 2 and 4), OpenIMP writes only 0/1/3/5 | 2026-12-25 |
-| [#2381](https://github.com/Lu-Fi/openimp/issues/2381) | [T41] HWRC word 178: vendor uses max bit rate / frame-rate numerator, OpenIMP target bit rate / full fps | 2026-12-25 |
-| [#2378](https://github.com/Lu-Fi/openimp/issues/2378) | [T31/T41 + check others] IMP_AI_SetPubAttr: vendor raises numPerFrm to >= 40 ms and writes it back to the caller; OpenIMP does not | 2026-12-25 |
-| [#2361](https://github.com/Lu-Fi/openimp/issues/2361) | [T40/T41] P3 HPF setup only fits libaudioProcess-neo; with the stock Ingenic lib the coefficient pointer stays NULL and GetFrame crashes after EnableHpf | 2026-12-25 |
 
-Plus 34 open cross-SoC / long-term issues that are not listed per page.
+Plus 36 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T41](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT41).
 
 Generated 2026-12-26 from GitHub labels.

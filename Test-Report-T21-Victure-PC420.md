@@ -26,6 +26,8 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
+| [#2482](https://github.com/Lu-Fi/openimp/issues/2482) | [T20/T21/T23/T30] IMP_Encoder_PollingStream(chn, 0) returns at once; vendor waits without limit (follow-up of #2356) | medium | fix pending merge |
+| [#2463](https://github.com/Lu-Fi/openimp/issues/2463) | [T21] ISR reads one done entry per interrupt on channels 0-2: a stall longer than one frame can halve the frame rate for good | medium | open |
 | [#2445](https://github.com/Lu-Fi/openimp/issues/2445) | [T21/T23/T30/T33] rate control keeps a constant QP with GOP length 1 | low | open |
 | [#2424](https://github.com/Lu-Fi/openimp/issues/2424) | [T21] five de-lift guards (adr_fpga, awb_ctdet, aeleaf, fxdiv, fxmult) are not wired in tests/Makefile in chain step 1 | low | open |
 | [#2304](https://github.com/Lu-Fi/openimp/issues/2304) | [T21/T23] K2-01 condition on T23 now exact: only a RUNNING channel talks to the driver, and only for a (F-02) | medium | open |
@@ -107,7 +109,7 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#1386](https://github.com/Lu-Fi/openimp/issues/1386) | [T21] AE exposure caches: effect delay _exp_parameter[10] >= 9 indexes past ev/ad/ag/dg_cache (vendor-inherited) | 2026-12-12 |
 | [#1374](https://github.com/Lu-Fi/openimp/issues/1374) | [T21] tisp_af_param_array_set/get: wrong objects and sizes, copies to raw stock addresses 0xa7408/0x289b8 | 2026-12-12 |
 
-Plus 26 open cross-SoC / long-term issues that are not listed per page.
+Plus 27 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T21](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT21).
 
 Generated 2026-12-26 from GitHub labels.

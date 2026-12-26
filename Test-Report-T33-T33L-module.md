@@ -27,11 +27,15 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
+| [#2487](https://github.com/Lu-Fi/openimp/issues/2487) | [T33] JPEG with a small SetJpegBsSize skips pictures after the coarser re-encode retries (65536: 157 of 301 skipped) | low | fix pending merge |
+| [#2486](https://github.com/Lu-Fi/openimp/issues/2486) | [T33] H.264/H.265 with both section modes off needs 8100 KB rmem and CreateChn fails on the T33L | medium | fix pending merge |
+| [#2485](https://github.com/Lu-Fi/openimp/issues/2485) | [T32/T33] Small driver items: STREAMOFF stops all channels before the argument copy; t32_core_iq_bin walks core.allocs without core.lock | low | open |
+| [#2484](https://github.com/Lu-Fi/openimp/issues/2484) | [open-tx-isp] Two checks exit 0 (green) when they skip: check_t32_fsfmt_2173.sh and check_t20_streamon_lock_2230.sh | low | open |
+| [#2483](https://github.com/Lu-Fi/openimp/issues/2483) | [T32/T33] Frame-done wait: waiters of one channel share a flag that each clears; jiffies vs ms; large values become negative | low | open |
+| [#2478](https://github.com/Lu-Fi/openimp/issues/2478) | [T32] STREAMON after a failed sensor stream-off returns 0 without starting the stream | medium | open |
 | [#2455](https://github.com/Lu-Fi/openimp/issues/2455) | [T32/T33] driver: the direct MSCA channel start ignores crop and front crop without an error | low | open |
-| [#2449](https://github.com/Lu-Fi/openimp/issues/2449) | [T32/T33] FrameSource ignores a crop window, front crop and mirror in IMPFSChnAttr and returns 0 (F-17) | medium | open |
 | [#2445](https://github.com/Lu-Fi/openimp/issues/2445) | [T21/T23/T30/T33] rate control keeps a constant QP with GOP length 1 | low | open |
 | [#2442](https://github.com/Lu-Fi/openimp/issues/2442) | [T32/T33] a stream restart after a day/night bin load replays the older anti-flicker / AE / AWB sets (vendor: the new bin values stay) | low | open |
-| [#2388](https://github.com/Lu-Fi/openimp/issues/2388) | [T32/T33] anti-flicker start state of a new session depends on the previous session (bin 50 Hz default not re-applied) | medium | fix pending merge |
 | [#2337](https://github.com/Lu-Fi/openimp/issues/2337) | [OpenIMP] E3 review low group: 14 minor findings (E3-11..E3-09) | low | open |
 | [#2333](https://github.com/Lu-Fi/openimp/issues/2333) | [OpenIMP] A review low group: 4 minor findings (A-21..A-24) | low | open |
 | [#2328](https://github.com/Lu-Fi/openimp/issues/2328) | [T32/T33] Ours accepts only FrameSource (group < 12) and OSD groups as source and only outputID 0 (S2-03) | medium | open |
@@ -69,6 +73,13 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Closed |
 |---|---|---|
+| [#2474](https://github.com/Lu-Fi/openimp/issues/2474) | [T23/T31/T32/T33] ISP masks are cut to the crop size although the crop next to a scaler is dropped (fix of #2453 without effect) | 2026-12-26 |
+| [#2472](https://github.com/Lu-Fi/openimp/issues/2472) | [T32/T33/T40/T41] lock order inversion isp_mask_lock <-> ISP lock: IMP_ISP_Open against SetMask / SetMaskBlock can hang | 2026-12-26 |
+| [#2480](https://github.com/Lu-Fi/openimp/issues/2480) | [T33] OSD: a shown mosaic above or below the picture is not reported when nothing else is drawn | 2026-12-26 |
+| [#2479](https://github.com/Lu-Fi/openimp/issues/2479) | [tests] vendor-header tests that pass with SKIPPED: isp-mask-clip / wire, SnapRaw, T40 / T41 p3-controls, T41 isp-osd / rawvic / rawrow | 2026-12-26 |
+| [#2476](https://github.com/Lu-Fi/openimp/issues/2476) | [T32/T33] dma_alloc: a buffer carved from a pool is freed without write-back and invalidate | 2026-12-26 |
+| [#2449](https://github.com/Lu-Fi/openimp/issues/2449) | [T32/T33] FrameSource ignores a crop window, front crop and mirror in IMPFSChnAttr and returns 0 (F-17) | 2026-12-26 |
+| [#2388](https://github.com/Lu-Fi/openimp/issues/2388) | [T32/T33] anti-flicker start state of a new session depends on the previous session (bin 50 Hz default not re-applied) | 2026-12-26 |
 | [#2409](https://github.com/Lu-Fi/openimp/issues/2409) | [T32/T33] E3 review low findings E3-37..39: T33 H.265 0x30000 bits 20:19 from s+0x423, T33 JPEG BSFULL leaves the engine stopped with section size 0, stale RegisterChn comment / dead group check | 2026-12-26 |
 | [#2397](https://github.com/Lu-Fi/openimp/issues/2397) | [T32/T33] HERA low findings E3-33, E3-35: T32 SDE_CFG1 bit 6 missing; T33 H.265 0x30048 only two fixed values instead of the vendor formula | 2026-12-26 |
 | [#2423](https://github.com/Lu-Fi/openimp/issues/2423) | [T32/T33] FrameSource DisableChn of a not enabled channel returns 0, vendor 0x80010040 | 2026-12-25 |
@@ -82,15 +93,8 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#2408](https://github.com/Lu-Fi/openimp/issues/2408) | [T32/T33] H.265 per-unit tables never reach the VPU: lists set the vendor enable bits but point at zeroed buffers (MotionQuality, H.265 ROI map, QpgAI still map, GDR intra rows) | 2026-12-25 |
 | [#2407](https://github.com/Lu-Fi/openimp/issues/2407) | [T32/T33] tests/t32 audio2x_test test_ao_disable_vs_blocked_send fails under host load (timing flake) | 2026-12-25 |
 | [#2322](https://github.com/Lu-Fi/openimp/issues/2322) | [T32/T33] IMP_System_MemPoolRequest reserves size bytes of rmem (DMA_AllocDescriptor "mempool"), but (S-08) | 2026-12-25 |
-| [#2330](https://github.com/Lu-Fi/openimp/issues/2330) | [T32/T33] DestroyChn sets quit and signals only e->work (T-01) | 2026-12-25 |
-| [#2301](https://github.com/Lu-Fi/openimp/issues/2301) | [T32/T33] Out-of-bounds write: SetMaxStreamCnt(9..15, cnt) writes an int up to 6 words behind the 9-entry (E3-02) | 2026-12-25 |
-| [#2406](https://github.com/Lu-Fi/openimp/issues/2406) | [T32/T33] EnableDrcAndEq passes the stock drc_eq_set_config words to libaudioProcess-neo (other ABI, pointers from config ints) | 2026-12-25 |
-| [#2404](https://github.com/Lu-Fi/openimp/issues/2404) | [T32/T33] AO/AI audio2x locks: AI DRC/EQ and LPF run without lock vs GetFrame; IMP_AO_Disable frees the queue without send_lock | 2026-12-25 |
-| [#2403](https://github.com/Lu-Fi/openimp/issues/2403) | [T32/T33] IMP_AO_SetPubAttr with a larger numPerFrm on an enabled channel -> IMP_AO_SendFrame writes past the open block (heap overflow, host-proven) | 2026-12-25 |
-| [#2362](https://github.com/Lu-Fi/openimp/issues/2362) | [T40/T41/T32/T33] P3 audio effects: p3_effects_load keeps the handle after a missing symbol (NULL call on next Enable); Enable/Disable Ns/Agc/Hpf run without a lock (UAF vs GetFrame) | 2026-12-25 |
-| [#2268](https://github.com/Lu-Fi/openimp/issues/2268) | [T32/T33] GetStream(block 0) returns at once while the vendor sleeps until a stream is ready: no BEYOND_VENDOR row (E3-20) | 2026-12-25 |
 
-Plus 19 open cross-SoC / long-term issues that are not listed per page.
+Plus 21 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T33](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT33).
 
 Generated 2026-12-26 from GitHub labels.

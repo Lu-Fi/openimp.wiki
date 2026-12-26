@@ -87,7 +87,7 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#1616](https://github.com/Lu-Fi/openimp/issues/1616) | [T10 7.x] T10 kernel-7 build only works on the old open-tx-isp pin 18601ae: next HEAD has T20 7.x native, T10 not, the t10-7.x/t20-7.x patches no longer apply | 2026-12-21 |
 | [#1603](https://github.com/Lu-Fi/openimp/issues/1603) | [T10/T20] tx_isp_t20_firmware.c: two -Wreturn-type errors hidden by -w (lines 14107, 14497) | 2026-12-20 |
 
-Plus 23 open cross-SoC / long-term issues that are not listed per page.
+Plus 24 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T10](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT10).
 
 Generated 2026-12-26 from GitHub labels.

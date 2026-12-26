@@ -26,6 +26,7 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
+| [#2482](https://github.com/Lu-Fi/openimp/issues/2482) | [T20/T21/T23/T30] IMP_Encoder_PollingStream(chn, 0) returns at once; vendor waits without limit (follow-up of #2356) | medium | fix pending merge |
 | [#2460](https://github.com/Lu-Fi/openimp/issues/2460) | [T23] driver: masks, ISP OSD and draw blocks are not written again at a channel start on the vendor frame path | medium | open |
 | [#2445](https://github.com/Lu-Fi/openimp/issues/2445) | [T21/T23/T30/T33] rate control keeps a constant QP with GOP length 1 | low | open |
 | [#2401](https://github.com/Lu-Fi/openimp/issues/2401) | [T30/T23] ISP review low findings I-64, I-65, OTX-I11: T30 NCU generated code proven by one synthetic bin only, T23 CCM comment, CCM 0x2000 decode | low | open |
@@ -75,6 +76,9 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Closed |
 |---|---|---|
+| [#2474](https://github.com/Lu-Fi/openimp/issues/2474) | [T23/T31/T32/T33] ISP masks are cut to the crop size although the crop next to a scaler is dropped (fix of #2453 without effect) | 2026-12-26 |
+| [#2456](https://github.com/Lu-Fi/openimp/issues/2456) | [T31] ISP privacy masks (SetMask) are gone after IMP_ISP_DisableSensor + EnableSensor in one session, nothing says so | 2026-12-26 |
+| [#2481](https://github.com/Lu-Fi/openimp/issues/2481) | [T23/T40/T41] OSD: a picture as wide as a 1080 or 360 wide (rotated) frame is not drawn: x position wraps to 0xfffffff8 | 2026-12-26 |
 | [#2439](https://github.com/Lu-Fi/openimp/issues/2439) | [T23] sub streams at heights like 350 or 270: the last 6 lines repeat the line above | 2026-12-26 |
 | [#2438](https://github.com/Lu-Fi/openimp/issues/2438) | [T21/T23] H.264 P pictures: the vendor feeds the mean motion of the last picture into 0x5007c, OpenIMP writes 0 | 2026-12-26 |
 | [#2444](https://github.com/Lu-Fi/openimp/issues/2444) | [T21/T23] VBR / SMART: the bit budget of a very long GOP overflows, the channel uses less than half of its rate | 2026-12-26 |
@@ -92,11 +96,8 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#1775](https://github.com/Lu-Fi/openimp/issues/1775) | [T23] lifted tisp_s_mdns_ratio: wrong source offset (tparams + 0x1830) and an endless loop (pointer-typed counter) | 2026-12-24 |
 | [#1772](https://github.com/Lu-Fi/openimp/issues/1772) | [T23] lifted sensor REGISTER (VIN ioctl 0x2000000): list_add_tail with the new prev and a signed IS_ERR test | 2026-12-24 |
 | [#1678](https://github.com/Lu-Fi/openimp/issues/1678) | [T23] lifted RELEASE_SENSOR (subdev_sensor_ops_ioctl 0x2000001): endless list walk, mutex kept on error, wrong return and fall-through | 2026-12-24 |
-| [#1755](https://github.com/Lu-Fi/openimp/issues/1755) | T23: dead tisp_awb_get_ct_trend lift loops endlessly (stock copies 6 words) | 2026-12-24 |
-| [#1812](https://github.com/Lu-Fi/openimp/issues/1812) | [T41/T31/T23] ISP IRQ requested with the line enabled before the subdev registers are mapped (cross-SoC of #1800) | 2026-12-23 |
-| [#1696](https://github.com/Lu-Fi/openimp/issues/1696) | T21/T23: sensor_get_normal_fps not vendor-equal (T21 wrong formula, T23 stub returns 0) | 2026-12-23 |
 
-Plus 27 open cross-SoC / long-term issues that are not listed per page.
+Plus 29 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T23](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT23).
 
 Generated 2026-12-26 from GitHub labels.

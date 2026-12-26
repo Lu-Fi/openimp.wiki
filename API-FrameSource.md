@@ -192,7 +192,7 @@ Reads or changes the attribute structure of a channel. The values reach the hard
 
 **Returns:** 0 on success, -1 on a NULL pointer, a channel number out of range, or when the channel does not exist yet. `SetChnAttr` on T10 to T31 also returns -1 when `pixFmt` is not RAW and `picWidth` is not a multiple of 16, when channel 0 is not of type `FS_PHY_CHANNEL`, or when FrameSource is not initialised; `GetChnAttr` returns -1 until an attribute was set. On T40 and T41 `SetChnAttr` on a running channel returns -1 unless the structure is unchanged apart from the I2D and frame rate words.
 
-The height is taken as given (on T10 and T20 checked at 180, 270, 350 and 360 lines). The crop and scaler fields of the structure are applied at `EnableChn`.
+The height is taken as given (on T10 and T20 checked at 180, 270, 350 and 360 lines). The crop and scaler fields of the structure are applied at `EnableChn`. On T32 and T33 the order is `fcrop` (window of the sensor picture), scaler, `crop` (window of the scaler output), and `picWidth` x `picHeight` is the size after the last step; to cut the sensor picture and scale the result use `fcrop`, not `crop`. A window that does not fit is refused with -1; `mirr_enable` has no effect there (nor with the vendor library), use the I2D mirror.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -798,14 +798,14 @@ Binds a channel to a memory pool (created with `IMP_System_MemPoolRequest`) so i
 
 **Parameters**
 
-- `chnNum`: Channel number (T41: 0 to 32; the channel does not have to exist yet).
+- `chnNum`: Channel number (T40, T41: 0 to 32; the channel does not have to exist yet).
 - `poolId`: Id of the pool. Set it before `EnableChn`.
 
-**Returns:** T41, as the vendor library: the setter returns 0x80010001 for a channel number of 33 or more, 0x80010040 if the pool does not exist and 0x80010020 if the channel is already bound; the getter returns the pool id, 0x80010001 for a channel of 33 or more and 0x80010020 when none is bound. T31: the getter returns the pool id or -1 if none was set or the channel is invalid; the setter returns 0, or -1 for an invalid channel, a negative id or a pool already set.
+**Returns:** T40, as the vendor library 1.3.1: -1 for every fault, also from the getter when none is bound. T41, as the vendor library: the setter returns 0x80010001 for a channel number of 33 or more, 0x80010040 if the pool does not exist and 0x80010020 if the channel is already bound; the getter returns the pool id, 0x80010001 for a channel of 33 or more and 0x80010020 when none is bound. T31: the getter returns the pool id or -1 if none was set or the channel is invalid; the setter returns 0, or -1 for an invalid channel, a negative id or a pool already set.
 
 Checked on a T41 camera: three enable/disable cycles with channel 1 frames inside a 2 MB pool, memory use identical before and after, and a 64 KB pool refused.
 
-**SoC:** T23, T31, T41
+**SoC:** T23, T31, T40, T41
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -819,7 +819,7 @@ Tested (tool, date, camera, what was checked):
 
 Used by: raptor.
 
-**Difference from the vendor library:** T41 pools are real: the pool is a contiguous block of media memory, the capture buffers of a bound channel are taken from it at the next `EnableChn`, and an `EnableChn` with a pool that is too small fails cleanly. Unbound channels keep using the common arena. Beyond the vendor, `IMP_System_MemPoolFree` releases an idle pool and unbinds the channels that used it. On the other SoCs (T31 and T23) a pool is a name only: `SetPool` records the id, reserves nothing and does not change where the buffers come from.
+**Difference from the vendor library:** T40 and T41 pools are real: the pool is a contiguous block of media memory, the capture and I2D buffers of a bound channel are taken from it at the next `EnableChn`, and an `EnableChn` with a pool that is too small fails cleanly. Unbound channels keep using the common arena. Beyond the vendor, `IMP_System_MemPoolFree` releases an idle pool and unbinds the channels that used it. On the other SoCs (T31 and T23) a pool is a name only: `SetPool` records the id, reserves nothing and does not change where the buffers come from.
 
 ### IMP_FrameSource_ClearPoolId
 

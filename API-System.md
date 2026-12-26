@@ -150,7 +150,7 @@ int IMP_System_UnBind(IMPCell *srcCell, IMPCell *dstCell);
 
 Removes a bind.
 
-**Returns:** 0 on success; -1 for a NULL cell or when no such bind exists.
+**Returns:** 0 on success, also when the two cells are not bound; -1 for a NULL cell or a missing encoder group (T32, T33 - any missing module). `outputID` is not compared.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -217,6 +217,8 @@ Writes the version text of the library into a buffer.
 
 **Returns:** -1 for NULL.
 
+The text is the one of the vendor release the build follows, for example `IMP-1.1.6` on T31 (T40 `IMP-1.3.0`, as the vendor 1.3.1 library).
+
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
@@ -233,8 +235,6 @@ Tested (tool, date, camera, what was checked):
 - **T41**: apitest t41pass 2026-11-04 .34
 
 Used by: prudynt, raptor, timps.
-
-**Difference from the vendor library:** The text is OpenIMP's own, for example `libimp.so T31 openimp`; the vendor library returns its release number.
 
 ### IMP_System_GetCPUInfo
 
@@ -273,7 +273,7 @@ int64_t IMP_System_GetTimeStamp(void);
 
 Returns the system time in microseconds since `System_Init` (or since the last `RebaseTimeStamp`), taken from a monotonic clock.
 
-**Returns:** The time, or -1 when the clock cannot be read.
+**Returns:** The time, or 0 when the clock cannot be read. Before the first `System_Init` it is the raw clock.
 
 FrameSource frame timestamps are on this timeline.
 
@@ -401,7 +401,8 @@ Used by: raptor.
 ## Memory pools
 
 A pool reserves a block of media memory under an id; channels bound to it with `IMP_FrameSource_SetPool` or
-`IMP_Encoder_SetPool` take their buffers from it. T41 carves a real contiguous pool out of the rmem arena. On the
+`IMP_Encoder_SetPool` take their buffers from it. T40 and T41 carve a real contiguous pool out of the rmem arena
+(the encoder takes its buffers at CreateChn, all of them from the pool or CreateChn fails). On the
 other SoCs OpenIMP allocates every channel from its single rmem arena anyway, so a requested pool is validated and
 recorded by name but reserves nothing (reserving memory that nothing draws from would only shrink the arena).
 

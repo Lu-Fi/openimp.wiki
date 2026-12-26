@@ -25,7 +25,11 @@ OpenIMP + open-tx-isp with timps. Vendor comparisons for T31 use the box camera 
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
-| [#2456](https://github.com/Lu-Fi/openimp/issues/2456) | [T31] ISP privacy masks (SetMask) are gone after IMP_ISP_DisableSensor + EnableSensor in one session, nothing says so | medium | open |
+| [#2494](https://github.com/Lu-Fi/openimp/issues/2494) | [T31] driver refuses tuning controls 0x8000165 .. 0x8000168: IMP_ISP_Tuning_SetFWFreeze answers -1, vendor 0 | low | open |
+| [#2492](https://github.com/Lu-Fi/openimp/issues/2492) | [T31] IMP_ISP_WDR_ENABLE mode and the WDR buffer pointer share one word: DelSensor can crash, WDR is off after the first DelSensor | medium | open |
+| [#2491](https://github.com/Lu-Fi/openimp/issues/2491) | [T31] ISP privacy masks are gone with the mirror on a channel without scaler (main stream in sensor size) | critical | open |
+| [#2490](https://github.com/Lu-Fi/openimp/issues/2490) | [T31] driver: channel crop and fcrop are cut against the output size instead of the sensor picture: fcrop ignored or line salad, crop without scaler ignored | high | open |
+| [#2488](https://github.com/Lu-Fi/openimp/issues/2488) | [T31] ISP privacy masks at the wrong place with crop + scaler; not visible or broken picture with fcrop | high | open |
 | [#2413](https://github.com/Lu-Fi/openimp/issues/2413) | [T31/T40/T41] Codec core low findings E1a-44..49, E1a-51: HEVC 8x8 scaling list order, AL_sWriteFwdCoeffs pointer truncation on 64-bit hosts, untested AVC/HEVC tables, dead SW H.264 stub, #2290 pool limits | low | open |
 | [#2368](https://github.com/Lu-Fi/openimp/issues/2368) | [T31] oracle module drift: full check uses b5ba5fa8, merge oracle 86b9235f; t32 recipe N/MUT_N not passed to the merge oracle | medium | open |
 | [#2290](https://github.com/Lu-Fi/openimp/issues/2290) | [T31/T40/T41] The kernel frees coherent buffers only when the last user of the pooled fd closes it (E1a-35) | medium | open |
@@ -106,6 +110,8 @@ OpenIMP + open-tx-isp with timps. Vendor comparisons for T31 use the box camera 
 
 | Issue | Title | Closed |
 |---|---|---|
+| [#2474](https://github.com/Lu-Fi/openimp/issues/2474) | [T23/T31/T32/T33] ISP masks are cut to the crop size although the crop next to a scaler is dropped (fix of #2453 without effect) | 2026-12-26 |
+| [#2456](https://github.com/Lu-Fi/openimp/issues/2456) | [T31] ISP privacy masks (SetMask) are gone after IMP_ISP_DisableSensor + EnableSensor in one session, nothing says so | 2026-12-26 |
 | [#2343](https://github.com/Lu-Fi/openimp/issues/2343) | [OpenIMP] O review low group part 2: 2 minor findings (O-39..O-40) | 2026-12-26 |
 | [#2436](https://github.com/Lu-Fi/openimp/issues/2436) | [T31/T40/T41] rate control: the bit budget of a long GOP wraps, a still scene that gets busy is coded at the minimum QP for a whole GOP | 2026-12-26 |
 | [#2432](https://github.com/Lu-Fi/openimp/issues/2432) | [T31/T40/T41] VBR: the elapsed-time share of the rate controller wraps after minutes to hours, the bit rate then leaves the target | 2026-12-26 |
@@ -124,10 +130,8 @@ OpenIMP + open-tx-isp with timps. Vendor comparisons for T31 use the box camera 
 | [#2289](https://github.com/Lu-Fi/openimp/issues/2289) | [T31] A user who selects the software JPEG encoder gets a JPEG-core job per H.264 picture: (E1a-34) | 2026-12-25 |
 | [#2281](https://github.com/Lu-Fi/openimp/issues/2281) | [T31/T40/T41] Everything else an application sets between CreateChn and the first picture is wiped: ROI windows (E1a-02) | 2026-12-25 |
 | [#2358](https://github.com/Lu-Fi/openimp/issues/2358) | [T31/T40/T41] E1b review low findings: T41 CreateChn inner -1 codes, SetChnAttrRcMode stores before check, T31 GOP rounding, #2251 beyond-vendor row only names T41 | 2026-12-25 |
-| [#2357](https://github.com/Lu-Fi/openimp/issues/2357) | [T31/T40/T41] DestroyChn of a registered channel returns -1 and keeps the channel; vendor stops + unregisters itself and returns 0 | 2026-12-25 |
-| [#2356](https://github.com/Lu-Fi/openimp/issues/2356) | [T31/T40/T41] IMP_Encoder_PollingStream(chn, 0) returns at once; vendor waits without limit (same as #2267 on T32/T33) | 2026-12-25 |
 
-Plus 34 open cross-SoC / long-term issues that are not listed per page.
+Plus 35 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T31](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT31).
 
 Generated 2026-12-26 from GitHub labels.

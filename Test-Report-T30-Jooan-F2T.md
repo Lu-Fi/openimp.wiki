@@ -26,6 +26,7 @@ OpenIMP + open-tx-isp, and the vendor stack on the same board as reference.
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
+| [#2482](https://github.com/Lu-Fi/openimp/issues/2482) | [T20/T21/T23/T30] IMP_Encoder_PollingStream(chn, 0) returns at once; vendor waits without limit (follow-up of #2356) | medium | fix pending merge |
 | [#2446](https://github.com/Lu-Fi/openimp/issues/2446) | [T30] H.265 rate control: QP swings between 15 and 45 in an almost empty scene (host simulation) | medium | open |
 | [#2445](https://github.com/Lu-Fi/openimp/issues/2445) | [T21/T23/T30/T33] rate control keeps a constant QP with GOP length 1 | low | open |
 | [#2401](https://github.com/Lu-Fi/openimp/issues/2401) | [T30/T23] ISP review low findings I-64, I-65, OTX-I11: T30 NCU generated code proven by one synthetic bin only, T23 CCM comment, CCM 0x2000 decode | low | open |
@@ -93,7 +94,7 @@ OpenIMP + open-tx-isp, and the vendor stack on the same board as reference.
 | [#2057](https://github.com/Lu-Fi/openimp/issues/2057) | [T30] apical_cmd_process: condition after apical_api_read_buffer is inverted (vendor 0x1f1a8 beqz skips the clear): API buffer size is never cleared | 2026-12-25 |
 | [#2171](https://github.com/Lu-Fi/openimp/issues/2171) | [T30] read_data (Apical command port) swaps the byte sources of bits 15:8 and 7:0 and uses arithmetic shifts (vendor 0x1ec70; T20 twin already fixed) | 2026-12-25 |
 
-Plus 28 open cross-SoC / long-term issues that are not listed per page.
+Plus 29 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T30](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT30).
 
 Generated 2026-12-26 from GitHub labels.

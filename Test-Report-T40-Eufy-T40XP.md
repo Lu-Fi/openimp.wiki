@@ -26,6 +26,15 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
+| [#2502](https://github.com/Lu-Fi/openimp/issues/2502) | [T41] ISP masks of an ended process stay in the picture of the next one | medium | open |
+| [#2499](https://github.com/Lu-Fi/openimp/issues/2499) | [T40/T41] StopRecvPic can drop an unread IDR: after the next StartRecvPic up to a whole GOP does not decode | medium | open |
+| [#2498](https://github.com/Lu-Fi/openimp/issues/2498) | [T40] driver: a channel start sometimes completes no frame at all (done ring: 0 pushes in 2 s), the next restart works | medium | open |
+| [#2495](https://github.com/Lu-Fi/openimp/issues/2495) | [T40/T41] GetStream returns one pack per access unit, the vendor one pack per stream section (SPS, PPS, SEI, slice) | low | open |
+| [#2477](https://github.com/Lu-Fi/openimp/issues/2477) | [T40/T41] IMP_Free hands rmem back without write-back and invalidate (arena and pools) | low | open |
+| [#2473](https://github.com/Lu-Fi/openimp/issues/2473) | [T40] some channel restarts take 0.4 to 12 s until the first frames, up to 3 of 60 show NO SENSOR SIGNAL | medium | open |
+| [#2471](https://github.com/Lu-Fi/openimp/issues/2471) | [T40] driver: removed ISP masks come back at the next channel or sensor restart (Tzn_Msca_Shd_mask reads the enable byte as 32 bits) | medium | open |
+| [#2468](https://github.com/Lu-Fi/openimp/issues/2468) | [T40] driver: MSCA reprogramming writes 0 to the mask enable word 0x16014 in the running frame, privacy masks missing for the rest of the frame | high | open |
+| [#2464](https://github.com/Lu-Fi/openimp/issues/2464) | [T40] ISR reads one done entry per interrupt on channels 1 and 2: a stall longer than one frame can halve the sub frame rate for good | medium | open |
 | [#2461](https://github.com/Lu-Fi/openimp/issues/2461) | [T40] csi_core_ops_init: empty asm statement keeps two addresses alive that nobody reads | - | open |
 | [#2458](https://github.com/Lu-Fi/openimp/issues/2458) | [T40/T41] rmem allocator lock waits in 1 ms sleeps and is held across the cache flush ioctl | low | open |
 | [#2420](https://github.com/Lu-Fi/openimp/issues/2420) | [T40/T41] raptor-hal calls IMP_Alloc(size) / IMP_PoolAlloc(pool, size): not the vendor ABI | low | open |
@@ -76,10 +85,10 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#1932](https://github.com/Lu-Fi/openimp/issues/1932) | [T40] ISP + sensor modules 1106 kB vs vendor 760 kB (+46 %, grew 20 kB since 1223a): res row worse, box 1223b | high | open |
 | [#1931](https://github.com/Lu-Fi/openimp/issues/1931) | [T40] Night shadows at matched exposure 5.5-8.5 % brighter than vendor again (shadow ratio 1.055-1.085, band 0.95..1.05), box 1223a/1223b | high | open |
 | [#1929](https://github.com/Lu-Fi/openimp/issues/1929) | [T40] tisp_af_set_weight serves sensor 0 only: stock also stores the AF zone weights for sensor 1 (documented limit or gap?) | low | open |
-| [#1917](https://github.com/Lu-Fi/openimp/issues/1917) | [T40] log lines and lock names differ from stock in tx_isp_csi_probe, csi_video_s_stream and isp_core_tuning_init (line numbers, arguments, mutex names) | low | open |
-| [#1916](https://github.com/Lu-Fi/openimp/issues/1916) | [T40] Tzn_Msca_Shd_Sta always returns 0: the stock busy test (status & 0x100) is gone, Tzn_Msca_Shd_mask writes while the shadow DMA is busy | medium | open |
-| [#1915](https://github.com/Lu-Fi/openimp/issues/1915) | [T40] csi_video_s_stream tests the wrong word for the channel bus type (stock reads it through the attribute pointer at sd+0x148+ch*0x60) | high | open |
-| [#1914](https://github.com/Lu-Fi/openimp/issues/1914) | [T40] __vb2_queue_free never frees the buffer structs (stock: private_kfree per slot) and subtracts 4 x release_count from num_buffers | high | open |
+| [#1917](https://github.com/Lu-Fi/openimp/issues/1917) | [T40] log lines and lock names differ from stock in tx_isp_csi_probe, csi_video_s_stream and isp_core_tuning_init (line numbers, arguments, mutex names) | low | fix pending merge |
+| [#1916](https://github.com/Lu-Fi/openimp/issues/1916) | [T40] Tzn_Msca_Shd_Sta always returns 0: the stock busy test (status & 0x100) is gone, Tzn_Msca_Shd_mask writes while the shadow DMA is busy | medium | fix pending merge |
+| [#1915](https://github.com/Lu-Fi/openimp/issues/1915) | [T40] csi_video_s_stream tests the wrong word for the channel bus type (stock reads it through the attribute pointer at sd+0x148+ch*0x60) | high | fix pending merge |
+| [#1914](https://github.com/Lu-Fi/openimp/issues/1914) | [T40] __vb2_queue_free never frees the buffer structs (stock: private_kfree per slot) and subtracts 4 x release_count from num_buffers | high | fix pending merge |
 | [#1897](https://github.com/Lu-Fi/openimp/issues/1897) | [T40] tests: VIC start/ISR oracles SKIP outside an oracle_env tree root (not fail-closed); core ISR has no vendor oracle | medium | open |
 | [#1868](https://github.com/Lu-Fi/openimp/issues/1868) | [T40] QEMU: second runtime reload gives no picture (snap 503) although ISP IRQs flow; sensor_init returns a pointer, send_event -515 | medium | open |
 | [#1867](https://github.com/Lu-Fi/openimp/issues/1867) | [T40] tx_isp_fs_probe: channel index gets the whole pad word (index/type/link/state), vendor the index byte | medium | open |
@@ -102,6 +111,11 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Closed |
 |---|---|---|
+| [#2475](https://github.com/Lu-Fi/openimp/issues/2475) | [T40/T41] ISP masks are cut to the crop size although the crop covers the scaler output | 2026-12-26 |
+| [#2472](https://github.com/Lu-Fi/openimp/issues/2472) | [T32/T33/T40/T41] lock order inversion isp_mask_lock <-> ISP lock: IMP_ISP_Open against SetMask / SetMaskBlock can hang | 2026-12-26 |
+| [#2465](https://github.com/Lu-Fi/openimp/issues/2465) | [T40] ISP privacy masks missing in the first 2 frames of a stream and in 1 frame after each flip change | 2026-12-26 |
+| [#2481](https://github.com/Lu-Fi/openimp/issues/2481) | [T23/T40/T41] OSD: a picture as wide as a 1080 or 360 wide (rotated) frame is not drawn: x position wraps to 0xfffffff8 | 2026-12-26 |
+| [#2479](https://github.com/Lu-Fi/openimp/issues/2479) | [tests] vendor-header tests that pass with SKIPPED: isp-mask-clip / wire, SnapRaw, T40 / T41 p3-controls, T41 isp-osd / rawvic / rawrow | 2026-12-26 |
 | [#2454](https://github.com/Lu-Fi/openimp/issues/2454) | [T40/T41] Encoder SetPool returns 0 but the encoder buffers never come from the pool | 2026-12-26 |
 | [#2450](https://github.com/Lu-Fi/openimp/issues/2450) | [T40] FrameSource SetPool returns 0 but the capture buffers never come from the pool (F-13) | 2026-12-26 |
 | [#2436](https://github.com/Lu-Fi/openimp/issues/2436) | [T31/T40/T41] rate control: the bit budget of a long GOP wraps, a still scene that gets busy is coded at the minimum QP for a whole GOP | 2026-12-26 |
@@ -117,13 +131,8 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#2360](https://github.com/Lu-Fi/openimp/issues/2360) | [T40/T41] IMP_AI_Enable / IMP_AO_Enable send only ENABLE_STREAM; vendor oss3 zeroes the rate on Disable -> Disable+Enable without SetPubAttr divides by zero in the kernel | 2026-12-25 |
 | [#2212](https://github.com/Lu-Fi/openimp/issues/2212) | [T31/T40/T41] H.264 Baseline/Main requests: T31 Baseline command carries High/CABAC words (undecodable), T40/T41 code every channel as High, T31 Main promoted to High | 2026-12-25 |
 | [#2319](https://github.com/Lu-Fi/openimp/issues/2319) | [T40/T41] IMP_System_Exit never calls IMP_OSD_Exit_ISP on T40/T41 (O-34) | 2026-12-25 |
-| [#2273](https://github.com/Lu-Fi/openimp/issues/2273) | [T40/T41] IMP_AI_PollingFrame ignores the timeout and returns 0 at once without a queued frame (A-18) | 2026-12-25 |
-| [#2272](https://github.com/Lu-Fi/openimp/issues/2272) | [T40/T41] IMP_AO_EnableAgc/DisableAgc/EnableHpf/DisableHpf/SetHpfCoFrequency switch the AI (microphone) effects; playback never processed (A-16) | 2026-12-25 |
-| [#2224](https://github.com/Lu-Fi/openimp/issues/2224) | [T40/T41] AEC small items: ring failure without AMIC_DISABLE_AEC, SetChnParam aecChn/depth checks, unlocked ref_on/aec_on | 2026-12-25 |
-| [#2223](https://github.com/Lu-Fi/openimp/issues/2223) | [T40/T41/T32/T33] AEC use-after-free: GetFrame runs aec_process while DisableAec frees the handle | 2026-12-25 |
-| [#2370](https://github.com/Lu-Fi/openimp/issues/2370) | [T31/T40/T41] rate control Newton loop can run forever (32-bit power overflow at large QP distance); on T31/T40 it holds g_t31_al_rc_lock so every channel stops | 2026-12-25 |
 
-Plus 38 open cross-SoC / long-term issues that are not listed per page.
+Plus 41 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T40](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT40).
 
 Generated 2026-12-26 from GitHub labels.
