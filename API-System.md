@@ -22,7 +22,7 @@ Status columns: T10 T20 T21 T23 T30 T31 T40 T41. As of 2026-11-28. Part of the [
 - [Binding modules](#binding-modules) (3)
 - [Time and identification](#time-and-identification) (4)
 - [Register access](#register-access) (2)
-- [Memory pools](#memory-pools) (16)
+- [Memory pools](#memory-pools) (17)
 - [Logging](#logging) (1)
 - [Decoder (T10, T20, T21, T23, T30)](#decoder-t10-t20-t21-t23-t30) (8)
 - [System utilities (SU)](#system-utilities-su) (19)
@@ -268,7 +268,7 @@ Used by: prudynt, raptor.
 ### IMP_System_GetTimeStamp
 
 ```c
-uint64_t IMP_System_GetTimeStamp(void);
+int64_t IMP_System_GetTimeStamp(void);
 ```
 
 Returns the system time in microseconds since `System_Init` (or since the last `RebaseTimeStamp`), taken from a monotonic clock.
@@ -297,7 +297,7 @@ Used by: raptor, timps.
 ### IMP_System_RebaseTimeStamp
 
 ```c
-int IMP_System_RebaseTimeStamp(uint64_t basets);
+int IMP_System_RebaseTimeStamp(int64_t basets);
 ```
 
 Moves the system timeline so that the current moment has the given value.
@@ -664,7 +664,21 @@ Tested (tool, date, camera, what was checked):
 - **T23**: apitest agg62 2026-10-31 .30
 - **T31**: apitest agg61 2026-10-31 .26
 
-**Difference from the vendor library:** The T31 vendor function is an empty stub that returns 0. OpenIMP flushes the range through the memory driver (extra, documented).
+**Difference from the vendor library:** The vendor function is an empty stub that returns 0 (T23 0x17f48, T31 0x196e8, T32 0x253f4, T33 0x29788, T40 0x18e6c). OpenIMP writes the range back (`IMP_FlushCache(ptr, size, 1)`); T10..T33 return 0 like the vendor, T40 / T41 the flush result (BEYOND_VENDOR 6.x (#2320)).
+
+### IMP_FlushCache
+
+```c
+int IMP_FlushCache(void *vaddr, uint32_t size, int dir);
+```
+
+Cache maintenance of a DMA buffer range before handing it to hardware or after hardware wrote it; `dir` goes to the memory driver (1 = write back, 2 = invalidate, 0 = both). Not in the public header.
+
+**Returns:** The memory driver result (0 on success); -1 for a NULL address, a size of 0 or a range outside the DMA memory.
+
+Vendor form: T23 1.3.0 0x15a98, T31 1.1.6 0x17418 (allocator method, ioctl 0xc00c7200 {vaddr, size, dir}), T32 2.2.0 0x212b0, T33 2.0.2.1 0x279cc, T40 1.3.1 0x16f58, T41 1.2.5 0x19678. T10, T20, T21 and T30 vendor libraries do not export it (OpenIMP does, extra).
+
+**Difference from the vendor library:** Until #2320 (2026-12-25) OpenIMP had `int IMP_FlushCache(void *virt, uint32_t size)` and did not flush on the rmem backend (T40 / T41: always write back).
 
 ### IMP_PoolPhys_to_Virt
 
@@ -769,15 +783,14 @@ Tested (tool, date, camera, what was checked):
 ### IMP_Sp_Alloc
 
 ```c
-uintptr_t IMP_Sp_Alloc(int size, char *tag);   /* T23 form, used on the other SoCs too */
-int IMP_Sp_Alloc(IMPDMABufferInfo *info, uintptr_t phys);   /* T10, T20, T21 */
+int IMP_Sp_Alloc(IMPDMABufferInfo *info, uintptr_t phys);
 ```
 
-T23: allocates a physically contiguous buffer, like `IMP_Alloc`, and returns its virtual address. T10, T20 and T21: takes one more reference on a live buffer and fills the descriptor. Not in the public header.
+Takes one more reference on a live buffer and fills the descriptor (every SoC that builds src/dma_alloc.c: T10, T20, T21, T23, T30, T31, T32, T33). Not in the public header.
 
-**Returns:** T23: the virtual address, 0 on failure. T10, T20, T21: 0 and the descriptor filled; -1 for a NULL descriptor, a physical address of 0 or an address that is not a live buffer.
+**Returns:** 0 and the descriptor filled; -1 for a NULL descriptor, a physical address of 0 or an address that is not a live buffer.
 
-T10, T20, T21: `phys` is the physical address of a buffer from `IMP_Alloc` (exact start address, as the vendor allocator compares it). Every `Sp_Alloc` needs one more `IMP_Free`; the buffer is released by the last one. Disassembly of the T20/T10 3.12.0 and T21 1.0.33 libraries: the vendor function is the reference-count increment of the allocator (counter at +16 of the allocation record, initial value 1, `free` decrements and releases at 0).
+`phys` is the physical address of a buffer from `IMP_Alloc` (exact start address, as the vendor allocator compares it). Every `Sp_Alloc` needs one more `IMP_Free`; the buffer is released by the last one. Vendor form on every SoC: T20/T10 3.12.0 and T21 1.0.33 (counter at +16 of the allocation record), T23 1.3.0 0x155c0, T30 1.0.5 0x1dcb8, T31 1.1.6 0x16f40 (`spAllocMem` 0x13a5c: counter at +48), T32 2.2.0 0x208a4, T33 2.0.2.1 0x27148.
 
 **SoC:** not in the vendor API of T40, T41
 
@@ -794,7 +807,7 @@ Tested (tool, date, camera, what was checked):
 - **T30**: apitest T30X b67 2026-11-12: open PASS (4096 bytes written and freed); vendor 1.0.5 FAILs (IMP_Sp_Alloc -1, Alloc_Set_Attr -99): vendor crash/fail, no vendor line ...
 - **T31**: apitest agg61 2026-10-31 .26
 
-**Difference from the vendor library:** The T31 vendor function also takes a descriptor plus a second non-NULL argument and returns 0 or -1, so it very likely is the same reference call; the OpenIMP call form on T31 still follows the T23 library and is not tested on a T31 camera. Better than the vendor on T30.
+**Difference from the vendor library:** Until #2321 (2026-12-25) T23, T30, T31, T32 and T33 exported `uintptr_t IMP_Sp_Alloc(int size, char *tag)` (an allocation); that form is gone, the vendor form is the only one. Better than the vendor on T30.
 
 ## Logging
 

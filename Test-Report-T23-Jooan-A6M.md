@@ -27,13 +27,15 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
+| [#2445](https://github.com/Lu-Fi/openimp/issues/2445) | [T21/T23/T30/T33] rate control keeps a constant QP with GOP length 1 | low | open |
+| [#2401](https://github.com/Lu-Fi/openimp/issues/2401) | [T30/T23] ISP review low findings I-64, I-65, OTX-I11: T30 NCU generated code proven by one synthetic bin only, T23 CCM comment, CCM 0x2000 decode | low | open |
+| [#2386](https://github.com/Lu-Fi/openimp/issues/2386) | [T23] ivdc_slake_module is a stub: stock 0xc524 resets the state, runs core init and disables the clocks in reverse under the spin lock | medium | open |
+| [#2304](https://github.com/Lu-Fi/openimp/issues/2304) | [T21/T23] K2-01 condition on T23 now exact: only a RUNNING channel talks to the driver, and only for a (F-02) | medium | open |
+| [#2296](https://github.com/Lu-Fi/openimp/issues/2296) | [T23] The T23 vendor encoder codes the skip reference structures (at least H1M with long-term base (E2-16) | medium | open |
 | [#2261](https://github.com/Lu-Fi/openimp/issues/2261) | [T23] refused Helix SetParam drops the previously accepted value from the replay cache (review E2-20) | low | open |
 | [#2260](https://github.com/Lu-Fi/openimp/issues/2260) | [T23] native backend accepts SetGDRCfg/RequestGDR/SetChnInitQP/SetChangeRef/SetChnCrop with 0 but never codes them (review E2-19) | medium | open |
 | [#2259](https://github.com/Lu-Fi/openimp/issues/2259) | [T23] Helix worker restart budget (8) never refills: 8 sporadic errors over a channel's life stop recovery (review E2-17) | medium | open |
-| [#2239](https://github.com/Lu-Fi/openimp/issues/2239) | [T23] tx_isp_csi_slake_subdev: clock disable loop never ends, state 4 calls tx_isp_video_s_stream (vendor 0x5894: signed countdown, csi_video_s_stream) | high | fix pending merge |
-| [#2200](https://github.com/Lu-Fi/openimp/issues/2200) | [T23] tx_isp_csi_activate_subdev locks a mutex at csi_dev + 0x4c0, 884 bytes behind the 332-byte CSI device (vendor: + 0x130) | high | fix pending merge |
 | [#2199](https://github.com/Lu-Fi/openimp/issues/2199) | [T23] tx_isp_vin_activate_subdev takes no mutex (private_mutex_lock(NULL)); vendor locks vin + 232 (0x3bd8) | low | open |
-| [#2198](https://github.com/Lu-Fi/openimp/issues/2198) | [T23] tx_isp_csi_activate_subdev enables only ceil(clk_num/4) clocks: byte offset compared with the clock count (vendor 0x57e0) | medium | fix pending merge |
 | [#2114](https://github.com/Lu-Fi/openimp/issues/2114) | [T23] proposal: live AWB work does ~2300-4600 div64_u64 per run; fill the cluster weights only when ClusterEn, compute the per-zone weight once, div_u64 for 32-bit divisors | low | open |
 | [#2113](https://github.com/Lu-Fi/openimp/issues/2113) | [T23] proposal: shorten IRQ-off windows: LSC LUT built under spin_lock_irqsave, MSCA curve generation + 3 KERN_WARNING under the MSCA lock, AWB stats IRQ double zone pass, isp-fs proc show under the done lock | low | open |
 | [#2112](https://github.com/Lu-Fi/openimp/issues/2112) | [T23] proposal: delete the remaining dead lifted code (VIC/VIN/CSI lift ~1900 lines, unlinked stock AWB / CCM / AF / IQ fragments ~4500 lines) after the 539 chain lands | low | open |
@@ -68,12 +70,23 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#1508](https://github.com/Lu-Fi/openimp/issues/1508) | [T23] lifted ADR calls registers through LD_dispatch at 416 sites (same per-frame cost pattern as T21 #1482) | low | open |
 | [#1491](https://github.com/Lu-Fi/openimp/issues/1491) | [T21/T23] ADR deep oracles: trap zeroes v1, every prep stops (oracle compared nothing) | low | open |
 | [#1467](https://github.com/Lu-Fi/openimp/issues/1467) | [T23/T40/T41] vendor-live functions that are dead in our driver (possible missing features): tisp_core_switch_bin, JZ_Isp_Awb, tisp_ae_sec_*, tisp_awb_main_sel_en, tisp_adr_sec_init, tisp_gsm_sec_long_process_api, tisp_data_info_get | low | open |
-| [#1358](https://github.com/Lu-Fi/openimp/issues/1358) | [T23/T32/T33] other AE / tuning attributes set before the AE attach may be lost (same gap class as anti-flicker #1357) | medium | open |
 
 **Solved** (last 20 closed as completed)
 
 | Issue | Title | Closed |
 |---|---|---|
+| [#2439](https://github.com/Lu-Fi/openimp/issues/2439) | [T23] sub streams at heights like 350 or 270: the last 6 lines repeat the line above | 2026-12-26 |
+| [#2438](https://github.com/Lu-Fi/openimp/issues/2438) | [T21/T23] H.264 P pictures: the vendor feeds the mean motion of the last picture into 0x5007c, OpenIMP writes 0 | 2026-12-26 |
+| [#2444](https://github.com/Lu-Fi/openimp/issues/2444) | [T21/T23] VBR / SMART: the bit budget of a very long GOP overflows, the channel uses less than half of its rate | 2026-12-26 |
+| [#2429](https://github.com/Lu-Fi/openimp/issues/2429) | [T23] H.264: VPU hangs on P pictures at heights that are no multiple of 8; list without the reference ring differs from vendor 1.3.0 | 2026-12-26 |
+| [#2379](https://github.com/Lu-Fi/openimp/issues/2379) | [T20/T21/T23/T30] E2 review low findings E2-29..33: radix cmdlist capacity check after write, T23 JPEG retry undocumented, t20_hs_apply half-switched SPS, list-value oracle, leftovers | 2026-12-26 |
+| [#2313](https://github.com/Lu-Fi/openimp/issues/2313) | [T23/T31] IMPFSChnAttr.fcrop (T31/T23 header field) is ignored: SET_FMT always carries fcrop_enable=0 (K-03) | 2026-12-25 |
+| [#2239](https://github.com/Lu-Fi/openimp/issues/2239) | [T23] tx_isp_csi_slake_subdev: clock disable loop never ends, state 4 calls tx_isp_video_s_stream (vendor 0x5894: signed countdown, csi_video_s_stream) | 2026-12-25 |
+| [#2198](https://github.com/Lu-Fi/openimp/issues/2198) | [T23] tx_isp_csi_activate_subdev enables only ceil(clk_num/4) clocks: byte offset compared with the clock count (vendor 0x57e0) | 2026-12-25 |
+| [#2200](https://github.com/Lu-Fi/openimp/issues/2200) | [T23] tx_isp_csi_activate_subdev locks a mutex at csi_dev + 0x4c0, 884 bytes behind the 332-byte CSI device (vendor: + 0x130) | 2026-12-25 |
+| [#2283](https://github.com/Lu-Fi/openimp/issues/2283) | [T23/T31] HW_Encoder_Encode_Software writes a synthetic grey Baseline 3.1 stream (the comment at (E1a-04) | 2026-12-25 |
+| [#2295](https://github.com/Lu-Fi/openimp/issues/2295) | [T21/T23] T21 1.0.33 jzm_enc_api_nofpic_t21.o: the code at .so 0x93d60/0x941a8/0x941e0 is h264_get_mb_qp (E2-10) | 2026-12-25 |
+| [#1358](https://github.com/Lu-Fi/openimp/issues/1358) | [T23/T32/T33] other AE / tuning attributes set before the AE attach may be lost (same gap class as anti-flicker #1357) | 2026-12-25 |
 | [#2232](https://github.com/Lu-Fi/openimp/issues/2232) | [T23/T32/T40/T41] OSD: one failed /dev/ipu open or 10 IPU errors switch covers and pictures off until restart; /dev/ipu never closed (O-10) | 2026-12-25 |
 | [#2211](https://github.com/Lu-Fi/openimp/issues/2211) | [T21/T23/T30/T31] IMP_AO_Enable without IMP_AO_SetPubAttr divides by zero (fragment 0) -> SIGFPE | 2026-12-25 |
 | [#1775](https://github.com/Lu-Fi/openimp/issues/1775) | [T23] lifted tisp_s_mdns_ratio: wrong source offset (tparams + 0x1830) and an endless loop (pointer-typed counter) | 2026-12-24 |
@@ -82,23 +95,11 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#1755](https://github.com/Lu-Fi/openimp/issues/1755) | T23: dead tisp_awb_get_ct_trend lift loops endlessly (stock copies 6 words) | 2026-12-24 |
 | [#1812](https://github.com/Lu-Fi/openimp/issues/1812) | [T41/T31/T23] ISP IRQ requested with the line enabled before the subdev registers are mapped (cross-SoC of #1800) | 2026-12-23 |
 | [#1696](https://github.com/Lu-Fi/openimp/issues/1696) | T21/T23: sensor_get_normal_fps not vendor-equal (T21 wrong formula, T23 stub returns 0) | 2026-12-23 |
-| [#1742](https://github.com/Lu-Fi/openimp/issues/1742) | [T23] lifted ispcore_video_s_stream / tx_isp_video_s_stream differ from stock: state never 4, no channel stream-off, ops table called as code, internal ops instead of video ops | 2026-12-23 |
-| [#1648](https://github.com/Lu-Fi/openimp/issues/1648) | [T23] t23_vsio_1424_oracle + t23_bl_1426_oracle: specs name callees missing in our core object (tx_isp_vic_start, tisp_s_autozoom_control); hidden because oracle_env has no T23_CORE_O | 2026-12-21 |
-| [#1531](https://github.com/Lu-Fi/openimp/issues/1531) | T23: lifted tisp_ccm_sort_ct_list indexes ct_list[4*j] and loops to an address (possible memory writes on the day/night CCM refresh) | 2026-12-19 |
-| [#1519](https://github.com/Lu-Fi/openimp/issues/1519) | [T23] mbus_to_bayer_write: broken jump-table lift (calls a word of a format string), no caller - remove | 2026-12-18 |
-| [#1481](https://github.com/Lu-Fi/openimp/issues/1481) | [T23] lifted AE costs 1.62x vendor instructions per frame (lift_xlate on every global address) | 2026-12-15 |
-| [#1478](https://github.com/Lu-Fi/openimp/issues/1478) | T23: apitest cases/picture areas get no frames (GetFrame no frame within 2000 ms) and wedge the ISP until reboot | 2026-12-15 |
-| [#1441](https://github.com/Lu-Fi/openimp/issues/1441) | [T23] SetMaskBlock/GetMaskBlock: lifted pointer scale writes height/colour outside mscaler | 2026-12-14 |
-| [#1426](https://github.com/Lu-Fi/openimp/issues/1426) | [T23] 3 more live functions lost branch-likely branches (autozoom_s_attr, ivdc_core_ops_init, tisp_s_draw_block_attr) | 2026-12-14 |
-| [#1424](https://github.com/Lu-Fi/openimp/issues/1424) | [T23] live vic_sensor_ops_ioctl lost 3 branch-likely branches (beqzl/bnel left as asm comments) | 2026-12-14 |
-| [#1420](https://github.com/Lu-Fi/openimp/issues/1420) | [T23] 51 lifted div/madd/mflo steps left as asm comments in tx_isp_t23_core.c (AE0 weight mean, AWB, ivdc pad event) | 2026-12-13 |
-| [#1391](https://github.com/Lu-Fi/openimp/issues/1391) | [T23] ADR subsection: unchecked bin index reads outside the 512 bins for a negative section point (vendor-inherited) | 2026-12-13 |
-| [#1389](https://github.com/Lu-Fi/openimp/issues/1389) | [T23] AE deflicker: _nodes_num 0 makes ae0_tune2 read _deflick_lut[-1] (vendor-inherited) | 2026-12-13 |
 
-Plus 19 open cross-SoC / long-term issues that are not listed per page.
+Plus 28 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T23](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT23).
 
-Generated 2026-12-25 from GitHub labels.
+Generated 2026-12-26 from GitHub labels.
 <!-- issues:end -->
 
 ## OIMP Plus (generated)

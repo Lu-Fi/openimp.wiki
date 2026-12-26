@@ -1,6 +1,6 @@
 # Module parameters: complete list (generated)
 
-Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts of open-tx-isp `next` (2026-12-25, `driver/<soc>/`); the curated explanation of the parameters that matter is on [Module Parameters](Module-Parameters). **Default** is the initial value of the variable in the source (the declaration just above the `module_param`); a few parameters are overwritten at load time by SoC code, and callback parameters (`module_param_cb`) show "see source". **Perm** is the sysfs permission (`0` = not in sysfs, `0444` read-only, `0644` writable at run time under `/sys/module/<module>/parameters/`). Parameters marked **bring-up** exist only in a build with the SoC's `TX_ISP_<SOC>_BRINGUP_PARAMS=y` switch (not in firmware images; they are listed by name at the end of each SoC section). T10 is built from the T20 sources. Read-only counters and telemetry (`*_now`, `*_last_*`, `*_hits`, ...) are included. A 3.10 kernel refuses to load a module given an unknown parameter, so only pass names that this list shows for the SoC.
+Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts of open-tx-isp `next` (2026-12-26, `driver/<soc>/`); the curated explanation of the parameters that matter is on [Module Parameters](Module-Parameters). **Default** is the initial value of the variable in the source (the declaration just above the `module_param`); a few parameters are overwritten at load time by SoC code, and callback parameters (`module_param_cb`) show "see source". **Perm** is the sysfs permission (`0` = not in sysfs, `0444` read-only, `0644` writable at run time under `/sys/module/<module>/parameters/`). Parameters marked **bring-up** exist only in a build with the SoC's `TX_ISP_<SOC>_BRINGUP_PARAMS=y` switch (not in firmware images; they are listed by name at the end of each SoC section). T10 is built from the T20 sources. Read-only counters and telemetry (`*_now`, `*_last_*`, `*_hits`, ...) are included. A 3.10 kernel refuses to load a module given an unknown parameter, so only pass names that this list shows for the SoC.
 
 
 ## T10 / T20 (one driver source tree)
@@ -94,7 +94,7 @@ Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts
 
 ## T21
 
-46 parameters in a default build, 0 more in a bring-up build.
+47 parameters in a default build, 0 more in a bring-up build.
 
 | Parameter | Type | Perm | Default | Description |
 |---|---|---|---|---|
@@ -143,11 +143,12 @@ Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts
 | `t21_sensor_rearm_writes` | uint | 0444 | 0 |  |
 | `t21_sensor_write_always` | int | 0644 | 0 | 1 queues the sensor exposure/gain every frame even when unchanged (default 0: only on change, as stock) |
 | `t21_sensor_writes_skipped` | uint | 0444 | 0 |  |
+| `tgain_keep` | uint | 0644 | 0 | 1: keep the vendor last-gain gates across streams (openimp #1462; default 0) |
 | `warn_stack` | bool | 0644 | 0 | 1: dump_stack() after level>=2 ISP messages (vendor behaviour) |
 
 ## T23
 
-143 parameters in a default build, 109 more in a bring-up build.
+144 parameters in a default build, 109 more in a bring-up build.
 
 | Parameter | Type | Perm | Default | Description |
 |---|---|---|---|---|
@@ -294,6 +295,7 @@ Generated from the `module_param*()` declarations and `MODULE_PARM_DESC()` texts
 | `source_total_gain_q16` | uint | 0644 | 0 |  |
 | `t23_isr_enable` | callback | 0644 | see source (callback) | ISP core interrupt enable word (0xb0); default masks the unused sources 12, 16, stock is 0xffffffff |
 | `t23_runtime_trace` | int | 0644 | 0 | enable T23 informational driver logging (KERN_INFO and allow-listed progress notes), default 0 |
+| `tgain_keep` | uint | 0644 | 0 | 1: keep the vendor last-gain / EV gates across streamer sessions (openimp #1462; default 0) |
 
 Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`, `direct_enable_clks`, `direct_msca_cfg_load`, `direct_msca_qbuf`, `direct_msca_start`, `direct_sensor_stream`, `direct_tisp_stream_regs`, `direct_vic_start`, `enable_irqs_on_streamon`, `log_framechan_payloads`, `real_platforms`, `recovered_child_probes`, `sensor_i2c_adapter`, `source_adr_height`, `source_adr_initialized`, `source_adr_tuning_init`, `source_adr_width`, `source_ae_hlil_deadband`, `source_ae_hlil_drops`, `source_ae_hlil_ev`, `source_ae_hlil_fast_interval`, `source_ae_hlil_runs`, `source_ae_hlil_sat_permille`, `source_ae_hlil_state`, `source_ae_hlil_status`, `source_ae_hlil_updates`, `source_ae_stats_irqs`, `source_ae_stats_snapshots`, `source_awb_bootstrap_bgain`, `source_awb_bootstrap_rgain`, `source_awb_hlil_bg`, `source_awb_hlil_ct`, `source_awb_hlil_drops`, `source_awb_hlil_min_pixels`, `source_awb_hlil_rg`, `source_awb_last_mf_bg`, `source_awb_last_mf_rg`, `source_awb_profile_bbias`, `source_awb_profile_rbias`, `source_awb_static_init`, `source_awb_stats_init`, `source_awb_stats_irqs`, `source_awb_stats_processed_tap`, `source_awb_stats_snapshots`, `source_awb_stats_wide_thresholds`, `source_bcsh_ct_events`, `source_bcsh_ct_region`, `source_bcsh_ev_events`, `source_bcsh_events`, `source_bcsh_neutral`, `source_bcsh_runtime`, `source_bcsh_tuning_init`, `source_ccm_event_count`, `source_ccm_events`, `source_ccm_runtime_ct`, `source_clm_event_count`, `source_clm_events`, `source_clm_region`, `source_clm_runtime_ct`, `source_clm_startup_ct`, `source_clm_tuning_init`, `source_core_bypass`, `source_core_bypass_from_tuning`, `source_core_mode`, `source_core_start`, `source_csccr_init`, `source_csi_stream`, `source_defog_geometry_init`, `source_defog_geometry_runs`, `source_defog_height`, `source_defog_initialized`, `source_defog_tuning_init`, `source_defog_width`, `source_dmsc_sharpness`, `source_dmsc_tuning_init`, `source_dpc_tuning_init`, `source_frame_done`, `source_gamma_tuning_init`, `source_gib_tuning_init`, `source_lsc_event_count`, `source_lsc_events`, `source_lsc_gain_events`, `source_lsc_runtime_ct`, `source_lsc_tuning_init`, `source_mdns_gain_old`, `source_mdns_internal_enable`, `source_mdns_mode`, `source_mdns_paddr`, `source_mdns_restore_count`, `source_mdns_set_count`, `source_mdns_size`, `source_mdns_top_control`, `source_mdns_top_override`, `source_mdns_tuning_init`, `source_mdns_used`, `source_mdns_uv`, `source_msca_curves`, `source_msca_init`, `source_sdns_gain_old`, `source_sdns_tuning_init`, `source_sensor_stream`, `source_stock_stream_regs`, `source_vic_stream`, `source_wb_mode`, `source_ydns_tuning_init`, `text_watch`, `vic_irq_unmask_all`.
 
@@ -340,7 +342,7 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 
 ## T31
 
-100 parameters in a default build, 0 more in a bring-up build.
+102 parameters in a default build, 0 more in a bring-up build.
 
 | Parameter | Type | Perm | Default | Description |
 |---|---|---|---|---|
@@ -381,6 +383,7 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 | `awb_t1x_blend_frames` | uint | 0444 | see source |  |
 | `awb_t1x_restore_skip` | uint | 0444 | see source |  |
 | `awb_t1x_satw_frames` | uint | 0444 | see source |  |
+| `blk_tgain` | uint | 0444 | 0xffffffffU |  |
 | `csi_dump_enable` | int | 0444 | 0 | No effect (CSI dump removed) |
 | `csi_dump_interval_ms` | int | 0444 | 1000 | No effect (CSI dump removed) |
 | `dn_vis` | uint | 0644 | 0 | oimp_dn_plus: 1 = compute the IR-corrected visible-light figure from the AWB zones (default 0 = off, beyond vendor) |
@@ -444,6 +447,7 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 | `t31_isr_enable` | callback | 0644 | see source (callback) | ISP core interrupt enable word (0xb0); default masks the unused source 16, stock is 0xffffffff |
 | `t31_mxu2_cpm` | uint | 0444 | 0 | CPM 0x10000034 read by the selftest, information only; it is a clock/part register |
 | `t31_runtime_trace` | int | 0644 | 0 | enable T31 runtime informational logging |
+| `tgain_keep` | uint | 0644 | 0 | 1: keep the vendor last-gain / EV gates across streams (openimp #1462; default 0) |
 
 ## T32
 
@@ -524,7 +528,7 @@ Bring-up build only: `child_platforms`, `csi_rate_override`, `direct_csi_start`,
 | `t33_defog_pf` | bool | 0644 | 1 | T33 per-frame defog (irq 10 / event 3 / irq 47 as the vendor, openimp #878); 0 = init only |
 | `tisp_tgain` | uint | 0644 | 0x10000 | total gain handed to the per-frame refresh until the vendor AE runs (default 0x10000) |
 | `vic_irq` | int | 0444 | 8 + T32_IRQ_VIC | Linux IRQ of the VIC (INTC 30) |
-| `zeratul_open` | int | 0444 | see source | zeratul open (accepted, unused) |
+| `zeratul_open` | int | 0444 | see source | zeratul open (ISP reset waits udelay(1000) instead of msleep(2), like the vendor) |
 
 ## T33
 
@@ -834,7 +838,7 @@ Bring-up build only: `activate_core_clk_mask`, `activate_core_direct`, `activate
 
 ## T41
 
-183 parameters in a default build, 81 more in a bring-up build.
+184 parameters in a default build, 81 more in a bring-up build.
 
 | Parameter | Type | Perm | Default | Description |
 |---|---|---|---|---|
@@ -1000,6 +1004,7 @@ Bring-up build only: `activate_core_clk_mask`, `activate_core_direct`, `activate
 | `t41_work_count` | uint | &t41_work_num | 0 |  |
 | `t41_work_max_us` | uint | &t41_work_num | 0 |  |
 | `t41_work_us` | uint | &t41_work_num | 0 |  |
+| `tgain_keep` | uint | 0644 | 0 | 1: keep the vendor last-gain / EV gates across streams (openimp #1462; default 0) |
 | `tmo_again_commits` | uint | 0444 | 0 |  |
 | `tmo_irq17` | uint | 0444 | 0 |  |
 | `tmo_live` | int | 0444 | see source |  |

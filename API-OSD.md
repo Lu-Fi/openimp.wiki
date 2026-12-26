@@ -301,7 +301,7 @@ See also: [`IMP_OSD_DestroyRgn`](#imp_osd_destroyrgn), [`IMP_OSD_SetRgnAttr`](#i
 ### IMP_OSD_DestroyRgn
 
 ```c
-int IMP_OSD_DestroyRgn(IMPRgnHandle handle);
+void IMP_OSD_DestroyRgn(IMPRgnHandle handle);
 ```
 
 Frees a region and its picture memory.

@@ -62,7 +62,7 @@ Creates a channel with the given attributes and registers it as a module that ca
 - `chnNum`: Channel number, normally 0 to 2.
 - `chn_attr`: Size, pixel format, crop, scaler, frame rate and number of buffers of the channel.
 
-**Returns:** 0 on success, -1 on an invalid channel number, a NULL attribute, a width that is not a multiple of 16 (not for raw), or a channel 0 that is not of type `FS_PHY_CHANNEL`. On T31 a size above 1280x720 is refused. On T40 and T41 a channel that already exists also returns -1.
+**Returns:** 0 on success, -1 on an invalid channel number, a NULL attribute, a width that is not a multiple of 16 (not for raw), or a channel 0 that is not of type `FS_PHY_CHANNEL`. On T31 a size above 1280x720 is refused. On T40 and T41 a channel that already exists also returns -1; on T10 to T31 it returns 0 and keeps its attributes (change them with `SetChnAttr`).
 
 The width must be a multiple of 16 unless the format is raw, and channel 0 has to be the physical channel. The structure layout differs between SoC families (T40 and T41 put an I2D block in front, T23 and newer add a frame crop), so build against the header of the SoC you target. A frame rate of `outFrmRateNum/outFrmRateDen` below the sensor rate drops frames; it never raises the rate above the sensor rate. T32 and T33 (2.x libraries) are different: the FrameSource channel passes every sensor frame on whatever its rate, and a bound encoder drops to its own rate against the sensor rate.
 
@@ -192,7 +192,7 @@ Reads or changes the attribute structure of a channel. The values reach the hard
 
 **Returns:** 0 on success, -1 on a NULL pointer, a channel number out of range, or when the channel does not exist yet. `SetChnAttr` on T10 to T31 also returns -1 when `pixFmt` is not RAW and `picWidth` is not a multiple of 16, when channel 0 is not of type `FS_PHY_CHANNEL`, or when FrameSource is not initialised; `GetChnAttr` returns -1 until an attribute was set. On T40 and T41 `SetChnAttr` on a running channel returns -1 unless the structure is unchanged apart from the I2D and frame rate words.
 
-On T20 a picture or scaler output height that is not a multiple of 8 is rounded up (with a warning), and `GetChnAttr` reports the rounded value. The crop and scaler fields of the structure are applied at `EnableChn`.
+The height is taken as given (on T10 and T20 checked at 180, 270, 350 and 360 lines). The crop and scaler fields of the structure are applied at `EnableChn`.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -287,7 +287,7 @@ See also: [`IMP_FrameSource_GetFrame`](#imp_framesource_getframe), [`IMP_FrameSo
 ### IMP_FrameSource_GetFrame
 
 ```c
-int IMP_FrameSource_GetFrame(int chnNum, void **frame);
+int IMP_FrameSource_GetFrame(int chnNum, IMPFrameInfo **frame);
 ```
 
 Waits for the next frame of the channel and returns a pointer to its description (`IMPFrameInfo`). The pixel data stays in the capture buffer, nothing is copied.
@@ -325,7 +325,7 @@ See also: [`IMP_FrameSource_ReleaseFrame`](#imp_framesource_releaseframe), [`IMP
 ### IMP_FrameSource_ReleaseFrame
 
 ```c
-int IMP_FrameSource_ReleaseFrame(int chnNum, void *frame);
+int IMP_FrameSource_ReleaseFrame(int chnNum, IMPFrameInfo *frame);
 ```
 
 Gives a frame obtained with `GetFrame` back to the channel. Release every frame, or the channel runs out of buffers.
@@ -457,7 +457,7 @@ Copies one frame into a buffer of the application, in the format and size of the
 
 **Returns:** 0 on success, -1 when width, height or format differ from the channel or no frame arrives.
 
-The channel needs no frame depth for this call. The output is packed NV12 without line padding. The call waits up to 2 seconds for a frame.
+The channel needs no frame depth for this call. The output is packed NV12 without line padding. The call waits up to 2 seconds for a frame (T32 and T33: 3). T32 and T33: one side has to match and the buffer must hold the whole picture, otherwise 0x80010040; on the output channel of a joint that is the joint picture.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -621,7 +621,7 @@ See also: [`IMP_FrameSource_Get/SetDelay`](#imp_framesource_getsetdelay)
 ### IMP_FrameSource_GetTimedFrame
 
 ```c
-int IMP_FrameSource_GetTimedFrame(int chnNum, void *framets, int block, void *framedata, void *frame);
+int IMP_FrameSource_GetTimedFrame(int chnNum, IMPFrameTimestamp *framets, int block, void *framedata, IMPFrameInfo *frame);
 ```
 
 Returns the buffered frame that is closest to a requested capture time, together with the frame data copy.
@@ -855,7 +855,7 @@ Takes a free buffer of an injection channel (T40 and T41); the application then 
 
 **Returns:** 0 on success with the frame in `*frame`; -1 for a bad channel or NULL pointer, when the injection channel is not enabled, or when no buffer is free.
 
-T32 and T33: channel 0 to 11; always -1 in IVDC direct mode (as the vendor library).
+T32 and T33: channel 0 to 11; always -1 in IVDC direct mode (as the vendor library). T32 waits up to 2 seconds for a free buffer, T33, T40 and T41 do not wait.
 
 **SoC:** only in the vendor API of T40, T41
 
@@ -1060,7 +1060,7 @@ See also: [`IMP_FrameSource_PM_Suspend`](#imp_framesource_pm_suspend)
 ### IMP_FrameSource_ChnStatQuery
 
 ```c
-int IMP_FrameSource_ChnStatQuery(int chnNum, void *stat);
+int IMP_FrameSource_ChnStatQuery(int chnNum, IMPFSChannelState *pstate);
 ```
 
 Reads the state of a channel as a number.

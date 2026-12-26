@@ -25,13 +25,14 @@ OpenIMP + open-tx-isp with timps. Vendor comparisons for T31 use the box camera 
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
+| [#2413](https://github.com/Lu-Fi/openimp/issues/2413) | [T31/T40/T41] Codec core low findings E1a-44..49, E1a-51: HEVC 8x8 scaling list order, AL_sWriteFwdCoeffs pointer truncation on 64-bit hosts, untested AVC/HEVC tables, dead SW H.264 stub, #2290 pool limits | low | open |
+| [#2368](https://github.com/Lu-Fi/openimp/issues/2368) | [T31] oracle module drift: full check uses b5ba5fa8, merge oracle 86b9235f; t32 recipe N/MUT_N not passed to the merge oracle | medium | open |
+| [#2290](https://github.com/Lu-Fi/openimp/issues/2290) | [T31/T40/T41] The kernel frees coherent buffers only when the last user of the pooled fd closes it (E1a-35) | medium | open |
 | [#2262](https://github.com/Lu-Fi/openimp/issues/2262) | [T31] tests: dmic_switch_test AEC-frame window flaky under host load | low | open |
 | [#2255](https://github.com/Lu-Fi/openimp/issues/2255) | [T31] tests: dmic_switch_test aec_frames > before is flaky under host load | low | open |
 | [#2248](https://github.com/Lu-Fi/openimp/issues/2248) | [T31/T40/T41] AVPU CAVLC: non-aligned slice-header tail is not spliced into Enc2 (Baseline/CAVLC streams undecodable) | medium | open |
 | [#2245](https://github.com/Lu-Fi/openimp/issues/2245) | [T30/T31] DMIC disable paths can wait forever on a stalled oss2 DMIC read (A-08) | low | open |
-| [#2242](https://github.com/Lu-Fi/openimp/issues/2242) | [T31/T20/T21/T30] GetSensorAttr never fails (vendor -1 without tuning, passes the ioctl error); GetBcshHue/GetAE_IT_MAX overwrite the value on error (I-32, I-31) | medium | open |
 | [#2234](https://github.com/Lu-Fi/openimp/issues/2234) | [T40/T31/T41] AVPU IRQ waiter: failed join leaves a T40 channel without completions, a waiter that exits on a WAIT_IRQ error is never restarted (T4-04, E1a-17) | low | open |
-| [#2212](https://github.com/Lu-Fi/openimp/issues/2212) | [T31/T40/T41] H.264 Baseline/Main requests: T31 Baseline command carries High/CABAC words (undecodable), T40/T41 code every channel as High, T31 Main promoted to High | high | open |
 | [#2203](https://github.com/Lu-Fi/openimp/issues/2203) | [T31] Tiziano_adr_fpga block weights in the overflow domain (sigma 0..3): logical instead of arithmetic >> 16, invented fallback when no weight bracket matches | low | open |
 | [#2194](https://github.com/Lu-Fi/openimp/issues/2194) | [T31] Tiziano_adr_fpga mode 3: the three blends divide unsigned, the vendor signed (weights above 256 give another ADR curve) | medium | open |
 | [#2191](https://github.com/Lu-Fi/openimp/issues/2191) | [T31] tx_isp_vin_slake_subdev: last slake does not deselect the active sensor nor release the sensor list (vendor 0x3fb0..0x3fec) | medium | open |
@@ -104,31 +105,31 @@ OpenIMP + open-tx-isp with timps. Vendor comparisons for T31 use the box camera 
 
 | Issue | Title | Closed |
 |---|---|---|
-| [#2217](https://github.com/Lu-Fi/openimp/issues/2217) | [T31] Custom AE/AWB library worker ends for good after a 2 s frame gap or EINTR (open driver answers -ETIMEDOUT, stock waits forever) (I-11) | 2026-12-25 |
-| [#1829](https://github.com/Lu-Fi/openimp/issues/1829) | [T31] default AWB CT detection (t31_awb_impl >= 1) multiplies in 64 bit: differs from stock fix_point_mult2_32 for AwbPointPos 0 or >= 17 (cross-SoC of #1721) | 2026-12-25 |
-| [#2211](https://github.com/Lu-Fi/openimp/issues/2211) | [T21/T23/T30/T31] IMP_AO_Enable without IMP_AO_SetPubAttr divides by zero (fragment 0) -> SIGFPE | 2026-12-25 |
-| [#1902](https://github.com/Lu-Fi/openimp/issues/1902) | [T31] tx_isp_free_irq forgets the shared-line IRQ gate of the remaining holder (next enable is a no-op) | 2026-12-24 |
-| [#1762](https://github.com/Lu-Fi/openimp/issues/1762) | [T31] WDR state kept in lifted shadow data_b2e74 instead of sensor_info+0x5c (tisp_g/s_wdr_en, day/night, cust mode) | 2026-12-24 |
-| [#1765](https://github.com/Lu-Fi/openimp/issues/1765) | [T31] tisp_g_dpc_strength returns the strength, stock returns 0 | 2026-12-24 |
-| [#1796](https://github.com/Lu-Fi/openimp/issues/1796) | [T31] WDR tuning set id 0x431 overwrites the area word and every id re-inits WDR (tisp_wdr_param_array_set) | 2026-12-24 |
-| [#1795](https://github.com/Lu-Fi/openimp/issues/1795) | [T31] AE tuning parameter ids 0x9/0x18 and set tail differ from stock (tisp_ae_param_array_get/set) | 2026-12-24 |
-| [#1781](https://github.com/Lu-Fi/openimp/issues/1781) | T31: tisp_s_Gamma / s_aezone_weight / s_aeroi_weight skip the active tuning bank (stock writes tparams+0x111c0) | 2026-12-24 |
-| [#1791](https://github.com/Lu-Fi/openimp/issues/1791) | [T31] tisp_awb_set_cluster_awb_params: cluster attribute stored in the wrong word order (lift bug) | 2026-12-24 |
-| [#1770](https://github.com/Lu-Fi/openimp/issues/1770) | T31: six gain interpolators use a logical shift of the gain (stock: sra), twin of #1767 | 2026-12-24 |
-| [#1763](https://github.com/Lu-Fi/openimp/issues/1763) | [T31] core subdev ops have no ioctl: stock ispcore_core_ops_ioctl (0x6690c) not wired, lifted stub unused | 2026-12-24 |
-| [#1759](https://github.com/Lu-Fi/openimp/issues/1759) | [T31] AWB cluster set/get maps the user block wrong (ToleranceEn/hold lost, thresholds shifted) | 2026-12-24 |
-| [#1812](https://github.com/Lu-Fi/openimp/issues/1812) | [T41/T31/T23] ISP IRQ requested with the line enabled before the subdev registers are mapped (cross-SoC of #1800) | 2026-12-23 |
-| [#1789](https://github.com/Lu-Fi/openimp/issues/1789) | [T31] tisp_mdns_param_array_get maps 22 of 471 ids, set ids 0x252..0x25b write the wrong FIIR lists | 2026-12-23 |
-| [#1784](https://github.com/Lu-Fi/openimp/issues/1784) | T31: tisp_sdns_set_par_cfg / sdns_param_array_set cover IDs 0x105..0x120 only (stock 0x105..0x17f) | 2026-12-23 |
-| [#1600](https://github.com/Lu-Fi/openimp/issues/1600) | [T31] tx-isp-t31.ko on next exports 10 sensor API symbols it no longer defines (private_clk_set_rate, private_i2c_*): insmod fails | 2026-12-20 |
-| [#604](https://github.com/Lu-Fi/openimp/issues/604) | [T40][T41][T31] CBR HWRC window, first-IDR QP word and EP3 targets: check AVC / other SoCs against their vendor libimp (#556 follow-up) | 2026-12-12 |
-| [#1313](https://github.com/Lu-Fi/openimp/issues/1313) | T31 k7 (.21): sc4336p probe at boot fails with EIO (reg 0x3107), timps AddSensor fails until a manual driver rebind | 2026-12-11 |
-| [#888](https://github.com/Lu-Fi/openimp/issues/888) | T31 ko on kernel >= 4.20 (k7): frame stamps use CLOCK_MONOTONIC, vendor and OpenIMP use CLOCK_MONOTONIC_RAW | 2026-12-09 |
+| [#2343](https://github.com/Lu-Fi/openimp/issues/2343) | [OpenIMP] O review low group part 2: 2 minor findings (O-39..O-40) | 2026-12-26 |
+| [#2436](https://github.com/Lu-Fi/openimp/issues/2436) | [T31/T40/T41] rate control: the bit budget of a long GOP wraps, a still scene that gets busy is coded at the minimum QP for a whole GOP | 2026-12-26 |
+| [#2432](https://github.com/Lu-Fi/openimp/issues/2432) | [T31/T40/T41] VBR: the elapsed-time share of the rate controller wraps after minutes to hours, the bit rate then leaves the target | 2026-12-26 |
+| [#2384](https://github.com/Lu-Fi/openimp/issues/2384) | [T41/T31] E1b review low findings E1b-61..63: CreateChn touches IVDC before the 'already created' check, YuvEncode chroma offset for size 0 / height %16, rate_control_test hashes not reproducible | 2026-12-26 |
+| [#2383](https://github.com/Lu-Fi/openimp/issues/2383) | [T40/T41 (T31 UNSURE)] uGopCtrlMode / uNumB / bEnableLT / uFreqLT are stored but never used; vendor rejects modes other than 2/4/16 and runs pyramidal / B / long-term GOPs; OpenIMP always IPPP and returns success | 2026-12-25 |
+| [#2313](https://github.com/Lu-Fi/openimp/issues/2313) | [T23/T31] IMPFSChnAttr.fcrop (T31/T23 header field) is ignored: SET_FMT always carries fcrop_enable=0 (K-03) | 2026-12-25 |
+| [#2303](https://github.com/Lu-Fi/openimp/issues/2303) | [T31] A rotated frame (SetChnRotate 90/270) has pitch ALIGN16(out_w) and chroma at pitchALIGN16(out_h) (F-01) | 2026-12-25 |
+| [#2389](https://github.com/Lu-Fi/openimp/issues/2389) | [T31] tests/t31 dmic_switch and custom-algo flaky under parallel load (1 fail each, green on rerun) | 2026-12-25 |
+| [#2378](https://github.com/Lu-Fi/openimp/issues/2378) | [T31/T41 + check others] IMP_AI_SetPubAttr: vendor raises numPerFrm to >= 40 ms and writes it back to the caller; OpenIMP does not | 2026-12-25 |
+| [#2212](https://github.com/Lu-Fi/openimp/issues/2212) | [T31/T40/T41] H.264 Baseline/Main requests: T31 Baseline command carries High/CABAC words (undecodable), T40/T41 code every channel as High, T31 Main promoted to High | 2026-12-25 |
+| [#2370](https://github.com/Lu-Fi/openimp/issues/2370) | [T31/T40/T41] rate control Newton loop can run forever (32-bit power overflow at large QP distance); on T31/T40 it holds g_t31_al_rc_lock so every channel stops | 2026-12-25 |
+| [#2372](https://github.com/Lu-Fi/openimp/issues/2372) | [T31] IMP_Encoder_SetChnQp / SetChnQpIPDelta also act on FIXQP channels; vendor 1.1.6 returns 0 and does nothing - keep as beyond vendor and document | 2026-12-25 |
+| [#2288](https://github.com/Lu-Fi/openimp/issues/2288) | [T31/T40/T41] T31 and T41 refuse a completion whose payload count is 0 or larger than the buffer (:8191-8203 (E1a-30) | 2026-12-25 |
+| [#2286](https://github.com/Lu-Fi/openimp/issues/2286) | [T31/T40] On T40 every picture asks the kernel to sync up to 1 MiB past a 9.5 KiB ring, four times (2 at (E1a-15) | 2026-12-25 |
+| [#2283](https://github.com/Lu-Fi/openimp/issues/2283) | [T23/T31] HW_Encoder_Encode_Software writes a synthetic grey Baseline 3.1 stream (the comment at (E1a-04) | 2026-12-25 |
+| [#2289](https://github.com/Lu-Fi/openimp/issues/2289) | [T31] A user who selects the software JPEG encoder gets a JPEG-core job per H.264 picture: (E1a-34) | 2026-12-25 |
+| [#2281](https://github.com/Lu-Fi/openimp/issues/2281) | [T31/T40/T41] Everything else an application sets between CreateChn and the first picture is wiped: ROI windows (E1a-02) | 2026-12-25 |
+| [#2358](https://github.com/Lu-Fi/openimp/issues/2358) | [T31/T40/T41] E1b review low findings: T41 CreateChn inner -1 codes, SetChnAttrRcMode stores before check, T31 GOP rounding, #2251 beyond-vendor row only names T41 | 2026-12-25 |
+| [#2357](https://github.com/Lu-Fi/openimp/issues/2357) | [T31/T40/T41] DestroyChn of a registered channel returns -1 and keeps the channel; vendor stops + unregisters itself and returns 0 | 2026-12-25 |
+| [#2356](https://github.com/Lu-Fi/openimp/issues/2356) | [T31/T40/T41] IMP_Encoder_PollingStream(chn, 0) returns at once; vendor waits without limit (same as #2267 on T32/T33) | 2026-12-25 |
 
-Plus 24 open cross-SoC / long-term issues that are not listed per page.
+Plus 35 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T31](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT31).
 
-Generated 2026-12-25 from GitHub labels.
+Generated 2026-12-26 from GitHub labels.
 <!-- issues:end -->
 
 ## OIMP Plus (generated)

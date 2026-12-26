@@ -26,16 +26,13 @@ OpenIMP + open-tx-isp, and the vendor stack on the same board as reference.
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
+| [#2446](https://github.com/Lu-Fi/openimp/issues/2446) | [T30] H.265 rate control: QP swings between 15 and 45 in an almost empty scene (host simulation) | medium | open |
+| [#2445](https://github.com/Lu-Fi/openimp/issues/2445) | [T21/T23/T30/T33] rate control keeps a constant QP with GOP length 1 | low | open |
+| [#2401](https://github.com/Lu-Fi/openimp/issues/2401) | [T30/T23] ISP review low findings I-64, I-65, OTX-I11: T30 NCU generated code proven by one synthetic bin only, T23 CCM comment, CCM 0x2000 decode | low | open |
+| [#2309](https://github.com/Lu-Fi/openimp/issues/2309) | [T30] ((mode + 1) << 8) (I-02) | medium | open |
 | [#2254](https://github.com/Lu-Fi/openimp/issues/2254) | T10/T20/T30 H.264: vendor SPS has max_num_ref_frames 0 for a GOP of 1 | low | open |
-| [#2253](https://github.com/Lu-Fi/openimp/issues/2253) | T10/T20/T30 H.264: SPS gaps_in_frame_num_value_allowed_flag must be 1 in every SPS (vendor) | low | open |
-| [#2252](https://github.com/Lu-Fi/openimp/issues/2252) | T10/T20/T30 H.264: SPS max_num_ref_frames drops to 1 on every SPS rebuild (vendor: from maxHSkipType) | medium | open |
 | [#2245](https://github.com/Lu-Fi/openimp/issues/2245) | [T30/T31] DMIC disable paths can wait forever on a stalled oss2 DMIC read (A-08) | low | open |
-| [#2242](https://github.com/Lu-Fi/openimp/issues/2242) | [T31/T20/T21/T30] GetSensorAttr never fails (vendor -1 without tuning, passes the ioctl error); GetBcshHue/GetAE_IT_MAX overwrite the value on error (I-32, I-31) | medium | open |
-| [#2241](https://github.com/Lu-Fi/openimp/issues/2241) | [T10/T20/T30] ISP tuning caches (DRC, Temper, WDR) survive Disable/EnableTuning: a Set with the old value is dropped (I-19) | medium | open |
-| [#2240](https://github.com/Lu-Fi/openimp/issues/2240) | [T30] tx_isp_csi_activate_subdev dereferences an ERR_PTR clock array (vendor 0x2eb4 skips it) | low | open |
 | [#2228](https://github.com/Lu-Fi/openimp/issues/2228) | [T30] ldc_core_ops_init alloc-failure exit leaks the LDC bin file (no filp_close, vendor-equal) | low | open |
-| [#2227](https://github.com/Lu-Fi/openimp/issues/2227) | [T30] frame channel owner lost after fs_slake_module: a second open after slake + activate frees the queue of the open fd | medium | fix pending merge |
-| [#2226](https://github.com/Lu-Fi/openimp/issues/2226) | [T30] DIS validate_motion_vectors writes up to 961 24-byte records into the 256-record motion buffer (grid from reg 0x908, vendor-equal, no bound) | medium | fix pending merge |
 | [#2085](https://github.com/Lu-Fi/openimp/issues/2085) | [common] shared header lows: equidistant modulation u16 keeps an unmasked step (len 2 differs from T20/T30 vendor), pad type names swapped, dead shims, QBUF guard fail-open | low | open |
 | [#2080](https://github.com/Lu-Fi/openimp/issues/2080) | [T30] proposal: SmartSens sensor drivers resend the whole denoise register group (8-12 i2c writes) at every analogue gain update; common checked fps / GPIO helpers for the sensor template | low | open |
 | [#2079](https://github.com/Lu-Fi/openimp/issues/2079) | [T30] proposal: one shared Apical firmware unit for T10 / T20 / T30 (about 15k duplicated lines; five T30-only lift errors found where the T20 twin is right) and a table for the 52 system_* wrappers | low | open |
@@ -75,6 +72,19 @@ OpenIMP + open-tx-isp, and the vendor stack on the same board as reference.
 
 | Issue | Title | Closed |
 |---|---|---|
+| [#2343](https://github.com/Lu-Fi/openimp/issues/2343) | [OpenIMP] O review low group part 2: 2 minor findings (O-39..O-40) | 2026-12-26 |
+| [#2379](https://github.com/Lu-Fi/openimp/issues/2379) | [T20/T21/T23/T30] E2 review low findings E2-29..33: radix cmdlist capacity check after write, T23 JPEG retry undocumented, t20_hs_apply half-switched SPS, list-value oracle, leftovers | 2026-12-26 |
+| [#2308](https://github.com/Lu-Fi/openimp/issues/2308) | [T30] Set/GetSinterDnsAttr on T30 only copy the attribute into a static (tseries_sinter_dns) and answer (I-01) | 2026-12-25 |
+| [#2416](https://github.com/Lu-Fi/openimp/issues/2416) | [T30] tests/t30 fs_lifecycle qbuf_fail flakes under host load: 'only N frames after the failed QBUF' | 2026-12-25 |
+| [#2410](https://github.com/Lu-Fi/openimp/issues/2410) | [T30] tests/t30 fs_lifecycle rotate flakes under host load: 'consumers got N frames in a spare' | 2026-12-25 |
+| [#2352](https://github.com/Lu-Fi/openimp/issues/2352) | [T30] ncu/ldc/mscaler slake disable clocks in forward order and skip the stock spin-lock pairing | 2026-12-25 |
+| [#2240](https://github.com/Lu-Fi/openimp/issues/2240) | [T30] tx_isp_csi_activate_subdev dereferences an ERR_PTR clock array (vendor 0x2eb4 skips it) | 2026-12-25 |
+| [#2227](https://github.com/Lu-Fi/openimp/issues/2227) | [T30] frame channel owner lost after fs_slake_module: a second open after slake + activate frees the queue of the open fd | 2026-12-25 |
+| [#2226](https://github.com/Lu-Fi/openimp/issues/2226) | [T30] DIS validate_motion_vectors writes up to 961 24-byte records into the 256-record motion buffer (grid from reg 0x908, vendor-equal, no bound) | 2026-12-25 |
+| [#2253](https://github.com/Lu-Fi/openimp/issues/2253) | T10/T20/T30 H.264: SPS gaps_in_frame_num_value_allowed_flag must be 1 in every SPS (vendor) | 2026-12-25 |
+| [#2252](https://github.com/Lu-Fi/openimp/issues/2252) | T10/T20/T30 H.264: SPS max_num_ref_frames drops to 1 on every SPS rebuild (vendor: from maxHSkipType) | 2026-12-25 |
+| [#2242](https://github.com/Lu-Fi/openimp/issues/2242) | [T31/T20/T21/T30] GetSensorAttr never fails (vendor -1 without tuning, passes the ioctl error); GetBcshHue/GetAE_IT_MAX overwrite the value on error (I-32, I-31) | 2026-12-25 |
+| [#2241](https://github.com/Lu-Fi/openimp/issues/2241) | [T10/T20/T30] ISP tuning caches (DRC, Temper, WDR) survive Disable/EnableTuning: a Set with the old value is dropped (I-19) | 2026-12-25 |
 | [#2211](https://github.com/Lu-Fi/openimp/issues/2211) | [T21/T23/T30/T31] IMP_AO_Enable without IMP_AO_SetPubAttr divides by zero (fragment 0) -> SIGFPE | 2026-12-25 |
 | [#2058](https://github.com/Lu-Fi/openimp/issues/2058) | [T30] DIS block: dis_analyze_stats lets dis_analyze write 2 words through pointers to single ints (kernel stack overwrite), validate_motion_vectors steps 6 instead of 24 bytes, iir_filter_v2 and dis_update_settings differ from the vendor | 2026-12-25 |
 | [#2053](https://github.com/Lu-Fi/openimp/issues/2053) | [T30] ldc_core_ops_init reads /etc/sensor/ldc_<sensor>.bin with vfs_read but without set_fs(KERNEL_DS): the LDC parameter file is never loaded (vendor sets addr_limit) | 2026-12-25 |
@@ -82,24 +92,11 @@ OpenIMP + open-tx-isp, and the vendor stack on the same board as reference.
 | [#2059](https://github.com/Lu-Fi/openimp/issues/2059) | [T30] selftest_sensor_id calls the ADDRESS of the get_id slot as code (vendor 0x1f724 loads the callback): oops on the selftest command | 2026-12-25 |
 | [#2057](https://github.com/Lu-Fi/openimp/issues/2057) | [T30] apical_cmd_process: condition after apical_api_read_buffer is inverted (vendor 0x1f1a8 beqz skips the clear): API buffer size is never cleared | 2026-12-25 |
 | [#2171](https://github.com/Lu-Fi/openimp/issues/2171) | [T30] read_data (Apical command port) swaps the byte sources of bits 15:8 and 7:0 and uses arithmetic shifts (vendor 0x1ec70; T20 twin already fixed) | 2026-12-25 |
-| [#2050](https://github.com/Lu-Fi/openimp/issues/2050) | [T30] sensor_fsm_process_state: arms of state 4 and state 6 are swapped (vendor jump table .rodata 0x19b0): sensor_sw_init never runs after sensor_hw_init | 2026-12-25 |
-| [#1743](https://github.com/Lu-Fi/openimp/issues/1743) | [T21/T30] tx_isp_video_s_stream: T21 returns -515 after the walk, unwind after a failed subdev differs from stock (slots i..1); T21 core ioctl error print | 2026-12-24 |
-| [#1825](https://github.com/Lu-Fi/openimp/issues/1825) | [T30] t30_optdiff red on next: new UNINIT hit in cb_set_80000a1 (8edc206ab), never reviewed | 2026-12-24 |
-| [#1837](https://github.com/Lu-Fi/openimp/issues/1837) | [T30] readable mscaler_frame_channel_streamoff.isra.0 returns int 0, OEM v0 is residue: auto oracle DEVIATION in integ-1223m-t30 | 2026-12-23 |
-| [#1601](https://github.com/Lu-Fi/openimp/issues/1601) | [T30] tx-isp-t30.ko on next calls APICAL_READ_16 but nothing defines it: unresolved symbol, insmod fails | 2026-12-20 |
-| [#1537](https://github.com/Lu-Fi/openimp/issues/1537) | T30: s_ctrl 0x8000025 copies 12 user bytes into a 4-byte stack local (stack overwrite), flag inverted, wrong divisor width | 2026-12-18 |
-| [#1353](https://github.com/Lu-Fi/openimp/issues/1353) | [OIMP Plus] flicker_plus detector compared frames ~1 s apart: blind to 100/120 Hz bands at integer fps | 2026-12-12 |
-| [#1304](https://github.com/Lu-Fi/openimp/issues/1304) | T30 lift bug: apical_sbus_i2c_init/apical_sbus_isp_init store raw ko offsets as bus callbacks | 2026-12-11 |
-| [#1266](https://github.com/Lu-Fi/openimp/issues/1266) | [T30] first 1080p JPEG after a cold start runs as ~34 VPU jobs with a CPU parse (~0.31 ms/KB) | 2026-12-11 |
-| [#1282](https://github.com/Lu-Fi/openimp/issues/1282) | [T30] csi_reset_us module parameter (fast-boot CSI reset waits) needs a device proof | 2026-12-11 |
-| [#1253](https://github.com/Lu-Fi/openimp/issues/1253) | [T20/T21/T23/T30] Helix LOCKSTAT RUN time wraps when the RUN crosses a second (unsigned nsec division); kick_us torn 64-bit read | 2026-12-09 |
-| [#1265](https://github.com/Lu-Fi/openimp/issues/1265) | [T30] #1215 CreateChn encoder buffer zeroing costs ~130 ms on the first JPEG after a cold start | 2026-12-07 |
-| [#1215](https://github.com/Lu-Fi/openimp/issues/1215) | [T30] late chn0 start fails: rmem fragmented, t30-helix-ref (HSkip 3rd ref, 3060 KB) not allocatable, encoder restart loop | 2026-12-05 |
 
-Plus 19 open cross-SoC / long-term issues that are not listed per page.
+Plus 28 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T30](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT30).
 
-Generated 2026-12-25 from GitHub labels.
+Generated 2026-12-26 from GitHub labels.
 <!-- issues:end -->
 
 ## OIMP Plus (generated)

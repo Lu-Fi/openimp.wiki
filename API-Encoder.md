@@ -2739,8 +2739,8 @@ Used by: raptor.
 ### IMP_Encoder_Get/SetStreamBufSize
 
 ```c
-int IMP_Encoder_GetStreamBufSize(int encChn, int *size);
-int IMP_Encoder_SetStreamBufSize(int encChn, int size);
+int IMP_Encoder_GetStreamBufSize(int encChn, uint32_t *size);
+int IMP_Encoder_SetStreamBufSize(int encChn, uint32_t size);
 ```
 
 Sets or reads the size, in bytes, of the stream buffer of a channel.

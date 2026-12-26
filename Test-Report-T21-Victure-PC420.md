@@ -26,7 +26,9 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
-| [#2242](https://github.com/Lu-Fi/openimp/issues/2242) | [T31/T20/T21/T30] GetSensorAttr never fails (vendor -1 without tuning, passes the ioctl error); GetBcshHue/GetAE_IT_MAX overwrite the value on error (I-32, I-31) | medium | open |
+| [#2445](https://github.com/Lu-Fi/openimp/issues/2445) | [T21/T23/T30/T33] rate control keeps a constant QP with GOP length 1 | low | open |
+| [#2424](https://github.com/Lu-Fi/openimp/issues/2424) | [T21] five de-lift guards (adr_fpga, awb_ctdet, aeleaf, fxdiv, fxmult) are not wired in tests/Makefile in chain step 1 | low | open |
+| [#2304](https://github.com/Lu-Fi/openimp/issues/2304) | [T21/T23] K2-01 condition on T23 now exact: only a RUNNING channel talks to the driver, and only for a (F-02) | medium | open |
 | [#2204](https://github.com/Lu-Fi/openimp/issues/2204) | T21 ho1224_t21_check fails on the T21 review tip: configs became a static const struct (oracle needs the symbol) | medium | open |
 | [#2087](https://github.com/Lu-Fi/openimp/issues/2087) | [common] Plus feature state (flicker 12.9 KiB, AWB t1x / gwfb, dn_vis apical) is static BSS while off: allocate on first enable | low | open |
 | [#1999](https://github.com/Lu-Fi/openimp/issues/1999) | [T21] proposal: one const table {id, pointer, size, refresh} + generic get/set instead of 20 hand-written *_param_array_get/set switch functions (~2300 lines, home of every table slip found) | low | open |
@@ -84,6 +86,14 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Closed |
 |---|---|---|
+| [#2438](https://github.com/Lu-Fi/openimp/issues/2438) | [T21/T23] H.264 P pictures: the vendor feeds the mean motion of the last picture into 0x5007c, OpenIMP writes 0 | 2026-12-26 |
+| [#2437](https://github.com/Lu-Fi/openimp/issues/2437) | [T21] H.264 command list: 0x30000 bit 18 (picture width <= 528) of the vendor is missing | 2026-12-26 |
+| [#2343](https://github.com/Lu-Fi/openimp/issues/2343) | [OpenIMP] O review low group part 2: 2 minor findings (O-39..O-40) | 2026-12-26 |
+| [#2444](https://github.com/Lu-Fi/openimp/issues/2444) | [T21/T23] VBR / SMART: the bit budget of a very long GOP overflows, the channel uses less than half of its rate | 2026-12-26 |
+| [#2426](https://github.com/Lu-Fi/openimp/issues/2426) | [T21] P-picture list: motion window 0x50060, FSC 0x5004c and 0xb0000 differ from vendor 1.0.33 | 2026-12-26 |
+| [#2379](https://github.com/Lu-Fi/openimp/issues/2379) | [T20/T21/T23/T30] E2 review low findings E2-29..33: radix cmdlist capacity check after write, T23 JPEG retry undocumented, t20_hs_apply half-switched SPS, list-value oracle, leftovers | 2026-12-26 |
+| [#2295](https://github.com/Lu-Fi/openimp/issues/2295) | [T21/T23] T21 1.0.33 jzm_enc_api_nofpic_t21.o: the code at .so 0x93d60/0x941a8/0x941e0 is h264_get_mb_qp (E2-10) | 2026-12-25 |
+| [#2242](https://github.com/Lu-Fi/openimp/issues/2242) | [T31/T20/T21/T30] GetSensorAttr never fails (vendor -1 without tuning, passes the ioctl error); GetBcshHue/GetAE_IT_MAX overwrite the value on error (I-32, I-31) | 2026-12-25 |
 | [#2211](https://github.com/Lu-Fi/openimp/issues/2211) | [T21/T23/T30/T31] IMP_AO_Enable without IMP_AO_SetPubAttr divides by zero (fragment 0) -> SIGFPE | 2026-12-25 |
 | [#1743](https://github.com/Lu-Fi/openimp/issues/1743) | [T21/T30] tx_isp_video_s_stream: T21 returns -515 after the walk, unwind after a failed subdev differs from stock (slots i..1); T21 core ioctl error print | 2026-12-24 |
 | [#1766](https://github.com/Lu-Fi/openimp/issues/1766) | T21: tiziano_awb_init tests awb_first instead of awb_frz before the AWB hardware setup | 2026-12-24 |
@@ -96,19 +106,11 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#1482](https://github.com/Lu-Fi/openimp/issues/1482) | [T21] lifted ADR uses lift_xlate at 150 sites (same per-frame cost pattern as T23 AE) | 2026-12-16 |
 | [#1386](https://github.com/Lu-Fi/openimp/issues/1386) | [T21] AE exposure caches: effect delay _exp_parameter[10] >= 9 indexes past ev/ad/ag/dg_cache (vendor-inherited) | 2026-12-12 |
 | [#1374](https://github.com/Lu-Fi/openimp/issues/1374) | [T21] tisp_af_param_array_set/get: wrong objects and sizes, copies to raw stock addresses 0xa7408/0x289b8 | 2026-12-12 |
-| [#1372](https://github.com/Lu-Fi/openimp/issues/1372) | [T21] tisp_lsc_param_array_set/get: lift put lut_num/mesh_lsc_str/t_linear on af_array_fird1 (8 KiB .bss overwrite, id used as source pointer) | 2026-12-12 |
-| [#1371](https://github.com/Lu-Fi/openimp/issues/1371) | [T21] gib_deir_r/g/b are one word: DEIR interpolation writes 128 B past each (module .bss overwrite) | 2026-12-12 |
-| [#1306](https://github.com/Lu-Fi/openimp/issues/1306) | [T21] push model: PollingStream returns -1 at once when no stream is ready (push_cond realtime cond, monotonic deadline) | 2026-12-09 |
-| [#1308](https://github.com/Lu-Fi/openimp/issues/1308) | [T41/T21/T31] isp-w02 snapraw timeout frees the buffer with the VIC MDMA armed (cross-SoC of #1254) | 2026-12-09 |
-| [#1253](https://github.com/Lu-Fi/openimp/issues/1253) | [T20/T21/T23/T30] Helix LOCKSTAT RUN time wraps when the RUN crosses a second (unsigned nsec division); kick_us torn 64-bit read | 2026-12-09 |
-| [#1247](https://github.com/Lu-Fi/openimp/issues/1247) | [T21] check that the static ADR work buffers (adr_oem.inc:9435, :19318) are never used from two contexts at once | 2026-12-09 |
-| [#1250](https://github.com/Lu-Fi/openimp/issues/1250) | [T21] PC420: rare boot with WLAN joined (4-way handshake done) but no DHCP lease for 200 s | 2026-12-07 |
-| [#1147](https://github.com/Lu-Fi/openimp/issues/1147) | [T21] ch0 loses 2-3 frames after some IDR pictures (3x+ gaps) under soak load | 2026-12-06 |
 
-Plus 18 open cross-SoC / long-term issues that are not listed per page.
+Plus 26 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T21](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT21).
 
-Generated 2026-12-25 from GitHub labels.
+Generated 2026-12-26 from GitHub labels.
 <!-- issues:end -->
 
 ## OIMP Plus (generated)

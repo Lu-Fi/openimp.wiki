@@ -26,15 +26,20 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
-| [#2273](https://github.com/Lu-Fi/openimp/issues/2273) | [T40/T41] IMP_AI_PollingFrame ignores the timeout and returns 0 at once without a queued frame (A-18) | medium | open |
-| [#2272](https://github.com/Lu-Fi/openimp/issues/2272) | [T40/T41] IMP_AO_EnableAgc/DisableAgc/EnableHpf/DisableHpf/SetHpfCoFrequency switch the AI (microphone) effects; playback never processed (A-16) | high | open |
+| [#2454](https://github.com/Lu-Fi/openimp/issues/2454) | [T40/T41] Encoder SetPool returns 0 but the encoder buffers never come from the pool | low | open |
+| [#2450](https://github.com/Lu-Fi/openimp/issues/2450) | [T40] FrameSource SetPool returns 0 but the capture buffers never come from the pool (F-13) | low | open |
+| [#2420](https://github.com/Lu-Fi/openimp/issues/2420) | [T40/T41] raptor-hal calls IMP_Alloc(size) / IMP_PoolAlloc(pool, size): not the vendor ABI | low | open |
+| [#2413](https://github.com/Lu-Fi/openimp/issues/2413) | [T31/T40/T41] Codec core low findings E1a-44..49, E1a-51: HEVC 8x8 scaling list order, AL_sWriteFwdCoeffs pointer truncation on 64-bit hosts, untested AVC/HEVC tables, dead SW H.264 stub, #2290 pool limits | low | open |
+| [#2385](https://github.com/Lu-Fi/openimp/issues/2385) | [T40] tests/t40_vawb_host.sh is red on next (prefail, rc 2) -> merge oracle stores no result -> t40 batch ORACLE INFRA + GHOLD | high | open |
+| [#2333](https://github.com/Lu-Fi/openimp/issues/2333) | [OpenIMP] A review low group: 4 minor findings (A-21..A-24) | low | open |
+| [#2306](https://github.com/Lu-Fi/openimp/issues/2306) | [T40/T41] OpenIMP T40/T41 has no capture thread: each consumer dequeues from the frame channel itself (F-12) | medium | open |
+| [#2305](https://github.com/Lu-Fi/openimp/issues/2305) | [T40/T41] The one lock of the whole T40/T41 FrameSource/ISP front (211 lock_p1/unlock_p1 lines in src/t40) is (F-11) | medium | open |
+| [#2292](https://github.com/Lu-Fi/openimp/issues/2292) | [T40] (a) DestroyChn of channel A runs the T40 core reset / clock gate while channel B may be between (E1b-03) | medium | open |
+| [#2290](https://github.com/Lu-Fi/openimp/issues/2290) | [T31/T40/T41] The kernel frees coherent buffers only when the last user of the pooled fd closes it (E1a-35) | medium | open |
+| [#2285](https://github.com/Lu-Fi/openimp/issues/2285) | [T40/T41] The guard that fixed "stale IRQ consumes the pending entry and chains into dropping every following (E1a-14) | medium | open |
 | [#2248](https://github.com/Lu-Fi/openimp/issues/2248) | [T31/T40/T41] AVPU CAVLC: non-aligned slice-header tail is not spliced into Enc2 (Baseline/CAVLC streams undecodable) | medium | open |
 | [#2238](https://github.com/Lu-Fi/openimp/issues/2238) | [T40] tisp_awb_main_interrupt_static pushes a 40-byte event record (tisp_event_push reads 48; vendor 0x31ad0) | low | open |
 | [#2234](https://github.com/Lu-Fi/openimp/issues/2234) | [T40/T31/T41] AVPU IRQ waiter: failed join leaves a T40 channel without completions, a waiter that exits on a WAIT_IRQ error is never restarted (T4-04, E1a-17) | low | open |
-| [#2224](https://github.com/Lu-Fi/openimp/issues/2224) | [T40/T41] AEC small items: ring failure without AMIC_DISABLE_AEC, SetChnParam aecChn/depth checks, unlocked ref_on/aec_on | low | open |
-| [#2223](https://github.com/Lu-Fi/openimp/issues/2223) | [T40/T41/T32/T33] AEC use-after-free: GetFrame runs aec_process while DisableAec frees the handle | medium | open |
-| [#2216](https://github.com/Lu-Fi/openimp/issues/2216) | [T40] AVPU IRQ waiter owned by the first channel: destroying it leaves the other channel without IRQs (<10 fps); IRQ owner read without lock (E1a-01, E1a-13) | high | fix pending merge |
-| [#2212](https://github.com/Lu-Fi/openimp/issues/2212) | [T31/T40/T41] H.264 Baseline/Main requests: T31 Baseline command carries High/CABAC words (undecodable), T40/T41 code every channel as High, T31 Main promoted to High | high | open |
 | [#2207](https://github.com/Lu-Fi/openimp/issues/2207) | T40 fix1224 oracle: Tzn_Msca_Shd_mask 2 of 6 mutants hung (>25 % rule) once stacked with the ho1224 mutant time limit | medium | open |
 | [#2197](https://github.com/Lu-Fi/openimp/issues/2197) | [T40] tisp_awb_gain_reg prints a bring-up TRACE line every 64th AWB update (ours only), function not provable (UNGEN vprintk) | low | open |
 | [#2196](https://github.com/Lu-Fi/openimp/issues/2196) | [T40] tisp_code_create_tuning_node writes through an uninitialised pointer when major != 0; tisp_process_init failure branch is dead and passes unrelated strings | low | open |
@@ -97,31 +102,31 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Closed |
 |---|---|---|
-| [#1800](https://github.com/Lu-Fi/openimp/issues/1800) | [T40] QEMU: kernel oops in IRQ context while insmod of tx_isp_t40 after rmmod (BadVA 0x40028, intermittent) | 2026-12-25 |
-| [#2232](https://github.com/Lu-Fi/openimp/issues/2232) | [T23/T32/T40/T41] OSD: one failed /dev/ipu open or 10 IPU errors switch covers and pictures off until restart; /dev/ipu never closed (O-10) | 2026-12-25 |
-| [#1901](https://github.com/Lu-Fi/openimp/issues/1901) | [T40] comments name wrong stock addresses (vic_start, core ISR); isr_spin_budget=0 undocumented | 2026-12-25 |
-| [#1899](https://github.com/Lu-Fi/openimp/issues/1899) | [T40] core ISR loads the st+628 channel table on every IRQ (stock only inside the status legs) | 2026-12-25 |
-| [#2213](https://github.com/Lu-Fi/openimp/issues/2213) | [T40] H.265 GetStream reports every IDR as P / TRAIL_R: is_idr uses the H.264 NAL rule (E1b-01) | 2026-12-25 |
-| [#1944](https://github.com/Lu-Fi/openimp/issues/1944) | [T40] IMPAudioIChnParam is 8 bytes, vendor T40 1.3.1 header has aecChn (12 bytes) | 2026-12-24 |
-| [#1930](https://github.com/Lu-Fi/openimp/issues/1930) | [T40] AEC on has no effect in the light box: ERLE 0 dB vs vendor 80 / 42 dB (modulated noise / speech-like), 1223b both CTs | 2026-12-24 |
-| [#1842](https://github.com/Lu-Fi/openimp/issues/1842) | tests: oracle_auto --headers drops no undeclared name under a UTF-8 locale, T40 unit never builds (VAWB_ST / VAWB_LD) | 2026-12-24 |
-| [#1814](https://github.com/Lu-Fi/openimp/issues/1814) | [T40] QEMU 0.7.43: no ISP IRQs / frames after a runtime reload (T40 core IRQ reset model fix of #1134 missing) | 2026-12-23 |
-| [#1768](https://github.com/Lu-Fi/openimp/issues/1768) | [T40] tisp_mdns_start / tisp_mdns_reg_trig are empty stubs: MDNS start and trigger writes lost (readable module control #1728 exposes it) | 2026-12-23 |
-| [#1752](https://github.com/Lu-Fi/openimp/issues/1752) | T40: tx_isp_vin_probe initialises the VIN mutex and sensor list head outside the 352-byte VIN allocation (lift x4 pointer offsets: +1184 / +1104), real mutex left zeroed | 2026-12-23 |
-| [#1818](https://github.com/Lu-Fi/openimp/issues/1818) | [T40] Eufy sc830ai: no sensor frames after boot / streamer restart on the eufy-box-1222 ko (ISP IRQs stop, OpenIMP fallback frames) | 2026-12-23 |
-| [#1771](https://github.com/Lu-Fi/openimp/issues/1771) | [T40] tisp_data_info_get: AF statistics copy reads the kernel stack (stock bug kept by the lift), 5.4 KB stack frame, wrong return value | 2026-12-23 |
-| [#1787](https://github.com/Lu-Fi/openimp/issues/1787) | [T40] isp_core_tunning_open: stock refuses a second / early open with -1, ours returns 0 (kept, beyond vendor) | 2026-12-23 |
-| [#1785](https://github.com/Lu-Fi/openimp/issues/1785) | [T40] lifted tisp_s_statis_config_attr builds the AF block at 4x offsets: kernel stack overwrite on SetStatisConfig with AF on | 2026-12-23 |
-| [#1782](https://github.com/Lu-Fi/openimp/issues/1782) | [T40] Tzn_Msca_Shd_osd returns with the MSCA spinlock held when the shadow DMA is busy (stock bug, beyond-vendor fix) | 2026-12-23 |
-| [#1780](https://github.com/Lu-Fi/openimp/issues/1780) | [T40] lifted tisp_bcsh_ct_interpolation: endless loop on CT level 2, blend rows at 4x index, signed blend (t40_csc_unsafe path) | 2026-12-23 |
-| [#1656](https://github.com/Lu-Fi/openimp/issues/1656) | [T40] lifted tisp_csc_set_attr: wrong CSC 0xd010/0xd030 values, attribute copied over isp_memopt (t40_csc_unsafe path) | 2026-12-23 |
-| [#1672](https://github.com/Lu-Fi/openimp/issues/1672) | [T40] host test framesource_wait_test 'stalled WaitFrame(20)' timing assert flaky under host load | 2026-12-22 |
-| [#1431](https://github.com/Lu-Fi/openimp/issues/1431) | [T40] IMP_ISP_Bypass_Bind has no effect: set_fmt never sends PIPO (0x3000009), so bypass channels get no VIC MDMA frames | 2026-12-22 |
+| [#2436](https://github.com/Lu-Fi/openimp/issues/2436) | [T31/T40/T41] rate control: the bit budget of a long GOP wraps, a still scene that gets busy is coded at the minimum QP for a whole GOP | 2026-12-26 |
+| [#2432](https://github.com/Lu-Fi/openimp/issues/2432) | [T31/T40/T41] VBR: the elapsed-time share of the rate controller wraps after minutes to hours, the bit rate then leaves the target | 2026-12-26 |
+| [#2315](https://github.com/Lu-Fi/openimp/issues/2315) | [T40/T41] Set/Create copy only a "common prefix" of the caller object (T41 256, T40 1772 bytes) and zero the (K2-02) | 2026-12-25 |
+| [#2324](https://github.com/Lu-Fi/openimp/issues/2324) | [T40/T41] if (first > 0 && first <= P2_RMEM_SIZE) (96 MB = 0x06000000) treats the first argument as a size (S-12) | 2026-12-25 |
+| [#2325](https://github.com/Lu-Fi/openimp/issues/2325) | [T40/T41] Ours has 2 parameters and always flushes with direction 1 (write-back) (S-13) | 2026-12-25 |
+| [#2383](https://github.com/Lu-Fi/openimp/issues/2383) | [T40/T41 (T31 UNSURE)] uGopCtrlMode / uNumB / bEnableLT / uFreqLT are stored but never used; vendor rejects modes other than 2/4/16 and runs pyramidal / B / long-term GOPs; OpenIMP always IPPP and returns success | 2026-12-25 |
+| [#2412](https://github.com/Lu-Fi/openimp/issues/2412) | [T40] IRQ user table g_t41_irq_users[10] does not match the 13 channels from #2294: 11th video channel gets -ENOSPC, destroying the last listed channel resets the core while channel 11+ still runs | 2026-12-25 |
+| [#2382](https://github.com/Lu-Fi/openimp/issues/2382) | [T40/T41] HW RC with uMaxPictureSize 0: vendor PreprocessHwRateCtrl writes 13 more EP3 words per picture class (record words 2 and 4), OpenIMP writes only 0/1/3/5 | 2026-12-25 |
+| [#2361](https://github.com/Lu-Fi/openimp/issues/2361) | [T40/T41] P3 HPF setup only fits libaudioProcess-neo; with the stock Ingenic lib the coefficient pointer stays NULL and GetFrame crashes after EnableHpf | 2026-12-25 |
+| [#2362](https://github.com/Lu-Fi/openimp/issues/2362) | [T40/T41/T32/T33] P3 audio effects: p3_effects_load keeps the handle after a missing symbol (NULL call on next Enable); Enable/Disable Ns/Agc/Hpf run without a lock (UAF vs GetFrame) | 2026-12-25 |
+| [#2360](https://github.com/Lu-Fi/openimp/issues/2360) | [T40/T41] IMP_AI_Enable / IMP_AO_Enable send only ENABLE_STREAM; vendor oss3 zeroes the rate on Disable -> Disable+Enable without SetPubAttr divides by zero in the kernel | 2026-12-25 |
+| [#2212](https://github.com/Lu-Fi/openimp/issues/2212) | [T31/T40/T41] H.264 Baseline/Main requests: T31 Baseline command carries High/CABAC words (undecodable), T40/T41 code every channel as High, T31 Main promoted to High | 2026-12-25 |
+| [#2319](https://github.com/Lu-Fi/openimp/issues/2319) | [T40/T41] IMP_System_Exit never calls IMP_OSD_Exit_ISP on T40/T41 (O-34) | 2026-12-25 |
+| [#2273](https://github.com/Lu-Fi/openimp/issues/2273) | [T40/T41] IMP_AI_PollingFrame ignores the timeout and returns 0 at once without a queued frame (A-18) | 2026-12-25 |
+| [#2272](https://github.com/Lu-Fi/openimp/issues/2272) | [T40/T41] IMP_AO_EnableAgc/DisableAgc/EnableHpf/DisableHpf/SetHpfCoFrequency switch the AI (microphone) effects; playback never processed (A-16) | 2026-12-25 |
+| [#2224](https://github.com/Lu-Fi/openimp/issues/2224) | [T40/T41] AEC small items: ring failure without AMIC_DISABLE_AEC, SetChnParam aecChn/depth checks, unlocked ref_on/aec_on | 2026-12-25 |
+| [#2223](https://github.com/Lu-Fi/openimp/issues/2223) | [T40/T41/T32/T33] AEC use-after-free: GetFrame runs aec_process while DisableAec frees the handle | 2026-12-25 |
+| [#2370](https://github.com/Lu-Fi/openimp/issues/2370) | [T31/T40/T41] rate control Newton loop can run forever (32-bit power overflow at large QP distance); on T31/T40 it holds g_t31_al_rc_lock so every channel stops | 2026-12-25 |
+| [#2288](https://github.com/Lu-Fi/openimp/issues/2288) | [T31/T40/T41] T31 and T41 refuse a completion whose payload count is 0 or larger than the buffer (:8191-8203 (E1a-30) | 2026-12-25 |
+| [#2286](https://github.com/Lu-Fi/openimp/issues/2286) | [T31/T40] On T40 every picture asks the kernel to sync up to 1 MiB past a 9.5 KiB ring, four times (2 at (E1a-15) | 2026-12-25 |
 
-Plus 31 open cross-SoC / long-term issues that are not listed per page.
+Plus 39 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T40](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT40).
 
-Generated 2026-12-25 from GitHub labels.
+Generated 2026-12-26 from GitHub labels.
 <!-- issues:end -->
 
 ## OIMP Plus (generated)

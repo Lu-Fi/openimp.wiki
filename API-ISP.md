@@ -133,7 +133,7 @@ Registers a sensor with the ISP driver and selects it. The `IMPSensorInfo` struc
 
 **Returns:** 0 on success, -1 on a NULL argument, when the ISP device is not open, when a sensor is already running (call `DisableSensor` first), when the driver refuses the registration, or when no sensor of that name is known to the driver. On T40 and T41 a second `AddSensor` without `DelSensor` also returns -1.
 
-The sensor driver module has to be loaded first. Dual-sensor SoCs also have `IMP_ISP_AddSensor_VI(vi, pinfo)` for the second input.
+The sensor driver module has to be loaded first.
 
 | T10 | T20 | T21 | T23 | T30 | T31 | T40 | T41 |
 |---|---|---|---|---|---|---|---|
@@ -315,8 +315,8 @@ See [Beyond the Vendor](Beyond-the-Vendor): [Behaviour that differs from the ven
 ### IMP_ISP_Tuning_Get/SetSensorFPS
 
 ```c
-int IMP_ISP_Tuning_GetSensorFPS(uint32_t *fps_num, uint32_t *fps_den);
-int IMP_ISP_Tuning_SetSensorFPS(uint32_t fps_num, uint32_t fps_den);
+int IMP_ISP_Tuning_GetSensorFPS(IMPVI_NUM num, uint32_t *fps_num, uint32_t *fps_den);
+int IMP_ISP_Tuning_SetSensorFPS(IMPVI_NUM num, uint32_t *fps_num, uint32_t *fps_den);
 ```
 
 Sets or reads the frame rate of the sensor as a fraction (numerator and denominator, each packed into 16 bits for the driver).
@@ -354,7 +354,7 @@ See also: [`IMP_FrameSource_Get/SetChnAttr`](#imp_framesource_getsetchnattr)
 ### IMP_ISP_Tuning_GetSensorAttr
 
 ```c
-int IMP_ISP_Tuning_GetSensorAttr(IMPISPSENSORAttr *attr);
+int IMP_ISP_Tuning_GetSensorAttr(IMPVI_NUM num, IMPISPSENSORAttr *attr);
 ```
 
 Reads the sensor timing into `IMPISPSENSORAttr`: horizontal and vertical total size (`hts`, `vts`), frame rate and picture width and height (20 bytes).
@@ -817,8 +817,8 @@ Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_
 ### IMP_ISP_Tuning_Get/SetAntiFlickerAttr
 
 ```c
-/* IMP_ISP_Tuning_GetAntiFlickerAttr: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
-int IMP_ISP_Tuning_SetAntiFlickerAttr(IMPISPAntiflickerAttr attr);
+int IMP_ISP_Tuning_GetAntiFlickerAttr(IMPVI_NUM num, IMPISPAntiflickerAttr *pattr);
+int IMP_ISP_Tuning_SetAntiFlickerAttr(IMPVI_NUM num, IMPISPAntiflickerAttr *pattr);
 ```
 
 Selects the mains-flicker avoidance of the exposure control.
@@ -888,8 +888,8 @@ See [Beyond the Vendor](Beyond-the-Vendor): [Behaviour that differs from the ven
 ### IMP_ISP_Tuning_Get/SetAeAttr
 
 ```c
-int IMP_ISP_Tuning_GetAeAttr(void *ae_attr);
-int IMP_ISP_Tuning_SetAeAttr(void *ae_attr);
+int IMP_ISP_Tuning_GetAeAttr(IMPISPAEAttr *ae_attr);
+int IMP_ISP_Tuning_SetAeAttr(IMPISPAEAttr *ae_attr);
 ```
 
 Reads or changes the AE attribute block in one structure.
@@ -2129,8 +2129,8 @@ Simple picture controls. Brightness, contrast, saturation and sharpness are one 
 ### IMP_ISP_Tuning_Get/SetBcshHue
 
 ```c
-int IMP_ISP_Tuning_GetBcshHue(unsigned char *phue);
-int IMP_ISP_Tuning_SetBcshHue(unsigned char hue);
+int IMP_ISP_Tuning_GetBcshHue(IMPVI_NUM num, unsigned char *hue);
+int IMP_ISP_Tuning_SetBcshHue(IMPVI_NUM num, unsigned char *hue);
 ```
 
 Sets or reads the hue rotation (one byte).
@@ -2163,8 +2163,8 @@ Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_
 ### IMP_ISP_Tuning_Get/SetContrast
 
 ```c
-int IMP_ISP_Tuning_GetContrast(unsigned char *pcontrast);
-int IMP_ISP_Tuning_SetContrast(unsigned char contrast);
+int IMP_ISP_Tuning_GetContrast(IMPVI_NUM num, unsigned char *pcontrast);
+int IMP_ISP_Tuning_SetContrast(IMPVI_NUM num, unsigned char *contrast);
 ```
 
 Sets or reads the contrast, one byte, 128 is the default.
@@ -2195,8 +2195,8 @@ Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_
 ### IMP_ISP_Tuning_Get/SetSaturation
 
 ```c
-int IMP_ISP_Tuning_GetSaturation(unsigned char *psat);
-int IMP_ISP_Tuning_SetSaturation(unsigned char sat);
+int IMP_ISP_Tuning_GetSaturation(IMPVI_NUM num, unsigned char *psaturation);
+int IMP_ISP_Tuning_SetSaturation(IMPVI_NUM num, unsigned char *saturation);
 ```
 
 Sets or reads the colour saturation, one byte, 128 is the default.
@@ -2227,7 +2227,7 @@ Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_
 ### IMP_ISP_Tuning_SetBrightness
 
 ```c
-int IMP_ISP_Tuning_SetBrightness(unsigned char bright);
+int IMP_ISP_Tuning_SetBrightness(IMPVI_NUM num, unsigned char *bright);
 ```
 
 Sets the brightness, one byte, 128 is the default.
@@ -2260,7 +2260,7 @@ Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_
 ### IMP_ISP_Tuning_GetBrightness
 
 ```c
-int IMP_ISP_Tuning_GetBrightness(unsigned char *pbright);
+int IMP_ISP_Tuning_GetBrightness(IMPVI_NUM num, unsigned char *pbright);
 ```
 
 Reads the brightness value.
@@ -2292,7 +2292,7 @@ Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_
 ### IMP_ISP_Tuning_SetSharpness
 
 ```c
-int IMP_ISP_Tuning_SetSharpness(unsigned char sharpness);
+int IMP_ISP_Tuning_SetSharpness(IMPVI_NUM num, unsigned char *sharpness);
 ```
 
 Sets the sharpness, one byte, 128 is the default.
@@ -2325,7 +2325,7 @@ Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_
 ### IMP_ISP_Tuning_GetSharpness
 
 ```c
-int IMP_ISP_Tuning_GetSharpness(unsigned char *psharpness);
+int IMP_ISP_Tuning_GetSharpness(IMPVI_NUM num, unsigned char *psharpness);
 ```
 
 Reads the sharpness value.
@@ -2596,8 +2596,8 @@ Tested (tool, date, camera, what was checked):
 ### IMP_ISP_Tuning_Get/SetModuleControl
 
 ```c
-int IMP_ISP_Tuning_GetModuleControl(IMPISPModuleCtl *ispmodule);
-int IMP_ISP_Tuning_SetModuleControl(IMPISPModuleCtl *ispmodule);
+int IMP_ISP_Tuning_GetModuleControl(IMPVI_NUM num, IMPISPModuleCtl *ispmodule);
+int IMP_ISP_Tuning_SetModuleControl(IMPVI_NUM num, IMPISPModuleCtl *ispmodule);
 ```
 
 Switches individual ISP processing blocks on or off (bypass bits).
@@ -2867,7 +2867,7 @@ Used by: prudynt.
 ### IMP_ISP_Tuning_Get/SetDefog_Strength
 
 ```c
-/* IMP_ISP_Tuning_GetDefog_Strength: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+int IMP_ISP_Tuning_GetDefog_Strength(uint8_t *ratio);
 int IMP_ISP_Tuning_SetDefog_Strength(uint8_t *ratio);
 ```
 
@@ -2935,7 +2935,7 @@ Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_
 ### IMP_ISP_Tuning_SetAntiFogAttr
 
 ```c
-int IMP_ISP_Tuning_SetAntiFogAttr(int attr);
+int IMP_ISP_Tuning_SetAntiFogAttr(IMPISPAntiFogAttr attr);
 ```
 
 Sets the anti-fog level: 0 off, 1 strong, 2 medium, 3 weak.
@@ -2970,9 +2970,9 @@ Reads or sets the spatial (2D, Sinter) noise reduction: auto or manual mode and 
 
 - `attribute`: `IMPISPSinterDenoiseAttr`: `type` (auto or manual), `sinter_strength`; on T10 and T20 also a range form (`sval_max`, `sval_min`).
 
-**Returns:** 0 on success; -1 for a NULL pointer or, on T10 and T20, a tuning session that is not ready, or `sval_max` below `sval_min`; otherwise the driver's result.
+**Returns:** 0 on success; -1 for a NULL pointer or, on T10, T20 and T30, a tuning session that is not ready, or (T10 and T20) `sval_max` below `sval_min`; otherwise the driver's result.
 
-T10 and T20 write the setting into the driver's shared tuning table; T21 sends a prepared block through a driver control. On Get the library fills the attribute even when the driver call failed (as the vendor does). On T30 the value is only remembered in the library. Not available on T23, T31, T40, T41.
+T10 and T20 write the setting into the driver's shared tuning table; T21 and T30 send a prepared block through a driver control. On Get the library fills the attribute even when the driver call failed (as the vendor does). Not available on T23, T31, T40, T41.
 
 **SoC:** only in the vendor API of T10, T20, T21, T30
 
@@ -2985,7 +2985,7 @@ Tested (tool, date, camera, what was checked):
 - **T10**: apitest agg47-cases 2026-10-26 .31
 - **T20**: apitest agg47-cases 2026-10-26 .107
 - **T21**: apitest agg47-cases 2026-10-26 .24
-- **T30**: T30X lab b71 2026-11-13 (apitest picture + IMGFX_STATS, vendor 1.0.5 and OpenIMP on the same camera, one power cycle, 0 oopses)
+- **T30**: apitest sinter 2026-12-26 cam4 (IMX307, PASS 26/0, manual 0 vs 255: H 100.117 / 11.340)
 
 Used by: prudynt.
 
@@ -3430,8 +3430,8 @@ Sets or reads the general synchronisation between the two sensors of a two-senso
 ### IMP_ISP_Tuning_Get/SetHVFLIP
 
 ```c
-int IMP_ISP_Tuning_GetHVFLIP(IMPISPHVFLIP *hvflip);
-int IMP_ISP_Tuning_SetHVFLIP(IMPISPHVFLIP hvflip);
+int IMP_ISP_Tuning_GetHVFLIP(IMPVI_NUM num, IMPISPHVFLIPAttr *attr);
+int IMP_ISP_Tuning_SetHVFLIP(IMPVI_NUM num, IMPISPHVFLIP *hvflip);
 ```
 
 Sets or reads the horizontal and vertical flip as one value (normal, horizontal, vertical, both).
@@ -3464,7 +3464,7 @@ Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_
 ### IMP_ISP_Tuning_GetHVFlip
 
 ```c
-int IMP_ISP_Tuning_GetHVFlip(IMPISPHVFLIP *hvflip);
+int IMP_ISP_Tuning_GetHVFlip(IMPVI_NUM num, IMPISPHVFLIP *hvflip);
 ```
 
 Reads the combined flip; the same call as `GetHVFLIP` under the spelling of the newer library.
@@ -4190,7 +4190,7 @@ Multi-sensor variants (T23): `_Sec` suffix (second sensor) and `ISP_MultiCamera_
 ### IMP_ISP_Tuning_WaitFrameDone
 
 ```c
-/* IMP_ISP_Tuning_WaitFrameDone: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+int IMP_ISP_Tuning_WaitFrameDone(IMPVI_NUM num, IMPISPWaitFrameAttr *attr);
 ```
 
 Waits for the next frame-done event of the sensor `num` and returns the frame counter and interrupt type of that event (T40 and T41).
@@ -5059,7 +5059,7 @@ Not provided by OpenIMP on any SoC. T23 has its own `IMP_ISPOSD_Alloc(size)`, wh
 
 ```c
 /* IMP_ISP_GetISPBypass: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
-/* IMP_ISP_SetISPBypass: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+int IMP_ISP_SetISPBypass(IMPVI_NUM num, IMPISPTuningOpsMode *enable);
 ```
 
 T41 form of the ISP bypass: reads or sets the bypass of the ISP for one video input.
@@ -5088,7 +5088,7 @@ Used by: prudynt.
 ### IMP_ISP_Tuning_SetISPBypass
 
 ```c
-int IMP_ISP_Tuning_SetISPBypass(IMPISPTuningOpsMode enable);
+int IMP_ISP_Tuning_SetISPBypass(IMPVI_NUM num, IMPISPTuningOpsMode *enable);
 ```
 
 Switches the ISP bypass. T10 and T20 pass the mode to the driver (`ENABLE` = processed pipeline, `DISABLE` = raw bypass); on T21, T23 and T31 `ENABLE` (full ISP, the state after `EnableSensor`) does nothing and `DISABLE` is refused.
@@ -5122,7 +5122,7 @@ Used by: prudynt, raptor.
 ### IMP_ISP_Tuning_GetISPBypass
 
 ```c
-/* IMP_ISP_Tuning_GetISPBypass: exported by libimp; declared in the vendor SDK header, not in the OpenIMP include directory */
+int IMP_ISP_Tuning_GetISPBypass(IMPVI_NUM num, IMPISPTuningOpsMode *enable);
 ```
 
 T40: reads the bypass flag stored by `SetISPBypass` (0 before the first Set).
