@@ -25,6 +25,7 @@ OpenIMP + open-tx-isp with timps. Vendor comparisons for T31 use the box camera 
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
+| [#2456](https://github.com/Lu-Fi/openimp/issues/2456) | [T31] ISP privacy masks (SetMask) are gone after IMP_ISP_DisableSensor + EnableSensor in one session, nothing says so | medium | open |
 | [#2413](https://github.com/Lu-Fi/openimp/issues/2413) | [T31/T40/T41] Codec core low findings E1a-44..49, E1a-51: HEVC 8x8 scaling list order, AL_sWriteFwdCoeffs pointer truncation on 64-bit hosts, untested AVC/HEVC tables, dead SW H.264 stub, #2290 pool limits | low | open |
 | [#2368](https://github.com/Lu-Fi/openimp/issues/2368) | [T31] oracle module drift: full check uses b5ba5fa8, merge oracle 86b9235f; t32 recipe N/MUT_N not passed to the merge oracle | medium | open |
 | [#2290](https://github.com/Lu-Fi/openimp/issues/2290) | [T31/T40/T41] The kernel frees coherent buffers only when the last user of the pooled fd closes it (E1a-35) | medium | open |
@@ -58,17 +59,17 @@ OpenIMP + open-tx-isp with timps. Vendor comparisons for T31 use the box camera 
 | [#2033](https://github.com/Lu-Fi/openimp/issues/2033) | [T31] 32 of 33 shipped T31 sensor drivers: set_fps computes sclk * den in 32 bit (overflow for fractional rates such as 30000/1001); open-tx-isp only rejects den == 0 | medium | open |
 | [#2032](https://github.com/Lu-Fi/openimp/issues/2032) | [T31] Kbuild guards use `always +=`, which kernel 7.x kbuild ignores: exports check and libgcc guard never run in 7.x builds (T31 and T40) | medium | open |
 | [#2031](https://github.com/Lu-Fi/openimp/issues/2031) | [T31] avpu (3.10 and 7.x): buffers from GET_DMA_MMAP are never freed on release (avpu_free_dma has no caller); reachability from OpenIMP UNSURE | medium | open |
-| [#2030](https://github.com/Lu-Fi/openimp/issues/2030) | [T31] gib_ir_mode starts {0, 0} instead of the vendor {1, 0}: the DEIR IR update never runs (RGB-IR sensors) | medium | fix pending merge |
-| [#2029](https://github.com/Lu-Fi/openimp/issues/2029) | [T31] GB black-level lists: bank loader stores R..IR in the reverse order of the interpolation / register table (R <-> IR and Gr <-> B exchanged, WDR mode) | medium | fix pending merge |
+| [#2030](https://github.com/Lu-Fi/openimp/issues/2030) | [T31] gib_ir_mode starts {0, 0} instead of the vendor {1, 0}: the DEIR IR update never runs (RGB-IR sensors) | medium | open |
+| [#2029](https://github.com/Lu-Fi/openimp/issues/2029) | [T31] GB black-level lists: bank loader stores R..IR in the reverse order of the interpolation / register table (R <-> IR and Gr <-> B exchanged, WDR mode) | medium | open |
 | [#2028](https://github.com/Lu-Fi/openimp/issues/2028) | [T31] AWB cluster mode: histogram and seed state cleared at the start of every frame (vendor never clears them); no-pixel frame runs on instead of the fail outputs | medium | open |
-| [#2027](https://github.com/Lu-Fi/openimp/issues/2027) | [T31] MDNS register 0x7814 bits [3:0] carry mdns_ass_enable_array instead of the gain-interpolated mdns_y_con_thres (computed, never used) | medium | fix pending merge |
+| [#2027](https://github.com/Lu-Fi/openimp/issues/2027) | [T31] MDNS register 0x7814 bits [3:0] carry mdns_ass_enable_array instead of the gain-interpolated mdns_y_con_thres (computed, never used) | medium | open |
 | [#2026](https://github.com/Lu-Fi/openimp/issues/2026) | [T31] tisp_dmsc_param_array_set stores into a shadow store only: 44 of 74 DMSC ids have no effect, no register refresh (tuning tool / netlink / ioctl writes) | medium | open |
-| [#2025](https://github.com/Lu-Fi/openimp/issues/2025) | [T31] three DMSC registers are packed from the wrong / swapped parameter words: 0x49a0 / 0x49a4 (d_ud_ns_opt), 0x4944 (deir_oe_en), 0x4874 (sp_alias_par) | medium | fix pending merge |
-| [#2024](https://github.com/Lu-Fi/openimp/issues/2024) | [T31] SetCCMAttr manual matrix is ignored when BCSH carries the colour matrix (identity copied instead of the user matrix); GetCCMAttr does not return the live CCM | medium | fix pending merge |
+| [#2025](https://github.com/Lu-Fi/openimp/issues/2025) | [T31] three DMSC registers are packed from the wrong / swapped parameter words: 0x49a0 / 0x49a4 (d_ud_ns_opt), 0x4944 (deir_oe_en), 0x4874 (sp_alias_par) | medium | open |
+| [#2024](https://github.com/Lu-Fi/openimp/issues/2024) | [T31] SetCCMAttr manual matrix is ignored when BCSH carries the colour matrix (identity copied instead of the user matrix); GetCCMAttr does not return the live CCM | medium | open |
 | [#2023](https://github.com/Lu-Fi/openimp/issues/2023) | [T31] ADR / DRC strength set by the user is dropped by every tiziano_adr_params_init (day/night switch, init, param id 0x3ab) while the getter still reports it | medium | open |
-| [#2022](https://github.com/Lu-Fi/openimp/issues/2022) | [T31] ADR: param_adr_para_array always loaded from the built-in ROM copy; the 8 main ADR words of the IQ bin are ignored | medium | fix pending merge |
-| [#2021](https://github.com/Lu-Fi/openimp/issues/2021) | [T31] CCM register 0x5020: the two halves are swapped (vendor dp[4] << 16 / dp[3]) | medium | fix pending merge |
-| [#2020](https://github.com/Lu-Fi/openimp/issues/2020) | [T31] BCSH RGB offset path is 64 times too small (missing << 6 before fix_point_mult2_32, floor instead of round toward zero): OffsetRGB has no effect | medium | fix pending merge |
+| [#2022](https://github.com/Lu-Fi/openimp/issues/2022) | [T31] ADR: param_adr_para_array always loaded from the built-in ROM copy; the 8 main ADR words of the IQ bin are ignored | medium | open |
+| [#2021](https://github.com/Lu-Fi/openimp/issues/2021) | [T31] CCM register 0x5020: the two halves are swapped (vendor dp[4] << 16 / dp[3]) | medium | open |
+| [#2020](https://github.com/Lu-Fi/openimp/issues/2020) | [T31] BCSH RGB offset path is 64 times too small (missing << 6 before fix_point_mult2_32, floor instead of round toward zero): OffsetRGB has no effect | medium | open |
 | [#2019](https://github.com/Lu-Fi/openimp/issues/2019) | [T31] pinned integration time (SetExpr manual IT) is shortened in bright scenes; vendor keeps the pinned IT | medium | open |
 | [#2018](https://github.com/Lu-Fi/openimp/issues/2018) | [T31] AWB algorithm 1 (global) has no _rgbg_weight_global mesh: CT detection uses the EV-chosen mesh; algorithm flag survives bank loads | medium | open |
 | [#2017](https://github.com/Lu-Fi/openimp/issues/2017) | [T31] AE solver takes its minimum tuple and manual values from shadow statics instead of ae_exp_th[4/5/7] / tisp_ae_ctrls: integration time below the sensor minimum, tool writes not applied | medium | open |
@@ -84,10 +85,10 @@ OpenIMP + open-tx-isp with timps. Vendor comparisons for T31 use the box camera 
 | [#2007](https://github.com/Lu-Fi/openimp/issues/2007) | [T31] QBUF does not sync the buffer cache range (vendor: dma_sync_single_for_device(addr, length, 2)); effect on consumers UNSURE | medium | open |
 | [#2006](https://github.com/Lu-Fi/openimp/issues/2006) | [T31] ISP is activated once at insmod and never slaked: clocks on from insmod to rmmod, tisp_init not re-run for a new sensor / mode, unbalanced clock enables | medium | open |
 | [#2005](https://github.com/Lu-Fi/openimp/issues/2005) | [T31] netlink tuning protocol (proto 23) differs from the vendor: array payload one word early (+0x14 instead of +0x18), message types 2 / 3 are other commands | medium | open |
-| [#2004](https://github.com/Lu-Fi/openimp/issues/2004) | [T31] WDR tool-control block is loaded from bank offset 0x034f0 instead of 0x134f0 (typo): wrong WDR mode / gamma source after every bank load | high | fix pending merge |
-| [#2003](https://github.com/Lu-Fi/openimp/issues/2003) | [T31] defog soft process is a simplified rewrite, not the vendor algorithm (four per-block threshold lookups discarded, other region windows) | high | fix pending merge |
-| [#2002](https://github.com/Lu-Fi/openimp/issues/2002) | [T31] sensor short-exposure, short-gain, digital-gain and LOGIC events are never sent (vendor sends 7 slots per frame start): WDR sensors never get the short exposure | high | fix pending merge |
-| [#1928](https://github.com/Lu-Fi/openimp/issues/1928) | [T31] ae0_tune2 luma: first frame with a stable bin state takes the sample instead of the FIFO mean (stock 0x50e64); self oracles ae0tune / aesp1126 / flk1161 compare a pre-#1473 reference | high | fix pending merge |
+| [#2004](https://github.com/Lu-Fi/openimp/issues/2004) | [T31] WDR tool-control block is loaded from bank offset 0x034f0 instead of 0x134f0 (typo): wrong WDR mode / gamma source after every bank load | high | open |
+| [#2003](https://github.com/Lu-Fi/openimp/issues/2003) | [T31] defog soft process is a simplified rewrite, not the vendor algorithm (four per-block threshold lookups discarded, other region windows) | high | open |
+| [#2002](https://github.com/Lu-Fi/openimp/issues/2002) | [T31] sensor short-exposure, short-gain, digital-gain and LOGIC events are never sent (vendor sends 7 slots per frame start): WDR sensors never get the short exposure | high | open |
+| [#1928](https://github.com/Lu-Fi/openimp/issues/1928) | [T31] ae0_tune2 luma: first frame with a stable bin state takes the sample instead of the FIFO mean (stock 0x50e64); self oracles ae0tune / aesp1126 / flk1161 compare a pre-#1473 reference | high | open |
 | [#1926](https://github.com/Lu-Fi/openimp/issues/1926) | mergeq: cherry-picked "#line N" directives go stale when the file moved on next (T31 chain, 4 wrong values) | - | open |
 | [#1907](https://github.com/Lu-Fi/openimp/issues/1907) | [T20/T31 7.x] thingino master pins OpenIMP b14b292c (2026-11-23) for kernel 7: #1572 and #1574 were measured on a stack 738 commits behind next | - | open |
 | [#1813](https://github.com/Lu-Fi/openimp/issues/1813) | [T31] tisp_init gets sensor wdr_cache instead of the WDR ioctl state (core+0x17c); streamoff does not clear it like stock | medium | open |
@@ -126,7 +127,7 @@ OpenIMP + open-tx-isp with timps. Vendor comparisons for T31 use the box camera 
 | [#2357](https://github.com/Lu-Fi/openimp/issues/2357) | [T31/T40/T41] DestroyChn of a registered channel returns -1 and keeps the channel; vendor stops + unregisters itself and returns 0 | 2026-12-25 |
 | [#2356](https://github.com/Lu-Fi/openimp/issues/2356) | [T31/T40/T41] IMP_Encoder_PollingStream(chn, 0) returns at once; vendor waits without limit (same as #2267 on T32/T33) | 2026-12-25 |
 
-Plus 35 open cross-SoC / long-term issues that are not listed per page.
+Plus 34 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T31](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT31).
 
 Generated 2026-12-26 from GitHub labels.

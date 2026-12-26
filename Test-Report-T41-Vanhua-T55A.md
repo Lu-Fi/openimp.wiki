@@ -26,7 +26,8 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
-| [#2454](https://github.com/Lu-Fi/openimp/issues/2454) | [T40/T41] Encoder SetPool returns 0 but the encoder buffers never come from the pool | low | open |
+| [#2459](https://github.com/Lu-Fi/openimp/issues/2459) | [T41] Main + sub stream ran at 16.5 to 19.9 instead of 20 fps on .34 at night | medium | open |
+| [#2458](https://github.com/Lu-Fi/openimp/issues/2458) | [T40/T41] rmem allocator lock waits in 1 ms sleeps and is held across the cache flush ioctl | low | open |
 | [#2451](https://github.com/Lu-Fi/openimp/issues/2451) | [T41 kernel] ingenic_ipu_v13: a region touching the right / bottom edge loses its last column / row (privacy mask), size 0 becomes 100x100 | medium | open |
 | [#2428](https://github.com/Lu-Fi/openimp/issues/2428) | [T41] CBR with P pictures: remaining differences to the vendor rate controller found by the oracle (dynamic I/P delta, SC_PREVENTION, eRcOptions 0) | medium | open |
 | [#2422](https://github.com/Lu-Fi/openimp/issues/2422) | [T41] uMaxSameSenceCnt > 1: vendor codes non-IDR I pictures every uGopLength, OpenIMP codes P | low | open |
@@ -91,6 +92,7 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Closed |
 |---|---|---|
+| [#2454](https://github.com/Lu-Fi/openimp/issues/2454) | [T40/T41] Encoder SetPool returns 0 but the encoder buffers never come from the pool | 2026-12-26 |
 | [#2436](https://github.com/Lu-Fi/openimp/issues/2436) | [T31/T40/T41] rate control: the bit budget of a long GOP wraps, a still scene that gets busy is coded at the minimum QP for a whole GOP | 2026-12-26 |
 | [#2432](https://github.com/Lu-Fi/openimp/issues/2432) | [T31/T40/T41] VBR: the elapsed-time share of the rate controller wraps after minutes to hours, the bit rate then leaves the target | 2026-12-26 |
 | [#2427](https://github.com/Lu-Fi/openimp/issues/2427) | [T41] CBR: a scene that cannot use its bit rate wraps the 32-bit rate history after minutes, the QP then stays at the maximum for minutes | 2026-12-26 |
@@ -110,9 +112,8 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#2381](https://github.com/Lu-Fi/openimp/issues/2381) | [T41] HWRC word 178: vendor uses max bit rate / frame-rate numerator, OpenIMP target bit rate / full fps | 2026-12-25 |
 | [#2378](https://github.com/Lu-Fi/openimp/issues/2378) | [T31/T41 + check others] IMP_AI_SetPubAttr: vendor raises numPerFrm to >= 40 ms and writes it back to the caller; OpenIMP does not | 2026-12-25 |
 | [#2361](https://github.com/Lu-Fi/openimp/issues/2361) | [T40/T41] P3 HPF setup only fits libaudioProcess-neo; with the stock Ingenic lib the coefficient pointer stays NULL and GetFrame crashes after EnableHpf | 2026-12-25 |
-| [#2362](https://github.com/Lu-Fi/openimp/issues/2362) | [T40/T41/T32/T33] P3 audio effects: p3_effects_load keeps the handle after a missing symbol (NULL call on next Enable); Enable/Disable Ns/Agc/Hpf run without a lock (UAF vs GetFrame) | 2026-12-25 |
 
-Plus 35 open cross-SoC / long-term issues that are not listed per page.
+Plus 34 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T41](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT41).
 
 Generated 2026-12-26 from GitHub labels.

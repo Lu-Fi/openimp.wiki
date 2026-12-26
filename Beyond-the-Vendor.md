@@ -214,6 +214,15 @@ The vendor `IMP_Encoder_PollingStream` sets `SCHED_RR` at the maximum priority o
 
 The opt-in T23 vendor frame path is the vendor code lifted bit-exact, with four deliberate differences on error paths (three approved by the user 2026-12-04): a queue request with a non-NV12 format releases the channel lock (vendor returns with it held); a failed probe of `framechan0` stops its unwind at record 0 (vendor counts down from index -1); the event record handed from the core interrupt is zero-initialised; the channel file ops carry a module owner, so an open channel pins the module. The success path is the vendor's. See [T23 fast start](https://github.com/Lu-Fi/open-tx-isp/blob/next/docs/T23_FAST_START.md).
 
+## Review follow-up (OpenIMP, 2026-12-25 / 26, `next`)
+
+Differences on the safe side; the numbered rows are in [OPENIMP_BEYOND_VENDOR](https://github.com/Lu-Fi/openimp/blob/next/docs/OPENIMP_BEYOND_VENDOR.md).
+
+- Privacy masks: covers stay while the IPU fails (#2452) and ISP masks are cut to the picture (#2453), both on T31 and T23 cameras; covers over the edge are drawn (#2447).
+- FrameSource: T32 / T33 refuse a crop that does not fit (#2449); `SnapFrame` never writes more than the caller's size (#2338).
+- Encoder and rate control: long GOPs and long runs do not wrap the budgets (#2427, #2432, #2433, #2434, #2436, #2444); calls that fault or spin in the vendor library return an error or wait (#2266 to #2268, #2356, #2357, #2370).
+- Audio and memory: AO races, SIGFPE cases and pool frees with live buffers are refused (#2322, #2403 to #2406). Mostly host-tested.
+
 ## Known deviations (less than vendor)
 
 Real WDR on T23 is missing, T31 CBR writes no filler (a static scene stays below the target bit rate) and CappedQuality behaves like CappedVBR. (The RC1 list also named a T40 CBR at 20 % of the target, no T40 H.265 and a T41 flip without effect: all three are fixed, see [Per-SoC Status](Per-SoC-Status).) The T10/T20 vendor two-pass encoder denoise is not built. The feature matrix keeps the current list.

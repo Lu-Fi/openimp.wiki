@@ -30,15 +30,15 @@ n/r = not recorded here. Family devices of the same models are merged into the m
 | [T10](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+is%3Aopen+label%3Asoc%3AT10) | 21 | 0 | 73 |
 | [T20](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+is%3Aopen+label%3Asoc%3AT20) | 22 | 0 | 84 |
 | [T21](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+is%3Aopen+label%3Asoc%3AT21) | 55 | 0 | 58 |
-| [T23](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+is%3Aopen+label%3Asoc%3AT23) | 43 | 0 | 114 |
+| [T23](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+is%3Aopen+label%3Asoc%3AT23) | 44 | 0 | 114 |
 | [T30](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+is%3Aopen+label%3Asoc%3AT30) | 41 | 0 | 108 |
-| [T31](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+is%3Aopen+label%3Asoc%3AT31) | 75 | 12 | 91 |
+| [T31](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+is%3Aopen+label%3Asoc%3AT31) | 76 | 0 | 91 |
 | [T32](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+is%3Aopen+label%3Asoc%3AT32) | 42 | 1 | 212 |
-| [T33](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+is%3Aopen+label%3Asoc%3AT33) | 37 | 3 | 222 |
-| [T40](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+is%3Aopen+label%3Asoc%3AT40) | 71 | 0 | 174 |
-| [T41](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+is%3Aopen+label%3Asoc%3AT41) | 60 | 10 | 195 |
+| [T33](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+is%3Aopen+label%3Asoc%3AT33) | 37 | 1 | 222 |
+| [T40](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+is%3Aopen+label%3Asoc%3AT40) | 71 | 0 | 176 |
+| [T41](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+is%3Aopen+label%3Asoc%3AT41) | 61 | 10 | 196 |
 
-92 open cross-SoC / long-term issues are not counted per SoC.
+91 open cross-SoC / long-term issues are not counted per SoC.
 
 Generated 2026-12-26 from GitHub labels.
 <!-- issues:end -->

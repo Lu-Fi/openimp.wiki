@@ -27,6 +27,7 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
+| [#2460](https://github.com/Lu-Fi/openimp/issues/2460) | [T23] driver: masks, ISP OSD and draw blocks are not written again at a channel start on the vendor frame path | medium | open |
 | [#2445](https://github.com/Lu-Fi/openimp/issues/2445) | [T21/T23/T30/T33] rate control keeps a constant QP with GOP length 1 | low | open |
 | [#2401](https://github.com/Lu-Fi/openimp/issues/2401) | [T30/T23] ISP review low findings I-64, I-65, OTX-I11: T30 NCU generated code proven by one synthetic bin only, T23 CCM comment, CCM 0x2000 decode | low | open |
 | [#2386](https://github.com/Lu-Fi/openimp/issues/2386) | [T23] ivdc_slake_module is a stub: stock 0xc524 resets the state, runs core init and disables the clocks in reverse under the spin lock | medium | open |
@@ -96,7 +97,7 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#1812](https://github.com/Lu-Fi/openimp/issues/1812) | [T41/T31/T23] ISP IRQ requested with the line enabled before the subdev registers are mapped (cross-SoC of #1800) | 2026-12-23 |
 | [#1696](https://github.com/Lu-Fi/openimp/issues/1696) | T21/T23: sensor_get_normal_fps not vendor-equal (T21 wrong formula, T23 stub returns 0) | 2026-12-23 |
 
-Plus 28 open cross-SoC / long-term issues that are not listed per page.
+Plus 27 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T23](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT23).
 
 Generated 2026-12-26 from GitHub labels.

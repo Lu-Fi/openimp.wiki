@@ -95,7 +95,7 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#2404](https://github.com/Lu-Fi/openimp/issues/2404) | [T32/T33] AO/AI audio2x locks: AI DRC/EQ and LPF run without lock vs GetFrame; IMP_AO_Disable frees the queue without send_lock | 2026-12-25 |
 | [#2403](https://github.com/Lu-Fi/openimp/issues/2403) | [T32/T33] IMP_AO_SetPubAttr with a larger numPerFrm on an enabled channel -> IMP_AO_SendFrame writes past the open block (heap overflow, host-proven) | 2026-12-25 |
 
-Plus 20 open cross-SoC / long-term issues that are not listed per page.
+Plus 19 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T32](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT32).
 
 Generated 2026-12-26 from GitHub labels.

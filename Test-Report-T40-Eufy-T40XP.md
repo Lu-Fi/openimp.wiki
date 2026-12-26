@@ -26,8 +26,8 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Severity | State |
 |---|---|---|---|
-| [#2454](https://github.com/Lu-Fi/openimp/issues/2454) | [T40/T41] Encoder SetPool returns 0 but the encoder buffers never come from the pool | low | open |
-| [#2450](https://github.com/Lu-Fi/openimp/issues/2450) | [T40] FrameSource SetPool returns 0 but the capture buffers never come from the pool (F-13) | low | open |
+| [#2461](https://github.com/Lu-Fi/openimp/issues/2461) | [T40] csi_core_ops_init: empty asm statement keeps two addresses alive that nobody reads | - | open |
+| [#2458](https://github.com/Lu-Fi/openimp/issues/2458) | [T40/T41] rmem allocator lock waits in 1 ms sleeps and is held across the cache flush ioctl | low | open |
 | [#2420](https://github.com/Lu-Fi/openimp/issues/2420) | [T40/T41] raptor-hal calls IMP_Alloc(size) / IMP_PoolAlloc(pool, size): not the vendor ABI | low | open |
 | [#2413](https://github.com/Lu-Fi/openimp/issues/2413) | [T31/T40/T41] Codec core low findings E1a-44..49, E1a-51: HEVC 8x8 scaling list order, AL_sWriteFwdCoeffs pointer truncation on 64-bit hosts, untested AVC/HEVC tables, dead SW H.264 stub, #2290 pool limits | low | open |
 | [#2385](https://github.com/Lu-Fi/openimp/issues/2385) | [T40] tests/t40_vawb_host.sh is red on next (prefail, rc 2) -> merge oracle stores no result -> t40 batch ORACLE INFRA + GHOLD | high | open |
@@ -102,6 +102,8 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 
 | Issue | Title | Closed |
 |---|---|---|
+| [#2454](https://github.com/Lu-Fi/openimp/issues/2454) | [T40/T41] Encoder SetPool returns 0 but the encoder buffers never come from the pool | 2026-12-26 |
+| [#2450](https://github.com/Lu-Fi/openimp/issues/2450) | [T40] FrameSource SetPool returns 0 but the capture buffers never come from the pool (F-13) | 2026-12-26 |
 | [#2436](https://github.com/Lu-Fi/openimp/issues/2436) | [T31/T40/T41] rate control: the bit budget of a long GOP wraps, a still scene that gets busy is coded at the minimum QP for a whole GOP | 2026-12-26 |
 | [#2432](https://github.com/Lu-Fi/openimp/issues/2432) | [T31/T40/T41] VBR: the elapsed-time share of the rate controller wraps after minutes to hours, the bit rate then leaves the target | 2026-12-26 |
 | [#2315](https://github.com/Lu-Fi/openimp/issues/2315) | [T40/T41] Set/Create copy only a "common prefix" of the caller object (T41 256, T40 1772 bytes) and zero the (K2-02) | 2026-12-25 |
@@ -120,10 +122,8 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#2224](https://github.com/Lu-Fi/openimp/issues/2224) | [T40/T41] AEC small items: ring failure without AMIC_DISABLE_AEC, SetChnParam aecChn/depth checks, unlocked ref_on/aec_on | 2026-12-25 |
 | [#2223](https://github.com/Lu-Fi/openimp/issues/2223) | [T40/T41/T32/T33] AEC use-after-free: GetFrame runs aec_process while DisableAec frees the handle | 2026-12-25 |
 | [#2370](https://github.com/Lu-Fi/openimp/issues/2370) | [T31/T40/T41] rate control Newton loop can run forever (32-bit power overflow at large QP distance); on T31/T40 it holds g_t31_al_rc_lock so every channel stops | 2026-12-25 |
-| [#2288](https://github.com/Lu-Fi/openimp/issues/2288) | [T31/T40/T41] T31 and T41 refuse a completion whose payload count is 0 or larger than the buffer (:8191-8203 (E1a-30) | 2026-12-25 |
-| [#2286](https://github.com/Lu-Fi/openimp/issues/2286) | [T31/T40] On T40 every picture asks the kernel to sync up to 1 MiB past a 9.5 KiB ring, four times (2 at (E1a-15) | 2026-12-25 |
 
-Plus 39 open cross-SoC / long-term issues that are not listed per page.
+Plus 38 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T40](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT40).
 
 Generated 2026-12-26 from GitHub labels.

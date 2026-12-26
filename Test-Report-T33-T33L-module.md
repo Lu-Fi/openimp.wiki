@@ -53,8 +53,8 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#2172](https://github.com/Lu-Fi/openimp/issues/2172) | [T32/T33] kernel 3.10 vendor trees: VPU / rmem / IPU error paths lack the generic 3.10 hardening (late IRQ answers the next job, close list race, unchecked cache-flush ioctls, T33 IVDC timeout never completes) | medium | open |
 | [#2083](https://github.com/Lu-Fi/openimp/issues/2083) | [common] sinfo proc lows: T32/T33 min_fps/max_fps missing, zero width/height/fps print 0 (vendor: empty), proc removal under the show lock, BEYOND_VENDOR rows | low | open |
 | [#2082](https://github.com/Lu-Fi/openimp/issues/2082) | [T23/T32/T33] sinfo i2c_adapter reads a wrong word: T23 uses the 4.4 offset 0x190 on 3.10 (nr at 0xe0), T32/T33 apply a sensor-relative offset to client->adapter | medium | open |
-| [#1936](https://github.com/Lu-Fi/openimp/issues/1936) | [T33] t33_aecost_host: expected AE trace belongs to the T33L flash bin (c07bdd1d), oracle_env now uses the SDK bin (307538a2) | low | fix pending merge |
-| [#1924](https://github.com/Lu-Fi/openimp/issues/1924) | [T33] t33_binoracle_blocks times out in the full oracle run (about 150 blocks one after the other, ~5600 s > 2400 s) | medium | fix pending merge |
+| [#1936](https://github.com/Lu-Fi/openimp/issues/1936) | [T33] t33_aecost_host: expected AE trace belongs to the T33L flash bin (c07bdd1d), oracle_env now uses the SDK bin (307538a2) | low | open |
+| [#1924](https://github.com/Lu-Fi/openimp/issues/1924) | [T33] t33_binoracle_blocks times out in the full oracle run (about 150 blocks one after the other, ~5600 s > 2400 s) | medium | open |
 | [#1909](https://github.com/Lu-Fi/openimp/issues/1909) | [T33] /proc ISP FLIP MODE text differs between vendor and open stack (picture orientation equal) | low | open |
 | [#1880](https://github.com/Lu-Fi/openimp/issues/1880) | T32 AWB section comments: lg_cnt_a / lg_p3312 contradict each other on 'settled' (de-lift names) | low | open |
 | [#1649](https://github.com/Lu-Fi/openimp/issues/1649) | [T33][OIMP Plus] awb_sat_weight 3 / 4 never reach the live AWB frame; no box row in which the switch can act | medium | open |
@@ -90,7 +90,7 @@ OpenIMP + open-tx-isp (open stack, streamer timps) and the vendor libimp + vendo
 | [#2362](https://github.com/Lu-Fi/openimp/issues/2362) | [T40/T41/T32/T33] P3 audio effects: p3_effects_load keeps the handle after a missing symbol (NULL call on next Enable); Enable/Disable Ns/Agc/Hpf run without a lock (UAF vs GetFrame) | 2026-12-25 |
 | [#2268](https://github.com/Lu-Fi/openimp/issues/2268) | [T32/T33] GetStream(block 0) returns at once while the vendor sleeps until a stream is ready: no BEYOND_VENDOR row (E3-20) | 2026-12-25 |
 
-Plus 20 open cross-SoC / long-term issues that are not listed per page.
+Plus 19 open cross-SoC / long-term issues that are not listed per page.
 Full list on GitHub: [T33](https://github.com/Lu-Fi/openimp/issues?q=is%3Aissue+label%3Asoc%3AT33).
 
 Generated 2026-12-26 from GitHub labels.

@@ -8,6 +8,7 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 
 ## Contents
 
+- [2026-12-26: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-12-26-after-rc3-openimp-and-open-tx-isp-next-not-released)
 - [2026-12-20: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-12-20-after-rc3-openimp-and-open-tx-isp-next-not-released)
 - [2026-12-19: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-12-19-after-rc3-openimp-and-open-tx-isp-next-not-released)
 - [2026-12-18: after RC3 (OpenIMP and open-tx-isp `next`, not released)](#2026-12-18-after-rc3-openimp-and-open-tx-isp-next-not-released)
@@ -52,6 +53,16 @@ Cameras are anonymised: cam-A (T31), cam-B (T23), cam-C (T20), cam-D (T21), cam-
 - Dated log of the campaign, newest first (2026-10-10 back to 2026-09-30)
 
 Status words such as "in branch, not yet in an aggregate" in the dated log are historic and describe the moment of writing. What RC1 contains is defined by the RC1 section below and its "Next" list.
+
+## 2026-12-26: after RC3 (OpenIMP and open-tx-isp `next`, not released)
+
+Review follow-up merges of 2026-12-25 / 26. Full text per change: `CHANGELOG.md` of both repositories. Host, QEMU and oracle tests unless a camera is named.
+
+- **Privacy masks and OSD:** the CPU draws the covers while `/dev/ipu` fails (#2452, T31 and T23 cameras, injected faults); ISP masks are cut to the picture instead of being dropped (#2453, T31 and T23 cameras); covers are drawn wherever they are in the picture (#2447), lines and slashes include their end point (#2448), group `offPos` / `scalex` / `scaley` work (#2441); OSD and IVS end with `IMP_System_Exit` (#2342). Matrix: privacy mask and OSD cover T31 and T23 are now beyond vendor.
+- **FrameSource and pools:** T32 / T33 crop and front crop work (#2449, T32 module); real pools for FrameSource and encoder on T40 / T41 (#2450, #2454, T40 and T41 cameras); T10 / T20 keep the picture height as given (#2443, device-tested).
+- **Encoder and rate control:** review fixes for T32 / T33 (channels, locks, error codes, HERA lists), T31 / T40 / T41 (lifecycle, IRQ handling, Baseline / CAVLC, T40 H.265 IDR reporting) and T10 to T30 (H.264 lists as vendor, HSkip, SPS crop); long GOPs and long runs no longer wrap the VBR / CBR budgets. Device proofs for many of the T40 / T41 lifecycle fixes are still owed.
+- **Audio, memory, API:** AO / AI races and error paths (#2359 to #2364, #2403 to #2406, T32 / T33 AO lock), pool and cache handling (#2320 to #2324), public headers per SoC against the vendor headers (#2311, #2316), T30 `SetSinterDnsAttr` reaches the ISP again (#2308, T30 camera).
+- **Driver (open-tx-isp):** the gain blocks take the first AE gain of every stream (#1462, device series owed), T30 DIS buffer bound and frame channel owner (#2226 to #2231), CSI activate / slake like stock (#2200, #2239, #2240), T30 slake / activate hooks (#2352), T41 GSM / WDR event records (#2193), T40 VIC subdev check (#1850).
 
 ## 2026-12-25: after RC3 (OpenIMP and open-tx-isp `next`, not released)
 

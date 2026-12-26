@@ -10,7 +10,7 @@ Class: **user-facing** means safe to set in production. **debug-only** means dia
 |---|---|---|---|
 | `OPENIMP_REF_SHARE` | `0` disables the T21/T23 reference ring | on | user-facing |
 | `OPENIMP_T31_HW_JPEG` | `0` selects the software JPEG encoder on T31 | on | user-facing |
-| `OPENIMP_T31_OSD` | `0` disables the IPU OSD backend on T31 | on | user-facing |
+| `OPENIMP_T31_OSD` | `0` disables the IPU OSD backend on T31 (covers are still drawn, by the CPU, #2452) | on | user-facing |
 | `OPENIMP_ALSA_CAPTURE_CHANNEL` | `0` or `1` picks one channel of the stereo-only I2S capture for the T31 ALSA backend (kernel 7, no `/dev/dsp`) | average of both | user-facing |
 | `OPENIMP_T20_RC` | `0` disables the T20 OEM rate controller (CBR/VBR; needs the kernel patch for the NVPU statistics registers) and falls back to the GOP controller | on | user-facing |
 | `OPENIMP_T10_RC` | `0` disables the T10 OEM-style rate controller (CBR/VBR) | on | user-facing |

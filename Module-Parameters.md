@@ -204,6 +204,8 @@ Many `enable_*`, `ae_soft_*`, `awb_*`, `bcsh_*`, `ccm_*` parameters used while t
 | `init_vw`, `init_vh`, `nrvbs` | T23 (read-only, load time) | 0 = automatic | Size and buffer count of the primed channel 0 (else the vendor bootargs `init_vw=` `init_vh=` `nrvbs=`, else the sensor size and 2). Must equal the streamer's channel 0. Only used with `fast_start=1`. |
 | `fs_chn0_paddr`, `fs_ncu_size` | T23 (read-only) | - | Layout of the primed channel 0 (physical address, NCU size); read by OpenIMP to adopt the buffers as its first pool (RVBMPool0). |
 | `t41_vae_colour_ev` | T41 (0644) | 1 | CCM and BCSH follow the vendor AE exposure value per frame like stock (`tisp_ccm_ev_update`, `tisp_bcsh_ev_update`); 0 = off. Vendor-equal, not beyond vendor (#1178). |
+| `tgain_keep` | T21, T23, T31, T41 (0644) | 0 | 1 = keep the vendor last-gain / EV gates across streams; 0 = the gain blocks take the first AE gain of every stream again (openimp #1462, beyond vendor). |
+| `blk_tgain` | T31 (read-only) | - | Last total gain the gain blocks took (readout for the #1462 proof). |
 
 **Build option (not a module parameter):** `TX_ISP_T30_OS=y` is the default for the T30 module since 2026-11-13 (#274, #487): the recovered unit is built at `-Os` like the common objects (loaded size about 343 KB against about 628 KB at `-O0`, vendor about 348 KB; device-tested on the T30X, 35 min soak); `TX_ISP_T30_OS=n` builds the old `-O0` unit. `build_local.sh` defaults the build id to `local` (a short id, so a local module gets the firmware layout).
 
